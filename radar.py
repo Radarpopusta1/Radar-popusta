@@ -1,4 +1,59 @@
-       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+ novih == 0:
+        break
+      time.sleep(0.8)
+
+
+def pokreni_radar():
+  stara_baza = {}
+  if os.path.exists(BAZA_FAJL):
+    with open(BAZA_FAJL, "r", encoding="utf-8") as f:
+      stara_baza = json.load(f)
+
+  novi_podaci = {}
+  skeniraj_sv_mrezu(novi_podaci)
+  skeniraj_planeta(novi_podaci)
+  skeniraj_djak(novi_podaci)
+  skeniraj_nsport(novi_podaci)
+  skeniraj_jasmin(novi_podaci)
+
+  if not novi_podaci:
+    print("Nisam uspeo da ucitam proizvode.")
+    return
+
+  broj_snizenja = 0
+  for link, info in novi_podaci.items():
+    radnja = info["radnja"]
+    naziv = info["naziv"]
+    nova_cena = info["cena"]
+    tag = info.get("tag", "#popust")
+
+    if link in stara_baza:
+      stara_cena = stara_baza[link]["cena"]
+      if nova_cena < stara_cena:
+        popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
+        if popust >= MIN_POPUST:
+          broj_snizenja += 1
+          ikonica = "🧴" if radnja == "Jasmin" else "👟"
+          poruka = (
+              f"🔥 <b>PAD CENE ({radnja})! -{popust}%</b>\n\n"
+              f"{ikonica} <b>{naziv}</b>\n"
+              f"❌ Stara cena: {stara_cena:,.2f} RSD\n"
+              f"✅ Nova cena: <b>{nova_cena:,.2f} RSD</b>\n\n"
+              f'🔗 <a href="{link}">Pogledaj u prodavnici</a>\n'
+              f"{tag}"
+          )
+          posalji_telegram(poruka)
+
+    stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
+
+  with open(BAZA_FAJL, "w", encoding="utf-8") as f:
+    json.dump(stara_baza, f, ensure_ascii=False, indent=2)
+
+  print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
+
+
+pokreni_radar()
+"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
           " Chrome/130.0.0.0 Safari/537.36"
       ),
       "Accept-Encoding": "gzip",
