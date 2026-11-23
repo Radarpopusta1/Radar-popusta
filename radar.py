@@ -138,7 +138,7 @@ def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
       time.sleep(0.6)
               
       time.sleep(0.6)
-           def skeniraj_djak_nsport(svi_artikli):
+def skeniraj_djak_nsport(svi_artikli):
   radnje = [
       ("Đak Sport", "://djaksport.com", DJAK_KATEGORIJE, r"([\d\.]+,\d{2})\s*RSD"),
       ("N Sport", "www.n-sport.net", NSPORT_KATEGORIJE, r"([\d\.]+)\s*RSD"),
