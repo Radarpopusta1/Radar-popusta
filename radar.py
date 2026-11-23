@@ -248,13 +248,13 @@ def pokreni_radar():
       "Intersport", "www.intersport.rs", INTERSPORT_KATEGORIJE, novi_podaci
     )
   skeniraj_magento(
-      "Beosport", "://beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
+      "Beosport", "www.beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
     )
    skeniraj_magento(
-        "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
+      "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
     )
     skeniraj_magento(
-        "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
+      "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
     ) 
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
