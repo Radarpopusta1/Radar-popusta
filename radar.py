@@ -136,7 +136,81 @@ def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-              break
+              
+      time.sleep(0.6)
+           def skeniraj_djak_nsport(svi_artikli):
+  radnje = [
+      ("Đak Sport", "://djaksport.com", DJAK_KATEGORIJE, r"([\d\.]+,\d{2})\s*RSD"),
+      ("N Sport", "www.n-sport.net", NSPORT_KATEGORIJE, r"([\d\.]+)\s*RSD"),
+  ]
+  for ime_radnje, domen, kategorije, cena_regex in radnje:
+    for kat in kategorije:
+      print(f"Skeniram {ime_radnje} ({kat})...")
+      for strana in range(1, 4):
+        url = "https://" + domen + kat + "?page=" + str(strana)
+        try:
+          html = skini_stranicu(url)
+        except Exception:
+          break
+        obrazac = (
+            r'<a[^>]+href="(https://'
+            + re.escape(domen)
+            + r'/[^"]+)"[^>]*title="([^"]+)"[^>]*>.*?'
+            + cena_regex
+        )
+        stavke = re.findall(obrazac, html, re.S)
+        novih = 0
+        for link, naziv, cena_str in stavke:
+          try:
+            cena = ocisti_cenu(cena_str)
+            if link not in svi_artikli:
+              svi_artikli[link] = {
+                  "radnja": ime_radnje,
+                  "naziv": naziv.strip(),
+                  "cena": cena,
+                  "tag": "#sport",
+              }
+              novih += 1
+          except Exception:
+            pass
+        if novih == 0:
+          break
+        time.sleep(0.6)
+
+
+def skeniraj_decathlon(svi_artikli):
+  domen = "www.decathlon.rs"
+  for kat in DECATHLON_KATEGORIJE:
+    print(f"Skeniram Decathlon ({kat})...")
+    try:
+      html = skini_stranicu("https://" + domen + kat)
+    except Exception:
+      break
+    stavke = re.findall(
+        r'"name":"([^"]+)","offers":\{"@type":"Offer","price":"([\d\.]+)"[^}]*"url":"(https://www\.decathlon\.rs/[^"]+)"',
+        html,
+    )
+    for naziv, cena_str, link in stavke:
+      if link not in svi_artikli:
+        svi_artikli[link] = {
+            "radnja": "Decathlon",
+            "naziv": naziv.strip(),
+            "cena": float(cena_str),
+            "tag": "#sport",
+        }
+    time.sleep(0.6)
+
+
+def skeniraj_jasmin(svi_artikli):
+  domen = "www.jasmin.rs"
+  for kat in JASMIN_KATEGORIJE:
+    print(f"Skeniram Jasmin ({kat})...")
+    for strana in range(1, 4):
+      url = "https://" + domen + kat + "?p=" + str(strana)
+      try:
+        html = skini_stranicu(url)
+      except Exception:
+        break
       stavke = re.findall(
           r'\{"item_name":"([^"]+)","item_id":"([^"]+)","currency":"RSD","item_category":"[^"]*","price":([\d\.]+)',
           html,
@@ -158,7 +232,6 @@ def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-
 
 def pokreni_radar():
   stara_baza = {}
