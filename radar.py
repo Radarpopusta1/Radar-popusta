@@ -23,7 +23,8 @@ INTERSPORT_KATEGORIJE = ["/patike", "/odeca"]
 BEOSPORT_KATEGORIJE = ["/muskarci/obuca/patike", "/zene/obuca/patike"]
 DECATHLON_KATEGORIJE = ["/17034-muska-obuca", "/17035-zenska-obuca"]
 JASMIN_KATEGORIJE = ["/parfemi.html", "/sminka.html"]
-
+OFFICESHOES_KATEGORIJE = ["/patike"]
+SHOESTAR_KATEGORIJE = ["/patike"]
 
 def posalji_telegram(tekst):
   domen = "api.telegram.org"
@@ -176,6 +177,12 @@ def pokreni_radar():
   skeniraj_magento(
       "Beosport", "://beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
   )
+   skeniraj_magento(
+        "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
+    )
+    skeniraj_magento(
+        "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
+    ) 
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
