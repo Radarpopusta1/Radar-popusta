@@ -3123,5 +3123,20 @@
     "radnja": "Kids Land",
     "naziv": "LORELLI KOLICA ZA BEBE NOIR (22KG MAX) - GREEN",
     "cena": 11900.0
+  },
+  "https://www.ctshop.rs/akcija-mobilni-telefoni": {
+    "radnja": "CT Shop",
+    "naziv": "mobilni telefoni na akciji",
+    "cena": 30000.0
+  },
+  "https://www.dexy.co.rs/igracke-za-plazu": {
+    "radnja": "Dexy Co Igračke",
+    "naziv": "Igračke za plažu (76)",
+    "cena": 1.0
+  },
+  "https://www.dexy.co.rs/igracke-za-plazu/?page=2": {
+    "radnja": "Dexy Co Igračke",
+    "naziv": "Igračke za plažu (76)",
+    "cena": 1.0
   }
 }
