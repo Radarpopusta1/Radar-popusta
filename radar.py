@@ -563,6 +563,7 @@ def pokreni_radar():
   skeniraj_cenoteku(novi_podaci)
   skeniraj_tehniku(novi_podaci)
   skeniraj_igracke(novi_podaci)
+  skeniraj_modu(novi_podaci)
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
     return
@@ -610,6 +611,20 @@ def pokreni_radar():
           ]:
              ikonica = "🧸"
              soba_id = 7
+              elif radnja in [
+                 "Fashion & Friends",
+                 "Remiks",
+                 "XYZ Fashion",
+                 "Movem (Levi's/Hugo)",
+                 "Tom Tailor",
+                 "Legend",
+                 "P.S. Fashion",
+                 "Bata",
+                 "Obuća Metro",
+                 "Obuća Africa",
+             ]:
+             ikonica = "👗"
+             soba_id = 8
           else:
              ikonica = "👟"
              soba_id = 2
