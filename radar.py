@@ -529,7 +529,7 @@ def skeniraj_igracke(svi_artikli):
       except Exception:
         pass
       time.sleep(0.5)
-        MODA_SAJTOVI = [
+MODA_SAJTOVI = [
     ("Fashion & Friends", "https://fashionandfriends.com", "/rs/zene/odeca"),
     (
         "Fashion & Friends",
