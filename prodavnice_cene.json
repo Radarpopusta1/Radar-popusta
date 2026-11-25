@@ -802,7 +802,7 @@
   "https://www.sportvision.rs/dukserica/70155679-nike-jordan-brooklyn": {
     "radnja": "Sport Vision",
     "naziv": "Nike Jordan Brooklyn",
-    "cena": 4899.0
+    "cena": 3919.2
   },
   "https://www.sportvision.rs/dukserica/70155644-adidas-real-og2-tt": {
     "radnja": "Sport Vision",
@@ -2973,5 +2973,155 @@
     "radnja": "Jasmin",
     "naziv": "Dolce&amp;Gabbana Pour Femme Edp",
     "cena": 13985.4
+  },
+  "https://www.aksa.rs/dodatna-oprema-krupna/": {
+    "radnja": "Aksa",
+    "naziv": "Dodatna oprema (7)",
+    "cena": 350000.0
+  },
+  "https://www.aksa.rs/auto-sediste-od-100-do-150-cm/": {
+    "radnja": "Aksa",
+    "naziv": "Auto-sedište od 100 do 150cm (5)",
+    "cena": 195000.0
+  },
+  "https://www.dexy.co.rs/oprema-za-bebe-za-plazu": {
+    "radnja": "Dexy Co",
+    "naziv": "Oprema za bebe za plažu (2)",
+    "cena": 1.0
+  },
+  "https://www.dexy.co.rs/oprema-za-bebe-za-plazu/?p=2": {
+    "radnja": "Dexy Co",
+    "naziv": "Oprema za bebe za plažu (2)",
+    "cena": 1.0
+  },
+  "https://www.dexy.co.rs/sortsevi/uzrast-0-36-meseci": {
+    "radnja": "Dexy Co",
+    "naziv": "Šortsevi (194)",
+    "cena": 1.0
+  },
+  "https://www.dexy.co.rs/sortsevi/uzrast-0-36-meseci/?p=2": {
+    "radnja": "Dexy Co",
+    "naziv": "Šortsevi (194)",
+    "cena": 1.0
+  },
+  "https://kidsland.rs/peg-perego-kolica-booklet-50-travel-sistem-city-grey-i-autosediste-slk-black.html": {
+    "radnja": "Kids Land",
+    "naziv": "PEG PEREGO KOLICA BOOKLET 50 TRAVEL SISTEM - CITY GREY I AUTOSEDISTE SLK BLACK",
+    "cena": 65000.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-loret-autofold-22kg-max-beige.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE LORET AUTOFOLD (22KG MAX) - BEIGE",
+    "cena": 27000.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-loret-2u1-22kg-max-grey-jasper.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE LORET 2U1 (22KG MAX) - GREY JASPER",
+    "cena": 27000.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-loret-2u1-22kg-max-black-jasper.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE LORET 2U1 (22KG MAX) - BLACK JASPER",
+    "cena": 27000.0
+  },
+  "https://kidsland.rs/kids-ii-ingenuity-lezaljka-tm-kitt-13106.html": {
+    "radnja": "Kids Land",
+    "naziv": "KIDS II INGENUITY LEZALJKA ™ - KITT 13106 (MAX 9KG)",
+    "cena": 11590.0
+  },
+  "https://kidsland.rs/kids-ii-ingenuity-ljuljaska-pebble-shoretm-0-9m.html": {
+    "radnja": "Kids Land",
+    "naziv": "KIDS II INGENUITY LJULJASKA - PEBBLE SHORE™ 0-9M",
+    "cena": 19240.0
+  },
+  "https://kidsland.rs/bbo-ogradica-8u1-fun-2-play-wmwl01-grey-200-x-200cm.html": {
+    "radnja": "Kids Land",
+    "naziv": "BBO OGRADICA 8u1 FUN 2 PLAY (WMWL02) - GREY (200 x 200cm)",
+    "cena": 30000.0
+  },
+  "https://kidsland.rs/lorelli-auto-sediste-aviator-i-size-isofix-40-150cm-grey-2.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI AUTO SEDISTE AVIATOR I-SIZE ISOFIX (40-150cm) - GREY",
+    "cena": 27225.0
+  },
+  "https://kidsland.rs/lorelli-auto-sediste-aviator-i-size-isofix-40-150cm-green.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI AUTO SEDISTE AVIATOR I-SIZE ISOFIX (40-150cm) - GREEN",
+    "cena": 27225.0
+  },
+  "https://kidsland.rs/lorelli-auto-sediste-aviator-i-size-isofix-40-150cm-black-jasper.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI AUTO SEDISTE AVIATOR I-SIZE ISOFIX (40-150cm) - BLACK JASPER",
+    "cena": 27225.0
+  },
+  "https://kidsland.rs/lorelli-auto-sediste-aviator-i-size-isofix-40-150cm-beige.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI AUTO SEDISTE AVIATOR I-SIZE ISOFIX (40-150cm) - BEIGE",
+    "cena": 27225.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-beige.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE MAKAYA - ROTACIONO SEDISTE 360 (22KG MAX) - BEIGE",
+    "cena": 19990.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-grey.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE MAKAYA - ROTACIONO SEDISTE 360 (22KG MAX) - GREY",
+    "cena": 19990.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-green.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE MAKAYA - ROTACIONO SEDISTE 360 (22KG MAX) - GREEN",
+    "cena": 19990.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-black.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE MAKAYA - ROTACIONO SEDISTE 360 (22KG MAX) - BLACK",
+    "cena": 19990.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-pink-i-auto-sediste.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE MAKAYA - ROTACIONO SEDISTE 360 (22KG MAX) - PINK I AUTO SEDISTE",
+    "cena": 32400.0
+  },
+  "https://kidsland.rs/lorelli-set-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-green-i-auto-sediste.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI SET KOLICA ZA BEBE MAKAYA ROTACIONO SEDISTE 360 (22KG MAX) - GREEN I AUTO SEDISTE",
+    "cena": 32400.0
+  },
+  "https://kidsland.rs/lorelli-set-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-grey-i-auto-sediste.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI SET KOLICA ZA BEBE MAKAYA ROTACIONO SEDISTE 360 (22KG MAX) - GREY I AUTO SEDISTE",
+    "cena": 32400.0
+  },
+  "https://kidsland.rs/lorelli-set-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-beige-i-sediste-za-auto.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI SET KOLICA ZA BEBE MAKAYA ROTACIONO SEDISTE 360 (22KG MAX) - BEIGE I SEDISTE ZA AUTO",
+    "cena": 32400.0
+  },
+  "https://kidsland.rs/lorelli-set-kolica-za-bebe-makaya-rotaciono-sediste-360-22kg-max-black-i-sediste-za-auto.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI SET KOLICA ZA BEBE MAKAYA ROTACIONO SEDISTE 360 (22KG MAX) - BLACK I SEDISTE ZA AUTO",
+    "cena": 32400.0
+  },
+  "https://kidsland.rs/lorelli-hranilica-nomino-sa-el-ljuljaskom-grey.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI HRANILICA NOMINO SA EL.LJULJASKOM - GREY",
+    "cena": 16680.0
+  },
+  "https://kidsland.rs/lorelli-hranilica-nomino-sa-el-ljuljaskom-green.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI HRANILICA NOMINO SA EL.LJULJASKOM - GREEN",
+    "cena": 16680.0
+  },
+  "https://kidsland.rs/lorelli-ljuljaska-za-bebe-storky-grey.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI LJULJASKA ZA BEBE STORKY- GREY (MX 9KG)",
+    "cena": 11880.0
+  },
+  "https://kidsland.rs/lorelli-kolica-za-bebe-noir-22kg-max-green.html": {
+    "radnja": "Kids Land",
+    "naziv": "LORELLI KOLICA ZA BEBE NOIR (22KG MAX) - GREEN",
+    "cena": 11900.0
   }
 }
