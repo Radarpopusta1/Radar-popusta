@@ -250,10 +250,10 @@ def pokreni_radar():
   skeniraj_magento(
       "Beosport", "www.beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
     )
-   skeniraj_magento(
+  skeniraj_magento(
       "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
     )
-    skeniraj_magento(
+  skeniraj_magento(
       "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
     ) 
   skeniraj_djak_nsport(novi_podaci)
