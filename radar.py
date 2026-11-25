@@ -65,7 +65,16 @@ CENOTEKA_KATEGORIJE = [
     "/proizvodi/mlecni-proizvodi/sirevi",
     "/proizvodi/slatkisi-i-grickalice/cokolade",
     "/proizvodi/osnovne-namirnice/ulje",
-]    
+]  
+IGRACKE_SAJTOVI = [
+    ("Pertini", "https://pertinionline.com", "/igracke"),
+    ("Pertini", "https://pertinionline.com", "/drustvene-igre"),
+    ("Dexy Co Igračke", "https://www.dexy.co.rs", "/igracke"),
+    ("Dexy Co Igračke", "https://www.dexy.co.rs", "/lego"),
+    ("Kocka Kockica", "https://kockakockica.rs", "/lego-kocke"),
+    ("Lavirint", "https://lavirint.rs", "/igracke"),
+    ("Oddo Igračke", "https://oddoigracke.rs", "/igracke"),
+]
 def posalji_telegram(tekst, soba_id=None):
   domen = "api.telegram.org"
   url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
@@ -377,6 +386,43 @@ def skeniraj_cenoteku(svi_artikli):
       except Exception:
         pass
       time.sleep(0.5)
+def skeniraj_igracke(svi_artikli):
+  for radnja, domen, kat in IGRACKE_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    for str_br in range(1, 3):
+      url = (
+          f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+      )
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 6 or len(naziv) > 120:
+            continue
+          cene = re.findall(
+              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
+              ostatak,
+              re.I,
+          )
+          if not cene:
+            continue
+          link = href if href.startswith("http") else domen + href
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": radnja,
+                "naziv": naziv,
+                "cena": ocisti_cenu(cene[-1]),
+                "tag": "#igracke",
+            }
+      except Exception:
+        pass
+      time.sleep(0.5)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
@@ -409,6 +455,8 @@ def pokreni_radar():
   skeniraj_dm(novi_podaci)
   skeniraj_bebe(novi_podaci)
   skeniraj_cenoteku(novi_podaci)
+  skeniraj_tehniku(novi_podaci)
+  skeniraj_igracke(novi_podaci)
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
     return
