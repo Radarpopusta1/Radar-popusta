@@ -697,7 +697,7 @@
   "https://www.sportvision.rs/patike/70154720-salomon-genesis-2-goretex": {
     "radnja": "Sport Vision",
     "naziv": "Salomon Genesis 2 Goretex",
-    "cena": 19999.0
+    "cena": 15999.19
   },
   "https://www.sportvision.rs/patike/70154713-salomon-genesis-2-gore-tex": {
     "radnja": "Sport Vision",
@@ -3138,5 +3138,600 @@
     "radnja": "Dexy Co Igračke",
     "naziv": "Igračke za plažu (76)",
     "cena": 1.0
+  },
+  "https://www.fashionandfriends.com/rs/guess-teksas-mini-haljina-gw6yk06-d1222-gtmm/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Guess - Teksas mini haljina",
+    "cena": 15490.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-zenska-bunda-od-eko-krzna-bt979-6679/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Ženska bunda od eko krzna",
+    "cena": 12590.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-prosivena-zenska-jakna-bt979-6126/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Prošivena ženska jakna",
+    "cena": 10190.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-zenska-bunda-od-eko-krzna-bt979-4377/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Ženska bunda od eko krzna",
+    "cena": 12590.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-zenska-jakna-od-eko-krzna-bt979-4172/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Ženska jakna od eko krzna",
+    "cena": 12590.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-prosivena-zenska-jakna-bt979-4126/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Prošivena ženska jakna",
+    "cena": 10490.0
+  },
+  "https://www.fashionandfriends.com/rs/guess-zenski-kaput-od-eko-krzna-gw6bl74-w4508-a51d/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Guess - Ženski kaput od eko krzna",
+    "cena": 33590.0
+  },
+  "https://www.fashionandfriends.com/rs/guess-crna-mini-blejzer-haljina-gw6bk85-w4748-jblk/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Guess - Crna mini blejzer-haljina",
+    "cena": 21590.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-zenska-bunda-od-eko-krzna-gg6bl19-w4455-jblk/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Ženska bunda od eko krzna",
+    "cena": 35990.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-zenska-bunda-od-eko-krzna-gg6bl17-w4453-fnji/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Ženska bunda od eko krzna",
+    "cena": 53990.0
+  },
+  "https://www.fashionandfriends.com/rs/timberland-teget-zenske-siroke-farmerke-t0yh4p-h87/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Timberland - Teget ženske široke farmerke",
+    "cena": 11990.0
+  },
+  "https://www.fashionandfriends.com/rs/guess-maslinasta-puffer-zenska-jakna-gw6bl36-w4084-f1bm/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Guess - Maslinasta puffer ženska jakna",
+    "cena": 38390.0
+  },
+  "https://www.fashionandfriends.com/rs/guess-braon-zenske-pantalone-gw6ba79-w4231-g1ej/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Guess - Braon ženske pantalone",
+    "cena": 14390.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-zenska-bunda-od-eko-krzna-gg6bl23-w4481-a10k/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Ženska bunda od eko krzna",
+    "cena": 43190.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-zenska-bunda-od-eko-krzna-gg6bl19-w4455-g1fg/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Ženska bunda od eko krzna",
+    "cena": 35990.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-zenska-jakna-od-eko-koze-gg6bl03-w5167-g1fp/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Ženska jakna od eko kože",
+    "cena": 28790.0
+  },
+  "https://www.fashionandfriends.com/rs/marciano-braon-midi-suknja-gg6bd07-w5166-g1fp/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Marciano - Braon midi suknja",
+    "cena": 16790.0
+  },
+  "https://www.fashionandfriends.com/rs/hugo-zenska-denim-kosulja-hb50571638-410/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "HUGO - Ženska denim košulja",
+    "cena": 20990.0
+  },
+  "https://www.fashionandfriends.com/rs/hugo-cigaret-zenske-pantalone-hb50569041-001/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "HUGO - Cigaret ženske pantalone",
+    "cena": 26490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-teget-zenski-ski-kombinezon-sdws110202a-49p/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Teget ženski ski kombinezon",
+    "cena": 47990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-bez-zenske-ski-pantalone-sdws110200a-nvb/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Bež ženske ski pantalone",
+    "cena": 23990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-teget-zenske-ski-pantalone-sdws110200a-49p/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Teget ženske ski pantalone",
+    "cena": 23990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-crne-zenske-ski-pantalone-sdws110200a-02a/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Crne ženske ski pantalone",
+    "cena": 23990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-zenska-jakna-od-eko-krzna-sdw5012218a-q49/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Ženska jakna od eko krzna",
+    "cena": 16490.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-crna-muska-jakna-bt974-6100/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Crna muška jakna",
+    "cena": 22590.0
+  },
+  "https://www.fashionandfriends.com/rs/bata-braon-muska-jakna-bt974-4100/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Bata - Braon muška jakna",
+    "cena": 22190.0
+  },
+  "https://www.fashionandfriends.com/rs/timberland-sive-muske-kargo-pantalone-t0yhtj-cn1/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Timberland - Sive muške kargo pantalone",
+    "cena": 12990.0
+  },
+  "https://www.fashionandfriends.com/rs/timberland-braon-muske-kargo-pantalone-t0yhtj-c35/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Timberland - Braon muške kargo pantalone",
+    "cena": 12990.0
+  },
+  "https://www.fashionandfriends.com/rs/timberland-maslinaste-muske-kargo-pantalone-t0yhtj-aie/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Timberland - Maslinaste muške kargo pantalone",
+    "cena": 12990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-maslinasta-muska-ski-jakna-sdms110201a-zc3/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Maslinasta muška ski jakna",
+    "cena": 35990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-muski-kardigan-sa-zipom-sdm6110786a-22c/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Muški kardigan sa zipom",
+    "cena": 11490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-muski-kardigan-sa-zipom-sdm6110786a-11s/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Muški kardigan sa zipom",
+    "cena": 11490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-muski-dzemper-sa-zipom-sdm6110764a-07q/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Muški džemper sa zipom",
+    "cena": 10690.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-pamucna-muska-jakna-sdm5012463a-43e/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Pamučna muška jakna",
+    "cena": 21490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-puffer-muska-jakna-sdm5012427a-n6h/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Puffer muška jakna",
+    "cena": 23990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-sivi-muski-kaput-sdm5012384a-l1q/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Sivi muški kaput",
+    "cena": 35990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-dugacka-muska-jakna-sdm5011917a-l5p/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Dugačka muška jakna",
+    "cena": 21490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-kolor-blok-muski-duks-sdm2014579a-env/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Kolor-blok muški duks",
+    "cena": 11490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-muska-dukserica-sa-kratkim-zipom-sdm2014574a-jvh/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Muška dukserica sa kratkim zipom",
+    "cena": 9390.0
+  },
+  "https://www.fashionandfriends.com/rs/calvin-klein-muski-duks-sa-kapuljacom-cklv04rg269g-ge2/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Calvin Klein - Muški duks sa kapuljačom",
+    "cena": 11990.0
+  },
+  "https://www.fashionandfriends.com/rs/calvin-klein-muske-pantalone-sa-crtom-cklv04lh607g-li1/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Calvin Klein - Muške pantalone sa crtom",
+    "cena": 16990.0
+  },
+  "https://www.fashionandfriends.com/rs/calvin-klein-braon-muske-pantalone-cklv04lh603g-ub1/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Calvin Klein - Braon muške pantalone",
+    "cena": 12990.0
+  },
+  "https://www.fashionandfriends.com/rs/calvin-klein-pamucna-muska-majica-cklv04lc240g-q9a/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Calvin Klein - Pamučna muška majica",
+    "cena": 4990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-perjana-muska-ski-jakna-sdms110207a-bg2/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Perjana muška ski jakna",
+    "cena": 44490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-perjana-muska-ski-jakna-sdms110207a-5ot/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Perjana muška ski jakna",
+    "cena": 44490.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-crne-muske-ski-pantalone-sdms110206a-02a/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Crne muške ski pantalone",
+    "cena": 29990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-maslinaste-muske-ski-pantalone-sdms110205a-n1a/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Maslinaste muške ski pantalone",
+    "cena": 23990.0
+  },
+  "https://www.fashionandfriends.com/rs/superdry-crne-muske-ski-pantalone-sdms110205a-02a/": {
+    "radnja": "Fashion & Friends",
+    "naziv": "Superdry - Crne muške ski pantalone",
+    "cena": 23990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-maxi-haljina-sa-cvetnim-printom-ajab024-2241-wf/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Maxi haljina sa cvetnim printom",
+    "cena": 46490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-maxi-haljina-sa-cvetnim-printom-ajab024-2241-72/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Maxi haljina sa cvetnim printom",
+    "cena": 46490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-midi-haljina-sa-paisley-printom-ajab023-2241-42/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Midi haljina sa paisley printom",
+    "cena": 44490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-midi-leopard-haljina-ajab023-2203-leo/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Midi leopard haljina",
+    "cena": 44490.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-mini-haljina-sa-resama-mcmf683lgh6j-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Mini haljina sa resama",
+    "cena": 23490.0
+  },
+  "https://xyzfashionstore.com/rs/sandro-crna-mini-haljina-sasfpro05055-20/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Sandro - Crna mini haljina",
+    "cena": 45490.0
+  },
+  "https://xyzfashionstore.com/rs/sandro-crna-maxi-haljina-sasfpro05011-20/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Sandro - Crna maxi haljina",
+    "cena": 50990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucna-midi-haljina-rl211891428001-410/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučna midi haljina",
+    "cena": 33990.0
+  },
+  "https://xyzfashionstore.com/rs/maje-braon-mini-haljina-mamfpro05058-0609/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Maje - Braon mini haljina",
+    "cena": 49990.0
+  },
+  "https://xyzfashionstore.com/rs/maje-crna-mini-haljina-mamfpro05041-2517/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Maje - Crna mini haljina",
+    "cena": 58990.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-zenska-monogram-torba-mc30f6g6nt7b-252/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Ženska monogram torba",
+    "cena": 38990.0
+  },
+  "https://xyzfashionstore.com/rs/kurt-geiger-zenska-torba-od-eko-krzna-kg5926299999-99/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Kurt Geiger - Ženska torba od eko krzna",
+    "cena": 34490.0
+  },
+  "https://xyzfashionstore.com/rs/longchamp-roze-zenska-torba-lol1626-089-p96/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Longchamp - Roze ženska torba",
+    "cena": 15990.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-kozna-zenska-torbica-mc32f6ay5w6s-230/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Kožna ženska torbica",
+    "cena": 32990.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-braon-zenska-torba-mc30f6aytl7e-251/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Braon ženska torba",
+    "cena": 41990.0
+  },
+  "https://xyzfashionstore.com/rs/kurt-geiger-zenska-torbica-sa-lancem-kg6053259609-59/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Kurt Geiger - Ženska torbica sa lancem",
+    "cena": 28490.0
+  },
+  "https://xyzfashionstore.com/rs/boss-zenska-torbica-od-antilipa-hb50573244-263/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "BOSS - Ženska torbica od antilipa",
+    "cena": 35990.0
+  },
+  "https://xyzfashionstore.com/rs/boss-zenska-torba-od-antilopa-hb50567595-263/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "BOSS - Ženska torba od antilopa",
+    "cena": 52990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-kozna-zenska-torbica-rl428p14296004-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Kožna ženska torbica",
+    "cena": 71490.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-braon-zenska-torbica-mj2s4smn080s02-212/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Braon ženska torbica",
+    "cena": 26990.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-zenska-torba-sa-logo-printom-mj2r5htt010h02-305/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Ženska torba sa logo printom",
+    "cena": 41990.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-kozna-zenska-torba-mj2p6htt019h01-935/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Kožna ženska torba",
+    "cena": 56990.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-kozna-zenska-torba-mj2p6hsh027h01-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Kožna ženska torba",
+    "cena": 71490.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-kozna-zenska-torbica-mj2f6smn011s01-935/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Kožna ženska torbica",
+    "cena": 32990.0
+  },
+  "https://xyzfashionstore.com/rs/marc-jacobs-kozna-zenska-torbica-mj2f6smn011s01-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Marc Jacobs - Kožna ženska torbica",
+    "cena": 32990.0
+  },
+  "https://xyzfashionstore.com/rs/stuart-weitzman-kozne-zenske-cizme-swk1029-200/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Stuart Weitzman - Kožne ženske čizme",
+    "cena": 113990.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-jahacke-zenske-cizme-mc40f6bvfb5l-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Jahačke ženske čizme",
+    "cena": 38990.0
+  },
+  "https://xyzfashionstore.com/rs/michael-kors-zenske-cizme-sa-povisenim-djonom-mc40f5asfb5s-251/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Michael Kors - Ženske čizme sa povišenim đonom",
+    "cena": 26990.0
+  },
+  "https://xyzfashionstore.com/rs/boss-kozne-zenske-patike-hb50573815-207/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "BOSS - Kožne ženske patike",
+    "cena": 27990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-zenske-leopard-print-pantalone-ajpta024-2241-lv/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Ženske leopard print pantalone",
+    "cena": 17490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-zenske-pantalone-sa-printom-ajpta024-2241-42/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Ženske pantalone sa printom",
+    "cena": 17490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-kozne-zenske-pantalone-ajpta006-eco-12/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Kožne ženske pantalone",
+    "cena": 21490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-braon-zenske-pantalone-ajpta006-44666-756/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Braon ženske pantalone",
+    "cena": 21490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-braon-zenske-siroke-pantalone-ajpta005-44666-42/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Braon ženske široke pantalone",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-braon-zenske-siroke-pantalone-ajpta005-44666-24/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Braon ženske široke pantalone",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-teget-zenske-siroke-pantalone-ajpta005-44666-11/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Teget ženske široke pantalone",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-braon-zenske-pantalone-ajpta003-44666-42/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Braon ženske pantalone",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-crne-zenske-pantalone-ajpta003-44666-12/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Crne ženske pantalone",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-zenske-pantalone-skracene-duzine-ajpta003-44666-11/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Ženske pantalone skraćene dužine",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-braon-zenske-pantalone-ajpta002-44666-756/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Braon ženske pantalone",
+    "cena": 17490.0
+  },
+  "https://xyzfashionstore.com/rs/ajnami-bordo-zenske-pantalone-ajpta002-44666-72/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Ajnami - Bordo ženske pantalone",
+    "cena": 17490.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-bez-chino-muske-pantalone-rl710b23868004-101/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Bež chino muške pantalone",
+    "cena": 21990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucna-muska-polo-majica-rl710782592008-400/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučna muška polo majica",
+    "cena": 15990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucna-muska-kosulja-rl710549084007-400/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučna muška košulja",
+    "cena": 18490.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-muske-bokserice-u-setu-rl714981412018-999/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Muške bokserice u setu",
+    "cena": 5990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucna-muska-kosulja-rl712929278003-100/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučna muška košulja",
+    "cena": 25990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucne-muske-majice-rl710b14689004-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučne muške majice",
+    "cena": 11193.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-karirana-muska-kosulja-rl710928255-004/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Karirana muška košulja",
+    "cena": 17990.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-teget-muska-kosulja-rl710723610003-410/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Teget muška košulja",
+    "cena": 18490.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-pamucna-muska-majica-rl710680785001-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Pamučna muška majica",
+    "cena": 10490.0
+  },
+  "https://xyzfashionstore.com/rs/polo-ralph-lauren-crni-muski-kacket-rl710673584015-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Polo Ralph Lauren - Crni muški kačket",
+    "cena": 10490.0
+  },
+  "https://xyzfashionstore.com/rs/incotex-pamucne-muske-pantalone-ic1t008040414-820/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Incotex - Pamučne muške pantalone",
+    "cena": 44990.0
+  },
+  "https://xyzfashionstore.com/rs/incotex-vunene-muske-pantalone-ic1t008040407-820/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Incotex - Vunene muške pantalone",
+    "cena": 52990.0
+  },
+  "https://xyzfashionstore.com/rs/armani-exchange-teget-muske-pantalone-ar001302-10818-ub101/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Armani Exchange - Teget muške pantalone",
+    "cena": 15990.0
+  },
+  "https://xyzfashionstore.com/rs/c-p-company-muske-kargo-pantalone-pc21cmpa731a-683/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "C.P. Company - Muške kargo pantalone",
+    "cena": 34490.0
+  },
+  "https://xyzfashionstore.com/rs/antony-morato-crna-muska-trenerka-amfp004286003269000/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Antony Morato - Crna muška trenerka",
+    "cena": 13490.0
+  },
+  "https://xyzfashionstore.com/rs/incotex-pamucne-muske-pantalone-ic10s40120219-820/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Incotex - Pamučne muške pantalone",
+    "cena": 31493.0
+  },
+  "https://xyzfashionstore.com/rs/paul-taylor-sive-muske-pantalone-pt7paj006-500/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Paul Taylor - Sive muške pantalone",
+    "cena": 14490.0
+  },
+  "https://xyzfashionstore.com/rs/paul-taylor-prugaste-muske-pantalone-pt7paf024-500/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Paul Taylor - Prugaste muške pantalone",
+    "cena": 17990.0
+  },
+  "https://xyzfashionstore.com/rs/paul-taylor-sive-muske-pantalone-pt7paf019-501/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Paul Taylor - Sive muške pantalone",
+    "cena": 15490.0
+  },
+  "https://xyzfashionstore.com/rs/aurelien-kozne-muske-mokasine-au60231305010008-201/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Aurelien - Kožne muške mokasine",
+    "cena": 28693.0
+  },
+  "https://xyzfashionstore.com/rs/armani-exchange-braon-muske-patike-ar003650-22785-u8128/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Armani Exchange - Braon muške patike",
+    "cena": 19990.0
+  },
+  "https://xyzfashionstore.com/rs/ugg-tamnobraon-muske-cizme-ug1184610-ddc/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "UGG - Tamnobraon muške čizme",
+    "cena": 25990.0
+  },
+  "https://xyzfashionstore.com/rs/ugg-braon-muske-cizme-ug1184610-che/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "UGG - Braon muške čizme",
+    "cena": 25990.0
+  },
+  "https://xyzfashionstore.com/rs/boss-muska-kapa-i-sal-u-setu-hb50569472-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "BOSS - Muška kapa i šal u setu",
+    "cena": 18990.0
+  },
+  "https://xyzfashionstore.com/rs/boss-crne-muske-bokserice-u-setu-hb50534503-001/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "BOSS - Crne muške bokserice u setu",
+    "cena": 6990.0
+  },
+  "https://xyzfashionstore.com/rs/aurelien-vunena-muska-jakna-au40251104130002-410/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Aurelien - Vunena muška jakna",
+    "cena": 231990.0
+  },
+  "https://xyzfashionstore.com/rs/aurelien-siva-prosivena-muska-jakna-au40251104130000-050/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Aurelien - Siva prošivena muška jakna",
+    "cena": 219490.0
+  },
+  "https://xyzfashionstore.com/rs/joop-bomber-muska-jakna-jp10020455-04309-260/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "JOOP! - Bomber muška jakna",
+    "cena": 49990.0
+  },
+  "https://xyzfashionstore.com/rs/boggi-milano-teget-muska-kravata-bo18c002904-blue/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Boggi Milano - Teget muška kravata",
+    "cena": 7990.0
+  },
+  "https://www.movem.rs/magazin": {
+    "radnja": "Movem (Levi's/Hugo)",
+    "naziv": "MAGAZIN",
+    "cena": 10.0
   }
 }
