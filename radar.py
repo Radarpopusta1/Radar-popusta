@@ -435,7 +435,19 @@ def pokreni_radar():
           elif radnja == "Market (Cenoteka)":
              ikonica = "🛒"
              soba_id = 5
-          else:
+          elif radnja in [
+              "Tehnika (ePonuda)",
+              "BC Group",
+              "CT Shop",
+              "Monitor",
+              "Exceed",
+              "Jakov Sistem",
+              "VIP House",
+              "Dr Techno",
+          ]:
+             ikonica = "💻"
+             soba_id = 6
+           else:
              ikonica = "👟"
              soba_id = 2
           poruka = (
