@@ -336,6 +336,39 @@ def skeniraj_dm(svi_artikli):
     except Exception:
       pass
     time.sleep(0.6)
+def skeniraj_cenoteku(svi_artikli):
+    domen = "https://cenoteka.rs"
+  for kat in CENOTEKA_KATEGORIJE:
+    print(f"Skeniram Cenoteku ({kat})...")
+    for str_br in range(1, 3):
+      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\'](/artikal/[^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=["\']/artikal/|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 4 or len(naziv) > 120:
+            continue
+          cene = re.findall(r"(\d{1,3}(?:\.\d{3})*,\d{2})", ostatak)
+          if not cene:
+            continue
+          najmanja = min(ocisti_cenu(c) for c in cene)
+          link = domen + href
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": "Market (Cenoteka)",
+                "naziv": naziv,
+                "cena": najmanja,
+                "tag": "#hrana",
+            }
+      except Exception:
+        pass
+      time.sleep(0.5)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
@@ -366,7 +399,8 @@ def pokreni_radar():
         "Lilly Drogerie", "shop.lilly.rs", LILLY_KATEGORIJE, novi_podaci
     )
   skeniraj_dm(novi_podaci)
-
+  skeniraj_bebe(novi_podaci)
+  skeniraj_cenoteku(novi_podaci)
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
     return
@@ -384,12 +418,18 @@ def pokreni_radar():
         popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
         if popust >= MIN_POPUST:
           broj_snizenja += 1
-          if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
-            ikonica = "🧴"
-            soba_id = 3
-          else:
-            ikonica = "👟"
-            soba_id = 2
+             if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
+               ikonica = "🧴"
+               soba_id = 3
+             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
+               ikonica = "🍼"
+               soba_id = 4
+             elif radnja == "Market (Cenoteka)":
+               ikonica = "🛒"
+               soba_id = 5
+             else:
+               ikonica = "👟"
+               soba_id = 2
           poruka = (
               f"🔥 <b>PAD CENE ({radnja})! -{popust}%</b>\n\n"
               f"{ikonica} <b>{naziv}</b>\n"
