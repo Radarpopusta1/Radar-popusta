@@ -53,7 +53,7 @@ def posalji_telegram(tekst, soba_id=None):
   url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
   parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML"}
   if soba_id:
-  parametri["message_thread_id"] = soba_id
+    parametri["message_thread_id"] = soba_id
   podaci = urllib.parse.urlencode(parametri).encode("utf-8")
   zahtev = urllib.request.Request(url, data=podaci)
   try:
