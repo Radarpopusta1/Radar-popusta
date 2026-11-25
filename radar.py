@@ -57,7 +57,14 @@ BEBE_SAJTOVI = [
     ("Menda", "https://www.menda.rs", "/decija-moda/odeca-za-bebe"),
     ("Kids Land", "https://kidsland.rs", "/oprema-za-bebe.html"),
 ]
-
+CENOTEKA_KATEGORIJE = [
+    "/proizvodi/kafa-i-caj/kafa",
+    "/proizvodi/meso-i-mesne-preradjevine/sveze-meso",
+    "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi",
+    "/proizvodi/mlecni-proizvodi/mleko",
+    "/proizvodi/mlecni-proizvodi/sirevi",
+    "/proizvodi/slatkisi-i-grickalice/cokolade",
+    "/proizvodi/osnovne-namirnice/ulje",
 def posalji_telegram(tekst, soba_id=None):
   domen = "api.telegram.org"
   url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
