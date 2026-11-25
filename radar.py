@@ -23,6 +23,8 @@ INTERSPORT_KATEGORIJE = ["/patike", "/odeca"]
 BEOSPORT_KATEGORIJE = ["/muskarci/obuca/patike", "/zene/obuca/patike"]
 DECATHLON_KATEGORIJE = ["/17034-muska-obuca", "/17035-zenska-obuca"]
 JASMIN_KATEGORIJE = ["/parfemi.html", "/sminka.html"]
+LILLY_KATEGORIJE = ["/parfemi-i-toaletne-vode", "/sminka", "/nega-lica"]
+DM_UPITI = ["parfem", "krema", "sampon", "pampers"]
 OFFICESHOES_KATEGORIJE = ["/patike"]
 SHOESTAR_KATEGORIJE = ["/patike"]
 
