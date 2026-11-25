@@ -447,7 +447,7 @@ def pokreni_radar():
           ]:
              ikonica = "💻"
              soba_id = 6
-           else:
+          else:
              ikonica = "👟"
              soba_id = 2
           poruka = (
