@@ -419,17 +419,17 @@ def pokreni_radar():
         if popust >= MIN_POPUST:
           broj_snizenja += 1
           if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
-               ikonica = "🧴"
-               soba_id = 3
-             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
-               ikonica = "🍼"
-               soba_id = 4
-             elif radnja == "Market (Cenoteka)":
-               ikonica = "🛒"
-               soba_id = 5
-             else:
-               ikonica = "👟"
-               soba_id = 2
+             ikonica = "🧴"
+             soba_id = 3
+          elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
+             ikonica = "🍼"
+             soba_id = 4
+          elif radnja == "Market (Cenoteka)":
+             ikonica = "🛒"
+             soba_id = 5
+          else:
+             ikonica = "👟"
+             soba_id = 2
           poruka = (
               f"🔥 <b>PAD CENE ({radnja})! -{popust}%</b>\n\n"
               f"{ikonica} <b>{naziv}</b>\n"
