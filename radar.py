@@ -386,7 +386,7 @@ def skeniraj_cenoteku(svi_artikli):
       except Exception:
         pass
       time.sleep(0.5)
-        EPONUDA_KATEGORIJE = [
+EPONUDA_KATEGORIJE = [
     "/mobilni-telefoni-cene",
     "/laptopovi-cene",
     "/televizori-cene",
