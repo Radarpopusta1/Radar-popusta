@@ -337,7 +337,7 @@ def skeniraj_dm(svi_artikli):
       pass
     time.sleep(0.6)
 def skeniraj_cenoteku(svi_artikli):
-    domen = "https://cenoteka.rs"
+  domen = "https://cenoteka.rs"
   for kat in CENOTEKA_KATEGORIJE:
     print(f"Skeniram Cenoteku ({kat})...")
     for str_br in range(1, 3):
