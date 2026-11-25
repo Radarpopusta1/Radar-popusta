@@ -601,7 +601,7 @@ def pokreni_radar():
           ]:
              ikonica = "💻"
              soba_id = 6
-              elif radnja in [
+          elif radnja in [
               "Pertini",
               "Dexy Co Igračke",
               "Kocka Kockica",
