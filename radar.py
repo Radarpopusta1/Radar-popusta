@@ -529,6 +529,67 @@ def skeniraj_igracke(svi_artikli):
       except Exception:
         pass
       time.sleep(0.5)
+        MODA_SAJTOVI = [
+    ("Fashion & Friends", "https://fashionandfriends.com", "/rs/zene/odeca"),
+    (
+        "Fashion & Friends",
+        "https://fashionandfriends.com",
+        "/rs/muskarci/odeca",
+    ),
+    ("Remiks", "https://remiks.com", "/zene/odeca"),
+    ("Remiks", "https://remiks.com", "/muskarci/odeca"),
+    ("XYZ Fashion", "https://xyzfashionstore.com", "/rs/zene"),
+    ("XYZ Fashion", "https://xyzfashionstore.com", "/rs/muskarci"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/muskarci"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/zene"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/muskarci"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/zene"),
+    ("Legend", "https://legend.rs", "/zene"),
+    ("Legend", "https://legend.rs", "/muskarci"),
+    ("P.S. Fashion", "https://psfashion.com", "/rs/sr/odeca"),
+    ("Bata", "https://bata.rs", "/zene"),
+    ("Bata", "https://bata.rs", "/muskarci"),
+    ("Obuća Metro", "https://obucametro.rs", "/zenska-obuca"),
+    ("Obuća Metro", "https://obucametro.rs", "/muska-obuca"),
+    ("Obuća Africa", "https://obucaafrica.rs", "/zenska-obuca"),
+]
+
+
+def skeniraj_modu(svi_artikli):
+  for radnja, domen, kat in MODA_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    for str_br in range(1, 3):
+      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?p={str_br}"
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 6 or len(naziv) > 120:
+            continue
+          cene = re.findall(
+              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
+              ostatak,
+              re.I,
+          )
+          if not cene:
+            continue
+          link = href if href.startswith("http") else domen + href
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": radnja,
+                "naziv": naziv,
+                "cena": ocisti_cenu(cene[-1]),
+                "tag": "#moda",
+            }
+      except Exception:
+        pass
+      time.sleep(0.4)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
