@@ -65,6 +65,7 @@ CENOTEKA_KATEGORIJE = [
     "/proizvodi/mlecni-proizvodi/sirevi",
     "/proizvodi/slatkisi-i-grickalice/cokolade",
     "/proizvodi/osnovne-namirnice/ulje",
+]    
 def posalji_telegram(tekst, soba_id=None):
   domen = "api.telegram.org"
   url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
