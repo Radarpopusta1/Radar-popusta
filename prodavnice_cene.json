@@ -3736,7 +3736,7 @@
   },
   "https://www.sportvision.rs/patike/70157353-asics-novablast-6-lite-show": {
     "radnja": "Sport Vision",
-    "naziv": "Asics NOVABLAST 6 LITE-SHOW",
+    "naziv": "Asics Novablast 6 Lite-Show",
     "cena": 13299.3
   },
   "https://www.sportvision.rs/patike/70157331-new-balance-9060": {
@@ -3793,5 +3793,10 @@
     "radnja": "XYZ Fashion",
     "naziv": "Antony Morato - Slim fit muške farmerke",
     "cena": 13490.0
+  },
+  "https://www.buzzsneakers.rs/patike/401171-salomon-patike-xt-pathway-2": {
+    "radnja": "Buzz",
+    "naziv": "SALOMON Patike XT-Pathway 2",
+    "cena": 14399.1
   }
 }
