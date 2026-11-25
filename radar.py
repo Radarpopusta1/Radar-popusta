@@ -611,7 +611,7 @@ def pokreni_radar():
           ]:
              ikonica = "🧸"
              soba_id = 7
-              elif radnja in [
+          elif radnja in [
                  "Fashion & Friends",
                  "Remiks",
                  "XYZ Fashion",
