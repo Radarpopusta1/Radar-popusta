@@ -1,7 +1,7 @@
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = "9257508899:AAG5_jnKOzXCOjwX3Vbkk9dCEz0-pJjuSng"
-CHAT_ID = "-1004373125385"
+CHAT_ID = "-1005933881365"
 BAZA_FAJL = "prodavnice_cene.json"
 MIN_POPUST = 20
 
@@ -23,17 +23,38 @@ INTERSPORT_KATEGORIJE = ["/patike", "/odeca"]
 BEOSPORT_KATEGORIJE = ["/muskarci/obuca/patike", "/zene/obuca/patike"]
 DECATHLON_KATEGORIJE = ["/17034-muska-obuca", "/17035-zenska-obuca"]
 JASMIN_KATEGORIJE = ["/parfemi.html", "/sminka.html"]
-LILLY_KATEGORIJE = ["/parfemi-i-toaletne-vode", "/sminka", "/nega-lica"]
-DM_UPITI = ["parfem", "krema", "sampon", "pampers"]
+LILLY_KATEGORIJE = [
+    "/parfemi-i-toaletne-vode",
+    "/sminka",
+    "/lepota-i-nega/nega-lica",
+    "/lepota-i-nega/nega-tela",
+    "/lepota-i-nega/nega-kose",
+    "/domacinstvo/pranje-vesa",
+    "/domacinstvo/ciscenje",
+    "/decji-kutak",
+]
+
+DM_UPITI = [
+    "parfem",
+    "krema",
+    "sampon",
+    "pampers",
+    "deterdzent",
+    "omeksivac",
+    "dezodorans",
+    "gel za tusiranje",
+    "pasta za zube",
+]
 OFFICESHOES_KATEGORIJE = ["/patike"]
 SHOESTAR_KATEGORIJE = ["/patike"]
 
-def posalji_telegram(tekst):
+def posalji_telegram(tekst, soba_id=None):
   domen = "api.telegram.org"
   url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
-  podaci = urllib.parse.urlencode(
-      {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML"}
-  ).encode("utf-8")
+  parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML"}
+  if soba_id:
+  parametri["message_thread_id"] = soba_id
+  podaci = urllib.parse.urlencode(parametri).encode("utf-8")
   zahtev = urllib.request.Request(url, data=podaci)
   try:
     with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
