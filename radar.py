@@ -47,6 +47,16 @@ DM_UPITI = [
 ]
 OFFICESHOES_KATEGORIJE = ["/patike"]
 SHOESTAR_KATEGORIJE = ["/patike"]
+BEBE_SAJTOVI = [
+    ("Aksa", "https://www.aksa.rs", "/kolica-i-autosedista"),
+    ("Aksa", "https://www.aksa.rs", "/auto-sedista"),
+    ("Aksa", "https://www.aksa.rs", "/oprema-za-bebe"),
+    ("Dexy Co", "https://www.dexy.co.rs", "/oprema"),
+    ("Dexy Co", "https://www.dexy.co.rs", "/odeca/uzrast-0-36-meseci"),
+    ("Menda", "https://www.menda.rs", "/bebi-oprema"),
+    ("Menda", "https://www.menda.rs", "/decija-moda/odeca-za-bebe"),
+    ("Kids Land", "https://kidsland.rs", "/oprema-za-bebe.html"),
+]
 
 def posalji_telegram(tekst, soba_id=None):
   domen = "api.telegram.org"
@@ -255,7 +265,47 @@ def skeniraj_jasmin(svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-
+def skeniraj_bebe(svi_artikli):
+  for radnja, domen, kat in BEBE_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    for str_br in range(1, 3):
+      url = (
+          f"{domen}{kat}"
+          if str_br == 1
+          else f"{domen}{kat}/page-{str_br}"
+          if "aksa" in domen
+          else f"{domen}{kat}?p={str_br}"
+      )
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 8 or len(naziv) > 120:
+            continue
+          cene = re.findall(
+              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
+              ostatak,
+              re.I,
+          )
+          if not cene:
+            continue
+          link = href if href.startswith("http") else domen + href
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": radnja,
+                "naziv": naziv,
+                "cena": ocisti_cenu(cene[-1]),
+                "tag": "#bebe",
+            }
+      except Exception:
+        pass
+      time.sleep(0.5)
 
 
 
