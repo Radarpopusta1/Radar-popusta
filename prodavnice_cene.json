@@ -3733,5 +3733,65 @@
     "radnja": "Movem (Levi's/Hugo)",
     "naziv": "MAGAZIN",
     "cena": 10.0
+  },
+  "https://www.sportvision.rs/patike/70157353-asics-novablast-6-lite-show": {
+    "radnja": "Sport Vision",
+    "naziv": "Asics NOVABLAST 6 LITE-SHOW",
+    "cena": 13299.3
+  },
+  "https://www.sportvision.rs/patike/70157331-new-balance-9060": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 9060",
+    "cena": 20159.1
+  },
+  "https://www.sportvision.rs/patike/70157301-adidas-adizero-adios-pro-5-w": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas ADIZERO ADIOS PRO 5 W",
+    "cena": 21419.3
+  },
+  "https://www.sportvision.rs/patike/70157294-adidas-adizero-adios-pro-5-m": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas ADIZERO ADIOS PRO 5 M",
+    "cena": 21419.3
+  },
+  "https://www.sportvision.rs/patike/70157277-adidas-k": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas K",
+    "cena": 10399.2
+  },
+  "https://www.sportvision.rs/patike/70157017-new-balance-rebx": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance REBX",
+    "cena": 17599.2
+  },
+  "https://www.sportvision.rs/patike/70157010-new-balance-elps": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance ELPS",
+    "cena": 14079.19
+  },
+  "https://www.sportvision.rs/patike/70157003-new-balance-elps": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance ELPS",
+    "cena": 14079.19
+  },
+  "https://www.sportvision.rs/dukserica/70157435-the-north-face-m-expedition-jannu-rlx-hoodie": {
+    "radnja": "Sport Vision",
+    "naziv": "The North Face M EXPEDITION: JANNU RLX HOODIE",
+    "cena": 7999.2
+  },
+  "https://www.sportvision.rs/dukserica/70155790-nike-m-si-po-hoodie": {
+    "radnja": "Sport Vision",
+    "naziv": "Nike M SI PO HOODIE",
+    "cena": 7439.21
+  },
+  "https://www.sportvision.rs/dukserica/70154839-nike-g-nsw-tch-flc-hd-fz-ls-pd": {
+    "radnja": "Sport Vision",
+    "naziv": "Nike G NSW TCH FLC HD FZ LS - PD",
+    "cena": 8399.21
+  },
+  "https://xyzfashionstore.com/rs/antony-morato-slim-fit-muske-farmerke-amdt0024175064702321/": {
+    "radnja": "XYZ Fashion",
+    "naziv": "Antony Morato - Slim fit muške farmerke",
+    "cena": 13490.0
   }
 }
