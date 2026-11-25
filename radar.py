@@ -1,4 +1,4 @@
-import gzip, json, os, re, time, urllib.parse, urllib.request
+9import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = "9257508899:AAG5_jnKOzXCOjwX3Vbkk9dCEz0-pJjuSng"
 CHAT_ID = "-1005933881365"
@@ -418,7 +418,7 @@ def pokreni_radar():
         popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
         if popust >= MIN_POPUST:
           broj_snizenja += 1
-             if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
+          if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
                ikonica = "🧴"
                soba_id = 3
              elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
