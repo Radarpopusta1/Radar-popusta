@@ -1,4 +1,4 @@
-import gzip, json, os, re, time, urllib.parse, urllib.request
+⁶import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = "9257508899:AAG5_jnKOzXCOjwX3Vbkk9dCEz0-pJjuSng"
 CHAT_ID = "-1004373125385"
@@ -232,12 +232,11 @@ def skeniraj_jasmin(svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-длично, на ове три слике се види комплетан доњи део фајла — на првој слици (редови 235–293) је и даље стари код без dm, Lilly и соба, па ево тачно по бројевима редова са твоје прве слике где шта да налепиш (3 кратка места):
 
-1. У празан ред 235 (одмах изнад def pokreni_radar():)
 
-Пипни у ред 235 и налепи функцију за dm (тако да def skeniraj_dm крене скроз уз леву ивицу):
-python
+
+
+
 def skeniraj_dm(svi_artikli):
   for pojam in DM_UPITI:
     print(f"Skeniram dm ({pojam})...")
