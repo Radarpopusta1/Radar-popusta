@@ -232,7 +232,38 @@ def skeniraj_jasmin(svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
+длично, на ове три слике се види комплетан доњи део фајла — на првој слици (редови 235–293) је и даље стари код без dm, Lilly и соба, па ево тачно по бројевима редова са твоје прве слике где шта да налепиш (3 кратка места):
 
+1. У празан ред 235 (одмах изнад def pokreni_radar():)
+
+Пипни у ред 235 и налепи функцију за dm (тако да def skeniraj_dm крене скроз уз леву ивицу):
+python
+def skeniraj_dm(svi_artikli):
+  for pojam in DM_UPITI:
+    print(f"Skeniram dm ({pojam})...")
+    url = (
+        "https://dmtech.com"
+        + urllib.parse.quote(pojam)
+        + "&pageSize=40&currentPage=0"
+    )
+    try:
+      podaci = json.loads(skini_stranicu(url))
+      for p in podaci.get("products", []):
+        naziv = p.get("brandName", "") + " " + p.get("title", "")
+        rel_link = p.get("relativeProductUrl", "")
+        cena = p.get("price", {}).get("value")
+        if rel_link and cena:
+          link = "https://dm.rs" + rel_link
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": "dm",
+                "naziv": naziv.strip(),
+                "cena": float(cena),
+                "tag": "#drogerija",
+            }
+    except Exception:
+      pass
+    time.sleep(0.6)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
@@ -259,6 +290,10 @@ def pokreni_radar():
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
+  skeniraj_magento(
+        "Lilly Drogerie", "shop.lilly.rs", LILLY_KATEGORIJE, novi_podaci
+    )
+  skeniraj_dm(novi_podaci)
 
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
@@ -277,7 +312,12 @@ def pokreni_radar():
         popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
         if popust >= MIN_POPUST:
           broj_snizenja += 1
-          ikonica = "🧴" if radnja == "Jasmin" else "👟"
+          if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
+            ikonica = "🧴"
+            soba_id = 3
+          else:
+            ikonica = "👟"
+            soba_id = 2
           poruka = (
               f"🔥 <b>PAD CENE ({radnja})! -{popust}%</b>\n\n"
               f"{ikonica} <b>{naziv}</b>\n"
@@ -286,7 +326,7 @@ def pokreni_radar():
               f'🔗 <a href="{link}">Pogledaj u prodavnici</a>\n'
               f"{tag}"
           )
-          posalji_telegram(poruka)
+          posalji_telegram(poruka, soba_id)
 
     stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
