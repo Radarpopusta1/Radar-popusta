@@ -386,6 +386,112 @@ def skeniraj_cenoteku(svi_artikli):
       except Exception:
         pass
       time.sleep(0.5)
+        EPONUDA_KATEGORIJE = [
+    "/mobilni-telefoni-cene",
+    "/laptopovi-cene",
+    "/televizori-cene",
+    "/pametni-satovi-cene",
+    "/usisivaci-cene",
+    "/aparati-za-kafu-cene",
+]
+
+TEHNIKA_SAJTOVI = [
+    ("BC Group", "https://bcgroup-online.com", "/laptopovi"),
+    ("BC Group", "https://bcgroup-online.com", "/mobilni-telefoni"),
+    ("BC Group", "https://bcgroup-online.com", "/televizori"),
+    ("CT Shop", "https://ctshop.rs", "/mobilni-telefoni"),
+    ("CT Shop", "https://ctshop.rs", "/laptopovi"),
+    ("Monitor", "https://monitor.rs", "/laptopovi"),
+    ("Monitor", "https://monitor.rs", "/monitori"),
+    ("Exceed", "https://exceed.rs", "/mobilni-telefoni"),
+    ("Exceed", "https://exceed.rs", "/laptopovi"),
+    ("Jakov Sistem", "https://jakovsistem.com", "/laptop-racunari"),
+    ("Jakov Sistem", "https://jakovsistem.com", "/televizori"),
+    ("VIP House", "https://viphouse.rs", "/c/racunari/laptopovi"),
+    ("Dr Techno", "https://drtechno.rs", "/bela-tehnika"),
+    ("Dr Techno", "https://drtechno.rs", "/mali-kucni-aparati"),
+]
+
+
+def skeniraj_tehniku(svi_artikli):
+  for kat in EPONUDA_KATEGORIJE:
+    print(f"Skeniram ePonuda ({kat})...")
+    for str_br in range(1, 3):
+      url = (
+          f"https://eponuda.com{kat}"
+          if str_br == 1
+          else f"https://eponuda.com{kat}/{str_br}"
+      )
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\']([^"\']+-cena-[^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=["\'][^"\']+-cena-|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 6 or len(naziv) > 120:
+            continue
+          cene = re.findall(
+              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
+              ostatak,
+              re.I,
+          )
+          if not cene:
+            continue
+          najmanja = min(ocisti_cenu(c) for c in cene)
+          link = (
+              href
+              if href.startswith("http")
+              else "https://eponuda.com" + href
+          )
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": "Tehnika (ePonuda)",
+                "naziv": naziv,
+                "cena": najmanja,
+                "tag": "#tehnika",
+            }
+      except Exception:
+        pass
+      time.sleep(0.5)
+
+  for radnja, domen, kat in TEHNIKA_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    for str_br in range(1, 3):
+      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+      try:
+        html = skini_stranicu(url)
+        blokovi = re.findall(
+            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+            html,
+            re.S,
+        )
+        for href, naslov_html, ostatak in blokovi:
+          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+          naziv = re.sub(r"\s+", " ", naziv)
+          if len(naziv) < 8 or len(naziv) > 120:
+            continue
+          cene = re.findall(
+              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
+              ostatak,
+              re.I,
+          )
+          if not cene:
+            continue
+          link = href if href.startswith("http") else domen + href
+          if link not in svi_artikli:
+            svi_artikli[link] = {
+                "radnja": radnja,
+                "naziv": naziv,
+                "cena": ocisti_cenu(cene[-1]),
+                "tag": "#tehnika",
+            }
+      except Exception:
+        pass
+      time.sleep(0.5)
 def skeniraj_igracke(svi_artikli):
   for radnja, domen, kat in IGRACKE_SAJTOVI:
     print(f"Skeniram {radnja} ({kat})...")
@@ -495,6 +601,15 @@ def pokreni_radar():
           ]:
              ikonica = "💻"
              soba_id = 6
+              elif radnja in [
+              "Pertini",
+              "Dexy Co Igračke",
+              "Kocka Kockica",
+              "Lavirint",
+              "Oddo Igračke",
+          ]:
+             ikonica = "🧸"
+             soba_id = 7
           else:
              ikonica = "👟"
              soba_id = 2
