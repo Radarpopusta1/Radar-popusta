@@ -763,7 +763,7 @@ def pokreni_radar():
 
     stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
-    stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
+    
 
   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
     json.dump(stara_baza, f, ensure_ascii=False, indent=2)
