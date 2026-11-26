@@ -590,8 +590,7 @@ def skeniraj_modu(svi_artikli):
       except Exception:
         pass
       time.sleep(0.4)
-        јефтине авио-карте (Београд, Ниш, Темишвар):
-python
+    
 PUTOVANJA_SAJTOVI = [
     ("KonTiki", "https://kontiki.rs", "/last-minute"),
     ("Filip Travel", "https://filiptravel.rs", "/last-minute"),
