@@ -690,7 +690,7 @@ def pokreni_radar():
   for link, info in novi_podaci.items():
     radnja = info["radnja"]
     naziv = info["naziv"]
-          nova_cena = info["cena"]
+        nova_cena = info["cena"]
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
 
