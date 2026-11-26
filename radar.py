@@ -646,6 +646,52 @@ def skeniraj_putovanja(svi_artikli):
     except Exception:
       pass
     time.sleep(0.5)
+      DEKOR_ALATI_SAJTOVI = [
+    ("JYSK", "https://jysk.rs", "/spavaca-soba", "dekor"),
+    ("JYSK", "https://jysk.rs", "/dnevna-soba", "dekor"),
+    ("Emmezeta", "https://emmezeta.rs", "/dekoracija", "dekor"),
+    ("Forma Ideale", "https://formaideale.rs", "/artikli/akcija", "dekor"),
+    ("IKEA Srbija", "https://ikea.com", "/rs/sr/offers", "dekor"),
+    ("Lesnina XXXL", "https://xxxlesnina.rs", "/c/dekoracije", "dekor"),
+    ("Woby Haus", "https://wobyhaus.co.rs", "/alati", "alati"),
+    ("Okov", "https://okov.rs", "/sr/alati", "alati"),
+    ("Uradi Sam", "https://uradi-sam.rs", "/alati", "alati"),
+    ("Crafter", "https://crafter.rs", "/alati", "alati"),
+]
+
+
+def skeniraj_dekor_i_alate(svi_artikli):
+  for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    url = f"{domen}{kat}"
+    try:
+      html = skini_stranicu(url)
+      blokovi = re.findall(
+          r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+          html,
+          re.S,
+      )
+      for href, naslov_html, ostatak in blokovi:
+        naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+        naziv = re.sub(r"\s+", " ", naziv)
+        if len(naziv) < 8 or len(naziv) > 120:
+          continue
+        cene = re.findall(
+            r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)", ostatak, re.I
+        )
+        if not cene:
+          continue
+        link = href if href.startswith("http") else domen + href
+        if link not in svi_artikli:
+          svi_artikli[link] = {
+              "radnja": radnja,
+              "naziv": naziv,
+              "cena": ocisti_cenu(cene[-1]),
+              "tag": "#kuca" if tip == "dekor" else "#alati",
+          }
+    except Exception:
+      pass
+    time.sleep(0.5)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
