@@ -741,9 +741,6 @@ def pokreni_radar():
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
       
-
-        1. ипни иконицу за копирање у горњем десном углу сивог оквира) и налепи га на ред 745:
-python
         if link in stara_baza:
           stara_cena = stara_baza[link]["cena"]
           if nova_cena < stara_cena:
