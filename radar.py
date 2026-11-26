@@ -646,7 +646,7 @@ def skeniraj_putovanja(svi_artikli):
     except Exception:
       pass
     time.sleep(0.5)
-      DEKOR_ALATI_SAJTOVI = [
+DEKOR_ALATI_SAJTOVI = [
     ("JYSK", "https://jysk.rs", "/spavaca-soba", "dekor"),
     ("JYSK", "https://jysk.rs", "/dnevna-soba", "dekor"),
     ("Emmezeta", "https://emmezeta.rs", "/dekoracija", "dekor"),
