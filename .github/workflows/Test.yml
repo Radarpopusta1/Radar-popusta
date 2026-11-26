@@ -1,0 +1,25 @@
+name: Test Svih 8 Soba
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posalji test u svaku sobu
+        run: |
+          python3 -c '
+          import radar
+          sobe = [
+            (2, "⚽ TEST SOBA 2: Patike i sport (prag 25%) ✅"),
+            (3, "💄 TEST SOBA 3: Parfemi i drogerija (prag 20%) ✅"),
+            (4, "👶 TEST SOBA 4: Bebe i deca (prag 20%) ✅"),
+            (5, "🏠 TEST SOBA 5: Kuća, dekor i marketi (prag 25%) ✅"),
+            (6, "💻 TEST SOBA 6: Tehnika i alati (prag 15%) ✅"),
+            (7, "🎮 TEST SOBA 7: Igračke i LEGO (prag 20%) ✅"),
+            (8, "✈️ TEST SOBA 8: Putovanja i avio-karte (prag 15%) ✅"),
+            (9, "👗 TEST SOBA 9: Odeća i moda (prag 25%) ✅"),
+          ]
+          for sid, tekst in sobe:
+            radar.posalji_telegram(tekst, sid)
+          '
