@@ -742,6 +742,8 @@ def pokreni_radar():
         tag = info.get("tag", "#popust")
       
 
+        1. ипни иконицу за копирање у горњем десном углу сивог оквира) и налепи га на ред 745:
+python
         if link in stara_baza:
           stara_cena = stara_baza[link]["cena"]
           if nova_cena < stara_cena:
@@ -750,8 +752,15 @@ def pokreni_radar():
               ikonica, soba_id, prag = "🧴", 3, 20
             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
               ikonica, soba_id, prag = "🍼", 4, 20
-            elif radnja == "Market (Cenoteka)":
-              ikonica, soba_id, prag = "🛒", 5, 30
+            elif radnja in [
+                "Market (Cenoteka)",
+                "JYSK",
+                "Emmezeta",
+                "Forma Ideale",
+                "IKEA Srbija",
+                "Lesnina XXXL",
+            ]:
+              ikonica, soba_id, prag = "🏠", 5, 25
             elif radnja in [
                 "Tehnika (ePonuda)",
                 "BC Group",
@@ -761,6 +770,10 @@ def pokreni_radar():
                 "Jakov Sistem",
                 "VIP House",
                 "Dr Techno",
+                "Woby Haus",
+                "Okov",
+                "Uradi Sam",
+                "Crafter",
             ]:
               ikonica, soba_id, prag = "💻", 6, 15
             elif radnja in [
