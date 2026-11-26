@@ -590,6 +590,63 @@ def skeniraj_modu(svi_artikli):
       except Exception:
         pass
       time.sleep(0.4)
+        јефтине авио-карте (Београд, Ниш, Темишвар):
+python
+PUTOVANJA_SAJTOVI = [
+    ("KonTiki", "https://kontiki.rs", "/last-minute"),
+    ("Filip Travel", "https://filiptravel.rs", "/last-minute"),
+    ("Big Blue", "https://bigblue.rs", "/last-minute"),
+    ("Travelland", "https://travelland.rs", "/last-minute"),
+    ("Argus Tours", "https://argus.rs", "/letovanje"),
+    ("Avio karte (LowCost)", "https://jeftineaviokarte.rs", ""),
+    ("Avio karte (Avio.rs)", "https://avio.rs", "/akcije-i-promocije"),
+]
+
+
+def skeniraj_putovanja(svi_artikli):
+  for radnja, domen, kat in PUTOVANJA_SAJTOVI:
+    print(f"Skeniram {radnja} ({kat})...")
+    url = f"{domen}{kat}"
+    try:
+      html = skini_stranicu(url)
+      blokovi = re.findall(
+          r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
+          html,
+          re.S,
+      )
+      for href, naslov_html, ostatak in blokovi:
+        naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
+        naziv = re.sub(r"\s+", " ", naziv)
+        if len(naziv) < 8 or len(naziv) > 120:
+          continue
+        cene_eur = re.findall(
+            r"(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR|evra)", ostatak, re.I
+        )
+        cene_rsd = re.findall(
+            r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)", ostatak, re.I
+        )
+        if cene_eur:
+          cena_val = float(cene_eur[-1].replace(",", "."))
+          valuta = "EUR"
+        elif cene_rsd:
+          cena_val = ocisti_cenu(cene_rsd[-1])
+          valuta = "RSD"
+        else:
+          continue
+        if cena_val <= 15:
+          continue
+        link = href if href.startswith("http") else domen + href
+        if link not in svi_artikli:
+          svi_artikli[link] = {
+              "radnja": radnja,
+              "naziv": naziv,
+              "cena": cena_val,
+              "valuta": valuta,
+              "tag": "#putovanja",
+          }
+    except Exception:
+      pass
+    time.sleep(0.5)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
@@ -625,6 +682,7 @@ def pokreni_radar():
   skeniraj_tehniku(novi_podaci)
   skeniraj_igracke(novi_podaci)
   skeniraj_modu(novi_podaci)
+  skeniraj_putovanja(novi_podaci)
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
     return
@@ -633,71 +691,78 @@ def pokreni_radar():
   for link, info in novi_podaci.items():
     radnja = info["radnja"]
     naziv = info["naziv"]
-    nova_cena = info["cena"]
-    tag = info.get("tag", "#popust")
+          nova_cena = info["cena"]
+        valuta = info.get("valuta", "RSD")
+        tag = info.get("tag", "#popust")
 
-    if link in stara_baza:
-      stara_cena = stara_baza[link]["cena"]
-      if nova_cena < stara_cena:
-        popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
-        if popust >= MIN_POPUST:
-          broj_snizenja += 1
-          if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
-             ikonica = "🧴"
-             soba_id = 3
-          elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
-             ikonica = "🍼"
-             soba_id = 4
-          elif radnja == "Market (Cenoteka)":
-             ikonica = "🛒"
-             soba_id = 5
-          elif radnja in [
-              "Tehnika (ePonuda)",
-              "BC Group",
-              "CT Shop",
-              "Monitor",
-              "Exceed",
-              "Jakov Sistem",
-              "VIP House",
-              "Dr Techno",
-          ]:
-             ikonica = "💻"
-             soba_id = 6
-          elif radnja in [
-              "Pertini",
-              "Dexy Co Igračke",
-              "Kocka Kockica",
-              "Lavirint",
-              "Oddo Igračke",
-          ]:
-             ikonica = "🧸"
-             soba_id = 7
-          elif radnja in [
-                 "Fashion & Friends",
-                 "Remiks",
-                 "XYZ Fashion",
-                 "Movem (Levi's/Hugo)",
-                 "Tom Tailor",
-                 "Legend",
-                 "P.S. Fashion",
-                 "Bata",
-                 "Obuća Metro",
-                 "Obuća Africa",
-             ]:
-             ikonica = "👗"
-             soba_id = 8
-          else:
-             ikonica = "👟"
-             soba_id = 2
-          poruka = (
-              f"🔥 <b>PAD CENE ({radnja})! -{popust}%</b>\n\n"
-              f"{ikonica} <b>{naziv}</b>\n"
-              f"❌ Stara cena: {stara_cena:,.2f} RSD\n"
-              f"✅ Nova cena: <b>{nova_cena:,.2f} RSD</b>\n\n"
-              f'🔗 <a href="{link}">Pogledaj u prodavnici</a>\n'
-              f"{tag}"
-          )
-          posalji_telegram(poruka, soba_id)
+        if link in stara_baza:
+          stara_cena = stara_baza[link]["cena"]
+          if nova_cena < stara_cena:
+            popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
+            if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
+              ikonica, soba_id, prag = "🧴", 3, 20
+            elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
+              ikonica, soba_id, prag = "🍼", 4, 20
+            elif radnja == "Market (Cenoteka)":
+              ikonica, soba_id, prag = "🛒", 5, 30
+            elif radnja in [
+                "Tehnika (ePonuda)",
+                "BC Group",
+                "CT Shop",
+                "Monitor",
+                "Exceed",
+                "Jakov Sistem",
+                "VIP House",
+                "Dr Techno",
+            ]:
+              ikonica, soba_id, prag = "💻", 6, 15
+            elif radnja in [
+                "Pertini",
+                "Dexy Co Igračke",
+                "Kocka Kockica",
+                "Lavirint",
+                "Oddo Igračke",
+            ]:
+              ikonica, soba_id, prag = "🧸", 7, 20
+            elif radnja in [
+                "KonTiki",
+                "Filip Travel",
+                "Big Blue",
+                "Travelland",
+                "Argus Tours",
+                "Avio karte (LowCost)",
+                "Avio karte (Avio.rs)",
+            ]:
+              ikonica, soba_id, prag = "✈️", 8, 15
+            elif radnja in [
+                "Fashion & Friends",
+                "Remiks",
+                "XYZ Fashion",
+                "Movem (Levi's/Hugo)",
+                "Tom Tailor",
+                "Legend",
+                "P.S. Fashion",
+                "Bata",
+                "Obuća Metro",
+                "Obuća Africa",
+            ]:
+              ikonica, soba_id, prag = "👗", 9, 25
+            else:
+              ikonica, soba_id, prag = "👟", 2, 25
+
+            if popust >= prag:
+              broj_snizenja += 1
+              poruka = (
+                  f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
+                  f"{ikonica} <b>{naziv}</b>\n"
+                  f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
+                  f"✅ Nova cena: <b>{nova_cena:,.2f} {valuta}</b>\n"
+                  f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
+                  f"{tag}"
+              )
+              posalji_telegram(poruka, soba_id)
+
+        stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
     stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
