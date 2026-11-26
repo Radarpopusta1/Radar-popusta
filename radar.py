@@ -728,6 +728,7 @@ def pokreni_radar():
   skeniraj_igracke(novi_podaci)
   skeniraj_modu(novi_podaci)
   skeniraj_putovanja(novi_podaci)
+  skeniraj_dekor_i_alate(novi_podaci)
   if not novi_podaci:
     print("Nisam uspeo da ucitam proizvode.")
     return
