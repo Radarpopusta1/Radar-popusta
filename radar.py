@@ -693,6 +693,7 @@ def pokreni_radar():
         nova_cena = info["cena"]
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
+      stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
         if link in stara_baza:
           stara_cena = stara_baza[link]["cena"]
@@ -760,8 +761,7 @@ def pokreni_radar():
                   f"{tag}"
               )
               posalji_telegram(poruka, soba_id)
-
-             stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
+                
 
     
 
