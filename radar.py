@@ -761,7 +761,7 @@ def pokreni_radar():
               )
               posalji_telegram(poruka, soba_id)
 
-        stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
+    stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
     stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
 
