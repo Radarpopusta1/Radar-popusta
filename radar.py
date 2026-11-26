@@ -762,7 +762,7 @@ def pokreni_radar():
               )
               posalji_telegram(poruka, soba_id)
                 
-
+            stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
     
 
   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
