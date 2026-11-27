@@ -709,8 +709,9 @@ def pokreni_radar():
             ]:
               ikonica, soba_id, prag = "👗", 9, 25
             else:
-              ikonica, soba_id, prag = "👟", 2, 25
-                 if popust >= prag:
+            ikonica, soba_id, prag = "👟", 2, 25
+
+        if popust >= prag:
             broj_snizenja += 1
             poruka = (
                 f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
@@ -735,3 +736,4 @@ def pokreni_radar():
 
 
 pokreni_radar()
+              
