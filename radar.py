@@ -646,7 +646,8 @@ def pokreni_radar():
         tag = info.get("tag", "#popust")
       
         if link in stara_baza:
-          stara_cena = stara_baza[link]["cena"] for link, info in novi_podaci.items():
+          stara_cena = stara_baza[link]["cena"]
+            popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
             if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
