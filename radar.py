@@ -282,110 +282,109 @@ def skeniraj_jasmin(svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-def skeniraj_bebe(svi_artikli):
-  for radnja, domen, kat in BEBE_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    for str_br in range(1, 3):
-      url = (
-          f"{domen}{kat}"
-          if str_br == 1
-          else f"{domen}{kat}/page-{str_br}"
-          if "aksa" in domen
-          else f"{domen}{kat}?p={str_br}"
-      )
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 8 or len(naziv) > 120:
+def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovanje=False):
+    # 1. Cita JSON-LD / strukturirane cene ako postoje na sajtu (IKEA, Gigatron, moderni shopovi)
+    json_stavke = re.findall(
+        r'"name"\s*:\s*"([^"]{5,120})".{0,400}?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?',
+        html,
+        re.S,
+    )
+    for naziv_raw, cena_str in json_stavke:
+        try:
+            naziv = naziv_raw.encode("utf-8").decode("unicode_escape", errors="ignore").strip()
+            cena = float(cena_str)
+            if cena < 50 or len(naziv) < 5:
+                continue
+            kljuc = f"{domen}/#{radnja}-{naziv[:40]}"
+            if kljuc not in svi_artikli:
+                svi_artikli[kljuc] = {
+                    "radnja": radnja,
+                    "naziv": naziv,
+                    "cena": cena,
+                    "valuta": "EUR" if je_putovanje and cena < 2000 else "RSD",
+                    "tag": tag,
+                }
+        except Exception:
+            pass
+
+    # 2. Cita sve kartice proizvoda (i kad je cena UNUTAR <a> i kad je ISPOD </a>)
+    blokovi = re.findall(
+        r'<a[^>]+href=[\'"]([^\'"]+)[\'"][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href|$)',
+        html,
+        re.S,
+    )
+    for href, unutra_html, posle_html in blokovi:
+        if any(x in href.lower() for x in ["javascript:", "mailto:", "tel:", "#", "facebook", "instagram", "youtube", "login", "korpa", "cart"]):
             continue
-          cene = re.findall(
-              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
-              ostatak,
-              re.I,
-          )
-          if not cene:
+        naziv = re.sub(r"<[^>]+>", " ", unutra_html).strip()
+        naziv = re.sub(r"\s+", " ", naziv)
+        # Ukloni samu cenu iz naziva ako je bila unutar <a>
+        naziv_cist = re.sub(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})?\s*(?:RSD|din|€|EUR).*", "", naziv, flags=re.I).strip()
+        if len(naziv_cist) < 5 or len(naziv_cist) > 130:
             continue
-          link = href if href.startswith("http") else domen + href
-          if link not in svi_artikli:
+
+        tekst_za_cenu = unutra_html + " " + posle_html[:500]
+        if je_putovanje:
+            cene_eur = re.findall(r"(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR|evra)", tekst_za_cenu, re.I)
+            cene_rsd = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", tekst_za_cenu, re.I)
+            if cene_eur:
+                cena_val = float(cene_eur[-1].replace(",", "."))
+                valuta = "EUR"
+            elif cene_rsd:
+                cena_val = ocisti_cenu(cene_rsd[-1])
+                valuta = "RSD"
+            else:
+                continue
+            if cena_val <= 15:
+                continue
+        else:
+            cene = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", tekst_za_cenu, re.I)
+            if not cene:
+                continue
+            # Uzima poslednju cenu (akcijsku, jer je stara precrtana obicno prva)
+            cena_val = ocisti_cenu(cene[-1])
+            valuta = "RSD"
+            if cena_val < 50:
+                continue
+
+        link = href if href.startswith("http") else domen.rstrip("/") + "/" + href.lstrip("/")
+        if link not in svi_artikli:
             svi_artikli[link] = {
                 "radnja": radnja,
-                "naziv": naziv,
-                "cena": ocisti_cenu(cene[-1]),
-                "tag": "#bebe",
+                "naziv": naziv_cist,
+                "cena": cena_val,
+                "valuta": valuta,
+                "tag": tag,
             }
-      except Exception:
-        pass
-      time.sleep(0.5)
 
 
+def skeniraj_bebe(svi_artikli):
+    for radnja, domen, kat in BEBE_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        for str_br in range(1, 3):
+            url = f"{domen}{kat}" if str_br == 1 else (f"{domen}{kat}?p={str_br}" if "aksa" in domen else f"{domen}{kat}/page-{str_br}")
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, domen, radnja, "#bebe", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
 
 
-def skeniraj_dm(svi_artikli):
-  for pojam in DM_UPITI:
-    print(f"Skeniram dm ({pojam})...")
-    url = (
-        "https://dmtech.com"
-        + urllib.parse.quote(pojam)
-        + "&pageSize=40&currentPage=0"
-    )
-    try:
-      podaci = json.loads(skini_stranicu(url))
-      for p in podaci.get("products", []):
-        naziv = p.get("brandName", "") + " " + p.get("title", "")
-        rel_link = p.get("relativeProductUrl", "")
-        cena = p.get("price", {}).get("value")
-        if rel_link and cena:
-          link = "https://dm.rs" + rel_link
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": "dm",
-                "naziv": naziv.strip(),
-                "cena": float(cena),
-                "tag": "#drogerija",
-            }
-    except Exception:
-      pass
-    time.sleep(0.6)
 def skeniraj_cenoteku(svi_artikli):
-  domen = "https://cenoteka.rs"
-  for kat in CENOTEKA_KATEGORIJE:
-    print(f"Skeniram Cenoteku ({kat})...")
-    for str_br in range(1, 3):
-      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\'](/artikal/[^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=["\']/artikal/|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 4 or len(naziv) > 120:
-            continue
-          cene = re.findall(r"(\d{1,3}(?:\.\d{3})*,\d{2})", ostatak)
-          if not cene:
-            continue
-          najmanja = min(ocisti_cenu(c) for c in cene)
-          link = domen + href
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": "Market (Cenoteka)",
-                "naziv": naziv,
-                "cena": najmanja,
-                "tag": "#hrana",
-            }
-      except Exception:
-        pass
-      time.sleep(0.5)
+    domen = "https://cenoteka.rs"
+    for kat in CENOTEKA_KATEGORIJE:
+        print(f"Skeniram Cenoteku ({kat})...")
+        for str_br in range(1, 3):
+            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, domen, "Market (Cenoteka)", "#hrana", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
+
+
 EPONUDA_KATEGORIJE = [
     "/mobilni-telefoni-cene",
     "/laptopovi-cene",
@@ -414,128 +413,45 @@ TEHNIKA_SAJTOVI = [
 
 
 def skeniraj_tehniku(svi_artikli):
-  for kat in EPONUDA_KATEGORIJE:
-    print(f"Skeniram ePonuda ({kat})...")
-    for str_br in range(1, 3):
-      url = (
-          f"https://eponuda.com{kat}"
-          if str_br == 1
-          else f"https://eponuda.com{kat}/{str_br}"
-      )
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\']([^"\']+-cena-[^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=["\'][^"\']+-cena-|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 6 or len(naziv) > 120:
-            continue
-          cene = re.findall(
-              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
-              ostatak,
-              re.I,
-          )
-          if not cene:
-            continue
-          najmanja = min(ocisti_cenu(c) for c in cene)
-          link = (
-              href
-              if href.startswith("http")
-              else "https://eponuda.com" + href
-          )
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": "Tehnika (ePonuda)",
-                "naziv": naziv,
-                "cena": najmanja,
-                "tag": "#tehnika",
-            }
-      except Exception:
-        pass
-      time.sleep(0.5)
+    for kat in EPONUDA_KATEGORIJE:
+        print(f"Skeniram ePonuda ({kat})...")
+        for str_br in range(1, 3):
+            url = f"https://eponuda.com{kat}" if str_br == 1 else f"https://eponuda.com{kat}/{str_br}"
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, "https://eponuda.com", "Tehnika (ePonuda)", "#tehnika", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
 
-  for radnja, domen, kat in TEHNIKA_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    for str_br in range(1, 3):
-      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 8 or len(naziv) > 120:
-            continue
-          cene = re.findall(
-              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
-              ostatak,
-              re.I,
-          )
-          if not cene:
-            continue
-          link = href if href.startswith("http") else domen + href
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": radnja,
-                "naziv": naziv,
-                "cena": ocisti_cenu(cene[-1]),
-                "tag": "#tehnika",
-            }
-      except Exception:
-        pass
-      time.sleep(0.5)
+    for radnja, domen, kat in TEHNIKA_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        for str_br in range(1, 3):
+            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, domen, radnja, "#tehnika", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
+
+
 def skeniraj_igracke(svi_artikli):
-  for radnja, domen, kat in IGRACKE_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    for str_br in range(1, 3):
-      url = (
-          f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-      )
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 6 or len(naziv) > 120:
-            continue
-          cene = re.findall(
-              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
-              ostatak,
-              re.I,
-          )
-          if not cene:
-            continue
-          link = href if href.startswith("http") else domen + href
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": radnja,
-                "naziv": naziv,
-                "cena": ocisti_cenu(cene[-1]),
-                "tag": "#igracke",
-            }
-      except Exception:
-        pass
-      time.sleep(0.5)
+    for radnja, domen, kat in IGRACKE_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        for str_br in range(1, 3):
+            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, domen, radnja, "#igracke", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
+
+
 MODA_SAJTOVI = [
     ("Fashion & Friends", "https://fashionandfriends.com", "/rs/zene/odeca"),
-    (
-        "Fashion & Friends",
-        "https://fashionandfriends.com",
-        "/rs/muskarci/odeca",
-    ),
+    ("Fashion & Friends", "https://fashionandfriends.com", "/rs/muskarci/odeca"),
     ("Remiks", "https://remiks.com", "/zene/odeca"),
     ("Remiks", "https://remiks.com", "/muskarci/odeca"),
     ("XYZ Fashion", "https://xyzfashionstore.com", "/rs/zene"),
@@ -556,41 +472,18 @@ MODA_SAJTOVI = [
 
 
 def skeniraj_modu(svi_artikli):
-  for radnja, domen, kat in MODA_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    for str_br in range(1, 3):
-      url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?p={str_br}"
-      try:
-        html = skini_stranicu(url)
-        blokovi = re.findall(
-            r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-            html,
-            re.S,
-        )
-        for href, naslov_html, ostatak in blokovi:
-          naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-          naziv = re.sub(r"\s+", " ", naziv)
-          if len(naziv) < 6 or len(naziv) > 120:
-            continue
-          cene = re.findall(
-              r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)",
-              ostatak,
-              re.I,
-          )
-          if not cene:
-            continue
-          link = href if href.startswith("http") else domen + href
-          if link not in svi_artikli:
-            svi_artikli[link] = {
-                "radnja": radnja,
-                "naziv": naziv,
-                "cena": ocisti_cenu(cene[-1]),
-                "tag": "#moda",
-            }
-      except Exception:
-        pass
-      time.sleep(0.4)
-    
+    for radnja, domen, kat in MODA_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        for str_br in range(1, 3):
+            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?p={str_br}"
+            try:
+                html = skini_stranicu(url)
+                izvuci_artikle_univerzalno(html, domen, radnja, "#moda", svi_artikli)
+            except Exception:
+                pass
+            time.sleep(0.4)
+
+
 PUTOVANJA_SAJTOVI = [
     ("KonTiki", "https://kontiki.rs", "/last-minute"),
     ("Filip Travel", "https://filiptravel.rs", "/last-minute"),
@@ -603,56 +496,24 @@ PUTOVANJA_SAJTOVI = [
 
 
 def skeniraj_putovanja(svi_artikli):
-  for radnja, domen, kat in PUTOVANJA_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    url = f"{domen}{kat}"
-    try:
-      html = skini_stranicu(url)
-      blokovi = re.findall(
-          r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-          html,
-          re.S,
-      )
-      for href, naslov_html, ostatak in blokovi:
-        naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-        naziv = re.sub(r"\s+", " ", naziv)
-        if len(naziv) < 8 or len(naziv) > 120:
-          continue
-        cene_eur = re.findall(
-            r"(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR|evra)", ostatak, re.I
-        )
-        cene_rsd = re.findall(
-            r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)", ostatak, re.I
-        )
-        if cene_eur:
-          cena_val = float(cene_eur[-1].replace(",", "."))
-          valuta = "EUR"
-        elif cene_rsd:
-          cena_val = ocisti_cenu(cene_rsd[-1])
-          valuta = "RSD"
-        else:
-          continue
-        if cena_val <= 15:
-          continue
-        link = href if href.startswith("http") else domen + href
-        if link not in svi_artikli:
-          svi_artikli[link] = {
-              "radnja": radnja,
-              "naziv": naziv,
-              "cena": cena_val,
-              "valuta": valuta,
-              "tag": "#putovanja",
-          }
-    except Exception:
-      pass
-    time.sleep(0.5)
+    for radnja, domen, kat in PUTOVANJA_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        url = f"{domen}{kat}"
+        try:
+            html = skini_stranicu(url)
+            izvuci_artikle_univerzalno(html, domen, radnja, "#putovanja", svi_artikli, je_putovanje=True)
+        except Exception:
+            pass
+        time.sleep(0.4)
+
+
 DEKOR_ALATI_SAJTOVI = [
     ("JYSK", "https://jysk.rs", "/spavaca-soba", "dekor"),
     ("JYSK", "https://jysk.rs", "/dnevna-soba", "dekor"),
     ("Emmezeta", "https://emmezeta.rs", "/dekoracija", "dekor"),
     ("Forma Ideale", "https://formaideale.rs", "/artikli/akcija", "dekor"),
     ("IKEA Srbija", "https://ikea.com", "/rs/sr/offers", "dekor"),
-    ("Lesnina XXXL", "https://xxxlesnina.rs", "/c/dekoracije", "dekor"),
+    ("Lesnina XXXL", "https://xxxlesnina.rs", "/c/dekoracija", "dekor"),
     ("Woby Haus", "https://wobyhaus.co.rs", "/alati", "alati"),
     ("Okov", "https://okov.rs", "/sr/alati", "alati"),
     ("Uradi Sam", "https://uradi-sam.rs", "/alati", "alati"),
@@ -661,37 +522,11 @@ DEKOR_ALATI_SAJTOVI = [
 
 
 def skeniraj_dekor_i_alate(svi_artikli):
-  for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
-    print(f"Skeniram {radnja} ({kat})...")
-    url = f"{domen}{kat}"
-    try:
-      html = skini_stranicu(url)
-      blokovi = re.findall(
-          r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href=|$)',
-          html,
-          re.S,
-      )
-      for href, naslov_html, ostatak in blokovi:
-        naziv = re.sub(r"<[^>]+>", " ", naslov_html).strip()
-        naziv = re.sub(r"\s+", " ", naziv)
-        if len(naziv) < 8 or len(naziv) > 120:
-          continue
-        cene = re.findall(
-            r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)", ostatak, re.I
-        )
-        if not cene:
-          continue
-        link = href if href.startswith("http") else domen + href
-        if link not in svi_artikli:
-          svi_artikli[link] = {
-              "radnja": radnja,
-              "naziv": naziv,
-              "cena": ocisti_cenu(cene[-1]),
-              "tag": "#kuca" if tip == "dekor" else "#alati",
-          }
-    except Exception:
-      pass
-    time.sleep(0.5)
+    for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        url = f"{domen}{kat}"
+        try:
+            html = skini_stranicu(url)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
