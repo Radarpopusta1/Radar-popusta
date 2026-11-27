@@ -723,10 +723,10 @@ def pokreni_radar():
               )
               posalji_telegram(poruka, soba_id)
                 
-            stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
-        for link, info in novi_podaci.items():
+             for link, info in novi_podaci.items():
         if link not in stara_baza:
-            stara_baza[link] = info
+            stara_baza[link] = info   stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena}
+        
 
         with open(BAZA_FAJL, "w", encoding="utf-8") as f:
         json.dump(stara_baza, f, ensure_ascii=False, indent=2)
