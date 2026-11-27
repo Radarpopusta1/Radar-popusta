@@ -734,6 +734,5 @@ def pokreni_radar():
 
     print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
-
 pokreni_radar()
               
