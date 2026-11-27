@@ -525,8 +525,12 @@ def skeniraj_dekor_i_alate(svi_artikli):
     for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
         print(f"Skeniram {radnja} ({kat})...")
         url = f"{domen}{kat}"
-        try:
+        
             html = skini_stranicu(url)
+            izvuci_artikle_univerzalno(html, domen, radnja, "#kuca" if tip == "dekor" else "#alati", svi_artikli)
+        except Exception:
+            pass
+        time.sleep(0.4)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
