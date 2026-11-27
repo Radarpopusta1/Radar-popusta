@@ -356,6 +356,8 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                 "valuta": valuta,
                 "tag": tag,
             }
+            DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
+
 def skeniraj_dm(svi_artikli):
     for kat in DM_KATEGORIJE:
         print(f"Skeniram dm ({kat})...")
