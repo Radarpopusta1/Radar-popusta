@@ -723,7 +723,7 @@ def pokreni_radar():
               )
               posalji_telegram(poruka, soba_id)
                 
-    stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
+            stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
 
     for link, info in novi_podaci.items():
     if link not in stara_baza:
