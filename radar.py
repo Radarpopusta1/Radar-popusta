@@ -647,7 +647,7 @@ def pokreni_radar():
       
         if link in stara_baza:
           stara_cena = stara_baza[link]["cena"]
-            popust = 0
+          popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
             if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
