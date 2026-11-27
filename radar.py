@@ -356,6 +356,31 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                 "valuta": valuta,
                 "tag": tag,
             }
+def skeniraj_dm(svi_artikli):
+    for kat in DM_KATEGORIJE:
+        print(f"Skeniram dm ({kat})...")
+        try:
+            url = f"https://dm.rs{kat}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                podaci = json.loads(r.read().decode("utf-8"))
+            for p in podaci.get("products", []):
+                naziv = f"{p.get('brandName', '')} {p.get('title', '')}".strip()
+                cena_obj = p.get("price", {})
+                cena = float(cena_obj.get("price", {}).get("value", 0))
+                rel_url = p.get("relativeUrl", "")
+                if naziv and cena > 50 and rel_url:
+                    link = f"https://dm.rs{rel_url}"
+                    svi_artikli[link] = {
+                        "radnja": "dm drogerie",
+                        "naziv": naziv,
+                        "cena": cena,
+                        "valuta": "RSD",
+                        "tag": "#parfemi",
+                    }
+        except Exception:
+            pass
+        time.sleep(0.4)
 
 
 def skeniraj_bebe(svi_artikli):
