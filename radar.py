@@ -4,6 +4,7 @@ TOKEN = "9257508899:AAG5_jnKOzXCOjwX3Vbkk9dCEz0-pJjuSng"
 CHAT_ID = "-1005933881365"
 BAZA_FAJL = "prodavnice_cene.json"
 MIN_POPUST = 20
+DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
 SV_MREZA = [
     ("Buzz", "www.buzzsneakers.rs", "/patike"),
