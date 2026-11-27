@@ -713,8 +713,8 @@ def pokreni_radar():
               ikonica, soba_id, prag = "👟", 2, 25
 
             if popust >= prag:
-            broj_snizenja += 1
-            poruka = (
+                broj_snizenja += 1
+                poruka = (
                 f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
                 f"{ikonica} <b>{naziv}</b>\n"
                 f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
@@ -722,7 +722,7 @@ def pokreni_radar():
                 f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
                 f"{tag}"
             )
-            posalji_telegram(poruka, soba_id)
+                posalji_telegram(poruka, soba_id)
 
         stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
   for link, info in novi_podaci.items():
