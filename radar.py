@@ -727,10 +727,10 @@ def pokreni_radar():
   for link, info in novi_podaci.items():
         if link not in stara_baza:
             stara_baza[link] = info
-with open(BAZA_FAJL, "w", encoding="utf-8") as f:
-        json.dump(stara_baza, f, ensure_ascii=False, indent=2)
+  with open(BAZA_FAJL, "w", encoding="utf-8") as f:
+          json.dump(stara_baza, f, ensure_ascii=False, indent=2)
 
-print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
+  print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
 pokreni_radar()
               
