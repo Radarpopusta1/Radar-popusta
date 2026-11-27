@@ -92,20 +92,38 @@ def posalji_telegram(tekst, soba_id=None):
 
 
 def skini_stranicu(url):
-  zaglavlje = {
-      "User-Agent": (
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-          " Chrome/130.0.0.0 Safari/537.36"
-      ),
-      "Accept-Encoding": "gzip",
-  }
-  zahtev = urllib.request.Request(url, headers=zaglavlje)
-  with urllib.request.urlopen(zahtev, timeout=20) as odgovor:
-    podaci = odgovor.read()
-    if odgovor.info().get("Content-Encoding") == "gzip":
-      podaci = gzip.decompress(podaci)
-    return podaci.decode("utf-8", errors="ignore")
+    zaglavlje = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "sr-RS,sr;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Accept-Encoding": "gzip",
+        "Referer": "https://google.rs",
+    }
+    kandidati = [url]
+    if "://" in url and "://www." not in url:
+        kandidati.append(url.replace("://", "://www.", 1))
 
+    for meta_url in kandidati:
+        try:
+            zahtev = urllib.request.Request(meta_url, headers=zaglavlje)
+            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+                podaci = odgovor.read()
+                if odgovor.info().get("Content-Encoding") == "gzip":
+                    podaci = gzip.decompress(podaci)
+                html = podaci.decode("utf-8", errors="ignore")
+                if len(html) > 2500 and ("RSD" in html or "din" in html or "€" in html or "price" in html):
+                    return html
+        except Exception:
+            pass
+
+    # Rezervni citac za sajtove koji traze JavaScript (ePonuda, Cenoteka, IKEA, JYSK...)
+    try:
+        jina_url = f"https://jina.ai{url}"
+        zahtev_jina = urllib.request.Request(jina_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(zahtev_jina, timeout=20) as odgovor:
+            return odgovor.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
 
 def ocisti_cenu(tekst):
   cisto = re.sub(r"[^\d,\.]", "", tekst)
