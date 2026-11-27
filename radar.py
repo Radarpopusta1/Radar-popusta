@@ -517,15 +517,13 @@ DEKOR_ALATI_SAJTOVI = [
     ("Woby Haus", "https://wobyhaus.co.rs", "/alati", "alati"),
     ("Okov", "https://okov.rs", "/sr/alati", "alati"),
     ("Uradi Sam", "https://uradi-sam.rs", "/alati", "alati"),
-    ("Crafter", "https://crafter.rs", "/alati", "alati"),
-]
-
+    ("Crafter", "https://crafter.rs", "/alati", 
 
 def skeniraj_dekor_i_alate(svi_artikli):
     for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
         print(f"Skeniram {radnja} ({kat})...")
         url = f"{domen}{kat}"
-        
+        try:
             html = skini_stranicu(url)
             izvuci_artikle_univerzalno(html, domen, radnja, "#kuca" if tip == "dekor" else "#alati", svi_artikli)
         except Exception:
