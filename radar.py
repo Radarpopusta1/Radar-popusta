@@ -517,7 +517,8 @@ DEKOR_ALATI_SAJTOVI = [
     ("Woby Haus", "https://wobyhaus.co.rs", "/alati", "alati"),
     ("Okov", "https://okov.rs", "/sr/alati", "alati"),
     ("Uradi Sam", "https://uradi-sam.rs", "/alati", "alati"),
-    ("Crafter", "https://crafter.rs", "/alati", 
+        ("Crafter", "https://crafter.rs", "/alati", "alati"),
+]
 
 def skeniraj_dekor_i_alate(svi_artikli):
     for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
