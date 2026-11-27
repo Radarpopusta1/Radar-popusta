@@ -302,9 +302,12 @@ def skeniraj_jasmin(svi_artikli):
         break
       time.sleep(0.6)
 def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovanje=False):
-    # 1. Cita JSON-LD / strukturirane cene ako postoje na sajtu (IKEA, Gigatron, moderni shopovi)
+    if not html:
+        return
+
+    # 1. Cita JSON-LD i meta/data-price atribute (IKEA, Gigatron, BC Group, CT Shop, ePonuda)
     json_stavke = re.findall(
-        r'"name"\s*:\s*"([^"]{5,120})".{0,400}?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?',
+        r'"name"\s*:\s*"([^"]{5,120})".{0,500}?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?',
         html,
         re.S,
     )
@@ -326,7 +329,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
         except Exception:
             pass
 
-    # 2. Cita sve kartice proizvoda (i kad je cena UNUTAR <a> i kad je ISPOD </a>)
+    # 2. Cita kartice proizvoda (i HTML <a> i Markdown [Naziv](link) iz r.jina.ai)
     blokovi = re.findall(
         r'<a[^>]+href=[\'"]([^\'"]+)[\'"][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href|$)',
         html,
@@ -337,31 +340,29 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
             continue
         naziv = re.sub(r"<[^>]+>", " ", unutra_html).strip()
         naziv = re.sub(r"\s+", " ", naziv)
-        # Ukloni samu cenu iz naziva ako je bila unutar <a>
-        naziv_cist = re.sub(r"\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})?\s*(?:RSD|din|€|EUR).*", "", naziv, flags=re.I).strip()
+        naziv_cist = re.sub(r"\d[\d\s.,]{1,12}\s*(?:RSD|din\.?|€|EUR).*", "", naziv, flags=re.I).strip()
         if len(naziv_cist) < 5 or len(naziv_cist) > 130:
             continue
 
-        tekst_za_cenu = unutra_html + " " + posle_html[:500]
+        tekst_za_cenu = unutra_html + " " + posle_html[:600]
         if je_putovanje:
             cene_eur = re.findall(r"(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR|evra)", tekst_za_cenu, re.I)
-            cene_rsd = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", tekst_za_cenu, re.I)
+            cene_rsd = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", tekst_za_cenu, re.I)
             if cene_eur:
                 cena_val = float(cene_eur[-1].replace(",", "."))
                 valuta = "EUR"
             elif cene_rsd:
-                cena_val = ocisti_cenu(cene_rsd[-1])
+                cena_val = ocisti_cenu(cene_rsd[-1].replace(" ", ""))
                 valuta = "RSD"
             else:
                 continue
             if cena_val <= 15:
                 continue
         else:
-            cene = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", tekst_za_cenu, re.I)
+            cene = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", tekst_za_cenu, re.I)
             if not cene:
                 continue
-            # Uzima poslednju cenu (akcijsku, jer je stara precrtana obicno prva)
-            cena_val = ocisti_cenu(cene[-1])
+            cena_val = ocisti_cenu(cene[-1].replace(" ", ""))
             valuta = "RSD"
             if cena_val < 50:
                 continue
@@ -375,16 +376,17 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                 "valuta": valuta,
                 "tag": tag,
             }
-            # 3. Cita Markdown format [Naziv](link) koji vraca rezervni citac r.jina.ai
-    md_stavke = re.findall(r"\[([^\]]{5,120})\]\((https?://[^\s\)]+)\)(.{0,300})", html, re.S)
+
+    # 3. Cita Markdown [Naziv](link) koji vraca r.jina.ai
+    md_stavke = re.findall(r"\[([^\]]{5,120})\]\((https?://[^\s\)]+)\)(.{0,350})", html, re.S)
     for naziv_raw, link, posle_md in md_stavke:
         if any(x in link.lower() for x in ["facebook", "instagram", "youtube", "login", "korpa", "cart", "mailto:", "tel:"]):
             continue
         naziv_cist = re.sub(r"\s+", " ", naziv_raw).strip()
-        cene = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", posle_md, re.I)
+        cene = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", posle_md, re.I)
         if not cene or link in svi_artikli:
             continue
-        cena_val = ocisti_cenu(cene[-1])
+        cena_val = ocisti_cenu(cene[-1].replace(" ", ""))
         if cena_val >= 50:
             svi_artikli[link] = {
                 "radnja": radnja,
