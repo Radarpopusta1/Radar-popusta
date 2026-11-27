@@ -375,7 +375,25 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                 "valuta": valuta,
                 "tag": tag,
             }
-            DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
+            # 3. Cita Markdown format [Naziv](link) koji vraca rezervni citac r.jina.ai
+    md_stavke = re.findall(r"\[([^\]]{5,120})\]\((https?://[^\s\)]+)\)(.{0,300})", html, re.S)
+    for naziv_raw, link, posle_md in md_stavke:
+        if any(x in link.lower() for x in ["facebook", "instagram", "youtube", "login", "korpa", "cart", "mailto:", "tel:"]):
+            continue
+        naziv_cist = re.sub(r"\s+", " ", naziv_raw).strip()
+        cene = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?)\s*(?:RSD|din)", posle_md, re.I)
+        if not cene or link in svi_artikli:
+            continue
+        cena_val = ocisti_cenu(cene[-1])
+        if cena_val >= 50:
+            svi_artikli[link] = {
+                "radnja": radnja,
+                "naziv": naziv_cist,
+                "cena": cena_val,
+                "valuta": "RSD",
+                "tag": tag,
+            }
+DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
 def skeniraj_dm(svi_artikli):
     for kat in DM_KATEGORIJE:
