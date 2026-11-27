@@ -710,23 +710,22 @@ def pokreni_radar():
               ikonica, soba_id, prag = "👗", 9, 25
             else:
               ikonica, soba_id, prag = "👟", 2, 25
+                 if popust >= prag:
+            broj_snizenja += 1
+            poruka = (
+                f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
+                f"{ikonica} <b>{naziv}</b>\n"
+                f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
+                f"✅ Nova cena: <b>{nova_cena:,.2f} {valuta}</b>\n"
+                f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
+                f"{tag}"
+            )
+            posalji_telegram(poruka, soba_id)
 
-            if popust >= prag:
-              broj_snizenja += 1
-              poruka = (
-                  f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
-                  f"{ikonica} <b>{naziv}</b>\n"
-                  f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
-                  f"✅ Nova cena: <b>{nova_cena:,.2f} {valuta}</b>\n"
-                  f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
-                  f"{tag}"
-              )
-              posalji_telegram(poruka, soba_id)
-                
-            stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
+        stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
 
     for link, info in novi_podaci.items():
-    if link not in stara_baza:
+        if link not in stara_baza:
             stara_baza[link] = info
 
     with open(BAZA_FAJL, "w", encoding="utf-8") as f:
