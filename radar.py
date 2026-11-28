@@ -422,8 +422,76 @@ def skeniraj_dm(svi_artikli):
         except Exception:
             pass
         time.sleep(0.4)
+            
+python
+ANANAS_KATEGORIJE = [
+    ("tehnika", "#tehnika", "Ananas Tehnika"),
+    ("mobilni-telefoni", "#tehnika", "Ananas Telefoni"),
+    ("laptopovi", "#tehnika", "Ananas Laptopovi"),
+    ("televizori", "#tehnika", "Ananas TV"),
+    ("bebe", "#bebe", "Ananas Bebe"),
+    ("igracke", "#igracke", "Ananas Igračke"),
+    ("kuca-i-basta", "#kuca", "Ananas Kuća"),
+    ("alati", "#alati", "Ananas Alati"),
+    ("parfemi", "#parfemi", "Ananas Parfemi"),
+]
+
+
+def skeniraj_ananas(svi_artikli):
+    for kat, tag, radnja in ANANAS_KATEGORIJE:
+        print(f"Skeniram {radnja} ({kat})...")
+        try:
+            url = f"https://ananas.rs{kat}&size=60&page=0"
+            zahtev = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+                podaci = json.loads(odgovor.read().decode("utf-8"))
+            stavke = podaci.get("products", podaci.get("content", podaci.get("items", [])))
+            for p in stavke:
+                naziv = str(p.get("name") or p.get("title") or "").strip()
+                cena_obj = p.get("price", {})
+                cena = float(cena_obj.get("salePrice") or cena_obj.get("amount") or cena_obj.get("basePrice") or 0) if isinstance(cena_obj, dict) else float(cena_obj or 0)
+                slug = str(p.get("url") or p.get("slug") or "").strip()
+                if naziv and cena > 50 and slug:
+                    link = slug if slug.startswith("http") else f"https://ananas.rs{slug.lstrip('/')}"
+                    svi_artikli[link] = {"radnja": radnja, "naziv": naziv, "cena": cena, "valuta": "RSD", "tag": tag}
+        except Exception:
             pass
-        
+        time.sleep(0.3)
+        DODATNI_SAJTOVI = [
+    ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
+    ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
+    ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/kuca", "#kuca"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/zene/", "#moda"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/deca/", "#bebe"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/kuca/", "#kuca"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/muskarci", "#moda"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/zene", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/muskarci", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/muskarci", "#moda"),
+]
+
+
+def skeniraj_dodatne(svi_artikli):
+    for radnja, domen, kat, tag in DODATNI_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        try:
+            html = skini_stranicu(f"{domen}{kat}")
+            izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
+        except Exception:
+            pass
+        time.sleep(0.3)
+
+
+def skeniraj_bebe(svi_artikli):
+    skeniraj_ananas(svi_artikli)
+    skeniraj_dodatne(svi_artikli)
+
 
 def skeniraj_cenoteku(svi_artikli):
     pass
@@ -447,6 +515,7 @@ def skeniraj_putovanja(svi_artikli):
 
 def skeniraj_dekor_i_alate(svi_artikli):
     pass
+
 
 
 
