@@ -423,6 +423,10 @@ def skeniraj_dm(svi_artikli):
             pass
         time.sleep(0.4)
             pass
+        
+
+def skeniraj_cenoteku(svi_artikli):
+    pass
 
 
 def skeniraj_tehniku(svi_artikli):
@@ -443,7 +447,6 @@ def skeniraj_putovanja(svi_artikli):
 
 def skeniraj_dekor_i_alate(svi_artikli):
     pass
-
 
 
 
