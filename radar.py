@@ -535,48 +535,6 @@ def skeniraj_dekor_i_alate(svi_artikli):
     pass
 
 
-def skeniraj_dodatne(svi_artikli):
-    for radnja, domen, kat, tag in DODATNI_SAJTOVI:
-        print(f"Skeniram {radnja} ({kat})...")
-        try:
-            html = skini_stranicu(f"{domen}{kat}")
-            izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
-        except Exception:
-            pass
-        time.sleep(0.3)
-
-
-def skeniraj_bebe(svi_artikli):
-    skeniraj_ananas(svi_artikli)
-    skeniraj_dodatne(svi_artikli)
-
-
-def skeniraj_cenoteku(svi_artikli):
-    pass
-
-
-def skeniraj_tehniku(svi_artikli):
-    pass
-
-
-def skeniraj_igracke(svi_artikli):
-    pass
-
-
-def skeniraj_modu(svi_artikli):
-    pass
-
-
-def skeniraj_putovanja(svi_artikli):
-    pass
-
-
-def skeniraj_dekor_i_alate(svi_artikli):
-    pass
-
-
-
-
 
 def pokreni_radar():
   stara_baza = {}
