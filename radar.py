@@ -457,7 +457,7 @@ def skeniraj_ananas(svi_artikli):
         except Exception:
             pass
         time.sleep(0.3)
-        DODATNI_SAJTOVI = [
+DODATNI_SAJTOVI = [
     ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
     ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
     ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
@@ -475,7 +475,7 @@ def skeniraj_ananas(svi_artikli):
     ("Legend", "https://legend.rs", "/zene", "#moda"),
     ("Legend", "https://legend.rs", "/muskarci", "#moda"),
 ]
-        DODATNI_SAJTOVI = [
+DODATNI_SAJTOVI = [
     ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
     ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
     ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
