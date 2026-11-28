@@ -424,178 +424,70 @@ def skeniraj_dm(svi_artikli):
         time.sleep(0.4)
 
 
-def skeniraj_bebe(svi_artikli):
-    for radnja, domen, kat in BEBE_SAJTOVI:
-        print(f"Skeniram {radnja} ({kat})...")
-        for str_br in range(1, 3):
-            url = f"{domen}{kat}" if str_br == 1 else (f"{domen}{kat}?p={str_br}" if "aksa" in domen else f"{domen}{kat}/page-{str_br}")
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, domen, radnja, "#bebe", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-
-def skeniraj_cenoteku(svi_artikli):
-    domen = "https://cenoteka.rs"
-    for kat in CENOTEKA_KATEGORIJE:
-        print(f"Skeniram Cenoteku ({kat})...")
-        for str_br in range(1, 3):
-            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, domen, "Market (Cenoteka)", "#hrana", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-
-EPONUDA_KATEGORIJE = [
-    "/mobilni-telefoni-cene",
-    "/laptopovi-cene",
-    "/televizori-cene",
-    "/pametni-satovi-cene",
-    "/usisivaci-cene",
-    "/aparati-za-kafu-cene",
-]
-
-TEHNIKA_SAJTOVI = [
-    ("BC Group", "https://bcgroup-online.com", "/laptopovi"),
-    ("BC Group", "https://bcgroup-online.com", "/mobilni-telefoni"),
-    ("BC Group", "https://bcgroup-online.com", "/televizori"),
-    ("CT Shop", "https://ctshop.rs", "/mobilni-telefoni"),
-    ("CT Shop", "https://ctshop.rs", "/laptopovi"),
-    ("Monitor", "https://monitor.rs", "/laptopovi"),
-    ("Monitor", "https://monitor.rs", "/monitori"),
-    ("Exceed", "https://exceed.rs", "/mobilni-telefoni"),
-    ("Exceed", "https://exceed.rs", "/laptopovi"),
-    ("Jakov Sistem", "https://jakovsistem.com", "/laptop-racunari"),
-    ("Jakov Sistem", "https://jakovsistem.com", "/televizori"),
-    ("VIP House", "https://viphouse.rs", "/c/racunari/laptopovi"),
-    ("Dr Techno", "https://drtechno.rs", "/bela-tehnika"),
-    ("Dr Techno", "https://drtechno.rs", "/mali-kucni-aparati"),
+ANANAS_KATEGORIJE = [
+    ("tehnika", "#tehnika", "Ananas Tehnika"),
+    ("mobilni-telefoni", "#tehnika", "Ananas Telefoni"),
+    ("laptopovi", "#tehnika", "Ananas Laptopovi"),
+    ("televizori", "#tehnika", "Ananas TV"),
+    ("bebe", "#bebe", "Ananas Bebe"),
+    ("igracke", "#igracke", "Ananas Igračke"),
+    ("kuca-i-basta", "#kuca", "Ananas Kuća"),
+    ("alati", "#alati", "Ananas Alati"),
+    ("parfemi", "#parfemi", "Ananas Parfemi"),
 ]
 
 
-def skeniraj_tehniku(svi_artikli):
-    for kat in EPONUDA_KATEGORIJE:
-        print(f"Skeniram ePonuda ({kat})...")
-        for str_br in range(1, 3):
-            url = f"https://eponuda.com{kat}" if str_br == 1 else f"https://eponuda.com{kat}/{str_br}"
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, "https://eponuda.com", "Tehnika (ePonuda)", "#tehnika", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-    for radnja, domen, kat in TEHNIKA_SAJTOVI:
+def skeniraj_ananas(svi_artikli):
+    for kat, tag, radnja in ANANAS_KATEGORIJE:
         print(f"Skeniram {radnja} ({kat})...")
-        for str_br in range(1, 3):
-            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, domen, radnja, "#tehnika", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-
-def skeniraj_igracke(svi_artikli):
-    for radnja, domen, kat in IGRACKE_SAJTOVI:
-        print(f"Skeniram {radnja} ({kat})...")
-        for str_br in range(1, 3):
-            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?page={str_br}"
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, domen, radnja, "#igracke", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-
-MODA_SAJTOVI = [
-    ("Fashion & Friends", "https://fashionandfriends.com", "/rs/zene/odeca"),
-    ("Fashion & Friends", "https://fashionandfriends.com", "/rs/muskarci/odeca"),
-    ("Remiks", "https://remiks.com", "/zene/odeca"),
-    ("Remiks", "https://remiks.com", "/muskarci/odeca"),
-    ("XYZ Fashion", "https://xyzfashionstore.com", "/rs/zene"),
-    ("XYZ Fashion", "https://xyzfashionstore.com", "/rs/muskarci"),
-    ("Movem (Levi's/Hugo)", "https://movem.rs", "/muskarci"),
-    ("Movem (Levi's/Hugo)", "https://movem.rs", "/zene"),
-    ("Tom Tailor", "https://tom-tailor.rs", "/muskarci"),
-    ("Tom Tailor", "https://tom-tailor.rs", "/zene"),
-    ("Legend", "https://legend.rs", "/zene"),
-    ("Legend", "https://legend.rs", "/muskarci"),
-    ("P.S. Fashion", "https://psfashion.com", "/rs/sr/odeca"),
-    ("Bata", "https://bata.rs", "/zene"),
-    ("Bata", "https://bata.rs", "/muskarci"),
-    ("Obuća Metro", "https://obucametro.rs", "/zenska-obuca"),
-    ("Obuća Metro", "https://obucametro.rs", "/muska-obuca"),
-    ("Obuća Africa", "https://obucaafrica.rs", "/zenska-obuca"),
-]
-
-
-def skeniraj_modu(svi_artikli):
-    for radnja, domen, kat in MODA_SAJTOVI:
-        print(f"Skeniram {radnja} ({kat})...")
-        for str_br in range(1, 3):
-            url = f"{domen}{kat}" if str_br == 1 else f"{domen}{kat}?p={str_br}"
-            try:
-                html = skini_stranicu(url)
-                izvuci_artikle_univerzalno(html, domen, radnja, "#moda", svi_artikli)
-            except Exception:
-                pass
-            time.sleep(0.4)
-
-
-PUTOVANJA_SAJTOVI = [
-    ("KonTiki", "https://kontiki.rs", "/last-minute"),
-    ("Filip Travel", "https://filiptravel.rs", "/last-minute"),
-    ("Big Blue", "https://bigblue.rs", "/last-minute"),
-    ("Travelland", "https://travelland.rs", "/last-minute"),
-    ("Argus Tours", "https://argus.rs", "/letovanje"),
-    ("Avio karte (LowCost)", "https://jeftineaviokarte.rs", ""),
-    ("Avio karte (Avio.rs)", "https://avio.rs", "/akcije-i-promocije"),
-]
-
-
-def skeniraj_putovanja(svi_artikli):
-    for radnja, domen, kat in PUTOVANJA_SAJTOVI:
-        print(f"Skeniram {radnja} ({kat})...")
-        url = f"{domen}{kat}"
         try:
-            html = skini_stranicu(url)
-            izvuci_artikle_univerzalno(html, domen, radnja, "#putovanja", svi_artikli, je_putovanje=True)
+            url = f"https://ananas.rs{kat}&size=60&page=0"
+            zahtev = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+                podaci = json.loads(odgovor.read().decode("utf-8"))
+            stavke = podaci.get("products", podaci.get("content", podaci.get("items", [])))
+            for p in stavke:
+                naziv = str(p.get("name") or p.get("title") or "").strip()
+                cena_obj = p.get("price", {})
+                cena = float(cena_obj.get("salePrice") or cena_obj.get("amount") or cena_obj.get("basePrice") or 0) if isinstance(cena_obj, dict) else float(cena_obj or 0)
+                slug = str(p.get("url") or p.get("slug") or "").strip()
+                if naziv and cena > 50 and slug:
+                    link = slug if slug.startswith("http") else f"https://ananas.rs{slug.lstrip('/')}"
+                    svi_artikli[link] = {"radnja": radnja, "naziv": naziv, "cena": cena, "valuta": "RSD", "tag": tag}
         except Exception:
             pass
-        time.sleep(0.4)
+        time.sleep(0.3)
 
 
-DEKOR_ALATI_SAJTOVI = [
-    ("JYSK", "https://jysk.rs", "/spavaca-soba", "dekor"),
-    ("JYSK", "https://jysk.rs", "/dnevna-soba", "dekor"),
-    ("Emmezeta", "https://emmezeta.rs", "/dekoracija", "dekor"),
-    ("Forma Ideale", "https://formaideale.rs", "/artikli/akcija", "dekor"),
-    ("IKEA Srbija", "https://ikea.com", "/rs/sr/offers", "dekor"),
-    ("Lesnina XXXL", "https://xxxlesnina.rs", "/c/dekoracija", "dekor"),
-    ("Woby Haus", "https://wobyhaus.co.rs", "/alati", "alati"),
-    ("Okov", "https://okov.rs", "/sr/alati", "alati"),
-    ("Uradi Sam", "https://uradi-sam.rs", "/alati", "alati"),
-        ("Crafter", "https://crafter.rs", "/alati", "alati"),
+DODATNI_SAJTOVI = [
+    ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
+    ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
+    ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/kuca", "#kuca"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/zene/", "#moda"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/deca/", "#bebe"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/kuca/", "#kuca"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/muskarci", "#moda"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/zene", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/muskarci", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/muskarci", "#moda"),
 ]
 
-def skeniraj_dekor_i_alate(svi_artikli):
-    for radnja, domen, kat, tip in DEKOR_ALATI_SAJTOVI:
+
+def skeniraj_dodatne(svi_artikli):
+    for radnja, domen, kat, tag in DODATNI_SAJTOVI:
         print(f"Skeniram {radnja} ({kat})...")
-        url = f"{domen}{kat}"
         try:
-            html = skini_stranicu(url)
-            izvuci_artikle_univerzalno(html, domen, radnja, "#kuca" if tip == "dekor" else "#alati", svi_artikli)
+            html = skini_stranicu(f"{domen}{kat}")
+            izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
         except Exception:
             pass
-        time.sleep(0.4)
+        time.sleep(0.3)
 def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
