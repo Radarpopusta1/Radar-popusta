@@ -475,6 +475,64 @@ def skeniraj_ananas(svi_artikli):
     ("Legend", "https://legend.rs", "/zene", "#moda"),
     ("Legend", "https://legend.rs", "/muskarci", "#moda"),
 ]
+        DODATNI_SAJTOVI = [
+    ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
+    ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
+    ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
+    ("Sinsay", "https://sinsay.com", "/rs/sr/kuca", "#kuca"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/zene/", "#moda"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/deca/", "#bebe"),
+    ("Pepco", "https://pepco.rs", "/proizvodi/kuca/", "#kuca"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/muskarci", "#moda"),
+    ("Movem (Levi's/Hugo)", "https://movem.rs", "/zene", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/muskarci", "#moda"),
+    ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/zene", "#moda"),
+    ("Legend", "https://legend.rs", "/muskarci", "#moda"),
+]
+
+
+def skeniraj_dodatne(svi_artikli):
+    for radnja, domen, kat, tag in DODATNI_SAJTOVI:
+        print(f"Skeniram {radnja} ({kat})...")
+        try:
+            html = skini_stranicu(f"{domen}{kat}")
+            izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
+        except Exception:
+            pass
+        time.sleep(0.3)
+
+
+def skeniraj_bebe(svi_artikli):
+    skeniraj_ananas(svi_artikli)
+    skeniraj_dodatne(svi_artikli)
+
+
+def skeniraj_cenoteku(svi_artikli):
+    pass
+
+
+def skeniraj_tehniku(svi_artikli):
+    pass
+
+
+def skeniraj_igracke(svi_artikli):
+    pass
+
+
+def skeniraj_modu(svi_artikli):
+    pass
+
+
+def skeniraj_putovanja(svi_artikli):
+    pass
+
+
+def skeniraj_dekor_i_alate(svi_artikli):
+    pass
 
 
 def skeniraj_dodatne(svi_artikli):
