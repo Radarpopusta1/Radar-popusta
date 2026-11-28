@@ -423,7 +423,7 @@ def skeniraj_dm(svi_artikli):
             pass
         time.sleep(0.4)
             
-python
+
 ANANAS_KATEGORIJE = [
     ("tehnika", "#tehnika", "Ananas Tehnika"),
     ("mobilni-telefoni", "#tehnika", "Ananas Telefoni"),
