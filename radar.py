@@ -465,7 +465,8 @@ def skeniraj_sa_chromeom(svi_artikli):
                 print(f"Chrome skenira {radnja} ({kat})...")
                 try:
                     page.goto(f"{domen}{kat}", timeout=25000, wait_until="domcontentloaded")
-                    page.wait_for_timeout(2500)
+                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(1500)
                     html = page.content()
                     izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
                 except Exception:
