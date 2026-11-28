@@ -76,19 +76,52 @@ IGRACKE_SAJTOVI = [
     ("Lavirint", "https://lavirint.rs", "/igracke"),
     ("Oddo Igračke", "https://oddoigracke.rs", "/igracke"),
 ]
-def posalji_telegram(tekst, soba_id=None):
-  domen = "api.telegram.org"
-  url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
-  parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML"}
-  if soba_id:
-    parametri["message_thread_id"] = soba_id
-  podaci = urllib.parse.urlencode(parametri).encode("utf-8")
-  zahtev = urllib.request.Request(url, data=podaci)
-  try:
-    with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
-      return json.loads(odgovor.read().decode("utf-8"))
-  except Exception as e:
-    print("Greska pri slanju na Telegram:", e)
+def nadji_sliku(link):
+    try:
+        html = skini_stranicu(link)
+        m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html, re.I)
+        if not m:
+            m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']', html, re.I)
+        if m:
+            slika = m.group(1).strip()
+            if slika.startswith("//"):
+                slika = "https:" + slika
+            elif slika.startswith("/"):
+                delovi = urllib.parse.urlsplit(link)
+                slika = f"{delovi.scheme}://{delovi.netloc}{slika}"
+            if slika.startswith("http"):
+                return slika
+    except Exception:
+        pass
+    return ""
+
+
+def posalji_telegram(tekst, soba_id=None, link=None):
+    domen = "api.telegram.org"
+    slika = nadji_sliku(link) if link else ""
+    if slika:
+        try:
+            url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
+            parametri = {"chat_id": CHAT_ID, "photo": slika, "caption": tekst, "parse_mode": "HTML"}
+            if soba_id:
+                parametri["message_thread_id"] = soba_id
+            podaci = urllib.parse.urlencode(parametri).encode("utf-8")
+            zahtev = urllib.request.Request(url, data=podaci)
+            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+                return json.loads(odgovor.read().decode("utf-8"))
+        except Exception:
+            pass
+    url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
+    parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML"}
+    if soba_id:
+        parametri["message_thread_id"] = soba_id
+    podaci = urllib.parse.urlencode(parametri).encode("utf-8")
+    zahtev = urllib.request.Request(url, data=podaci)
+    try:
+        with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+            return json.loads(odgovor.read().decode("utf-8"))
+    except Exception as e:
+        print("Greska pri slanju na Telegram:", e)
 
 
 def skini_stranicu(url):
