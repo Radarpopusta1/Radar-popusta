@@ -1,3 +1,18 @@
+def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
+    try:
+        dom="/".join(bazni_url.split("/")[:3])
+        stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('a[href]').forEach(a => { const box=a.closest('article, li, [class*=product], [class*=item], [class*=card]') || a.parentElement; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN)/i); if(m && txt.length>15 && txt.length<350){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m, img:img?img.src:''}); } }); return out; }")
+        for st in stavke:
+            lnk=st.get("href","").split("#")
+            if not lnk.startswith("http") or len(lnk)<len(dom)+5: continue
+            try: c=float(st["cena"].replace(".","").replace(",",""))
+            except Exception: continue
+            if not (150<=c<=1500000): continue
+            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN).*',"",st["txt"]).strip()[:110]
+            if len(naz)<5: continue
+            if lnk not in baza: baza[lnk]={"naziv":naz,"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":st.get("img","")}
+    except Exception: pass
+
 def brzi_skidac(u, fn):
     h=fn(u) or ""
     if len(h)<500:
@@ -100,14 +115,14 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                     pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="domcontentloaded")
                     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                     pg.wait_for_timeout(1500)
-                    fn_izvuci(pg.content(), "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
+                    izvuci_pw_artikle(pg, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
                     print("PW Cenoteka OK:", k)
                 except Exception: pass
             for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://gigatron.rs/akcije","Gigatron"),("https://www.tehnomanija.rs/akcije","Tehnomanija"),("https://ananas.rs/kategorije/mobilni-telefoni","Ananas Tehnika"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika"),("https://www.ikea.com/rs/sr/offers/","IKEA Kuca"),("https://jysk.rs/kampanja","JYSK Kuca"),("https://www.formaideale.rs/akcije/","Forma Ideale Kuca"),("https://www.emmezeta.rs/akcije.html","Emmezeta Kuca"),("https://www.wobyhaus.co.rs/akcija","Woby Haus Alati"),("https://uradi-sam.rs/akcija.html","Uradi Sam Alati")]:
                 try:
                     pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
                     pg.wait_for_timeout(2000)
-                    fn_izvuci(pg.content(), url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")), baza)
+                    izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")), baza)
                     print("PW Market OK:", ime_m)
                 except Exception: pass
             br.close()
