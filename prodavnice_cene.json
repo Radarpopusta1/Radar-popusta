@@ -8976,5 +8976,33 @@
     "cena": 2189.0,
     "valuta": "RSD",
     "tag": "#kuca"
+  },
+  "https://www.sportvision.rs/patike/70157567-new-balance-9060": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 9060",
+    "cena": 22399.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157564-new-balance-603": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 603",
+    "cena": 11999.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157557-new-balance-2002": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 2002",
+    "cena": 17599.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157550-new-balance-603": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 603",
+    "cena": 11999.0,
+    "valuta": "RSD",
+    "tag": "#sport"
   }
 }
