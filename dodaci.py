@@ -126,7 +126,7 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                     print("PW Market OK:", ime_m)
                 except Exception: pass
             br.close()
-            json.dump(baza,open("prodavnice_cene.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+            pass
             print("PW UPISANO U BAZU UKUPNO:", len(baza))
     except Exception as e: print("PW info:", e)
 
@@ -140,7 +140,7 @@ def nadji_sliku_pw(link):
             pg.wait_for_timeout(1200)
             res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
             br.close()
-            json.dump(baza,open("prodavnice_cene.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+            pass
             print("PW UPISANO U BAZU UKUPNO:", len(baza))
             return res or ""
     except Exception: return ""

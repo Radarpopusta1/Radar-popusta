@@ -606,7 +606,7 @@ def pokreni_radar():
   stara_baza = {}
   if os.path.exists(BAZA_FAJL):
     with open(BAZA_FAJL, "r", encoding="utf-8") as f:
-      stara_baza = json.load(f)
+      txt_f = f.read().strip(); stara_baza = json.JSONDecoder().raw_decode(txt_f)[0] if txt_f else {}
 
   novi_podaci = {}
   skeniraj_sv_mrezu(novi_podaci)
