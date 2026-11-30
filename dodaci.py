@@ -1,3 +1,12 @@
+def brzi_skidac(u, fn):
+    h=fn(u) or ""
+    if len(h)<500:
+        try:
+            req=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
+            h=urllib.request.urlopen(req,timeout=12).read().decode("utf-8","ignore")
+        except Exception: pass
+    return h
+
 import os, re, json, urllib.request
 def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
     try:
@@ -23,7 +32,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
 def proveri_kataloge(posalji_telegram, skini_stranicu):
     try:
         pk=json.load(open("poslati_katalozi.json",encoding="utf-8")) if os.path.exists("poslati_katalozi.json") else []
-        h=skini_stranicu("katalozi.rs") or ""
+        h=brzi_skidac("katalozi.rs") or ""
         mk=["lidl","maxi","idea","roda","dis","univerexport","gomex","aman","metro"]
         for lnk,mt in re.findall(r'<a[^>]+href="(https://katalozi[.]rs/[^"]+)"[^>]>(.?)',h,re.S):
             if any(m in lnk.lower() for m in mk) and lnk not in pk and "<img" in mt:
@@ -37,7 +46,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
     try:
         pp=json.load(open("poslata_putovanja.json",encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
         for a in ['travelland.rs', 'argus.rs', 'filiptravel.rs', 'kontiki.rs', 'odeonworldtravel.rs', 'bigblue.rs', 'ponte.rs', 'sabra.rs', 'vivatravel.rs', 'fibula.rs', 'barcinotours.rs', 'planatours.rs', 'euroturs.rs', 'supernovatravel.rs', 'olympic.rs']:
-            h=skini_stranicu("https://www."+a+"/last-minute") or ""
+            h=brzi_skidac("https://www."+a+"/last-minute",skini_stranicu) or ""
             for hr,tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]>(.?)',h,re.S):
                 cs=re.sub(r'<[^>]+>'," ",tx).strip()
                 m=re.search(r'(\d{2,3})\s*(EUR|eur|€)',cs)
@@ -51,7 +60,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
 
 def nadji_sliku_uni(link, skini_stranicu):
     try:
-        h=skini_stranicu(link) or ""
+        h=brzi_skidac(link,skini_stranicu) or ""
         d="/".join(link.split("/")[:3])
         ps=[r'property="og:image"[^>]+content="([^"]+)"',r'content="([^"]+)"[^>]+property="og:image"',r'name="twitter:image"[^>]+content="([^"]+)"',r'"image"\s*:\s*"([^"]+)"',r'<img[^>]+(?:src|data-src|data-lazy|data-original)="([^"]+(?:[.]jpg|[.]jpeg|[.]png|[.]webp))"']
         for p in ps:
