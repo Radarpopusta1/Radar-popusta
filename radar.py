@@ -735,9 +735,10 @@ def pokreni_radar():
   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
           json.dump(stara_baza, f, ensure_ascii=False, indent=2)
 
-          obradi_zelje(svi_artikli)
+          pass
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, svi_artikli); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
-pokreni_radar()
+if __name__=="__main__":
+    pokreni_radar()
               
