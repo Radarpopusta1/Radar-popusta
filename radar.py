@@ -108,14 +108,23 @@ def posalji_telegram(tekst, soba_id=None, link=None):
     slika = nadji_sliku(link) if link else ""
     if slika:
         try:
-            url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
-            parametri = {"chat_id": CHAT_ID, "photo": slika, "caption": tekst, "parse_mode": "HTML"}
-            if soba_id:
-                parametri["message_thread_id"] = soba_id
-            podaci = urllib.parse.urlencode(parametri).encode("utf-8")
-            zahtev = urllib.request.Request(url, data=podaci)
-            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
-                return json.loads(odgovor.read().decode("utf-8"))
+            req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})
+            img_bytes = urllib.request.urlopen(req_img, timeout=12).read()
+            if len(img_bytes) > 1500:
+                bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
+                crlf = bytes([13, 10])
+                delovi = []
+                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML"}
+                if soba_id:
+                    polja["message_thread_id"] = str(soba_id)
+                for k, v in polja.items():
+                    delovi.append(("--" + bnd).encode("utf-8") + crlf + ("Content-Disposition: form-data; name="" + k + """).encode("utf-8") + crlf + crlf + v.encode("utf-8") + crlf)
+                delovi.append((b"--" + bnd.encode() + crlf + b"Content-Disposition: form-data; name=photo; filename=slika.jpg" + crlf + b"Content-Type: image/jpeg" + crlf + crlf + img_bytes + crlf + b"--" + bnd.encode() + b"--" + crlf))
+                body = b"".join(delovi)
+                url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
+                zahtev = urllib.request.Request(url, data=body, headers={"Content-Type": "multipart/form-data; boundary=" + bnd})
+                with urllib.request.urlopen(zahtev, timeout=20) as odgovor:
+                    return json.loads(odgovor.read().decode("utf-8"))
         except Exception:
             pass
     url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
@@ -129,7 +138,6 @@ def posalji_telegram(tekst, soba_id=None, link=None):
             return json.loads(odgovor.read().decode("utf-8"))
     except Exception as e:
         print("Greska pri slanju na Telegram:", e)
-
 
 def skini_stranicu(url):
     zaglavlje = {
