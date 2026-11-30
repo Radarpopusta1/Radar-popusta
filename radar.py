@@ -187,7 +187,7 @@ def ocisti_cenu(tekst):
   return float(cisto)
 
 
-def skeniraj_sv_mrezu(svi_artikli):
+def skeniraj_sv_mrezu(baza):
   for ime_radnje, domen, kategorija in SV_MREZA:
     print(f"Skeniram {ime_radnje} ({kategorija})...")
     for strana in range(1, 4):
@@ -213,8 +213,8 @@ def skeniraj_sv_mrezu(svi_artikli):
             link = "https://" + domen + link
           try:
             cena = ocisti_cenu(cena_m.group(1))
-            if link not in svi_artikli:
-              svi_artikli[link] = {
+            if link not in baza:
+              baza[link] = {
                   "radnja": ime_radnje,
                   "naziv": link_m.group(2).strip(),
                   "cena": cena,
@@ -228,7 +228,7 @@ def skeniraj_sv_mrezu(svi_artikli):
       time.sleep(0.6)
 
 
-def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
+def skeniraj_magento(ime_radnje, domen, kategorije, baza):
   for kat in kategorije:
     print(f"Skeniram {ime_radnje} ({kat})...")
     for strana in range(1, 4):
@@ -245,8 +245,8 @@ def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
       novih = 0
       for link, naziv, cena_str in stavke:
         link = link.strip()
-        if link not in svi_artikli:
-          svi_artikli[link] = {
+        if link not in baza:
+          baza[link] = {
               "radnja": ime_radnje,
               "naziv": naziv.strip(),
               "cena": float(cena_str),
@@ -258,7 +258,7 @@ def skeniraj_magento(ime_radnje, domen, kategorije, svi_artikli):
       time.sleep(0.6)
               
       time.sleep(0.6)
-def skeniraj_djak_nsport(svi_artikli):
+def skeniraj_djak_nsport(baza):
   radnje = [
       ("Đak Sport", "://djaksport.com", DJAK_KATEGORIJE, r"([\d\.]+,\d{2})\s*RSD"),
       ("N Sport", "www.n-sport.net", NSPORT_KATEGORIJE, r"([\d\.]+)\s*RSD"),
@@ -283,8 +283,8 @@ def skeniraj_djak_nsport(svi_artikli):
         for link, naziv, cena_str in stavke:
           try:
             cena = ocisti_cenu(cena_str)
-            if link not in svi_artikli:
-              svi_artikli[link] = {
+            if link not in baza:
+              baza[link] = {
                   "radnja": ime_radnje,
                   "naziv": naziv.strip(),
                   "cena": cena,
@@ -298,7 +298,7 @@ def skeniraj_djak_nsport(svi_artikli):
         time.sleep(0.6)
 
 
-def skeniraj_decathlon(svi_artikli):
+def skeniraj_decathlon(baza):
   domen = "www.decathlon.rs"
   for kat in DECATHLON_KATEGORIJE:
     print(f"Skeniram Decathlon ({kat})...")
@@ -311,8 +311,8 @@ def skeniraj_decathlon(svi_artikli):
         html,
     )
     for naziv, cena_str, link in stavke:
-      if link not in svi_artikli:
-        svi_artikli[link] = {
+      if link not in baza:
+        baza[link] = {
             "radnja": "Decathlon",
             "naziv": naziv.strip(),
             "cena": float(cena_str),
@@ -321,7 +321,7 @@ def skeniraj_decathlon(svi_artikli):
     time.sleep(0.6)
 
 
-def skeniraj_jasmin(svi_artikli):
+def skeniraj_jasmin(baza):
   domen = "www.jasmin.rs"
   for kat in JASMIN_KATEGORIJE:
     print(f"Skeniram Jasmin ({kat})...")
@@ -341,8 +341,8 @@ def skeniraj_jasmin(svi_artikli):
             "unicode_escape", errors="ignore"
         )
         kljuc = "https://" + domen + "/catalogsearch/result/?q=" + item_id
-        if kljuc not in svi_artikli:
-          svi_artikli[kljuc] = {
+        if kljuc not in baza:
+          baza[kljuc] = {
               "radnja": "Jasmin",
               "naziv": cist_naziv,
               "cena": float(cena_str),
@@ -352,7 +352,7 @@ def skeniraj_jasmin(svi_artikli):
       if novih == 0:
         break
       time.sleep(0.6)
-def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovanje=False):
+def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=False):
     for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.S | re.I):
         try:
             pod = json.loads(m.group(1).strip())
@@ -368,7 +368,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                     if naziv and cena_raw and link_raw:
                         cena = float(str(cena_raw).replace(",", "."))
                         if cena > 100:
-                            svi_artikli[str(link_raw)] = {"radnja": radnja, "naziv": naziv[:120], "cena": cena, "tag": tag}
+                            baza[str(link_raw)] = {"radnja": radnja, "naziv": naziv[:120], "cena": cena, "tag": tag}
         except Exception:
             pass
 
@@ -388,8 +388,8 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
             if cena < 50 or len(naziv) < 5:
                 continue
             kljuc = f"{domen}/#{radnja}-{naziv[:40]}"
-            if kljuc not in svi_artikli:
-                svi_artikli[kljuc] = {
+            if kljuc not in baza:
+                baza[kljuc] = {
                     "radnja": radnja,
                     "naziv": naziv,
                     "cena": cena,
@@ -438,8 +438,8 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
                 continue
 
         link = href if href.startswith("http") else domen.rstrip("/") + "/" + href.lstrip("/")
-        if link not in svi_artikli:
-            svi_artikli[link] = {
+        if link not in baza:
+            baza[link] = {
                 "radnja": radnja,
                 "naziv": naziv_cist,
                 "cena": cena_val,
@@ -454,11 +454,11 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
             continue
         naziv_cist = re.sub(r"\s+", " ", naziv_raw).strip()
         cene = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", posle_md, re.I)
-        if not cene or link in svi_artikli:
+        if not cene or link in baza:
             continue
         cena_val = ocisti_cenu(cene[-1].replace(" ", ""))
         if cena_val >= 50:
-            svi_artikli[link] = {
+            baza[link] = {
                 "radnja": radnja,
                 "naziv": naziv_cist,
                 "cena": cena_val,
@@ -467,7 +467,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovan
             }
 DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
-def skeniraj_dm(svi_artikli):
+def skeniraj_dm(baza):
     for kat in DM_KATEGORIJE:
         print(f"Skeniram dm ({kat})...")
         try:
@@ -482,7 +482,7 @@ def skeniraj_dm(svi_artikli):
                 rel_url = p.get("relativeUrl", "")
                 if naziv and cena > 50 and rel_url:
                     link = f"https://dm.rs{rel_url}"
-                    svi_artikli[link] = {
+                    baza[link] = {
                         "radnja": "dm drogerie",
                         "naziv": naziv,
                         "cena": cena,
@@ -521,7 +521,7 @@ PLAYWRIGHT_SAJTOVI = [
 ]
 
 
-def skeniraj_sa_chromeom(svi_artikli):
+def skeniraj_sa_chromeom(baza):
     try:
         from selenium import webdriver
         from selenium.webdriver.chrome.options import Options
@@ -542,7 +542,7 @@ def skeniraj_sa_chromeom(svi_artikli):
                 time.sleep(2)
                 driver.execute_script("window.scrollTo(0, document.body.scrollHeight/2);")
                 time.sleep(1.5)
-                izvuci_artikle_univerzalno(driver.page_source, domen, radnja, tag, svi_artikli)
+                izvuci_artikle_univerzalno(driver.page_source, domen, radnja, tag, baza)
             except Exception:
                 pass
         driver.quit()
@@ -550,11 +550,11 @@ def skeniraj_sa_chromeom(svi_artikli):
         print(f"Chrome greska: {e}")
 
 
-def skeniraj_bebe(svi_artikli):
-    skeniraj_sa_chromeom(svi_artikli)
+def skeniraj_bebe(baza):
+    skeniraj_sa_chromeom(baza)
 
 
-def skeniraj_cenoteku(svi_artikli):
+def skeniraj_cenoteku(baza):
     try:
         from selenium import webdriver
         from selenium.webdriver.chrome.options import Options
@@ -574,30 +574,30 @@ def skeniraj_cenoteku(svi_artikli):
             try:
                 driver.get("https://cenoteka.rs" + kat)
                 time.sleep(3)
-                izvuci_artikle_univerzalno(driver.page_source, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", svi_artikli)
+                izvuci_artikle_univerzalno(driver.page_source, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
             except Exception:
                 pass
         driver.quit()
     except Exception as e:
         print(f"Cenoteka Chrome info: {e}")
 
-def skeniraj_tehniku(svi_artikli):
+def skeniraj_tehniku(baza):
     pass
 
 
-def skeniraj_igracke(svi_artikli):
+def skeniraj_igracke(baza):
     pass
 
 
-def skeniraj_modu(svi_artikli):
+def skeniraj_modu(baza):
     pass
 
 
-def skeniraj_putovanja(svi_artikli):
+def skeniraj_putovanja(baza):
     pass
 
 
-def skeniraj_dekor_i_alate(svi_artikli):
+def skeniraj_dekor_i_alate(baza):
     pass
 
 def pokreni_radar():
@@ -736,7 +736,7 @@ def pokreni_radar():
           json.dump(stara_baza, f, ensure_ascii=False, indent=2)
 
           pass
-          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, svi_artikli); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
+          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, baza); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
 if __name__=="__main__":
