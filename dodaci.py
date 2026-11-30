@@ -95,7 +95,7 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
             pg=br.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
             for k in kats:
                 try:
-                    pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="networkidle")
+                    pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="domcontentloaded")
                     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                     pg.wait_for_timeout(1500)
                     fn_izvuci(pg.content(), "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
@@ -103,7 +103,7 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                 except Exception: pass
             for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market")]:
                 try:
-                    pg.goto(url_m, timeout=25000, wait_until="networkidle")
+                    pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
                     pg.wait_for_timeout(2000)
                     fn_izvuci(pg.content(), url_m, ime_m, "#hrana", baza)
                     print("PW Market OK:", ime_m)
