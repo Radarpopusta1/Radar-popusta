@@ -1,6 +1,6 @@
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
-TOKEN = "9257508899:AAG5_jnKOzXCOjwX3Vbkk9dCEz0-pJjuSng"
+TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
 BAZA_FAJL = "prodavnice_cene.json"
 MIN_POPUST = 20
@@ -79,22 +79,29 @@ IGRACKE_SAJTOVI = [
 def nadji_sliku(link):
     try:
         html = skini_stranicu(link)
-        m = re.search(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html, re.I)
-        if not m:
-            m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']', html, re.I)
-        if m:
-            slika = m.group(1).strip()
-            if slika.startswith("//"):
-                slika = "https:" + slika
-            elif slika.startswith("/"):
-                delovi = urllib.parse.urlsplit(link)
-                slika = f"{delovi.scheme}://{delovi.netloc}{slika}"
-            if slika.startswith("http"):
-                return slika
+        if not html:
+            return ""
+        obrasci = [
+            r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']',
+            r'"image"\s*:\s*\\[?\s*"(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"',
+            r'<img[^>]+(?:data-src|src)=["\'](https?://[^"\']+\.(?:jpg|jpeg|png|webp)[^"\']*)["\']'
+        ]
+        for obr in obrasci:
+            for m in re.finditer(obr, html, re.I):
+                slika = m.group(1).strip()
+                if any(x in slika.lower() for x in ["logo", "icon", "sprite", "banner", "svg", "1x1", "pixel", "noimage", "no-image"]):
+                    continue
+                if slika.startswith("//"):
+                    slika = "https:" + slika
+                elif slika.startswith("/"):
+                    delovi = urllib.parse.urlsplit(link)
+                    slika = f"{delovi.scheme}://{delovi.netloc}{slika}"
+                if slika.startswith("http"):
+                    return slika
     except Exception:
         pass
     return ""
-
 
 def posalji_telegram(tekst, soba_id=None, link=None):
     domen = "api.telegram.org"
@@ -486,25 +493,29 @@ PLAYWRIGHT_SAJTOVI = [
 
 def skeniraj_sa_chromeom(svi_artikli):
     try:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                locale="sr-RS",
-            )
-            page = context.new_page()
-            for radnja, domen, kat, tag in PLAYWRIGHT_SAJTOVI:
-                print(f"Chrome skenira {radnja} ({kat})...")
-                try:
-                    page.goto(f"{domen}{kat}", timeout=25000, wait_until="domcontentloaded")
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(1500)
-                    html = page.content()
-                    izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli)
-                except Exception:
-                    pass
-            browser.close()
+        from selenium import webdriver
+        from selenium.webdriver.chrome.options import Options
+        from selenium.webdriver.chrome.service import Service
+        opts = Options()
+        opts.binary_location = "/data/data/com.termux/files/usr/bin/chromium-browser"
+        opts.add_argument("--headless=new")
+        opts.add_argument("--no-sandbox")
+        opts.add_argument("--disable-dev-shm-usage")
+        opts.add_argument("--disable-gpu")
+        opts.add_argument("--disable-blink-features=AutomationControlled")
+        driver = webdriver.Chrome(service=Service("/data/data/com.termux/files/usr/bin/chromedriver"), options=opts)
+        driver.set_page_load_timeout(25)
+        for radnja, domen, kat, tag in PLAYWRIGHT_SAJTOVI:
+            print(f"Chrome skenira {radnja} ({kat})...")
+            try:
+                driver.get(f"{domen}{kat}")
+                time.sleep(2)
+                driver.execute_script("window.scrollTo(0, document.body.scrollHeight/2);")
+                time.sleep(1.5)
+                izvuci_artikle_univerzalno(driver.page_source, domen, radnja, tag, svi_artikli)
+            except Exception:
+                pass
+        driver.quit()
     except Exception as e:
         print(f"Chrome greska: {e}")
 
@@ -514,8 +525,31 @@ def skeniraj_bebe(svi_artikli):
 
 
 def skeniraj_cenoteku(svi_artikli):
-    pass
-
+    try:
+        from selenium import webdriver
+        from selenium.webdriver.chrome.options import Options
+        from selenium.webdriver.chrome.service import Service
+        opts = Options()
+        opts.binary_location = "/data/data/com.termux/files/usr/bin/chromium-browser"
+        opts.add_argument("--headless=new")
+        opts.add_argument("--no-sandbox")
+        opts.add_argument("--disable-dev-shm-usage")
+        opts.add_argument("--disable-gpu")
+        opts.add_argument("--disable-blink-features=AutomationControlled")
+        driver = webdriver.Chrome(service=Service("/data/data/com.termux/files/usr/bin/chromedriver"), options=opts)
+        driver.set_page_load_timeout(25)
+        kategorije = ["/kategorija/kafa", "/kategorija/deterdzenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje"]
+        for kat in kategorije:
+            print(f"Chrome skenira Cenoteka ({kat})...")
+            try:
+                driver.get("https://cenoteka.rs" + kat)
+                time.sleep(3)
+                izvuci_artikle_univerzalno(driver.page_source, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", svi_artikli)
+            except Exception:
+                pass
+        driver.quit()
+    except Exception as e:
+        print(f"Cenoteka Chrome info: {e}")
 
 def skeniraj_tehniku(svi_artikli):
     pass
