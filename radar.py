@@ -542,7 +542,7 @@ def skeniraj_sa_chromeom(baza):
                 time.sleep(2)
                 driver.execute_script("window.scrollTo(0, document.body.scrollHeight/2);")
                 time.sleep(1.5)
-                izvuci_artikle_univerzalno(driver.page_source, domen, radnja, tag, json.load(open("prodavnice_cene.json",encoding="utf-8")))
+                izvuci_artikle_univerzalno(driver.page_source, domen, radnja, tag, {})
             except Exception:
                 pass
         driver.quit()
@@ -574,7 +574,7 @@ def skeniraj_cenoteku(baza):
             try:
                 driver.get("https://cenoteka.rs" + kat)
                 time.sleep(3)
-                izvuci_artikle_univerzalno(driver.page_source, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", json.load(open("prodavnice_cene.json",encoding="utf-8")))
+                izvuci_artikle_univerzalno(driver.page_source, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", {})
             except Exception:
                 pass
         driver.quit()
@@ -736,7 +736,7 @@ def pokreni_radar():
           json.dump(stara_baza, f, ensure_ascii=False, indent=2)
 
           pass
-          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, json.load(open("prodavnice_cene.json",encoding="utf-8"))); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
+          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
 if __name__=="__main__":
