@@ -85,3 +85,41 @@ def nadji_cenu_uni(h):
                 if 100<=v<=5000000: return v
             except Exception: pass
     return 0
+
+def skeniraj_marketi_pw(baza, fn_izvuci):
+    try:
+        from playwright.sync_api import sync_playwright
+        kats=["/kategorija/kafa","/kategorija/deterdzenti-za-ves","/kategorija/pelene","/kategorija/mleko","/kategorija/ulje","/kategorija/cokolada","/kategorija/sokovi","/kategorija/pivo","/kategorija/sirevi","/kategorija/mesne-preradjevine","/kategorija/samponi","/kategorija/hrana-za-bebe"]
+        with sync_playwright() as p:
+            br=p.chromium.launch(headless=True)
+            pg=br.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+            for k in kats:
+                try:
+                    pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="networkidle")
+                    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    pg.wait_for_timeout(1500)
+                    fn_izvuci(pg.content(), "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
+                    print("PW Cenoteka OK:", k)
+                except Exception: pass
+            for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market")]:
+                try:
+                    pg.goto(url_m, timeout=25000, wait_until="networkidle")
+                    pg.wait_for_timeout(2000)
+                    fn_izvuci(pg.content(), url_m, ime_m, "#hrana", baza)
+                    print("PW Market OK:", ime_m)
+                except Exception: pass
+            br.close()
+    except Exception as e: print("PW info:", e)
+
+def nadji_sliku_pw(link):
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            br=p.chromium.launch(headless=True)
+            pg=br.new_page(user_agent="Mozilla/5.0")
+            pg.goto(link, timeout=18000, wait_until="domcontentloaded")
+            pg.wait_for_timeout(1200)
+            res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
+            br.close()
+            return res or ""
+    except Exception: return ""
