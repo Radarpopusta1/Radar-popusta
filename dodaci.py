@@ -48,3 +48,29 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
                         if len(pp)>15: break
         json.dump(pp,open("poslata_putovanja.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
     except Exception: pass
+
+def nadji_sliku_uni(link, skini_stranicu):
+    try:
+        h=skini_stranicu(link) or ""
+        d="/".join(link.split("/")[:3])
+        ps=[r'property="og:image"[^>]+content="([^"]+)"',r'content="([^"]+)"[^>]+property="og:image"',r'name="twitter:image"[^>]+content="([^"]+)"',r'"image"\s*:\s*"([^"]+)"',r'<img[^>]+(?:src|data-src|data-lazy|data-original)="([^"]+(?:[.]jpg|[.]jpeg|[.]png|[.]webp))"']
+        for p in ps:
+            m=re.search(p,h,re.I)
+            if m:
+                u=m.group(1).replace("\/","/").strip()
+                if not any(x in u.lower() for x in ["logo","icon","banner"]):
+                    if u.startswith("//"): return "https:"+u
+                    if u.startswith("/"): return d+u
+                    if u.startswith("http"): return u
+    except Exception: pass
+    return ""
+
+def nadji_cenu_uni(h):
+    for p in [r'"price"\s*:\s*"?(\d+[.,]?\d*)',r'price:amount"[^>]+content="([\d.,]+)"',r'itemprop="price"[^>]+content="([\d.,]+)"',r'data-price="([\d.,]+)"',r'(\d{1,3}(?:[.]\d{3})+)\s*(?:RSD|din|DIN)']:
+        m=re.search(p,h,re.I)
+        if m:
+            try:
+                v=float(m.group(1).replace(".","").replace(",","."))
+                if 100<=v<=5000000: return v
+            except Exception: pass
+    return 0

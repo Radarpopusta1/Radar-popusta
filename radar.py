@@ -78,6 +78,8 @@ IGRACKE_SAJTOVI = [
     ("Oddo Igračke", "https://oddoigracke.rs", "/igracke"),
 ]
 def nadji_sliku(link):
+    s_uni = dodaci.nadji_sliku_uni(link, skini_stranicu)
+    if s_uni: return s_uni
     try:
         html = skini_stranicu(link)
         if not html:
