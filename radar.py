@@ -723,7 +723,7 @@ def pokreni_radar():
                 f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
                 f"{tag}"
             )
-                posalji_telegram(poruka, soba_id)
+                posalji_telegram(poruka, soba_id, link=link)
 
         stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
   for link, info in novi_podaci.items():
