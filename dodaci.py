@@ -3,12 +3,12 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
         dom="/".join(bazni_url.split("/")[:3])
         stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('a[href]').forEach(a => { const box=a.closest('article, li, [class*=product], [class*=item], [class*=card]') || a.parentElement; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN)/i); if(m && txt.length>15 && txt.length<350){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m[0].replace(/[^\d.,]/g,''), img:img?img.src:''}); } }); return out; }")
         for st in stavke:
-            lnk=st.get("href","").split("#")
+            lnk=st.get("href","").split("#")[0]
             if not lnk.startswith("http") or len(lnk)<len(dom)+5: continue
             try: c=float(st["cena"].replace(".","").replace(",",""))
             except Exception: continue
             if not (150<=c<=1500000): continue
-            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN).*',"",st["txt"]).strip()[:110]
+            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN).*',"",st["txt"][0]).strip()[:110]
             if len(naz)<5: continue
             if lnk not in baza: baza[lnk]={"naziv":naz,"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":st.get("img","")}
     except Exception: pass
