@@ -7,8 +7,8 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
             if not lnk.startswith("http") or len(lnk)<len(dom)+5: continue
             try: c=float(st["cena"].replace(".","").replace(",",""))
             except Exception: continue
-            if not (150<=c<=1500000): continue
-            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN).*',"",st["txt"][0]).strip()[:110]
+            if not (50<=c<=2500000): continue
+            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN).*',"",st["txt"]).strip()[:110]; naz=naz if len(naz)>=5 else re.sub(r'\s+'," ",st["txt"]).strip()[:90]
             if len(naz)<5: continue
             if lnk not in baza: baza[lnk]={"naziv":naz,"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":st.get("img","")}
     except Exception: pass
