@@ -101,11 +101,11 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                     fn_izvuci(pg.content(), "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
                     print("PW Cenoteka OK:", k)
                 except Exception: pass
-            for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market")]:
+            for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://gigatron.rs/akcije","Gigatron"),("https://www.tehnomanija.rs/akcije","Tehnomanija"),("https://ananas.rs/kategorije/mobilni-telefoni","Ananas Tehnika"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika")]:
                 try:
                     pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
                     pg.wait_for_timeout(2000)
-                    fn_izvuci(pg.content(), url_m, ime_m, "#hrana", baza)
+                    fn_izvuci(pg.content(), url_m, ime_m, ("#hrana" if "Market" in ime_m else "#tehnika"), baza)
                     print("PW Market OK:", ime_m)
                 except Exception: pass
             br.close()
