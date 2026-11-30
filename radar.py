@@ -342,6 +342,25 @@ def skeniraj_jasmin(svi_artikli):
         break
       time.sleep(0.6)
 def izvuci_artikle_univerzalno(html, domen, radnja, tag, svi_artikli, je_putovanje=False):
+    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.S | re.I):
+        try:
+            pod = json.loads(m.group(1).strip())
+            stavke = pod if isinstance(pod, list) else [pod]
+            for st in stavke:
+                if isinstance(st, dict) and st.get("@type") == "Product":
+                    naziv = str(st.get("name", "")).strip()
+                    ponuda = st.get("offers", {})
+                    if isinstance(ponuda, list) and ponuda:
+                        ponuda = ponuda[0]
+                    cena_raw = ponuda.get("price") if isinstance(ponuda, dict) else None
+                    link_raw = ponuda.get("url") if isinstance(ponuda, dict) else st.get("url", "")
+                    if naziv and cena_raw and link_raw:
+                        cena = float(str(cena_raw).replace(",", "."))
+                        if cena > 100:
+                            svi_artikli[str(link_raw)] = {"radnja": radnja, "naziv": naziv[:120], "cena": cena, "tag": tag}
+        except Exception:
+            pass
+
     if not html:
         return
 
