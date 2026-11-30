@@ -1,3 +1,4 @@
+import dodaci
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
@@ -733,6 +734,7 @@ def pokreni_radar():
           json.dump(stara_baza, f, ensure_ascii=False, indent=2)
 
           obradi_zelje(svi_artikli)
+          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, svi_artikli); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
 pokreni_radar()
