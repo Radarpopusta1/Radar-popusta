@@ -739,7 +739,7 @@ def pokreni_radar():
 
           pass
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); dodaci.skeniraj_marketi_pw({}, izvuci_artikle_univerzalno); dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
-          print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
+          print(f"GOTOVO! Ukupno u bazi: {len(json.load(open(BAZA_FAJL,encoding="utf-8")))} | Poslato: {broj_snizenja}")
 
 if __name__=="__main__":
     pokreni_radar()

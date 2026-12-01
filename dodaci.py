@@ -34,7 +34,7 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
                 if (txt.length < 10 || txt.length > 1500) return;
                 const pEl = box.querySelector("[itemprop=price], [data-price], [class*=price], [class*=cena]");
                 const pTxt = pEl ? (pEl.getAttribute("content") || pEl.getAttribute("data-price") || pEl.innerText || "") : "";
-                const m = txt.match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)\s*(?:RSD|din|DIN|дин|ДИН|,-)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)/);
+                const m = (pTxt + " " + txt).match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,6}(?:[.,]\d{2})?)/);
                 if (!m) return;
                 seen.add(a.href);
                 const hEl = box.querySelector("h1, h2, h3, h4, [class*=title], [class*=name]");
