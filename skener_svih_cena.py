@@ -1,6 +1,9 @@
 import subprocess, sys
-try: import bs4
-except ImportError: subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "beautifulsoup4"])
+try:
+    import bs4
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "beautifulsoup4"])
+
 import re, json, urllib.request
 from bs4 import BeautifulSoup
 
@@ -28,71 +31,85 @@ def skini(url):
         return r.read().decode("utf-8", errors="ignore")
 
 KATEGORIJE = [
-    ("https://www.eponuda.com/mobilni-telefoni-cene", "ePonuda Telefoni", "#tehnika"),
-    ("https://www.eponuda.com/televizori-cene", "ePonuda TV", "#tehnika"),
-    ("https://www.eponuda.com/laptopovi-cene", "ePonuda Laptopovi", "#tehnika"),
-    ("https://www.eponuda.com/tableti-cene", "ePonuda Tableti", "#tehnika"),
-    ("https://www.eponuda.com/monitori-cene", "ePonuda Monitori", "#tehnika"),
-    ("https://www.eponuda.com/ves-masine-cene", "ePonuda Ves Masine", "#tehnika"),
-    ("https://www.eponuda.com/frizideri-cene", "ePonuda Frizideri", "#tehnika"),
-    ("https://www.eponuda.com/sporeti-cene", "ePonuda Sporeti", "#tehnika"),
-    ("https://www.eponuda.com/masine-za-pranje-sudova-cene", "ePonuda Sudomasine", "#tehnika"),
-    ("https://www.eponuda.com/mikrotalasne-pecnice-cene", "ePonuda Mikrotalasne", "#tehnika"),
-    ("https://www.eponuda.com/auto-gume-cene", "ePonuda Auto Gume", "#auto"),
-    ("https://www.eponuda.com/akumulatori-cene", "ePonuda Akumulatori", "#auto"),
-    ("https://www.eponuda.com/ratkapne-cene", "ePonuda Auto Oprema", "#auto"),
-    ("https://www.eponuda.com/vitamini-i-minerali-cene", "ePonuda Vitamini", "#apoteka"),
-    ("https://www.eponuda.com/kreme-za-lice-cene", "ePonuda Nega Lica", "#parfemi"),
-    ("https://www.eponuda.com/zenski-parfemi-cene", "ePonuda Zenski Parfemi", "#parfemi"),
-    ("https://www.eponuda.com/muski-parfemi-cene", "ePonuda Muski Parfemi", "#parfemi"),
-    ("https://www.eponuda.com/kafa-cene", "ePonuda Market Kafa", "#market"),
-    ("https://www.eponuda.com/cajevi-cene", "ePonuda Market Cajevi", "#market"),
-    ("https://www.eponuda.com/pelene-cene", "ePonuda Bebe Pelene", "#bebe"),
-    ("https://www.eponuda.com/hrana-za-bebe-cene", "ePonuda Bebe Hrana", "#bebe"),
-    ("https://www.eponuda.com/namestaj-cene", "ePonuda Namestaj", "#kuca"),
-    ("https://www.eponuda.com/foteljepolice-i-regali-cene", "ePonuda Regali", "#kuca"),
-    ("https://www.eponuda.com/patike-cene", "ePonuda Patike", "#patike"),
-    ("https://www.eponuda.com/jakne-cene", "ePonuda Jakne", "#patike"),
-    ("https://www.jakovsistem.com/akcije", "Jakov Sistem Tehnika", "#tehnika"),
-    ("https://www.beo-car.rs/akcija", "Beo-Car Auto", "#auto"),
+    ("https://www.eponuda.com/mobilni-telefoni-cene", "ePonuda Telefoni", "#tehnika", 3),
+    ("https://www.eponuda.com/televizori-cene", "ePonuda TV", "#tehnika", 3),
+    ("https://www.eponuda.com/laptopovi-cene", "ePonuda Laptopovi", "#tehnika", 3),
+    ("https://www.eponuda.com/tableti-cene", "ePonuda Tableti", "#tehnika", 2),
+    ("https://www.eponuda.com/monitori-cene", "ePonuda Monitori", "#tehnika", 2),
+    ("https://www.eponuda.com/ves-masine-cene", "ePonuda Ves Masine", "#tehnika", 2),
+    ("https://www.eponuda.com/frizideri-cene", "ePonuda Frizideri", "#tehnika", 2),
+    ("https://www.eponuda.com/sporeti-cene", "ePonuda Sporeti", "#tehnika", 2),
+    ("https://www.eponuda.com/masine-za-pranje-sudova-cene", "ePonuda Sudomasine", "#tehnika", 2),
+    ("https://www.eponuda.com/mikrotalasne-pecnice-cene", "ePonuda Mikrotalasne", "#tehnika", 2),
+    ("https://www.eponuda.com/auto-gume-cene", "ePonuda Auto Gume", "#auto", 3),
+    ("https://www.eponuda.com/akumulatori-cene", "ePonuda Akumulatori", "#auto", 2),
+    ("https://www.eponuda.com/ratkapne-cene", "ePonuda Auto Oprema", "#auto", 2),
+    ("https://www.eponuda.com/vitamini-i-minerali-cene", "ePonuda Vitamini", "#apoteka", 3),
+    ("https://www.eponuda.com/kreme-za-lice-cene", "ePonuda Nega Lica", "#parfemi", 2),
+    ("https://www.eponuda.com/zenski-parfemi-cene", "ePonuda Zenski Parfemi", "#parfemi", 3),
+    ("https://www.eponuda.com/muski-parfemi-cene", "ePonuda Muski Parfemi", "#parfemi", 2),
+    ("https://www.eponuda.com/kafa-cene", "ePonuda Market Kafa", "#market", 3),
+    ("https://www.eponuda.com/cajevi-cene", "ePonuda Market Cajevi", "#market", 2),
+    ("https://www.eponuda.com/pelene-cene", "ePonuda Bebe Pelene", "#bebe", 2),
+    ("https://www.eponuda.com/hrana-za-bebe-cene", "ePonuda Bebe Hrana", "#bebe", 2),
+    ("https://www.eponuda.com/namestaj-cene", "ePonuda Namestaj", "#kuca", 3),
+    ("https://www.eponuda.com/patike-cene", "ePonuda Patike", "#patike", 3),
+    ("https://www.eponuda.com/jakne-cene", "ePonuda Jakne", "#patike", 2),
+    ("https://www.jakovsistem.com/akcije", "Jakov Sistem Tehnika", "#tehnika", 3),
+    ("https://www.beo-car.rs/akcija", "Beo-Car Auto", "#auto", 3),
+    ("https://www.lavauto.rs/akcije", "Lav Auto", "#auto", 2),
+    ("https://www.apotekasrbotrade.rs/srpski/akcije", "Srbotrade Apoteka", "#apoteka", 2),
 ]
 
 def pokreni_sve_cene(baza, pg=None):
+    procitano_cena = 0
+    sa_popustom = 0
     novih = 0
-    for url, radnja, tag in KATEGORIJE:
-        try:
-            if pg is not None:
-                pg.goto(url, timeout=15000, wait_until="domcontentloaded")
-                pg.wait_for_timeout(1000)
-                html = pg.content()
-            else:
-                html = skini(url)
-            dom = "/".join(url.split("/")[:3])
-            soup = BeautifulSoup(html, "html.parser")
-            for box in soup.select("article, li, div[class*=product], div[class*=item], div[class*=card], div[class*=artikal], div[class*=b-item]"):
-                a = box.find("a", href=True)
-                if not a: continue
-                href = a["href"]
-                if not href.startswith("http"): href = dom + ("" if href.startswith("/") else "/") + href
-                if len(href) < len(dom) + 6: continue
-                txt = " ".join(box.get_text(" ").split())
-                if len(txt) < 12 or len(txt) > 1200: continue
-                m = re.search(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)\s*(?:RSD|din|DIN|дин|,-)", txt)
-                if not m: continue
-                c = ocisti_cenu(m.group(1))
-                if not (50 <= c <= 2500000): continue
-                h = box.find(["h1", "h2", "h3", "h4"]) or a
-                naziv = re.sub(r"\d[\d.,\s]*(?:RSD|din|DIN|дин|,-).*", "", " ".join(h.get_text(" ").split())).strip()[:110]
-                if len(naziv) < 4: continue
-                img = box.find("img")
-                slika = ""
-                if img:
-                    slika = img.get("data-src") or img.get("data-original") or img.get("src") or ""
-                    if slika.startswith("/"): slika = dom + slika
-                if href not in baza:
-                    baza[href] = {"naziv": naziv, "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": slika}
-                    novih += 1
-        except Exception:
-            pass
-    print(f"SKENER SVIH CENA UPISAO NOVIH: {novih} | UKUPNO U BAZI: {len(baza)}")
+    for base_url, radnja, tag, str_max in KATEGORIJE:
+        for p in range(1, str_max + 1):
+            url = base_url if p == 1 else (f"{base_url}?page={p}" if "eponuda.com" not in base_url else f"{base_url}/{p}")
+            try:
+                if pg is not None:
+                    pg.goto(url, timeout=15000, wait_until="domcontentloaded")
+                    pg.wait_for_timeout(800)
+                    html = pg.content()
+                else:
+                    html = skini(url)
+                dom = "/".join(base_url.split("/")[:3])
+                soup = BeautifulSoup(html, "html.parser")
+                for box in soup.select("article, li, div[class*=product], div[class*=item], div[class*=card], div[class*=artikal], div[class*=b-item]"):
+                    a = box.find("a", href=True)
+                    if not a: continue
+                    href = a["href"]
+                    if not href.startswith("http"): href = dom + ("" if href.startswith("/") else "/") + href
+                    if len(href) < len(dom) + 6: continue
+                    txt = " ".join(box.get_text(" ").split())
+                    if len(txt) < 12 or len(txt) > 1200: continue
+                    sve_m = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)\s*(?:RSD|din|DIN|дин|,-)", txt)
+                    if not sve_m: continue
+                    cene = sorted(set(c for c in (ocisti_cenu(x) for x in sve_m) if 50 <= c <= 2500000))
+                    if not cene: continue
+                    procitano_cena += 1
+                    nova_c = cene[0]
+                    stara_c = cene[-1] if len(cene) > 1 and cene[-1] > nova_c * 1.05 else nova_c
+                    if stara_c > nova_c:
+                        sa_popustom += 1
+                    h = box.find(["h1", "h2", "h3", "h4"]) or a
+                    naziv = re.sub(r"\d[\d.,\s]*(?:RSD|din|DIN|дин|,-).*", "", " ".join(h.get_text(" ").split())).strip()[:110]
+                    if len(naziv) < 4: continue
+                    img = box.find("img")
+                    slika = ""
+                    if img:
+                        slika = img.get("data-src") or img.get("data-original") or img.get("src") or ""
+                        if slika.startswith("/"): slika = dom + slika
+                    if href not in baza:
+                        novih += 1
+                    else:
+                        stara_iz_baze = float(baza[href].get("stara_cena", nova_c) or nova_c)
+                        if stara_iz_baze > stara_c:
+                            stara_c = stara_iz_baze
+                    baza[href] = {"naziv": naziv, "cena": nova_c, "stara_cena": stara_c, "radnja": radnja, "tag": tag, "slika": slika}
+            except Exception:
+                pass
+    print(f"SKENER IZVESTAJ -> Procitano cena: {procitano_cena} | Pravih akcija sa popustom: {sa_popustom} | Novih: {novih} | UKUPNO U BAZI: {len(baza)}")
     return baza
