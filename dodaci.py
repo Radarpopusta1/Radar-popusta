@@ -1,25 +1,61 @@
+def ocisti_cenu_pw(txt):
+    t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
+    if not t: return 0.0
+    if "," in t and "." in t:
+        if t.rfind(",") > t.rfind("."): t = t.replace(".", "").replace(",", ".")
+        else: t = t.replace(",", "")
+    elif "," in t:
+        delovi = t.split(",")
+        if len(delovi[-1]) == 2: t = "".join(delovi[:-1]) + "." + delovi[-1]
+        else: t = t.replace(",", "")
+    elif "." in t:
+        delovi = t.split(".")
+        if len(delovi[-1]) == 3: t = t.replace(".", "")
+    try: return float(t)
+    except Exception: return 0.0
+
 def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
     try:
-        dom="/".join(bazni_url.split("/")[:3])
-        stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('article, li, [class*=product], [class*=item], [class*=card], [class*=artikal], a[href]').forEach(el => { const box=el; const a=box.tagName==='A'?box:box.querySelector('a[href]'); if(!a) return; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const pEl=box.querySelector('[itemprop=price], [data-price], [class*=price], [class*=cena]'); const pTxt=pEl?(pEl.getAttribute('content')||pEl.getAttribute('data-price')||pEl.innerText||''):''; const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})/); if(m && txt.length>15 && txt.length<1200){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m[0].replace(/[^\d.,]/g,''), img:img?(img.src||img.getAttribute('data-src')||''):''}); } }); return out; }")
-        
-        for sc in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', pg.content(), re.S):
-            for m_u, m_p, m_n in re.findall(r'"url"\s*:\s*"([^"]+)".*?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?.*?"name"\s*:\s*"([^"]+)"', sc, re.S):
-                try:
-                    c=float(m_p)
-                    if 50<=c<=2500000 and m_u.startswith("http") and m_u not in baza:
-                        baza[m_u]={"naziv":m_n[:110],"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":""}
-                except Exception: pass
+        dom = "/".join(bazni_url.split("/")[:3])
+        html = pg.content()
+        for sc in re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", html, re.S):
+            for m_u, m_p, m_n in re.findall(r"\"url\"\s*:\s*\"([^\"]+)\".*?\"price\"\s*:\s*\"?([0-9.,]+)\"?.*?\"name\"\s*:\s*\"([^\"]+)\"", sc, re.S):
+                c = ocisti_cenu_pw(m_p)
+                u_full = m_u if m_u.startswith("http") else (dom + ("" if m_u.startswith("/") else "/") + m_u)
+                if 50 <= c <= 2500000 and len(m_n) >= 4 and u_full not in baza:
+                    baza[u_full] = {"naziv": m_n[:110], "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": ""}
+        stavke = pg.evaluate("""() => {
+            const out = [];
+            const seen = new Set();
+            document.querySelectorAll("article, li, [class*=product], [class*=item], [class*=card], [class*=artikal], a[href]").forEach(box => {
+                const a = box.tagName === "A" ? box : box.querySelector("a[href]");
+                if (!a || !a.href || seen.has(a.href)) return;
+                const txt = (box.innerText || "").replace(/\s+/g, " ").trim();
+                if (txt.length < 10 || txt.length > 1500) return;
+                const pEl = box.querySelector("[itemprop=price], [data-price], [class*=price], [class*=cena]");
+                const pTxt = pEl ? (pEl.getAttribute("content") || pEl.getAttribute("data-price") || pEl.innerText || "") : "";
+                const m = txt.match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)\s*(?:RSD|din|DIN|дин|ДИН|,-)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)/);
+                if (!m) return;
+                seen.add(a.href);
+                const hEl = box.querySelector("h1, h2, h3, h4, [class*=title], [class*=name]");
+                const naslov = (hEl ? hEl.innerText : txt).replace(/\s+/g, " ").trim();
+                const img = box.querySelector("img");
+                const slika = img ? (img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "") : "";
+                out.push({href: a.href, naslov: naslov, cena: m[1], img: slika});
+            });
+            return out;
+        }""")
         for st in stavke:
-            lnk=st.get("href","").split("#")[0]
-            if not lnk.startswith("http") or len(lnk)<len(dom)+5: continue
-            try: c=float(st["cena"].replace(".","").replace(",",""))
-            except Exception: continue
-            if not (50<=c<=2500000): continue
-            naz=re.sub(r'\d[\d.,\s]*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR).*',"",st["txt"]).strip()[:110]; naz=naz if len(naz)>=5 else re.sub(r'\s+'," ",st["txt"]).strip()[:90]
-            if len(naz)<5: continue
-            if lnk not in baza: baza[lnk]={"naziv":naz,"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":st.get("img","")}
-    except Exception: pass
+            lnk = st.get("href", "").split("#")[0]
+            if not lnk.startswith("http") or len(lnk) < len(dom) + 5: continue
+            c = ocisti_cenu_pw(st.get("cena", ""))
+            if not (50 <= c <= 2500000): continue
+            naz = re.sub(r"\d[\d.,\s]*(?:RSD|din|DIN|дин|ДИН|,-).*", "", st.get("naslov", "")).strip()[:110]
+            if len(naz) < 4: continue
+            if lnk not in baza:
+                baza[lnk] = {"naziv": naz, "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": st.get("img", "")}
+    except Exception:
+        pass
 
 def brzi_skidac(u, fn):
     h=fn(u) or ""
@@ -124,20 +160,23 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                 try:
                     pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="domcontentloaded")
                     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(2000)
+                    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)");
+                    for _s in range(3):
+                        pg.evaluate("window.scrollBy(0, 1200)")
+                        pg.wait_for_timeout(800)
                     izvuci_pw_artikle(pg, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
                     print("PW Cenoteka OK:", k)
                 except Exception: pass
             for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://gigatron.rs/akcije","Gigatron"),("https://www.tehnomanija.rs/akcije","Tehnomanija"),("https://ananas.rs/kategorije/mobilni-telefoni","Ananas Tehnika"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika"),("https://www.ikea.com/rs/sr/offers/","IKEA Kuca"),("https://jysk.rs/kampanja","JYSK Kuca"),("https://www.formaideale.rs/akcije/","Forma Ideale Kuca"),("https://www.emmezeta.rs/akcije.html","Emmezeta Kuca"),("https://www.wobyhaus.co.rs/akcija","Woby Haus Alati"),("https://uradi-sam.rs/akcija.html","Uradi Sam Alati"),("https://www.kemoimpex.com/akcije","Kemoimpex Auto"),("https://www.internet-prodaja-guma.com/akcija/","IPG Gume Auto"),("https://www.lavauto.rs/akcije","Lav Auto"),("https://www.beo-car.rs/akcija","Beo-Car Auto"),("https://www.autohub.rs/akcije","AutoHub Auto"),("https://www.kitcommerce.rs/akcije","Kit Commerce Auto"),("https://www.shoppster.rs/c/auto-i-moto-oprema/F02","Shoppster Auto"),("https://www.eponuda.com/auto-gume-cene","ePonuda Auto"),("https://katalozi.rs/akcijski-katalozi","Katalozi Market"),("https://www.akcijskikatalozi.rs/","Akcijski Katalozi Market"),("https://benu.rs/akcije","Benu Apoteka"),("https://www.drmax.rs/akcije.html","DrMax Apoteka"),("https://www.apotekasrbotrade.rs/srpski/akcije","Srbotrade Apoteka"),("https://www.apotekajankovic.rs/akcije","Jankovic Apoteka"),("https://shop.lilly.rs/apoteka/akcije","Lilly Apoteka"),("https://www.eponuda.com/apoteka-cene","ePonuda Apoteka")]:
                 try:
                     pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
-                    pg.wait_for_timeout(2000)
+                    for _s in range(3): pg.evaluate("window.scrollBy(0, 1200)"); pg.wait_for_timeout(800)
                     izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#apoteka" if "Apoteka" in ime_m else ("#auto" if "Auto" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")))), baza)
                     print("PW Market OK:", ime_m)
                 except Exception: pass
             br.close()
             pass
-            print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
     except Exception as e: print("PW info:", e)
 
 def nadji_sliku_pw(link):
@@ -151,6 +190,6 @@ def nadji_sliku_pw(link):
             res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
             br.close()
             pass
-            print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
             return res or ""
     except Exception: return ""
