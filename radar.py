@@ -741,7 +741,7 @@ def pokreni_radar():
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           poslato_iz_baze = 0
 po_sobi = {}
-for u_link, item in list(stara_baza.items()):
+for u_link, item in list(baza.items()):
     if not isinstance(item, dict) or item.get("poslato_tg"): continue
     c = float(item.get("cena", 0) or 0)
     sc = float(item.get("stara_cena", 0) or 0)
@@ -753,7 +753,7 @@ for u_link, item in list(stara_baza.items()):
             item["poslato_tg"] = True
             po_sobi[tg] = po_sobi.get(tg, 0) + 1
             poslato_iz_baze += 1
-json.dump(stara_baza, open(BAZA_FAJL, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"IZ BAZE POSLATO U TELEGRAM: {poslato_iz_baze}")
 print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
