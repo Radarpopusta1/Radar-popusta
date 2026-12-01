@@ -78,11 +78,13 @@ def pokreni_sve_cene(baza, pg=None):
                 dom = "/".join(base_url.split("/")[:3])
                 soup = BeautifulSoup(html, "html.parser")
                 for box in soup.select("article, li, div[class*=product], div[class*=item], div[class*=card], div[class*=artikal], div[class*=b-item]"):
-                    a = box.find("a", href=True)
+                    if box.find(["article", "li"]): continue
+                    h_el = box.find(["h1", "h2", "h3", "h4"])
+                    a = (h_el.find("a", href=True) if h_el else None) or box.find("a", href=True, title=True) or box.find("a", href=True)
                     if not a: continue
                     href = a["href"]
                     if not href.startswith("http"): href = dom + ("" if href.startswith("/") else "/") + href
-                    if len(href) < len(dom) + 6: continue
+                    if href.rstrip("/") in (dom.rstrip("/"), base_url.rstrip("/")) or len(href) < len(dom) + 12: continue
                     txt = " ".join(box.get_text(" ").split())
                     if len(txt) < 12 or len(txt) > 1200: continue
                     sve_m = re.findall(r"(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{3,6}(?:[.,]\d{2})?)\s*(?:RSD|din|DIN|дин|,-)", txt)
@@ -91,7 +93,7 @@ def pokreni_sve_cene(baza, pg=None):
                     if not cene: continue
                     procitano_cena += 1
                     nova_c = cene[0]
-                    stara_c = cene[-1] if len(cene) > 1 and cene[-1] > nova_c * 1.05 else nova_c
+                    stara_c = cene[-1] if len(cene) > 1 and nova_c * 1.10 <= cene[-1] <= nova_c * 3.5 else nova_c
                     if stara_c > nova_c:
                         sa_popustom += 1
                     h = box.find(["h1", "h2", "h3", "h4"]) or a
