@@ -2,6 +2,14 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
     try:
         dom="/".join(bazni_url.split("/")[:3])
         stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('a[href]').forEach(a => { const box=a.closest('article, li, [class*=product], [class*=item], [class*=card]') || a.parentElement; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const pEl=box.querySelector('[itemprop=price], [data-price], [class*=price], [class*=cena]'); const pTxt=pEl?(pEl.getAttribute('content')||pEl.getAttribute('data-price')||pEl.innerText||''):''; const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})/); if(m && txt.length>15 && txt.length<350){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m[0].replace(/[^\d.,]/g,''), img:img?img.src:''}); } }); return out; }")
+        
+        for sc in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', pg.content(), re.S):
+            for m_u, m_p, m_n in re.findall(r'"url"\s*:\s*"([^"]+)".*?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?.*?"name"\s*:\s*"([^"]+)"', sc, re.S):
+                try:
+                    c=float(m_p)
+                    if 50<=c<=2500000 and m_u.startswith("http") and m_u not in baza:
+                        baza[m_u]={"naziv":m_n[:110],"cena":c,"stara_cena":c,"radnja":radnja,"tag":tag,"slika":""}
+                except Exception: pass
         for st in stavke:
             lnk=st.get("href","").split("#")[0]
             if not lnk.startswith("http") or len(lnk)<len(dom)+5: continue
@@ -118,11 +126,11 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                     izvuci_pw_artikle(pg, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
                     print("PW Cenoteka OK:", k)
                 except Exception: pass
-            for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://gigatron.rs/akcije","Gigatron"),("https://www.tehnomanija.rs/akcije","Tehnomanija"),("https://ananas.rs/kategorije/mobilni-telefoni","Ananas Tehnika"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika"),("https://www.ikea.com/rs/sr/offers/","IKEA Kuca"),("https://jysk.rs/kampanja","JYSK Kuca"),("https://www.formaideale.rs/akcije/","Forma Ideale Kuca"),("https://www.emmezeta.rs/akcije.html","Emmezeta Kuca"),("https://www.wobyhaus.co.rs/akcija","Woby Haus Alati"),("https://uradi-sam.rs/akcija.html","Uradi Sam Alati"),("https://www.kemoimpex.com/akcije","Kemoimpex Auto"),("https://www.internet-prodaja-guma.com/akcija/","IPG Gume Auto"),("https://www.lavauto.rs/akcije","Lav Auto"),("https://www.beo-car.rs/akcija","Beo-Car Auto"),("https://www.autohub.rs/akcije","AutoHub Auto"),("https://www.kitcommerce.rs/akcije","Kit Commerce Auto"),("https://www.shoppster.rs/c/auto-i-moto-oprema/F02","Shoppster Auto"),("https://www.eponuda.com/auto-gume-cene","ePonuda Auto"),("https://katalozi.rs/akcijski-katalozi","Katalozi Market"),("https://www.akcijskikatalozi.rs/","Akcijski Katalozi Market")]:
+            for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://gigatron.rs/akcije","Gigatron"),("https://www.tehnomanija.rs/akcije","Tehnomanija"),("https://ananas.rs/kategorije/mobilni-telefoni","Ananas Tehnika"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika"),("https://www.ikea.com/rs/sr/offers/","IKEA Kuca"),("https://jysk.rs/kampanja","JYSK Kuca"),("https://www.formaideale.rs/akcije/","Forma Ideale Kuca"),("https://www.emmezeta.rs/akcije.html","Emmezeta Kuca"),("https://www.wobyhaus.co.rs/akcija","Woby Haus Alati"),("https://uradi-sam.rs/akcija.html","Uradi Sam Alati"),("https://www.kemoimpex.com/akcije","Kemoimpex Auto"),("https://www.internet-prodaja-guma.com/akcija/","IPG Gume Auto"),("https://www.lavauto.rs/akcije","Lav Auto"),("https://www.beo-car.rs/akcija","Beo-Car Auto"),("https://www.autohub.rs/akcije","AutoHub Auto"),("https://www.kitcommerce.rs/akcije","Kit Commerce Auto"),("https://www.shoppster.rs/c/auto-i-moto-oprema/F02","Shoppster Auto"),("https://www.eponuda.com/auto-gume-cene","ePonuda Auto"),("https://katalozi.rs/akcijski-katalozi","Katalozi Market"),("https://www.akcijskikatalozi.rs/","Akcijski Katalozi Market"),("https://benu.rs/akcije","Benu Apoteka"),("https://www.drmax.rs/akcije.html","DrMax Apoteka"),("https://www.apotekasrbotrade.rs/srpski/akcije","Srbotrade Apoteka"),("https://www.apotekajankovic.rs/akcije","Jankovic Apoteka"),("https://shop.lilly.rs/apoteka/akcije","Lilly Apoteka"),("https://www.eponuda.com/apoteka-cene","ePonuda Apoteka")]:
                 try:
                     pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
                     pg.wait_for_timeout(2000)
-                    izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#auto" if "Auto" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika"))), baza)
+                    izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#apoteka" if "Apoteka" in ime_m else ("#auto" if "Auto" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")))), baza)
                     print("PW Market OK:", ime_m)
                 except Exception: pass
             br.close()
