@@ -758,7 +758,7 @@ for u_link, item in list(baza_tg.items()):
             poslato_iz_baze += 1
 json.dump(baza_tg, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"IZ BAZE POSLATO U TELEGRAM: {poslato_iz_baze}")
-print(f"GOTOVO! Ukupno u bazi: {len(baza_tg)} | Poslato: {broj_snizenja}")
+print(f"GOTOVO! Ukupno u bazi: {len(baza_tg)} | Poslato: {poslato_iz_baze}")
 
 if __name__=="__main__":
     pokreni_radar()
