@@ -110,6 +110,8 @@ def nadji_cenu_uni(h):
     return 0
 
 def skeniraj_marketi_pw(baza, fn_izvuci):
+    try: baza.update(json.load(open("prodavnice_cene.json",encoding="utf-8")))
+    except Exception: pass
     try: baza=json.load(open("prodavnice_cene.json",encoding="utf-8"))
     except Exception: pass
     try:
