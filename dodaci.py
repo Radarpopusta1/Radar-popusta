@@ -1,7 +1,7 @@
 def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
     try:
         dom="/".join(bazni_url.split("/")[:3])
-        stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('a[href]').forEach(a => { const box=a.closest('article, li, [class*=product], [class*=item], [class*=card]') || a.parentElement; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const pEl=box.querySelector('[itemprop=price], [data-price], [class*=price], [class*=cena]'); const pTxt=pEl?(pEl.getAttribute('content')||pEl.getAttribute('data-price')||pEl.innerText||''):''; const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})/); if(m && txt.length>15 && txt.length<350){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m[0].replace(/[^\d.,]/g,''), img:img?img.src:''}); } }); return out; }")
+        stavke=pg.evaluate("() => { const out=[]; document.querySelectorAll('a[href]').forEach(a => { const box=a.closest('article, li, [class*=product], [class*=item], [class*=card]') || a.parentElement; if(!box) return; const txt=(box.innerText||'').replace(/\s+/g,' ').trim(); const pEl=box.querySelector('[itemprop=price], [data-price], [class*=price], [class*=cena]'); const pTxt=pEl?(pEl.getAttribute('content')||pEl.getAttribute('data-price')||pEl.innerText||''):''; const m=txt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)/i) || pTxt.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,6})/); if(m && txt.length>15 && txt.length<1200){ const img=box.querySelector('img'); out.push({href:a.href, txt:txt, cena:m[0].replace(/[^\d.,]/g,''), img:img?img.src:''}); } }); return out; }")
         
         for sc in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', pg.content(), re.S):
             for m_u, m_p, m_n in re.findall(r'"url"\s*:\s*"([^"]+)".*?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?.*?"name"\s*:\s*"([^"]+)"', sc, re.S):
@@ -137,7 +137,7 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                 except Exception: pass
             br.close()
             pass
-            print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza,open("prodavnice_cene.json","w",encoding="utf-8"),ensure_ascii=False,indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
     except Exception as e: print("PW info:", e)
 
 def nadji_sliku_pw(link):
@@ -151,6 +151,6 @@ def nadji_sliku_pw(link):
             res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
             br.close()
             pass
-            print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza,open("prodavnice_cene.json","w",encoding="utf-8"),ensure_ascii=False,indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
             return res or ""
     except Exception: return ""
