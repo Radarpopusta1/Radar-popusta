@@ -1,3 +1,6 @@
+import subprocess, sys
+try: import bs4
+except ImportError: subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "beautifulsoup4"])
 import re, json, urllib.request
 from bs4 import BeautifulSoup
 
