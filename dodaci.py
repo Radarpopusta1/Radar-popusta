@@ -174,9 +174,10 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
                     izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#apoteka" if "Apoteka" in ime_m else ("#auto" if "Auto" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")))), baza)
                     print("PW Market OK:", ime_m)
                 except Exception: pass
+            import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg)
             br.close()
             pass
-            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
     except Exception as e: print("PW info:", e)
 
 def nadji_sliku_pw(link):
@@ -188,8 +189,9 @@ def nadji_sliku_pw(link):
             pg.goto(link, timeout=18000, wait_until="domcontentloaded")
             pg.wait_for_timeout(1200)
             res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
+            import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg)
             br.close()
             pass
-            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
+            json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
             return res or ""
     except Exception: return ""
