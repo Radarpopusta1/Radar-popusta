@@ -603,10 +603,10 @@ def skeniraj_dekor_i_alate(baza):
     pass
 
 def pokreni_radar():
-  stara_baza = {}
+  baza_tg = {}
   if os.path.exists(BAZA_FAJL):
     with open(BAZA_FAJL, "r", encoding="utf-8") as f:
-      txt_f = f.read().strip(); stara_baza = json.JSONDecoder().raw_decode(txt_f)[0] if txt_f else {}
+      txt_f = f.read().strip(); baza_tg = json.JSONDecoder().raw_decode(txt_f)[0] if txt_f else {}
 
   novi_podaci = {}
   skeniraj_sv_mrezu(novi_podaci)
@@ -651,8 +651,8 @@ def pokreni_radar():
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
       
-        if link in stara_baza:
-          stara_cena = stara_baza[link]["cena"]
+        if link in baza_tg:
+          stara_cena = baza_tg[link]["cena"]
           popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
@@ -730,16 +730,18 @@ def pokreni_radar():
             )
                 posalji_telegram(poruka, soba_id, link=link)
 
-        stara_baza[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
+        baza_tg[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
   for link, info in novi_podaci.items():
-        if link not in stara_baza:
-            stara_baza[link] = info
+        if link not in baza_tg:
+            baza_tg[link] = info
   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
-          json.dump(stara_baza, f, ensure_ascii=False, indent=2)
+          json.dump(baza_tg, f, ensure_ascii=False, indent=2)
 
           pass
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           poslato_iz_baze = 0
+po_sobi = {}
+poslato_iz_baze = 0
 po_sobi = {}
 baza_tg = json.load(open("prodavnice_cene.json", encoding="utf-8"))
 for u_link, item in list(baza_tg.items()):
@@ -756,7 +758,7 @@ for u_link, item in list(baza_tg.items()):
             poslato_iz_baze += 1
 json.dump(baza_tg, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"IZ BAZE POSLATO U TELEGRAM: {poslato_iz_baze}")
-print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
+print(f"GOTOVO! Ukupno u bazi: {len(baza_tg)} | Poslato: {broj_snizenja}")
 
 if __name__=="__main__":
     pokreni_radar()
