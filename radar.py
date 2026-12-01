@@ -752,7 +752,7 @@ for u_link, item in list(baza_tg.items()):
     if sc > c * 1.08 and po_sobi.get(tg, 0) < 2 and poslato_iz_baze < 18:
         pop = int(round((sc - c) / sc * 100))
         msg = f"🔥 <b>{item.get('naziv','Akcija')}</b>\n🏪 {item.get('radnja','Prodavnica')}\n❌ Stara cena: <s>{int(sc):,} RSD</s>\n✅ <b>Nova cena: {int(c):,} RSD (-{pop}%)</b>\n👉 <a href='{u_link}'>Pogledaj ponudu</a>"
-        if posalji_telegram(msg, item.get("slika", ""), tg):
+        if posalji_telegram(msg + " " + tg, item.get("slika", "")):
             item["poslato_tg"] = True
             po_sobi[tg] = po_sobi.get(tg, 0) + 1
             poslato_iz_baze += 1
