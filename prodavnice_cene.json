@@ -277,7 +277,8 @@
     "stara_cena": 16830.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/amd-konfiguracije/proizvodi/ugd-racunar-ugd-pc-amd-gaming-ryzen-5-550032gb1tbrx7600-8gb-ugd-fusion-kuciste": {
     "naziv": "UGD Računar UGD PC AMD gaming Ryzen 5 5500/32GB/1TB/RX7600 8GB UGD Fusion kućište",
@@ -285,7 +286,8 @@
     "stara_cena": 115200.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/preciscivaci-vazduha/proizvodi/xiaomi-mijia-max-preciscivac-vazduha-smart-air-purifier-63-108m2-bhr08xeeu-beli": {
     "naziv": "Xiaomi Mijia Max prečišćivač vazduha Smart Air Purifier 63-108m2 (BHR08XEEU) BELI",
@@ -8431,7 +8433,8 @@
     "stara_cena": 25800.0,
     "radnja": "ePonuda Auto Gume",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/250/250/fg/fgvumizkowapsyljrqbx/viking-transtech-newgen-205-65-r15c-102-100t-6pr-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/fg/fgvumizkowapsyljrqbx/viking-transtech-newgen-205-65-r15c-102-100t-6pr-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/link?prodavac=1207&pr=1276121&rb=0&bpv=897865544&pos=1&ref=l3&ep-module=product_bid": {
     "naziv": "Matador MP93 Nordicca 185/65 R14 86T",
@@ -8823,7 +8826,8 @@
     "stara_cena": 25800.0,
     "radnja": "ePonuda Auto Gume",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/250/250/np/npgltiijossqzdjchfjp/westlake-sw608-185-65-r15-88h-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/np/npgltiijossqzdjchfjp/westlake-sw608-185-65-r15-88h-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/akumulatori-cene/energizer-akumulator-plus-12-v-74-ah-d-cena-27702394": {
     "naziv": "Energizer akumulator plus 12 v 74 ah +d cena od",
@@ -11411,7 +11415,8 @@
     "stara_cena": 9818.0,
     "radnja": "ePonuda Nega Lica",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/250/250/cv/cvjmsxyqrfdubzhaingw/l-oreal-paris-loreal-paris-age-specialist-55-krema-za-predeo-oko-ociju-15ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/cv/cvjmsxyqrfdubzhaingw/l-oreal-paris-loreal-paris-age-specialist-55-krema-za-predeo-oko-ociju-15ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/kreme-za-lice-cene/nivea-q10-power-dnevna-krema-protiv-bora-+-zatezanje-koze-spf-15-50ml-cena-5322597": {
     "naziv": "Nivea Q10 power dnevna krema protiv bora + zatezanje kože spf 15 50ml",
@@ -11915,7 +11920,8 @@
     "stara_cena": 9818.0,
     "radnja": "ePonuda Nega Lica",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/250/250/ck/ckuqloxvwzdanmbigjrp/swisso-logical-swisso-logical-nocna-krema-za-suvu-osetljivu-kozu-50ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/ck/ckuqloxvwzdanmbigjrp/swisso-logical-swisso-logical-nocna-krema-za-suvu-osetljivu-kozu-50ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/zenski-parfemi-cene/calvin-klein-in2u-zenski-parfem-edt-100ml-cena-10764149": {
     "naziv": "Calvin Klein IN2U ženski parfem edt 100ml",
@@ -14221,7 +14227,8 @@
     "stara_cena": 550.0,
     "radnja": "ePonuda Market Kafa",
     "tag": "#market",
-    "slika": "https://img.ep-cdn.com/i/250/250/mk/mkqgnjsyazcbvrfidwep/grand-kafa-strong-100g-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/mk/mkqgnjsyazcbvrfidwep/grand-kafa-strong-100g-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/link?prodavac=2157&pr=31208205&rb=0&bpv=897866447&pos=2&ref=l3&ep-module=product_bid": {
     "naziv": "Cremesso ristretto Italiana 16 kapsula",
@@ -14597,7 +14604,8 @@
     "stara_cena": 550.0,
     "radnja": "ePonuda Market Kafa",
     "tag": "#market",
-    "slika": "https://img.ep-cdn.com/i/250/250/fl/flmravgptusjyqhnczbw/kafa-kraljica-kafa-all-caffe-car-200g-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/fl/flmravgptusjyqhnczbw/kafa-kraljica-kafa-all-caffe-car-200g-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/maca-matcha-cene/matcha-set-traditional-kit-cena-44200657": {
     "naziv": "Matcha Set Traditional kit cena od",
@@ -15751,7 +15759,8 @@
     "stara_cena": 10353.0,
     "radnja": "ePonuda Patike",
     "tag": "#patike",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/muske-patike-cene/adidas-patike-terrex-anylander-r-rdy-za-muskarce-cena-28193015": {
     "naziv": "Adidas patike terrex anylander r.rdy za muškarce",
@@ -16144,7 +16153,8 @@
     "stara_cena": 5320.0,
     "radnja": "ePonuda Patike",
     "tag": "#patike",
-    "slika": "https://img.ep-cdn.com/i/250/250/es/estqzoxwcnurkayimjlg/adidas-predator-freestyle-muske-patike-za-fudbal-in-plava-if6309-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/es/estqzoxwcnurkayimjlg/adidas-predator-freestyle-muske-patike-za-fudbal-in-plava-if6309-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/muske-jakne-cene/ellesse-jakna-leonardo-ski-jacket-cena-31885575": {
     "naziv": "Ellesse muška jakna LEONARDO SKI JACKET ELA243M503-10 cena od",
@@ -21726,5 +21736,19 @@
     "radnja": "ePonuda Jakne",
     "tag": "#patike",
     "slika": "https://img.ep-cdn.com/i/500/500/su/sumycxrzbfitelaowkgp/champion-urban-street-long-jacket-cene.jpg"
+  },
+  "https://www.sportvision.rs/patike/70157711-adidas-mid-mcft-k": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas MID MCFT K",
+    "cena": 11799.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157665-salomon-aero-flow-grvl-gtx-w": {
+    "radnja": "Sport Vision",
+    "naziv": "Salomon Aero Flow GRVL GTX W",
+    "cena": 16499.0,
+    "valuta": "RSD",
+    "tag": "#sport"
   }
 }
