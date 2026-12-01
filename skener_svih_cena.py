@@ -57,11 +57,16 @@ KATEGORIJE = [
     ("https://www.beo-car.rs/akcija", "Beo-Car Auto", "#auto"),
 ]
 
-def pokreni_sve_cene(baza):
+def pokreni_sve_cene(baza, pg=None):
     novih = 0
     for url, radnja, tag in KATEGORIJE:
         try:
-            html = skini(url)
+            if pg is not None:
+                pg.goto(url, timeout=15000, wait_until="domcontentloaded")
+                pg.wait_for_timeout(1000)
+                html = pg.content()
+            else:
+                html = skini(url)
             dom = "/".join(url.split("/")[:3])
             soup = BeautifulSoup(html, "html.parser")
             for box in soup.select("article, li, div[class*=product], div[class*=item], div[class*=card], div[class*=artikal], div[class*=b-item]"):
