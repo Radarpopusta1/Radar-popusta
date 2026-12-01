@@ -739,7 +739,23 @@ def pokreni_radar():
 
           pass
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
-          print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
+          poslato_iz_baze = 0
+po_sobi = {}
+for u_link, item in list(stara_baza.items()):
+    if not isinstance(item, dict) or item.get("poslato_tg"): continue
+    c = float(item.get("cena", 0) or 0)
+    sc = float(item.get("stara_cena", 0) or 0)
+    tg = item.get("tag", "#tehnika")
+    if sc > c * 1.08 and po_sobi.get(tg, 0) < 2 and poslato_iz_baze < 18:
+        pop = int(round((sc - c) / sc * 100))
+        msg = f"🔥 <b>{item.get('naziv','Akcija')}</b>\n🏪 {item.get('radnja','Prodavnica')}\n❌ Stara cena: <s>{int(sc):,} RSD</s>\n✅ <b>Nova cena: {int(c):,} RSD (-{pop}%)</b>\n👉 <a href='{u_link}'>Pogledaj ponudu</a>"
+        if posalji_telegram(msg, item.get("slika", ""), tg):
+            item["poslato_tg"] = True
+            po_sobi[tg] = po_sobi.get(tg, 0) + 1
+            poslato_iz_baze += 1
+json.dump(stara_baza, open(BAZA_FAJL, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print(f"IZ BAZE POSLATO U TELEGRAM: {poslato_iz_baze}")
+print(f"GOTOVO! Ukupno u bazi: {len(stara_baza)} | Poslato: {broj_snizenja}")
 
 if __name__=="__main__":
     pokreni_radar()
