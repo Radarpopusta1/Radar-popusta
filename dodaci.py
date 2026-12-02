@@ -73,7 +73,11 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
     try:
         zelje=json.load(open("zelje.json",encoding="utf-8")) if os.path.exists("zelje.json") else {}
         res=json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1&offset=-1",timeout=10).read().decode("utf-8"))
-        for u in res.get("result",[]):
+        lista_u = res.get("result", [])
+        if lista_u:
+            try: urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+            except Exception: pass
+        for u in lista_u:
             msg=u.get("message") or u.get("channel_post") or {}
             tekst=str(msg.get("text","")).strip()
             if tekst.lower().startswith("/prati "):
