@@ -19,6 +19,7 @@ jobs:
         run: |
           pip install playwright selenium beautifulsoup4 requests
           playwright install chromium
+          sudo apt-get update && sudo apt-get install -y chromium-browser chromium-chromedriver
       - name: Pokreni radar
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
