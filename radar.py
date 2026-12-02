@@ -691,7 +691,7 @@ def pokreni_radar():
                 "Lavirint",
                 "Oddo Igračke",
             ]:
-              ikonica, soba_id, prag = "🧸", 7, 20
+              ikonica, soba_id, prag = "🧸", 4, 20
             elif radnja in [
                 "KonTiki",
                 "Filip Travel",
@@ -752,7 +752,7 @@ for u_link, item in list(baza_tg.items()):
     if sc > c * 1.08 and po_sobi.get(tg, 0) < 2 and poslato_iz_baze < 18:
         pop = int(round((sc - c) / sc * 100))
         msg = f"🔥 <b>{item.get('naziv','Akcija')}</b>\n🏪 {item.get('radnja','Prodavnica')}\n❌ Stara cena: <s>{int(sc):,} RSD</s>\n✅ <b>Nova cena: {int(c):,} RSD (-{pop}%)</b>\n👉 <a href='{u_link}'>Pogledaj ponudu</a>"
-        if posalji_telegram(msg + " " + tg, link=u_link):
+        if posalji_telegram(msg + " " + tg, soba_id={"#tehnika": 6, "#parfemi": 3, "#apoteka": 274, "#market": 5, "#kuca": 250, "#bebe": 4, "#putovanja": 8, "#patike": 2, "#moda": 9, "#auto": 271}.get(tg, 6), link=u_link):
             item["poslato_tg"] = True
             po_sobi[tg] = po_sobi.get(tg, 0) + 1
             poslato_iz_baze += 1
