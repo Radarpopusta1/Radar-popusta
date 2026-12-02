@@ -1026,7 +1026,8 @@
     "stara_cena": 19200.0,
     "radnja": "ePonuda Telefoni",
     "tag": "#tehnika",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/samsung-galaxy-cene/samsung-galaxy-s25-12-256gb-blueblack-cena-38809221": {
     "naziv": "Samsung Galaxy S25 5G 12GB/256GB Beige",
@@ -1937,7 +1938,8 @@
     "stara_cena": 16990.0,
     "radnja": "ePonuda TV",
     "tag": "#tehnika",
-    "slika": "https://img.ep-cdn.com/i/500/500/sv/svidayzofnjtlghkeqcu/tesla-40e365bf-led-40-full-hd-crna-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/500/500/sv/svidayzofnjtlghkeqcu/tesla-40e365bf-led-40-full-hd-crna-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/televizori-cene/hisense-hi-qled-smart-tv-43e7s-cena-44089940": {
     "naziv": "Hisense 43E7S hi-qled tv smart 4K 60Hz",
@@ -13745,7 +13747,8 @@
     "stara_cena": 11799.0,
     "radnja": "ePonuda Muski Parfemi",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/160/160/rs/rscgopnkajizvuewbtxd/versace-muski-parfem-eros-flame-100-ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/rs/rscgopnkajizvuewbtxd/versace-muski-parfem-eros-flame-100-ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/muski-parfemi-cene/armaf-odyssey-mandarin-sky-muski-parfem-edp-100ml-cena-26016915": {
     "naziv": "Armaf Odyssey Mandarin Sky muški parfem edp 100ml cena od",
