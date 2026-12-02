@@ -657,9 +657,9 @@ def pokreni_radar():
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
             if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
-              ikonica, soba_id, prag = "🧴", 3, 20
+              ikonica, soba_id, prag = "🧴", 3, 10
             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
-              ikonica, soba_id, prag = "🍼", 4, 20
+              ikonica, soba_id, prag = "🍼", 4, 10
             elif radnja in [
                 "Market (Cenoteka)",
                 "JYSK",
@@ -668,7 +668,7 @@ def pokreni_radar():
                 "IKEA Srbija",
                 "Lesnina XXXL",
             ]:
-              ikonica, soba_id, prag = "🏠", 5, 25
+              ikonica, soba_id, prag = "🏠", 5, 10
             elif radnja in [
                 "Tehnika (ePonuda)",
                 "BC Group",
@@ -683,7 +683,7 @@ def pokreni_radar():
                 "Uradi Sam",
                 "Crafter",
             ]:
-              ikonica, soba_id, prag = "💻", 6, 15
+              ikonica, soba_id, prag = "💻", 6, 10
             elif radnja in [
                 "Pertini",
                 "Dexy Co Igračke",
@@ -691,7 +691,7 @@ def pokreni_radar():
                 "Lavirint",
                 "Oddo Igračke",
             ]:
-              ikonica, soba_id, prag = "🧸", 4, 20
+              ikonica, soba_id, prag = "🧸", 4, 10
             elif radnja in [
                 "KonTiki",
                 "Filip Travel",
@@ -701,7 +701,7 @@ def pokreni_radar():
                 "Avio karte (LowCost)",
                 "Avio karte (Avio.rs)",
             ]:
-              ikonica, soba_id, prag = "✈️", 8, 15
+              ikonica, soba_id, prag = "✈️", 8, 10
             elif radnja in [
                 "Fashion & Friends",
                 "Remiks",
@@ -714,9 +714,9 @@ def pokreni_radar():
                 "Obuća Metro",
                 "Obuća Africa",
             ]:
-              ikonica, soba_id, prag = "👗", 9, 25
+              ikonica, soba_id, prag = "👗", 9, 10
             else:
-              ikonica, soba_id, prag = "👟", 2, 25
+              ikonica, soba_id, prag = "👟", 2, 10
 
             if popust >= prag:
                 broj_snizenja += 1
