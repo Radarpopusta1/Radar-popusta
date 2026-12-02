@@ -17,7 +17,7 @@ jobs:
           python-version: '3.11'
       - name: Instaliraj Playwright Chrome
         run: |
-          pip install playwright
+          pip install playwright selenium beautifulsoup4 requests
           playwright install chromium
       - name: Pokreni radar
         env:
