@@ -740,3 +740,6 @@ def pokreni_radar():
           pass
           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           
+
+if __name__ == "__main__":
+    pokreni_radar()
