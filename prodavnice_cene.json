@@ -5096,7 +5096,8 @@
     "stara_cena": 35133.6,
     "radnja": "ePonuda Monitori",
     "tag": "#tehnika",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/zakrivljeni-monitori-cene/digitech-monitor-24-fspc-24-fhd-va-100-hz-cena-46859324": {
     "naziv": "Digitech monitor 24 fspc 24\" FHD/VA/100 hz",
@@ -5104,7 +5105,8 @@
     "stara_cena": 11159.07,
     "radnja": "ePonuda Monitori",
     "tag": "#tehnika",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/gejmerski-monitori-cene/quantum-monitor-24-fhd-1920x1080-mm24ce-freesync-100hz-zvucnici-cena-45035854": {
     "naziv": "Quantum monitor 24\" fhd 1920x1080 MM24CE freesync 100Hz zvučnici",
