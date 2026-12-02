@@ -3770,7 +3770,8 @@
     "stara_cena": 134348.0,
     "radnja": "ePonuda Laptopovi",
     "tag": "#tehnika",
-    "slika": "https://img.ep-cdn.com/i/500/500/we/webfmpcyojdhvlsxiqtz/asus-laptop-zenbook-14-ux3405ca-sta1131-dos-14-3k-oled-u5-225h-16gb-1tb-backl-futrola-bez-punj-teget-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/500/500/we/webfmpcyojdhvlsxiqtz/asus-laptop-zenbook-14-ux3405ca-sta1131-dos-14-3k-oled-u5-225h-16gb-1tb-backl-futrola-bez-punj-teget-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/poslovni-laptopovi-cene/asus-proart-p16-h7607-nvidia-rtx-spark-n1x-sa-6144-jezgarnim-gpu-i-20-jezgarnim-cpu-128-gb-objedinjene-memorije-cena-46855625": {
     "naziv": "Asus proart P16 (H7607, nvidia rtx spark N1X sa 6144-jezgarnim gpu i 20-jezgarnim cpu, 128 gb objedinjene memo",
@@ -4305,7 +4306,8 @@
     "stara_cena": 59800.0,
     "radnja": "ePonuda Tableti",
     "tag": "#tehnika",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/tableti-cene/xiaomi-tablet-redmi-pad-2-vhu5631eu-8gb-256gb-tamnosivi-cena-36268784": {
     "naziv": "Xiaomi tablet redmi pad 2 (VHU5631EU), 8GB/256GB, tamnosivi",
