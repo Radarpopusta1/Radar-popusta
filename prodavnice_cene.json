@@ -2992,7 +2992,8 @@
     "stara_cena": 60989.0,
     "radnja": "ePonuda Laptopovi",
     "tag": "#tehnika",
-    "slika": "https://img.ep-cdn.com/i/160/160/zt/ztdrxijboukynafslcgv/asus-vivobook-go-15-e1504fa-bq1867-15-6-inca-fhd-ryzen-5-7520u-16gb-ssd-512gb-laptop-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/zt/ztdrxijboukynafslcgv/asus-vivobook-go-15-e1504fa-bq1867-15-6-inca-fhd-ryzen-5-7520u-16gb-ssd-512gb-laptop-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/poslovni-laptopovi-cene/apple-macbook-neo-13-indigo-a18-pro-6c-5c-8gb-256gb-ssd-mhff4ze-a-cena-43140181": {
     "naziv": "Apple MacBook Neo 13\" A18 Pro 8GB/512GB SSD Indigo MHFF4ZE cena od",
@@ -3009,7 +3010,8 @@
     "stara_cena": 283308.0,
     "radnja": "ePonuda Laptopovi",
     "tag": "#tehnika",
-    "slika": "https://img.ep-cdn.com/i/160/160/vk/vkifcnhqaptuobxzdslg/lenovo-laptop-thinkpad-e14-g8-dos-14-wuxga-core-7-350-32gb-512gb-bklt-srb-crna-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/vk/vkifcnhqaptuobxzdslg/lenovo-laptop-thinkpad-e14-g8-dos-14-wuxga-core-7-350-32gb-512gb-bklt-srb-crna-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/laptopovi-za-svakodnevnu-upotrebu-cene/lenovo-not-ln-tb-16-g9-irl-core-5-210h32g1tdosyu3y-21us005cya-cena-48417449": {
     "naziv": "Lenovo ThinkBook 16 G9 IRL 16\" Core 5 210H 32GB/1TB 21US005CYA DOS cena od",
