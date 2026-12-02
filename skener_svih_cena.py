@@ -93,7 +93,7 @@ def pokreni_sve_cene(baza, pg=None):
                     if not cene: continue
                     procitano_cena += 1
                     nova_c = cene[0]
-                    stara_c = cene[-1] if len(cene) > 1 and nova_c * 1.10 <= cene[-1] <= nova_c * 3.5 else nova_c
+                    stara_c = cene[-1] if len(cene) > 1 and nova_c * 1.10 <= cene[-1] <= nova_c * 2.2 else nova_c
                     if stara_c > nova_c:
                         sa_popustom += 1
                     h = box.find(["h1", "h2", "h3", "h4"]) or a
