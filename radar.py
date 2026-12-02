@@ -4,7 +4,7 @@ import gzip, json, os, re, time, urllib.parse, urllib.request
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
 BAZA_FAJL = "prodavnice_cene.json"
-MIN_POPUST = 20
+MIN_POPUST = 10
 DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
 SV_MREZA = [
@@ -12,10 +12,10 @@ SV_MREZA = [
     ("Buzz", "www.buzzsneakers.rs", "/odeca"),
     ("Sport Vision", "www.sportvision.rs", "/patike"),
     ("Sport Vision", "www.sportvision.rs", "/odeca"),
-    ("Extra Sports", "://extrasports.com", "/SRB_rs/patike"),
-    ("Extra Sports", "://extrasports.com", "/SRB_rs/odeca"),
+    ("Extra Sports", "www.extrasports.com", "/SRB_rs/patike"),
+    ("Extra Sports", "www.extrasports.com", "/SRB_rs/odeca"),
     ("Tike", "www.tike.rs", "/patike"),
-    ("Run n More", "://runnmore.com", "/patike"),
+    ("Run n More", "www.runnmore.com", "/patike"),
 ]
 
 PLANETA_KATEGORIJE = ["/muskarci/obuca/patike.html", "/zene/obuca/patike.html"]
@@ -752,7 +752,7 @@ for u_link, item in list(baza_tg.items()):
     if sc > c * 1.08 and po_sobi.get(tg, 0) < 2 and poslato_iz_baze < 18:
         pop = int(round((sc - c) / sc * 100))
         msg = f"🔥 <b>{item.get('naziv','Akcija')}</b>\n🏪 {item.get('radnja','Prodavnica')}\n❌ Stara cena: <s>{int(sc):,} RSD</s>\n✅ <b>Nova cena: {int(c):,} RSD (-{pop}%)</b>\n👉 <a href='{u_link}'>Pogledaj ponudu</a>"
-        if posalji_telegram(msg + " " + tg, item.get("slika", "")):
+        if posalji_telegram(msg + " " + tg, link=u_link):
             item["poslato_tg"] = True
             po_sobi[tg] = po_sobi.get(tg, 0) + 1
             poslato_iz_baze += 1
