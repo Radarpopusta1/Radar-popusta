@@ -302,7 +302,8 @@
     "stara_cena": 16830.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/amd-konfiguracije/proizvodi/ugd-racunar-ugd-pc-amd-gaming-ryzen-5-550032gb1tbrx7600-8gb-ugd-fusion-kuciste": {
     "naziv": "UGD Računar UGD PC AMD gaming Ryzen 5 5500/32GB/1TB/RX7600 8GB UGD Fusion kućište",
@@ -310,7 +311,8 @@
     "stara_cena": 115200.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/preciscivaci-vazduha/proizvodi/xiaomi-mijia-max-preciscivac-vazduha-smart-air-purifier-63-108m2-bhr08xeeu-beli": {
     "naziv": "Xiaomi Mijia Max prečišćivač vazduha Smart Air Purifier 63-108m2 (BHR08XEEU) BELI",
@@ -8606,7 +8608,8 @@
     "stara_cena": 15022.64,
     "radnja": "ePonuda Auto Gume",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/500/500/il/ilgemzyupcfsvqtxbrja/continental-allseasoncontact-2-205-55-r16-91h-evc-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/500/500/il/ilgemzyupcfsvqtxbrja/continental-allseasoncontact-2-205-55-r16-91h-evc-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/all-season-gume-cene/michelin-crossclimate-3-225-45-r17-91y-cena-36899989": {
     "naziv": "Michelin CrossClimate 3 225/45 R17 91Y FSL guma za sve sezone",
@@ -10155,7 +10158,8 @@
     "stara_cena": 4599.0,
     "radnja": "ePonuda Auto Oprema",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/500/500/ah/ahhahdnvfteuygukoekd/carco-ratkapne-cosmos-15-po-komadu-1771841-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/500/500/ah/ahhahdnvfteuygukoekd/carco-ratkapne-cosmos-15-po-komadu-1771841-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/ratkapne-cene/ccm-univerzalne-ratkapne-16-terra-abs-1kom-cr68059-cena-9278006": {
     "naziv": "CCM univerzalne ratkapne 16\" terra abs 1KOM CR68059 cena od",
@@ -10565,7 +10569,8 @@
     "stara_cena": 3436.02,
     "radnja": "ePonuda Vitamini",
     "tag": "#apoteka",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/vitamini-i-minerali-cene/biotech-usa-biotechusa-magnesium-bisglycinate-magnezijum-bisglicinat-sa-vitaminom-b6-90-kapsula-cena-45600155": {
     "naziv": "BioTech USA BioTechUSA Magnesium Bisglycinate – Magnezijum bisglicinat sa vitaminom B6 (90 kapsula) cena od",
@@ -11283,7 +11288,8 @@
     "stara_cena": 3360.0,
     "radnja": "ePonuda Vitamini",
     "tag": "#apoteka",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/vitamini-i-minerali-cene/just-superior-asvaganda-ksm66-organski-ekstrakt-just-superior-60-cps-cena-44676520": {
     "naziv": "Just Superior Ašvaganda KSM66 organski ekstrakt, 60 cps",
@@ -11819,7 +11825,8 @@
     "stara_cena": 2249.0,
     "radnja": "ePonuda Nega Lica",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/160/160/sw/swervhbftugmciqpkyza/nivea-facial-vitamin-c-krema-za-lice-100ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/sw/swervhbftugmciqpkyza/nivea-facial-vitamin-c-krema-za-lice-100ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/kreme-za-lice-cene/eucerin-r--box-hyaluron-filler-elasticity-dnevna-krema-spf30-50ml-nocna-krema-50ml-cena-26858418": {
     "naziv": "EUCERIN® Box Hyaluron-Filler Elasticity dnevna krema spf30 50ml + noćna krema 50ml cena od",
@@ -12676,7 +12683,8 @@
     "stara_cena": 14391.0,
     "radnja": "ePonuda Zenski Parfemi",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/160/160/wl/wltvmpzfnbeurkdxacgj/moncler-pour-femme-edp-100ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/wl/wltvmpzfnbeurkdxacgj/moncler-pour-femme-edp-100ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/zenski-parfemi-cene/carner-barcelona-tardes-edp-100ml-cena-48411082": {
     "naziv": "Carner Barcelona tardes edp 100ml cena od",
@@ -15545,7 +15553,8 @@
     "stara_cena": 859.99,
     "radnja": "ePonuda Market Cajevi",
     "tag": "#market",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/maca-matcha-cene/teas-of-earth-matcha-caj-u-prahu-10x2g-cena-48008072": {
     "naziv": "TEAS OF EARTH Matcha čaj u prahu 10x2g",
@@ -15770,7 +15779,8 @@
     "stara_cena": 349.99,
     "radnja": "ePonuda Market Cajevi",
     "tag": "#market",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/crni-caj-cene/lipton-caj-earl-gray-classic-50g-cena-48256806": {
     "naziv": "Lipton ČAJ EARL GRAY CLASSIC 50G",
@@ -24205,5 +24215,418 @@
     "radnja": "ePonuda Namestaj",
     "tag": "#kuca",
     "slika": "https://img.ep-cdn.com/i/500/500/zb/zbycqwjedhmrknfotxpl/hanah-home-panel-za-predsoblje-crna-cene.jpg"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/331854-new-balance-patike-327": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 327",
+    "cena": 9799.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/331844-new-balance-patike-327": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 327",
+    "cena": 9899.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/336575-new-balance-patike-408": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 408",
+    "cena": 7999.2,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/333969-new-balance-patike-530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 530",
+    "cena": 9449.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/333964-new-balance-patike-530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 530",
+    "cena": 9449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/333336-new-balance-patike-530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 530",
+    "cena": 9449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/248858-new-balance-patike-mr530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike MR530",
+    "cena": 9449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/200609-new-balance-patike-530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 530",
+    "cena": 9449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/196400-new-balance-patike-530": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 530",
+    "cena": 9449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/331815-new-balance-patike-603": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 603",
+    "cena": 9599.21,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/318185-new-balance-patike-725": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 725",
+    "cena": 9239.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/328695-new-balance-patike-878": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 878",
+    "cena": 10009.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/286947-new-balance-patike-878": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 878",
+    "cena": 10009.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/283761-new-balance-patike-878": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Patike 878",
+    "cena": 10009.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/267708-nike-patike-air-max-command": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Command",
+    "cena": 11899.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/28369-nike-patike-air-max-command": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Command",
+    "cena": 11899.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/754-nike-patike-air-max-command": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Command",
+    "cena": 12239.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/331773-nike-patike-air-max-fire": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Fire",
+    "cena": 10849.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/308871-nike-patike-air-max-fire": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Fire",
+    "cena": 10849.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/341205-nike-patike-air-max-fire": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Fire",
+    "cena": 6999.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/256215-nike-patike-air-max-ivo": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Patike Air Max Ivo",
+    "cena": 11699.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/294461-kronos-patike-alexis": {
+    "radnja": "Extra Sports",
+    "naziv": "KRONOS Patike Alexis",
+    "cena": 3149.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/28029-converse-patike-chuck-taylor-all-star-classic": {
+    "radnja": "Extra Sports",
+    "naziv": "CONVERSE Patike Chuck Taylor All Star Classic",
+    "cena": 5759.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/patike/231373-skechers-patike-road-walker": {
+    "radnja": "Extra Sports",
+    "naziv": "SKECHERS Patike Road Walker",
+    "cena": 9599.21,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/332598-lonsdale-dukserica-basic": {
+    "radnja": "Extra Sports",
+    "naziv": "LONSDALE Dukserica Basic",
+    "cena": 1749.49,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/332593-lonsdale-dukserica-basic": {
+    "radnja": "Extra Sports",
+    "naziv": "LONSDALE Dukserica Basic",
+    "cena": 2449.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/337907-columbia-dukserica-basin-trail-iii": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Basin Trail III",
+    "cena": 3999.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/337862-columbia-dukserica-basin-trail": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Basin Trail™",
+    "cena": 3999.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/337842-columbia-dukserica-basin-trail-iii": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Basin Trail III",
+    "cena": 3999.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/337817-columbia-dukserica-basin-trail": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Basin Trail™",
+    "cena": 3999.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/337777-columbia-dukserica-basin-trail": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Basin Trail™",
+    "cena": 3999.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/332588-lonsdale-dukserica-black": {
+    "radnja": "Extra Sports",
+    "naziv": "LONSDALE Dukserica Black",
+    "cena": 3499.5,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/289222-lonsdale-dukserica-camo": {
+    "radnja": "Extra Sports",
+    "naziv": "LONSDALE Dukserica Camo",
+    "cena": 4199.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331859-umbro-dukserica-diamond": {
+    "radnja": "Extra Sports",
+    "naziv": "UMBRO Dukserica Diamond",
+    "cena": 3249.49,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331849-umbro-dukserica-diamond": {
+    "radnja": "Extra Sports",
+    "naziv": "UMBRO Dukserica Diamond",
+    "cena": 4549.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331843-umbro-dukserica-diamond": {
+    "radnja": "Extra Sports",
+    "naziv": "UMBRO Dukserica Diamond",
+    "cena": 3849.3,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331874-umbro-dukserica-diamond-hybrid": {
+    "radnja": "Extra Sports",
+    "naziv": "UMBRO Dukserica Diamond Hybrid",
+    "cena": 3499.5,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/332623-lonsdale-dukserica-embro": {
+    "radnja": "Extra Sports",
+    "naziv": "LONSDALE Dukserica Embro",
+    "cena": 2499.49,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/332678-adidas-dukserica-house-of-tiro": {
+    "radnja": "Extra Sports",
+    "naziv": "ADIDAS Dukserica House of Tiro",
+    "cena": 7519.2,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331716-adidas-dukserica-house-of-tiro": {
+    "radnja": "Extra Sports",
+    "naziv": "ADIDAS Dukserica House of Tiro",
+    "cena": 7519.2,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/266381-columbia-dukserica-fast-trek": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Fast Trek™",
+    "cena": 3599.21,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/266376-columbia-dukserica-fast-trek-iii": {
+    "radnja": "Extra Sports",
+    "naziv": "COLUMBIA Dukserica Fast Trek™ III",
+    "cena": 3599.21,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/148280-icepeak-dukserica-fleminton": {
+    "radnja": "Extra Sports",
+    "naziv": "ICEPEAK Dukserica Fleminton",
+    "cena": 4799.21,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331926-new-balance-dukserica-foggy-daze-1906": {
+    "radnja": "Extra Sports",
+    "naziv": "NEW BALANCE Dukserica Foggy Daze 1906",
+    "cena": 5849.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/285503-nike-dukserica-pro": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Dukserica Pro",
+    "cena": 5199.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/331549-nike-dukserica-sportswear-studio": {
+    "radnja": "Extra Sports",
+    "naziv": "NIKE Dukserica Sportswear Studio",
+    "cena": 4239.19,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/341182-adidas-dukserica-colour-block": {
+    "radnja": "Extra Sports",
+    "naziv": "ADIDAS Dukserica Colour Block",
+    "cena": 4229.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.extrasports.com/SRB_rs/dukserica/315667-adidas-dukserica-essentials": {
+    "radnja": "Extra Sports",
+    "naziv": "ADIDAS Dukserica Essentials",
+    "cena": 2879.1,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010010001722": {
+    "radnja": "Jasmin",
+    "naziv": "Pupa True Lips Lip Liner Smudger Pencil",
+    "cena": 2190.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=1010000000028": {
+    "radnja": "Jasmin",
+    "naziv": "Shiseido Revitalessence Skin Matte Foundation SPF30",
+    "cena": 8990.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010010000726": {
+    "radnja": "Jasmin",
+    "naziv": "Artdeco Soft Lip Liner Waterproof",
+    "cena": 1200.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010150002357": {
+    "radnja": "Jasmin",
+    "naziv": "Collistar Lift HD+ Concealer",
+    "cena": 2856.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010150001968": {
+    "radnja": "Jasmin",
+    "naziv": "Naj Oleari Skin Caress Pressed Powder",
+    "cena": 3136.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010150001785": {
+    "radnja": "Jasmin",
+    "naziv": "Diego Dalla Palma Makeupstudio All In One Blush",
+    "cena": 3000.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=1010000000105": {
+    "radnja": "Jasmin",
+    "naziv": "Pupa Mascara Vamp! Wash Off Volume Tubing",
+    "cena": 2520.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=0010011001489": {
+    "radnja": "Jasmin",
+    "naziv": "Collistar Mascara Impeccabile",
+    "cena": 3670.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=1010000000101": {
+    "radnja": "Jasmin",
+    "naziv": "Diego Dalla Palma Festival Ciglione Eyes Kit 26",
+    "cena": 8660.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=1010000000093": {
+    "radnja": "Jasmin",
+    "naziv": "Naj Oleari Nude Eclair Kit 26",
+    "cena": 5080.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
+  },
+  "https://www.jasmin.rs/catalogsearch/result/?q=1010000000109": {
+    "radnja": "Jasmin",
+    "naziv": "Artdeco Cosmic Glow Couture Bloom Blush",
+    "cena": 3740.0,
+    "valuta": "RSD",
+    "tag": "#parfemi"
   }
 }
