@@ -277,7 +277,8 @@
     "stara_cena": 16830.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fkaciga-axor-apex-streak-mat-crnoplava-l-medium--11c1ca5a052cd534d9cfcb60e0aeac95.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/amd-konfiguracije/proizvodi/ugd-racunar-ugd-pc-amd-gaming-ryzen-5-550032gb1tbrx7600-8gb-ugd-fusion-kuciste": {
     "naziv": "UGD Računar UGD PC AMD gaming Ryzen 5 5500/32GB/1TB/RX7600 8GB UGD Fusion kućište",
@@ -285,7 +286,8 @@
     "stara_cena": 115200.0,
     "radnja": "Jakov Sistem Tehnika",
     "tag": "#tehnika",
-    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75"
+    "slika": "https://www.jakovsistem.com/_next/image?url=http%3A%2F%2Fapi.jakov.rs%2Fstorage%2Fimages%2Fproducts%2Fugd-racunari-medium-1a4950b418b591fed0230ecb0a0b53e7.webp&w=2048&q=75",
+    "poslato_tg": true
   },
   "https://www.jakovsistem.com/kategorije/preciscivaci-vazduha/proizvodi/xiaomi-mijia-max-preciscivac-vazduha-smart-air-purifier-63-108m2-bhr08xeeu-beli": {
     "naziv": "Xiaomi Mijia Max prečišćivač vazduha Smart Air Purifier 63-108m2 (BHR08XEEU) BELI",
@@ -8873,7 +8875,8 @@
     "stara_cena": 16190.0,
     "radnja": "ePonuda Akumulatori",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/160/160/nz/nzicfvgkrmuyojlestwa/varta-akumulator-dynamic-sli-12v-74ah-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/nz/nzicfvgkrmuyojlestwa/varta-akumulator-dynamic-sli-12v-74ah-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/akumulatori-cene/varta-akumulator-agm-silver-dynamic-12v-60ah-cena-47117032": {
     "naziv": "Varta akumulator agm silver dynamic, 12V, 60Ah cena od",
@@ -9225,7 +9228,8 @@
     "stara_cena": 14069.0,
     "radnja": "ePonuda Akumulatori",
     "tag": "#auto",
-    "slika": "https://img.ep-cdn.com/i/250/250/pt/ptlejxmnahwqfsroykvb/energizer-akumulator-za-automobile-12v100d-premium-em100-l5-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/pt/ptlejxmnahwqfsroykvb/energizer-akumulator-za-automobile-12v100d-premium-em100-l5-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/akumulatori-cene/exide-akumulator-12v-85ah-800a-premium-desno-cena-19395143": {
     "naziv": "Exide akumulator 12V 85Ah 800A premium desno+",
@@ -11927,7 +11931,8 @@
     "stara_cena": 7999.0,
     "radnja": "ePonuda Zenski Parfemi",
     "tag": "#parfemi",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/zenski-parfemi-cene/lacoste-pouf-femme-edp-30ml-cena-31764466": {
     "naziv": "Lacoste ženski parfem pouf femme edp 30ml",
@@ -11967,7 +11972,8 @@
     "stara_cena": 14391.0,
     "radnja": "ePonuda Zenski Parfemi",
     "tag": "#parfemi",
-    "slika": "https://img.ep-cdn.com/i/160/160/wl/wltvmpzfnbeurkdxacgj/moncler-pour-femme-edp-100ml-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/wl/wltvmpzfnbeurkdxacgj/moncler-pour-femme-edp-100ml-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/zenski-parfemi-cene/carner-barcelona-tardes-edp-100ml-cena-48411082": {
     "naziv": "Carner Barcelona tardes edp 100ml cena od",
@@ -14651,7 +14657,8 @@
     "stara_cena": 859.99,
     "radnja": "ePonuda Market Cajevi",
     "tag": "#market",
-    "slika": ""
+    "slika": "",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/maca-matcha-cene/teas-of-earth-matcha-caj-u-prahu-10x2g-cena-48008072": {
     "naziv": "TEAS OF EARTH Matcha čaj u prahu 10x2g",
@@ -14995,7 +15002,8 @@
     "stara_cena": 350.0,
     "radnja": "ePonuda Market Cajevi",
     "tag": "#market",
-    "slika": "https://img.ep-cdn.com/i/250/250/pa/pavunhcwdyfmliqgkorz/welton-caj-balance-24g-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/pa/pavunhcwdyfmliqgkorz/welton-caj-balance-24g-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/pelene-cene/pampers-pelene-premium-care-2-monthly-4-8-kg-246-1-cena-43941825": {
     "naziv": "Pampers Pelene Premium Care 2, Monthly, 4-8 kg, 246/1",
@@ -16200,7 +16208,8 @@
     "stara_cena": 47992.0,
     "radnja": "ePonuda Jakne",
     "tag": "#patike",
-    "slika": "https://img.ep-cdn.com/i/160/160/kf/kfhbyejasruwvmqxconp/la-force-fashion-kozna-jakna-valentin-bk-braon-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/160/160/kf/kfhbyejasruwvmqxconp/la-force-fashion-kozna-jakna-valentin-bk-braon-cene.jpg",
+    "poslato_tg": true
   },
   "https://www.eponuda.com/muske-jakne-cene/hugo-siva-muska-bunda-cena-48222653": {
     "naziv": "Hugo siva muška bunda cena od",
@@ -16560,7 +16569,8 @@
     "stara_cena": 17990.0,
     "radnja": "ePonuda Jakne",
     "tag": "#patike",
-    "slika": "https://img.ep-cdn.com/i/250/250/lx/lxrczmiegwdktjfsnpob/mdm-zimski-skafandr-cene.jpg"
+    "slika": "https://img.ep-cdn.com/i/250/250/lx/lxrczmiegwdktjfsnpob/mdm-zimski-skafandr-cene.jpg",
+    "poslato_tg": true
   },
   "https://beo-car.rs/barum-215-60r17-quartaris-5-100v-sva-godisnja-doba-75541396": {
     "naziv": "BARUM 215/60 R17 Quartaris 5 100V sva godišnja doba",
@@ -16725,77 +16735,77 @@
   "https://www.buzzsneakers.rs/patike/403342-new-balance-patike-880r": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 880R",
-    "cena": 17599.0,
+    "cena": 14079.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/403282-new-balance-patike-1000": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 1000",
-    "cena": 19999.0,
+    "cena": 15999.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/403332-timberland-patike-greenstride-motion-6-mid": {
     "radnja": "Buzz",
     "naziv": "TIMBERLAND Patike GreenStride Motion 6 Mid",
-    "cena": 17699.0,
+    "cena": 14159.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/403242-new-balance-patike-9060": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 9060",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/403327-new-balance-patike-880r": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 880R",
-    "cena": 17599.0,
+    "cena": 14079.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/404926-adidas-patike-samba-og": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Samba OG",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/404916-adidas-patike-superstar-winter-trek": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar Winter Trek",
-    "cena": 10499.0,
+    "cena": 8399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/404906-adidas-patike-superstar-winter-trek": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar Winter Trek",
-    "cena": 10499.0,
+    "cena": 8399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/404891-adidas-patike-sl-72-og": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike SL 72 OG",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/404844-nike-patike-air-force-1-lo": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Force 1 Lo",
-    "cena": 15499.0,
+    "cena": 12399.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372079-nike-patike-air-force-1-retro-prm": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Force 1 Retro PRM",
-    "cena": 16999.0,
+    "cena": 13599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -16809,924 +16819,924 @@
   "https://www.buzzsneakers.rs/patike/372049-nike-patike-air-max-95-big-bubble": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max 95 Big Bubble",
-    "cena": 24499.0,
+    "cena": 19599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/401027-jordan-patike-air-jordan-4-retro": {
     "radnja": "Buzz",
     "naziv": "JORDAN Patike AIR JORDAN 4 RETRO",
-    "cena": 27499.0,
+    "cena": 21999.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372969-adidas-patike-superstar-led": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar LED",
-    "cena": 6999.0,
+    "cena": 5599.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/386379-nike-patike-air-liquid-max": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Liquid Max",
-    "cena": 28499.0,
+    "cena": 22799.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400617-mont-patike-cope": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Cope",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372004-jordan-patike-wmns-air-jordan-1-mid-se": {
     "radnja": "Buzz",
     "naziv": "JORDAN Patike Wmns Air Jordan 1 Mid Se",
-    "cena": 19499.0,
+    "cena": 15599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/401191-salomon-patike-xt-6": {
     "radnja": "Buzz",
     "naziv": "SALOMON Patike XT-6",
-    "cena": 21499.0,
+    "cena": 17199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400612-mont-patike-aero": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Aero",
-    "cena": 8999.0,
+    "cena": 7199.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/369953-nike-patike-air-force-1-07": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Force 1 '07",
-    "cena": 15499.0,
+    "cena": 12399.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373663-adidas-patike-megaride-ag": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Megaride AG",
-    "cena": 17999.0,
+    "cena": 14399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/365920-adidas-patike-superstar-ii": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar II",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/401181-salomon-patike-xt-6": {
     "radnja": "Buzz",
     "naziv": "SALOMON Patike XT-6",
-    "cena": 23999.0,
+    "cena": 19199.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/370342-new-balance-patike-9060": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 9060",
-    "cena": 22399.0,
+    "cena": 17919.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374741-jordan-patike-air-jordan-4-retro": {
     "radnja": "Buzz",
     "naziv": "JORDAN Patike Air Jordan 4 Retro",
-    "cena": 16799.0,
+    "cena": 13439.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400607-mont-patike-cope": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Cope",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400622-mont-patike-cope": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Cope",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/366397-adidas-patike-superstar-ii": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar II",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372332-nike-patike-air-max-95-big-bubble": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max 95 Big Bubble",
-    "cena": 24499.0,
+    "cena": 19599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/366145-nike-patike-air-max-dn-roam": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max DN Roam",
-    "cena": 23499.0,
+    "cena": 18799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373119-nike-patike-cortez": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Cortez",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/355788-asics-patike-gel-kayano-14": {
     "radnja": "Buzz",
     "naziv": "ASICS Patike GEL-KAYANO 14",
-    "cena": 14999.0,
+    "cena": 11999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/370386-adidas-patike-adistar-control-5": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Adistar Control 5",
-    "cena": 8999.0,
+    "cena": 7199.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372039-nike-patike-air-force-1": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Force 1",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374312-hoka-patike-bondi-9": {
     "radnja": "Buzz",
     "naziv": "HOKA Patike Bondi 9",
-    "cena": 21999.0,
+    "cena": 17599.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400654-lacoste-patike-elite-active": {
     "radnja": "Buzz",
     "naziv": "LACOSTE Patike ELITE ACTIVE",
-    "cena": 17699.0,
+    "cena": 14159.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372292-jordan-patike-spizike-low": {
     "radnja": "Buzz",
     "naziv": "JORDAN Patike Spizike Low",
-    "cena": 8499.0,
+    "cena": 6799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373009-adidas-patike-sl-72-rtn": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike SL 72 RTN",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/355743-new-balance-patike-1906": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 1906",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372034-nike-patike-air-force-1-07-lv8-sport": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike AIR FORCE 1 '07 LV8 SPORT",
-    "cena": 15499.0,
+    "cena": 12399.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/353071-nike-patike-air-max-dn8-se": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max DN8 SE",
-    "cena": 14999.0,
+    "cena": 11999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373261-converse-patike-chuck-taylor-throwback": {
     "radnja": "Buzz",
     "naziv": "CONVERSE Patike Chuck Taylor Throwback",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374340-new-balance-patike-9060": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 9060",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373668-adidas-patike-megaride-ag": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Megaride AG",
-    "cena": 17999.0,
+    "cena": 14399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/357690-adidas-patike-samba-og": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Samba OG",
-    "cena": 8399.0,
+    "cena": 6719.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374307-hoka-patike-bondi-9": {
     "radnja": "Buzz",
     "naziv": "HOKA Patike Bondi 9",
-    "cena": 21999.0,
+    "cena": 17599.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/370371-nike-patike-air-force-1-07": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Force 1 '07",
-    "cena": 16999.0,
+    "cena": 13599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/398483-new-balance-patike-9060": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 9060",
-    "cena": 22399.0,
+    "cena": 17919.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/353066-nike-patike-air-max-dn8": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max Dn8",
-    "cena": 19499.0,
+    "cena": 15599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400592-mont-patike-arden": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Arden",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/401780-adidas-patike-campus-00s": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Campus 00s",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373256-converse-patike-chuck-taylor-throwback": {
     "radnja": "Buzz",
     "naziv": "CONVERSE Patike Chuck Taylor Throwback",
-    "cena": 9999.0,
+    "cena": 7999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374187-reebok-patike-workout-plus": {
     "radnja": "Buzz",
     "naziv": "REEBOK Patike Workout Plus",
-    "cena": 9799.0,
+    "cena": 7839.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372347-jordan-patike-air-jordan-1-mid": {
     "radnja": "Buzz",
     "naziv": "JORDAN Patike Air Jordan 1 Mid",
-    "cena": 18499.0,
+    "cena": 14799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373900-asics-patike-gel-nyc-2-0": {
     "radnja": "Buzz",
     "naziv": "ASICS Patike GEL-NYC 2.0",
-    "cena": 18999.0,
+    "cena": 15199.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373701-puma-patike-surge-hairy-suede": {
     "radnja": "Buzz",
     "naziv": "PUMA Patike Surge Hairy Suede",
-    "cena": 14499.0,
+    "cena": 11599.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/357647-adidas-patike-samba-og": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Samba OG",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/366402-adidas-patike-superstar-ii": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Superstar II",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/358513-nike-patike-cortez": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Cortez",
-    "cena": 8999.0,
+    "cena": 7199.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/370052-adidas-patike-adistar-xlg-2-0": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Adistar XLG 2.0",
-    "cena": 9799.0,
+    "cena": 7839.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400587-mont-patike-arden": {
     "radnja": "Buzz",
     "naziv": "MONT Patike Arden",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373246-converse-patike-chuck-taylor-throwback": {
     "radnja": "Buzz",
     "naziv": "CONVERSE Patike Chuck Taylor Throwback",
-    "cena": 7499.0,
+    "cena": 5999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/360542-adidas-patike-gazelle": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Patike Gazelle",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373895-asics-patike-gel-nyc-2-0": {
     "radnja": "Buzz",
     "naziv": "ASICS Patike GEL-NYC 2.0",
-    "cena": 18999.0,
+    "cena": 15199.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374337-nike-patike-air-max-95-big-bubble": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max 95 Big Bubble",
-    "cena": 24499.0,
+    "cena": 19599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/400558-nike-patike-ava-rover": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Ava Rover",
-    "cena": 17999.0,
+    "cena": 14399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/352937-puma-patike-rs-surge": {
     "radnja": "Buzz",
     "naziv": "PUMA Patike RS Surge",
-    "cena": 13599.0,
+    "cena": 10879.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/372302-nike-patike-air-max-portal": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike Air Max Portal",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/401171-salomon-patike-xt-pathway-2": {
     "radnja": "Buzz",
     "naziv": "SALOMON Patike XT-Pathway 2",
-    "cena": 15999.0,
+    "cena": 12799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/374117-nike-patike-air-force-1-lv8-gs": {
     "radnja": "Buzz",
     "naziv": "NIKE Patike AIR FORCE 1 LV8 (GS)",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/patike/373241-converse-patike-chuck-taylor-throwback": {
     "radnja": "Buzz",
     "naziv": "CONVERSE Patike Chuck Taylor Throwback",
-    "cena": 9999.0,
+    "cena": 7999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/384489-jordan-jakna-jordan-diamond-quilted": {
     "radnja": "Buzz",
     "naziv": "JORDAN Jakna Jordan Diamond Quilted",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/398486-sprayground-jakna-graffiti-reflective-double-padded": {
     "radnja": "Buzz",
     "naziv": "SPRAYGROUND Jakna Graffiti Reflective Double Padded",
-    "cena": 35499.0,
+    "cena": 28399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/404774-napapijri-jakna-rainforest-pocket-2": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Jakna Rainforest Pocket 2",
-    "cena": 32499.0,
+    "cena": 25999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/404764-napapijri-dukserica-box-logo": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica Box Logo",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/404769-napapijri-dukserica-box-logo": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica Box Logo",
-    "cena": 11999.0,
+    "cena": 9599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/404911-nike-dukserica-sportswear": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Sportswear",
-    "cena": 10499.0,
+    "cena": 8399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/391018-jordan-dukserica-jdb-mj-brk-lsr-po-hoodie": {
     "radnja": "Buzz",
     "naziv": "JORDAN Dukserica JDB MJ BRK LSR PO HOODIE",
-    "cena": 6499.0,
+    "cena": 5199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/388744-lacoste-jakna-core-puffer": {
     "radnja": "Buzz",
     "naziv": "LACOSTE Jakna Core Puffer",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/388749-lacoste-jakna-core-puffer": {
     "radnja": "Buzz",
     "naziv": "LACOSTE Jakna Core Puffer",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401549-nike-dukserica-tech-fleece": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tech Fleece",
-    "cena": 15499.0,
+    "cena": 12399.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400754-juicy-couture-dukserica-classic-velour": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica CLASSIC VELOUR",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401539-dot-dukserica-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Ladies",
-    "cena": 5299.0,
+    "cena": 4239.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400799-juicy-couture-dukserica-old-gothic": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica Old Gothic",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400191-the-north-face-jakna-1996-retro-nuptse": {
     "radnja": "Buzz",
     "naziv": "THE NORTH FACE Jakna 1996 Retro Nuptse",
-    "cena": 41499.0,
+    "cena": 33199.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/369431-nike-dukserica-your-message-here": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica",
-    "cena": 10999.0,
+    "cena": 8799.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401534-dot-dukserica-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Ladies",
-    "cena": 5299.0,
+    "cena": 4239.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400703-dot-dukserica-unisex": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Unisex",
-    "cena": 6499.0,
+    "cena": 5199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/372497-lacoste-dukserica-core": {
     "radnja": "Buzz",
     "naziv": "LACOSTE Dukserica Core",
-    "cena": 7499.0,
+    "cena": 5999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/372362-nike-jakna-sportswear-primaloft": {
     "radnja": "Buzz",
     "naziv": "NIKE Jakna Sportswear PrimaLoft",
-    "cena": 19499.0,
+    "cena": 15599.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400774-juicy-couture-dukserica-classic-velour": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica CLASSIC VELOUR",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400549-adidas-dukserica-essentials-seamless": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Essentials Seamless",
-    "cena": 6499.0,
+    "cena": 5199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400733-dot-jakna-bomber": {
     "radnja": "Buzz",
     "naziv": "DOT Jakna Bomber",
-    "cena": 8199.0,
+    "cena": 6559.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400698-dot-dukserica-unisex": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Unisex",
-    "cena": 5999.0,
+    "cena": 4799.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401201-juicy-couture-jakna-naila-fur": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Jakna NAILA FUR",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/374221-napapijri-dukserica-balis-crew-wint": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica Balis Crew Wint",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400693-dot-jakna-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Jakna Ladies",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/373673-jordan-jakna-jordan-velvet": {
     "radnja": "Buzz",
     "naziv": "JORDAN Jakna Jordan Velvet",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401156-juicy-couture-dukserica-luxe-knit": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica Luxe Knit",
-    "cena": 14999.0,
+    "cena": 11999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/369831-adidas-jakna-adicolor-denim": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Jakna Adicolor Denim",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400723-dot-jakna-men": {
     "radnja": "Buzz",
     "naziv": "DOT Jakna Men",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400748-dot-dukserica-unisex": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Unisex",
-    "cena": 5999.0,
+    "cena": 4799.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400166-the-north-face-dukserica-box-half-dome-regular": {
     "radnja": "Buzz",
     "naziv": "THE NORTH FACE Dukserica Box Half Dome Regular",
-    "cena": 8499.0,
+    "cena": 6799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400718-dot-dukserica-unisex": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Unisex",
-    "cena": 5999.0,
+    "cena": 4799.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/373147-ellesse-dukserica-crewneck": {
     "radnja": "Buzz",
     "naziv": "ELLESSE Dukserica Crewneck",
-    "cena": 6799.0,
+    "cena": 5439.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401186-juicy-couture-dukserica-luxe-knit": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica Luxe Knit",
-    "cena": 14999.0,
+    "cena": 11999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/388454-nike-jakna-colour-blocked-baffled-puffer": {
     "radnja": "Buzz",
     "naziv": "NIKE Jakna Colour Blocked Baffled Puffer",
-    "cena": 8999.0,
+    "cena": 7199.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400151-the-north-face-dukserica-evolution-simple-dome": {
     "radnja": "Buzz",
     "naziv": "THE NORTH FACE Dukserica Evolution Simple Dome",
-    "cena": 8499.0,
+    "cena": 6799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/374216-napapijri-dukserica-balis-crew-wint": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica Balis Crew Wint",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401176-juicy-couture-jakna-old-gothic-diamante": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Jakna Old Gothic Diamante",
-    "cena": 17999.0,
+    "cena": 14399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/373219-adidas-dukserica-premium-essentials": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Premium Essentials",
-    "cena": 10499.0,
+    "cena": 8399.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400794-juicy-couture-dukserica-stone-wash-iccle": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Dukserica Stone Wash Iccle",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400073-dot-dukserica-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Ladies",
-    "cena": 5999.0,
+    "cena": 4799.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401196-juicy-couture-jakna-natural-fur": {
     "radnja": "Buzz",
     "naziv": "JUICY COUTURE Jakna Natural Fur",
-    "cena": 24999.0,
+    "cena": 19999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/369994-nike-dukserica-club": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Club",
-    "cena": 8499.0,
+    "cena": 6799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/suskavac/353080-nike-suskavac-tech-woven-fz": {
     "radnja": "Buzz",
     "naziv": "NIKE Šuškavac Tech Woven+ FZ",
-    "cena": 13599.0,
+    "cena": 10879.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/373653-nike-dukserica-247-dri-fit": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica 24/7 Dri-FIT",
-    "cena": 12999.0,
+    "cena": 10399.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/401584-napapijri-dukserica-b-sweat": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica B-Sweat",
-    "cena": 16299.0,
+    "cena": 13039.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/370009-nike-dukserica-fc-barcelona-tech-fleece": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica FC Barcelona Tech Fleece",
-    "cena": 17499.0,
+    "cena": 13999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/352223-nike-dukserica-tech-fleece": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tech Fleece",
-    "cena": 12299.0,
+    "cena": 9839.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401564-napapijri-jakna-rainforest-pocket-2": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Jakna Rainforest Pocket 2",
-    "cena": 32499.0,
+    "cena": 25999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401579-napapijri-jakna-a-terez": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Jakna A-Terez",
-    "cena": 34999.0,
+    "cena": 27999.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/352922-jordan-dukserica-flight": {
     "radnja": "Buzz",
     "naziv": "JORDAN Dukserica Flight",
-    "cena": 8399.0,
+    "cena": 6719.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/374266-napapijri-dukserica-balis-crew-wint": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Dukserica Balis Crew Wint",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400078-dot-dukserica-men": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Men",
-    "cena": 6799.0,
+    "cena": 5439.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/373267-nike-dukserica-tech-fleece": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tech Fleece",
-    "cena": 11499.0,
+    "cena": 9199.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400068-dot-dukserica-men": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Men",
-    "cena": 6499.0,
+    "cena": 5199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/358878-adidas-dukserica-italy": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Italy",
-    "cena": 14199.0,
+    "cena": 11359.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/401032-nike-jakna-sportswear": {
     "radnja": "Buzz",
     "naziv": "NIKE Jakna Sportswear",
-    "cena": 16999.0,
+    "cena": 13599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/400028-dot-dukserica-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Ladies",
-    "cena": 6499.0,
+    "cena": 5199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/352691-adidas-dukserica-originals": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Originals",
-    "cena": 6999.0,
+    "cena": 5599.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/372426-nike-jakna-tech-dry-fit-woven": {
     "radnja": "Buzz",
     "naziv": "NIKE Jakna Tech Dry-Fit Woven",
-    "cena": 16999.0,
+    "cena": 13599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/369391-nike-dukserica-tech-fleece-paris-saint-germain": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tech Fleece Paris Saint-Germain",
-    "cena": 17499.0,
+    "cena": 13999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/370327-adidas-dukserica-knitted-firebird": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Knitted Firebird",
-    "cena": 9999.0,
+    "cena": 7999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/372317-nike-dukserica-club": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Club",
-    "cena": 8499.0,
+    "cena": 6799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/374271-napapijri-jakna-rainforest-next": {
     "radnja": "Buzz",
     "naziv": "NAPAPIJRI Jakna Rainforest Next",
-    "cena": 37499.0,
+    "cena": 29999.21,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400161-the-north-face-jakna-hydrenalitecity": {
     "radnja": "Buzz",
     "naziv": "THE NORTH FACE Jakna Hydrenalite™City",
-    "cena": 31999.0,
+    "cena": 25599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/372384-adidas-dukserica-ljubav": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Ljubav",
-    "cena": 9499.0,
+    "cena": 7599.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/374161-nike-jakna-sportswear-collection": {
     "radnja": "Buzz",
     "naziv": "NIKE Jakna Sportswear Collection",
-    "cena": 9999.0,
+    "cena": 7999.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/372406-nike-dukserica-solo": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Solo",
-    "cena": 15999.0,
+    "cena": 12799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/372337-nike-dukserica-tech-fleece": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tech Fleece",
-    "cena": 15999.0,
+    "cena": 12799.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/dukserica/351478-nike-dukserica-tuned-sportswear": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Tuned Sportswear",
-    "cena": 8799.0,
+    "cena": 7039.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.buzzsneakers.rs/jakna/400254-adidas-jakna-adicolor-denim": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Jakna Adicolor Denim",
-    "cena": 11799.0,
+    "cena": 9439.2,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -21746,6 +21756,13 @@
     "radnja": "Sport Vision",
     "naziv": "Salomon Aero Flow GRVL GTX W",
     "cena": 16499.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157711-adidas-minecraft": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas Minecraft",
+    "cena": 11799.0,
     "valuta": "RSD",
     "tag": "#sport"
   }
