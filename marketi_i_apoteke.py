@@ -41,31 +41,34 @@ def parsiraj_cenu(s):
 
 def izvuci_tag(blok, imena):
     for ime in imena:
-        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{ime}[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{ime}>", blok, re.I | re.S)
+        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{ime}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{ime}>", blok, re.I | re.S)
         if m and m.group(1).strip():
             return html.unescape(m.group(1).strip())
+        m2 = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{ime}\b[^>]*href=[\"']([^\"']+)[\"']", blok, re.I)
+        if m2 and m2.group(1).strip():
+            return html.unescape(m2.group(1).strip())
     return ""
 
 def pokreni():
     ukupno = 0
     for radnja, url, def_soba in FEEDS:
         try:
-            time.sleep(3)
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "application/xml,text/xml,*/*"})
-            tekst = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
-            blokovi = re.findall(r"<(?:item|SHOPITEM|product)\b[^>]*>.*?</(?:item|SHOPITEM|product)>", tekst, re.I | re.S)
+            time.sleep(8)
+            tekst = subprocess.check_output(["curl", "-s", "-L", "--max-time", "40", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36", url]).decode("utf-8", errors="ignore")
+            blokovi = re.findall(r"<(?:item|entry|SHOPITEM|product)\b[^>]*>.*?</(?:item|entry|SHOPITEM|product)>", tekst, re.I | re.S)
+            print(radnja, "ucitano artikala:", len(blokovi))
             kandidati = []
             for b in blokovi:
                 naslov = izvuci_tag(b, ["title", "productname", "name"])
                 link = izvuci_tag(b, ["link", "url"])
                 slika = izvuci_tag(b, ["image_link", "imgurl", "image"])
                 kat = izvuci_tag(b, ["product_type", "google_product_category", "categorytext"])
-                stara = parsiraj_cenu(izvuci_tag(b, ["price", "old_price", "regular_price"]))
-                nova = parsiraj_cenu(izvuci_tag(b, ["sale_price", "price_vat", "discount_price"]))
+                stara = parsiraj_cenu(izvuci_tag(b, ["price", "old_price", "regular_price", "price_before_discount"]))
+                nova = parsiraj_cenu(izvuci_tag(b, ["sale_price", "price_vat", "discount_price", "special_price"]))
                 if not nova: nova = stara; stara = 0
                 if naslov and link and stara > nova > 100 and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
-                    if 20 <= pop <= 80:
+                    if 15 <= pop <= 80:
                         kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
                         if kljuc not in poslato:
                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
@@ -73,7 +76,7 @@ def pokreni():
             for pop, naslov, stara, nova, link, slika, kat, kljuc in kandidati[:1]:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 msg = f"🔥 <b>{radnja.upper()} AKCIJA -{pop}%</b>\n\n📦 <b>{naslov}</b>\n❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
-                posalji_telegram(msg, slika_url=slika, slika=slika, soba_id=soba) if "slika=" in open("radar.py").read()[:5000] else posalji_telegram(msg, slika_url=slika, soba_id=soba)
+                posalji_telegram(msg, slika_url=slika, soba_id=soba)
                 poslato.append(kljuc)
                 ukupno += 1
         except Exception as e:
