@@ -24586,5 +24586,12 @@
     "cena": 6499.0,
     "valuta": "RSD",
     "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157724-new-balance-530": {
+    "radnja": "Sport Vision",
+    "naziv": "New Balance 530",
+    "cena": 13499.0,
+    "valuta": "RSD",
+    "tag": "#sport"
   }
 }
