@@ -24593,5 +24593,26 @@
     "cena": 13499.0,
     "valuta": "RSD",
     "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157759-adidas-grand-court-mickey-el-k": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas GRAND COURT MICKEY EL K",
+    "cena": 5299.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157752-adidas-lightorama-rnr-el-c": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas LIGHTORAMA RNR EL C",
+    "cena": 6999.0,
+    "valuta": "RSD",
+    "tag": "#sport"
+  },
+  "https://www.sportvision.rs/patike/70157745-adidas-grand-court-minnie-el-k": {
+    "radnja": "Sport Vision",
+    "naziv": "adidas GRAND COURT MINNIE EL K",
+    "cena": 5299.0,
+    "valuta": "RSD",
+    "tag": "#sport"
   }
 }
