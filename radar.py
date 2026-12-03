@@ -535,7 +535,7 @@ def skeniraj_sa_chromeom(baza):
         opts.add_argument("--disable-dev-shm-usage")
         opts.add_argument("--disable-gpu")
         opts.add_argument("--disable-blink-features=AutomationControlled")
-        driver = webdriver.Chrome(service=Service(), options=opts)
+        driver = options.binary_location = "/snap/bin/chromium"; webdriver.Chrome(service=Service("/usr/bin/chromedriver"), options=opts)
         driver.set_page_load_timeout(25)
         for radnja, domen, kat, tag in PLAYWRIGHT_SAJTOVI:
             print(f"Chrome skenira {radnja} ({kat})...")
@@ -568,7 +568,7 @@ def skeniraj_cenoteku(baza):
         opts.add_argument("--disable-dev-shm-usage")
         opts.add_argument("--disable-gpu")
         opts.add_argument("--disable-blink-features=AutomationControlled")
-        driver = webdriver.Chrome(service=Service(), options=opts)
+        driver = options.binary_location = "/snap/bin/chromium"; webdriver.Chrome(service=Service("/usr/bin/chromedriver"), options=opts)
         driver.set_page_load_timeout(25)
         kategorije = ["/kategorija/kafa", "/kategorija/deterdzenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje"]
         for kat in kategorije:

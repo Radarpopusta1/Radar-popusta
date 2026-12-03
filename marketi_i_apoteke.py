@@ -9,12 +9,12 @@ def pokreni():
         if ukupno >= 2: break
         try:
             api = f"https://data.gov.rs/api/1/datasets/?q={urllib.request.quote('Cenovnici ' + upit)}&page_size=3"
-            data = json.loads(urllib.request.urlopen(api, timeout=15).read().decode("utf-8"))
+            data = json.loads(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8"))
             resursi = [(r.get("last_modified", ""), r["url"]) for d in data.get("data", []) for r in d.get("resources", []) if r.get("url") and any(ext in r.get("url", "").lower() for ext in [".csv", ".zip"])]
             if not resursi: continue
             resursi.sort(reverse=True)
             fajl_url = resursi[0][1]
-            raw = urllib.request.urlopen(fajl_url, timeout=25).read()
+            raw = urllib.request.urlopen(urllib.request.Request(fajl_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
             if fajl_url.lower().endswith(".zip"):
                 zf = zipfile.ZipFile(io.BytesIO(raw))
                 csv_ime = [n for n in zf.namelist() if n.lower().endswith(".csv")][0]
