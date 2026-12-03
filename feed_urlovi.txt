@@ -1,4 +1,3 @@
 GymBeam|https://feeds.mergado.com/gymbeam-pl-aff-dognet-shopping-feed-fa66e9c1c08403342bcf20e407cd4b95.xml|274
 Shoppster|https://files.channable.com/P6oDcp3WFYLoJGdhmW_rxA==.xml|4
-Shoppster|https://integration.wakeupdata.com/Url/FetchCached/5101-6331-2236-0026-3646-1645|4
 Emmezeta|https://s3.emmezeta.hr/feeds/kika_smind.xml|8

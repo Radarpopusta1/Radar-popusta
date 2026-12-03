@@ -71,7 +71,7 @@ def pokreni():
             for pop, naslov, stara, nova, link, slika, kat, kljuc in kandidati[:2]:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 msg = f"🔥 <b>{radnja.upper()} AKCIJA -{pop}%</b>\n\n📦 <b>{naslov}</b>\n❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
-                posalji_telegram(msg, slika_url=slika, soba_id=soba)
+                posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.append(kljuc)
                 ukupno += 1
         except Exception as e:
