@@ -525,9 +525,9 @@ PLAYWRIGHT_SAJTOVI = [
 
 def skeniraj_sa_chromeom(baza):
     try:
-        from selenium import webdriver
-        from selenium.webdriver.chrome.options import Options
-        from selenium.webdriver.chrome.service import Service
+        from playwright.sync_api import sync_playwright
+        
+        
         opts = Options()
         opts.binary_location = "/data/data/com.termux/files/usr/bin/chromium-browser"
         opts.add_argument("--headless=new")
@@ -558,9 +558,9 @@ def skeniraj_bebe(baza):
 
 def skeniraj_cenoteku(baza):
     try:
-        from selenium import webdriver
-        from selenium.webdriver.chrome.options import Options
-        from selenium.webdriver.chrome.service import Service
+        from playwright.sync_api import sync_playwright
+        
+        
         opts = Options()
         opts.binary_location = "/data/data/com.termux/files/usr/bin/chromium-browser"
         opts.add_argument("--headless=new")
