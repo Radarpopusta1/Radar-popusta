@@ -47,7 +47,7 @@ def pokreni():
             raw = open(tmp, "rb").read()
             if raw[:2] == b"\x1f\x8b": raw = gzip.decompress(raw)
             tekst = raw.decode("utf-8", errors="ignore")
-            blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)[\s>].*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
+            blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer|artikal|proizvod)[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer|artikal|proizvod)>", tekst, re.I | re.S)
             print(radnja, "ucitano artikala:", len(blokovi))
             kandidati = []
             for b in blokovi:
