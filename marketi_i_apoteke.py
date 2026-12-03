@@ -62,7 +62,7 @@ def pokreni():
                 resp = ctx.request.get(url, timeout=45000)
                 tekst = resp.text()
                 blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)[\s>].*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
-                print(radnja, "ucitano artikala:", len(blokovi))
+                print(radnja, "ucitano artikala:", len(blokovi), "|", repr(tekst[:50]))
                 kandidati = []
                 for b in blokovi:
                     naslov = izvuci_tag(b, ["title", "productname", "name"])
