@@ -61,7 +61,7 @@ def pokreni():
                 page.wait_for_timeout(4000)
                 resp = ctx.request.get(url, timeout=45000)
                 tekst = resp.text()
-                blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)\b[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
+                blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)[\s>].*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
                 print(radnja, "ucitano artikala:", len(blokovi))
                 kandidati = []
                 for b in blokovi:
