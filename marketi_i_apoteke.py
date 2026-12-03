@@ -2,13 +2,13 @@ import urllib.request, json, csv, io, zipfile, os
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:180]))
 BAZA = "marketi_poslato.json"
 poslato = json.load(open(BAZA, encoding="utf-8")) if os.path.exists(BAZA) else []
-LANCI = [("DELHAIZE", "Maxi / Mega Maxi", 5, "#marketi"), ("IDEA", "Idea / Roda", 5, "#marketi"), ("LIDL", "Lidl Srbija", 5, "#marketi"), ("UNIVEREXPORT", "Univerexport", 5, "#marketi"), ("dm drogerie", "dm drogerie markt", 274, "#apoteke")]
+LANCI = [("Делез", "Maxi / Mega Maxi", 5, "#marketi"), ("Идеа", "Idea / Roda", 5, "#marketi"), ("Лидл", "Lidl Srbija", 5, "#marketi"), ("Универекспорт", "Univerexport", 5, "#marketi"), ("дрогерие", "dm drogerie markt", 274, "#apoteke")]
 def pokreni():
     ukupno = 0
     for upit, naziv_lanca, soba, tag in LANCI:
         if ukupno >= 2: break
         try:
-            api = f"https://data.gov.rs/api/1/datasets/?q={urllib.request.quote('Cenovnici ' + upit)}&page_size=3"
+            api = f"https://data.gov.rs/api/1/datasets/?q={urllib.request.quote('Ценовници ' + upit)}&page_size=3"
             data = json.loads(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8"))
             resursi = [(r.get("last_modified", ""), r["url"]) for d in data.get("data", []) for r in d.get("resources", []) if r.get("url") and any(ext in r.get("url", "").lower() for ext in [".csv", ".zip"])]
             if not resursi: continue
