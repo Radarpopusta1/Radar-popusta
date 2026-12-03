@@ -2,20 +2,24 @@ import urllib.request, json, csv, io, zipfile, os
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:180]))
 BAZA = "marketi_poslato.json"
 poslato = json.load(open(BAZA, encoding="utf-8")) if os.path.exists(BAZA) else []
-LANCI = [("DELHAIZE", "Maxi / Mega Maxi", 5, "#marketi"), ("IDEA", "Idea / Roda", 5, "#marketi"), ("LIDL", "Lidl Srbija", 5, "#marketi"), ("UNIVEREXPORT", "Univerexport", 5, "#marketi"), ("dm drogerie", "dm drogerie markt", 274, "#apoteke")]
+LANCI = [("delhaize", "Maxi / Mega Maxi", 5, "#marketi"), ("mercator", "Idea / Roda", 5, "#marketi"), ("lidl", "Lidl Srbija", 5, "#marketi"), ("univerexport", "Univerexport", 5, "#marketi"), ("drogerie", "dm / Lilly Drogerie", 274, "#apoteke")]
+def get_json(u):
+    return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8"))
 def pokreni():
     ukupno = 0
     for upit, naziv_lanca, soba, tag in LANCI:
         if ukupno >= 2: break
         try:
-            api = f"https://data.gov.rs/api/1/datasets/?q={urllib.request.quote('Cenovnik ' + upit)}&page_size=3"
-            data = json.loads(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8"))
-            resursi = [(r.get("last_modified", ""), r["url"]) for d in data.get("data", []) for r in d.get("resources", []) if r.get("url") and any(ext in r.get("url", "").lower() for ext in [".csv", ".zip"])]
+            orgs = get_json(f"https://data.gov.rs/api/1/organizations/?q={urllib.request.quote(upit)}&page_size=2").get("data", [])
+            if not orgs: continue
+            org_id = orgs[0]["id"]
+            ds = get_json(f"https://data.gov.rs/api/1/datasets/?organization={org_id}&page_size=3").get("data", [])
+            resursi = [(r.get("last_modified", ""), r["url"]) for d in ds for r in d.get("resources", []) if r.get("url") and any(ext in r.get("url", "").lower() for ext in [".csv", ".zip", "/s/resources/"])]
             if not resursi: continue
             resursi.sort(reverse=True)
             fajl_url = resursi[0][1]
             raw = urllib.request.urlopen(urllib.request.Request(fajl_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25).read()
-            if fajl_url.lower().endswith(".zip"):
+            if raw[:2] == b"PK":
                 zf = zipfile.ZipFile(io.BytesIO(raw))
                 csv_ime = [n for n in zf.namelist() if n.lower().endswith(".csv")][0]
                 tekst = zf.read(csv_ime).decode("utf-8-sig", errors="ignore")
@@ -29,7 +33,7 @@ def pokreni():
                 ime = next((v for k, v in r_low.items() if "naziv" in k or "artik" in k or "proizvod" in k), "")
                 cene = []
                 for k, v in r_low.items():
-                    if any(w in k for w in ["cena", "akcij", "redovn", "maloprod"]):
+                    if any(w in k for w in ["cena", "akcij", "redovn", "maloprod", "mpc"]):
                         try:
                             val = float(v.replace(".", "").replace(",", ".")) if "," in v else float(v)
                             if 40 <= val <= 50000: cene.append(val)
