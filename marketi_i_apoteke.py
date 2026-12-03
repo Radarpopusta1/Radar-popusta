@@ -55,7 +55,7 @@ def pokreni():
         try:
             time.sleep(8)
             tekst = subprocess.check_output(["curl", "-s", "-L", "--max-time", "40", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36", url]).decode("utf-8", errors="ignore")
-            blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer|record)\b[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer|record)>", tekst, re.I | re.S)
+            blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)\b[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
             print(radnja, "ucitano artikala:", len(blokovi))
             kandidati = []
             for b in blokovi:
