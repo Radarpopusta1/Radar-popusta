@@ -1,4 +1,4 @@
-import urllib.request, json, os, re, time, html
+import subprocess, json, os, re, time, html
 
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:180]))
 BAZA = "dognet_poslato.json"
