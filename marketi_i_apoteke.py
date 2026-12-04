@@ -78,6 +78,28 @@ def pokreni():
                         if kljuc not in poslato:
                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
             kandidati.sort(reverse=True)
+            try:
+                zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
+                if zelje and isinstance(zelje, dict):
+                    z_promena = False
+                    for tr, pod in zelje.items():
+                        tr_l = tr.strip().lower()
+                        if len(tr_l) < 3: continue
+                        vec_p = set(pod.get("poslato", []))
+                        ut = "@" + pod["user"] if pod.get("user") and not str(pod["user"]).startswith("@") else str(pod.get("user", "Kupac"))
+                        th = int(pod.get("thread", 242))
+                        for _pop, _naslov, _stara, _nova, _link, _slika, _soba, _kljuc in kandidati:
+                            if tr_l in _naslov.lower() and _link not in vec_p:
+                                z_msg = f"🎯 <b>PRONAĐENO ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
+                                posalji_telegram(z_msg, soba_id=th, slika=_slika, link=_link)
+                                pod.setdefault("poslato", []).append(_link)
+                                vec_p.add(_link)
+                                z_promena = True
+                                break
+                    if z_promena:
+                        json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            except Exception as e:
+                print("Zelje XML greska:", e, flush=True)
             PRAGOVI = {6:(8000,20), 2:(2500,30), 9:(2500,30), 3:(2000,25), 250:(2500,15), 4:(1500,25), 7:(1500,25), 274:(1000,25), 271:(3500,15), 5:(200,30)}
             _po_sobi = {}
             _izabrani = []
