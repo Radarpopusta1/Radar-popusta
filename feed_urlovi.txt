@@ -1,6 +1,6 @@
 GymBeam|https://feeds.mergado.com/gymbeam-pl-aff-dognet-shopping-feed-fa66e9c1c08403342bcf20e407cd4b95.xml|6
 Shoppster|https://files.channable.com/P6oDcp3WFYLoJGdhmW_rxA==.xml|6
-Emmezeta|https://s3.emmezeta.hr/feeds/kika_smind.xml|8
 Autogume|https://upload.emina24.de/e8ee329d707b96d60dc14fdad5dd3903.xml|271
 Autogume|https://upload.emina24.de/d448c96865e652259764de5a21455c02.xml|271
 Tirendo|https://upload.emina24.de/b1032dde6923f6b39687d815ab1b5a24.xml|271
+Emmezeta|https://s3.emmezeta.hr/feeds/kika_smind.xml|8
