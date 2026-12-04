@@ -498,6 +498,10 @@ def skeniraj_dm(baza):
             
 
 PLAYWRIGHT_SAJTOVI = [
+    ("Sabra Travel Akcije", "https://sabra.rs", 8),
+    ("Viva Travel Last Minute", "https://vivatravel.rs", 8),
+    ("Argus Tours Akcije", "https://argus.rs", 8),
+    ("Travelland Akcije", "https://travelland.rs", 8),
     ("Ananas Tehnika", "https://ananas.rs", "/kategorije/tehnika", "#tehnika"),
     ("Ananas Telefoni", "https://ananas.rs", "/kategorije/mobilni-telefoni", "#tehnika"),
     ("Ananas Bebe", "https://ananas.rs", "/kategorije/bebe", "#bebe"),

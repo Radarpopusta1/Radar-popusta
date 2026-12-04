@@ -5,7 +5,13 @@ BAZA = "dognet_poslato.json"
 _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
 poslato = set(_pc.get("_xml_poslato", []))
 
-def odredi_sobu(naslov, kat, def_soba):
+def odredi_sobu(naslov, kat=""):
+    t = (naslov + " " + kat).lower()
+    if any(w in t for w in ["garnitura", "krevet", "dušek", "dusek", "ormar", "komoda", "fotelja", "trpezarij", "stolica", "tepih", "zavesa", "posteljina", "lampa", "luster", "bušilica", "busilica", "brusilica", "usisivač", "usisivac", "nameštaj", "namestaj", "kuhinj", "kupatil"]):
+        return 250, "#kuca"
+    return odredi_sobu_orig(naslov, kat)
+
+def odredi_sobu_orig(naslov, kat, def_soba):
     t = (naslov + " " + kat).lower()
     if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok", "sport"]): return 9, "#patike"
     if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća"]): return 2, "#moda"
@@ -72,7 +78,7 @@ def pokreni():
                         if kljuc not in poslato:
                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
             kandidati.sort(reverse=True)
-            PRAGOVI = {6:(8000,20), 2:(2500,30), 9:(2500,30), 3:(2000,25), 250:(2500,25), 4:(1500,25), 7:(1500,25), 274:(1000,25), 271:(3500,15), 5:(200,30)}
+            PRAGOVI = {6:(8000,20), 2:(2500,30), 9:(2500,30), 3:(2000,25), 250:(2500,15), 4:(1500,25), 7:(1500,25), 274:(1000,25), 271:(3500,15), 5:(200,30)}
             _po_sobi = {}
             _izabrani = []
             for _x in kandidati:
