@@ -5,11 +5,11 @@ BAZA = "dognet_poslato.json"
 _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
 poslato = set(_pc.get("_xml_poslato", []))
 
-def odredi_sobu(naslov, kat=""):
+def odredi_sobu(naslov, kat="", def_soba=None):
     t = (naslov + " " + kat).lower()
     if any(w in t for w in ["garnitura", "krevet", "dušek", "dusek", "ormar", "komoda", "fotelja", "trpezarij", "stolica", "tepih", "zavesa", "posteljina", "lampa", "luster", "bušilica", "busilica", "brusilica", "usisivač", "usisivac", "nameštaj", "namestaj", "kuhinj", "kupatil"]):
         return 250, "#kuca"
-    return odredi_sobu_orig(naslov, kat)
+    return odredi_sobu_orig(naslov, kat, def_soba)
 
 def odredi_sobu_orig(naslov, kat, def_soba):
     t = (naslov + " " + kat).lower()
