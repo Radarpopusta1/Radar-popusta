@@ -6,15 +6,14 @@ poslato = json.load(open(BAZA, encoding="utf-8")) if os.path.exists(BAZA) else [
 
 def odredi_sobu(naslov, kat, def_soba):
     t = (naslov + " " + kat).lower()
-    if any(w in t for w in ["guma", "pneumat", "felna", "auto ", "ulje za motor"]): return 276, "#auto"
-    if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok"]): return 2, "#patike"
-    if any(w in t for w in ["haljin", "jakn", "majic", "farmer", "cipele", "torb", "sat "]): return 3, "#moda"
-    if any(w in t for w in ["parfem", "krema", "serum", "sampon", "smink", "maskara"]): return 271, "#parfemi"
-    if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement"]): return 274, "#apoteke"
-    if any(w in t for w in ["pelene", "kolica", "beb", "decij", "igrack", "lego"]): return 278, "#bebe"
-    if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "frizider", "ves masin", "usisivac", "klima", "espresso", "pegla", "mikser", "blender"]): return 4, "#tehnika"
-    if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "posteljin", "tiganj", "busilic"]): return 8, "#kuca"
-    tags = {2:"#patike",3:"#moda",4:"#tehnika",5:"#marketi",8:"#kuca",271:"#parfemi",274:"#apoteke",276:"#auto",278:"#bebe",280:"#igracke"}
+    if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok", "sport"]): return 9, "#patike"
+    if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća"]): return 2, "#moda"
+    if any(w in t for w in ["parfem", "krema", "serum", "sampon", "šampon", "smink", "šmink", "maskara", "kozmetik"]): return 3, "#parfemi"
+    if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 4, "#apoteke"
+    if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 5, "#bebe"
+    if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
+    if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 8, "#kuca"
+    tags = {2:"#moda",3:"#parfemi",4:"#apoteke",5:"#bebe",6:"#tehnika",8:"#kuca",9:"#patike"}
     return def_soba, tags.get(def_soba, "#akcija")
 
 def parsiraj_cenu(s):
