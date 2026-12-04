@@ -72,9 +72,16 @@ def pokreni():
                         if kljuc not in poslato:
                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
             kandidati.sort(reverse=True)
-            _teh = [x for x in kandidati if x[6] == 6 and x[3] >= 10000 and x[0] >= 25][:3]
-            _ost = [x for x in kandidati if x not in _teh][:4]
-            for pop, naslov, stara, nova, link, slika, kat, kljuc in (_teh + _ost):
+            PRAGOVI = {6:(8000,20), 2:(2500,30), 9:(2500,30), 3:(2000,25), 250:(2500,25), 4:(1500,25), 7:(1500,25), 274:(1000,25), 271:(3500,15), 5:(200,30)}
+            _po_sobi = {}
+            _izabrani = []
+            for _x in kandidati:
+                _pop, _nova, _soba = _x[0], _x[3], _x[6]
+                _min_c, _min_p = PRAGOVI.get(_soba, (1500, 25))
+                if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < 2:
+                    _izabrani.append(_x)
+                    _po_sobi[_soba] = _po_sobi.get(_soba, 0) + 1
+            for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
                 naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
