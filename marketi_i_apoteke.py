@@ -122,17 +122,21 @@ def pokreni():
             _po_prod_sobi = set()
             _po_prod_ukupno = {}
             _izabrani = []
-            for _x in kandidati:
-                _pop, _nova, _link, _soba = _x[0], _x[3], _x[4], _x[6]
-                if _soba in (9, 2) and _pop > 72: continue
-                _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
-                if (_soba, _dom) in _po_prod_sobi or _po_prod_ukupno.get(_dom, 0) >= 3: continue
-                _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
-                if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
-                    _izabrani.append(_x)
-                    _po_sobi[_soba] = _po_sobi.get(_soba, 0) + 1
-                    _po_prod_sobi.add((_soba, _dom))
-                    _po_prod_ukupno[_dom] = _po_prod_ukupno.get(_dom, 0) + 1
+            _izabrani_kljucevi = set()
+            for _prolaz in (1, 2):
+                for _x in kandidati:
+                    _pop, _nova, _link, _soba, _kljuc = _x[0], _x[3], _x[4], _x[6], _x[7]
+                    if _kljuc in _izabrani_kljucevi: continue
+                    if _soba in (9, 2) and _pop > 72: continue
+                    _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
+                    if _prolaz == 1 and ((_soba, _dom) in _po_prod_sobi or _po_prod_ukupno.get(_dom, 0) >= 3): continue
+                    _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
+                    if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
+                        _izabrani.append(_x)
+                        _izabrani_kljucevi.add(_kljuc)
+                        _po_sobi[_soba] = _po_sobi.get(_soba, 0) + 1
+                        _po_prod_sobi.add((_soba, _dom))
+                        _po_prod_ukupno[_dom] = _po_prod_ukupno.get(_dom, 0) + 1
             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
