@@ -109,6 +109,7 @@ def nadji_sliku(link):
     return ""
 
 def posalji_telegram(tekst, soba_id=None, link=None):
+    import time; time.sleep(3.5)
     domen = "api.telegram.org"
     slika = nadji_sliku(link) if link else ""
     if slika:
