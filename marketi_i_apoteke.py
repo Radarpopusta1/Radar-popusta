@@ -13,7 +13,7 @@ def odredi_sobu(naslov, kat, def_soba):
     if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 5, "#bebe"
     if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
     if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 8, "#kuca"
-    tags = {2:"#moda",3:"#parfemi",4:"#apoteke",5:"#bebe",6:"#tehnika",8:"#kuca",9:"#patike"}
+    tags = {271:"#auto",2:"#moda",3:"#parfemi",4:"#apoteke",5:"#bebe",6:"#tehnika",8:"#kuca",9:"#patike"}
     return def_soba, tags.get(def_soba, "#akcija")
 
 def parsiraj_cenu(s):
@@ -60,7 +60,11 @@ def pokreni():
                 if reg > pr > 0: stara, nova = reg, pr
                 elif pr > sale > 0: stara, nova = pr, sale
                 else: stara, nova = 0, pr
-                if naslov and link and stara > nova > 100 and stara <= nova * 3.5:
+                if naslov and link and stara == 0 and 4500 <= nova <= 11500 and any(br in naslov.lower() for br in ["michelin", "continental", "pirelli", "dunlop", "goodyear", "kleber", "hankook", "firestone", "uniroyal", "nokian", "semperit", "sava"]):
+                    kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
+                    if kljuc not in poslato:
+                        kandidati.append((int(20 - nova/1000), naslov[:90], 0, nova, link, slika, kat, kljuc))
+                elif naslov and link and stara > nova > 100 and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
                     if 15 <= pop <= 80:
                         kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
@@ -69,7 +73,9 @@ def pokreni():
             kandidati.sort(reverse=True)
             for pop, naslov, stara, nova, link, slika, kat, kljuc in kandidati[:2]:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
-                msg = f"🔥 <b>{radnja.upper()} AKCIJA -{pop}%</b>\n\n📦 <b>{naslov}</b>\n❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
+                cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
+                naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
+                msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.append(kljuc)
                 ukupno += 1
