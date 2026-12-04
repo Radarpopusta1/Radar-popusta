@@ -109,6 +109,11 @@ def nadji_sliku(link):
     return ""
 
 def posalji_telegram(tekst, soba_id=None, link=None):
+    import datetime
+    _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
+    if _sat_sr >= 23 or _sat_sr < 7:
+        print("TIHI NOCNI REZIM (23:00-07:00h): preskacem slanje u Telegram da ne budim korisnike.", flush=True)
+        return
     import time; time.sleep(3.5)
     domen = "api.telegram.org"
     slika = nadji_sliku(link) if link else ""
