@@ -10,11 +10,11 @@ def odredi_sobu(naslov, kat, def_soba):
     if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok", "sport"]): return 9, "#patike"
     if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća"]): return 2, "#moda"
     if any(w in t for w in ["parfem", "krema", "serum", "sampon", "šampon", "smink", "šmink", "maskara", "kozmetik"]): return 3, "#parfemi"
-    if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 4, "#apoteke"
+    if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 274, "#apoteke"
     if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 5, "#bebe"
     if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
     if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 6, "#kuca"
-    tags = {271:"#auto",2:"#moda",3:"#parfemi",4:"#apoteke",5:"#bebe",6:"#tehnika",9:"#patike"}
+    tags = {271:"#auto",2:"#moda",3:"#parfemi",274:"#apoteke",5:"#bebe",6:"#tehnika",9:"#patike"}
     return def_soba, tags.get(def_soba, "#akcija")
 
 def parsiraj_cenu(s):
