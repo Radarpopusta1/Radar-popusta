@@ -80,7 +80,7 @@ def pokreni():
                 naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
                 msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
                 posalji_telegram(msg, soba_id=soba, link=link)
-                poslato.append(kljuc)
+                poslato.add(kljuc)
                 ukupno += 1
         except Exception as e:
             print(radnja, "info:", e)
