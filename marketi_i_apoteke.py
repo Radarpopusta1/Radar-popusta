@@ -14,7 +14,7 @@ def odredi_sobu(naslov, kat, def_soba):
     if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 5, "#bebe"
     if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
     if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 6, "#kuca"
-    tags = {271:"#auto",2:"#moda",3:"#parfemi",274:"#apoteke",5:"#bebe",6:"#tehnika",9:"#patike"}
+    tags = {271:"#auto",2:"#moda",3:"#parfemi",27274:"#apoteke",5:"#bebe",6:"#tehnika",9:"#patike"}
     return def_soba, tags.get(def_soba, "#akcija")
 
 def parsiraj_cenu(s):
