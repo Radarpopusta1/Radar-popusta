@@ -2,7 +2,8 @@ import subprocess, gzip, json, os, re, html
 
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:180]))
 BAZA = "dognet_poslato.json"
-poslato = json.load(open(BAZA, encoding="utf-8")) if os.path.exists(BAZA) else []
+_pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+poslato = set(_pc.get("_xml_poslato", []))
 
 def odredi_sobu(naslov, kat, def_soba):
     t = (naslov + " " + kat).lower()
@@ -81,7 +82,9 @@ def pokreni():
                 ukupno += 1
         except Exception as e:
             print(radnja, "info:", e)
-    json.dump(poslato[-1500:], open(BAZA, "w", encoding="utf-8"), ensure_ascii=False)
+    _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+    _pc["_xml_poslato"] = list(poslato)[-4000:]
+    json.dump(_pc, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
     print("DOGNET XML POSLATO:", ukupno)
 
 if __name__ == "__main__":
