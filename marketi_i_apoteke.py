@@ -100,13 +100,31 @@ def pokreni():
                         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             except Exception as e:
                 print("Zelje XML greska:", e, flush=True)
-            PRAGOVI = {6:(8000,20), 2:(2500,30), 9:(2500,30), 3:(2000,25), 250:(2500,15), 4:(1500,25), 7:(1500,25), 274:(1000,25), 271:(3500,15), 5:(200,30)}
+            import random
+            PRAGOVI = {6:(8000,20,2), 2:(3000,30,2), 9:(3500,35,2), 3:(2200,25,2), 250:(2500,15,2), 4:(1500,25,2), 7:(1500,25,2), 274:(1000,25,2), 271:(3500,15,2), 5:(200,30,2)}
+            BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
+            SR_HITOVI = ("patike","trenerka","busilica","bušilica","brusilica","srafilica","šrafilica","testera","kompresor","set alata","gedore","kolica","auto sedi","krevetac","hranilica","pelene","trotinet","televizor","smart tv","air fryer","friteza","usisiva","aparat za kafu","espresso","pametni sat","smartwatch","slusalic","slušalic","laptop","parfem","eau de parfum","whey","protein","kreatin","kolagen","omega","magnezijum","garnitura","krevet","dusek","dušek","ormar","komoda","fotelja","trpezarij","tepih","posteljina","zimske gume","kofer","zimska jakna","perjana jakna","kaput","dukserica","farmerke","haljina","prsluk")
+            def deal_score(x):
+                pop, naslov, stara, nova, link, slika, soba, kljuc = x
+                nl = naslov.lower()
+                s = random.uniform(0, 12)
+                if any(b in nl for b in BRENDOVI): s += 40
+                if any(h in nl for h in SR_HITOVI): s += 35
+                if 2500 <= nova <= 45000: s += 25
+                elif nova > 45000: s += 15
+                if soba in (274, 3, 4, 7, 271, 6, 250, 2): s += 20
+                elif soba == 9: s -= 20
+                if (stara - nova) >= 3000: s += 15
+                if 20 <= pop <= 65: s += 10
+                return s
+            kandidati.sort(key=deal_score, reverse=True)
             _po_sobi = {}
             _izabrani = []
             for _x in kandidati:
                 _pop, _nova, _soba = _x[0], _x[3], _x[6]
-                _min_c, _min_p = PRAGOVI.get(_soba, (1500, 25))
-                if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < 2:
+                if _soba in (9, 2) and _pop > 72: continue
+                _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
+                if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
                     _izabrani.append(_x)
                     _po_sobi[_soba] = _po_sobi.get(_soba, 0) + 1
             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
