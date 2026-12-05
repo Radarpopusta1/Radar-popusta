@@ -99,10 +99,10 @@ def pokreni():
                 if reg > pr > 0: stara, nova = reg, pr
                 elif pr > sale > 0: stara, nova = pr, sale
                 else: stara, nova = 0, pr
-                if naslov and link and stara == 0 and 4500 <= nova <= 11500 and any(br in naslov.lower() for br in ["michelin", "continental", "pirelli", "dunlop", "goodyear", "kleber", "hankook", "firestone", "uniroyal", "nokian", "semperit", "sava"]):
+                if naslov and link and stara == 0 and 4500 <= nova <= 11500 and any(br in naslov.lower() for br in ["michelin", "continental", "pirelli", "dunlop", "goodyear", "kleber", "hankook", "firestone", "uniroyal", "nokian", "semperit", "sava", "tigar", "barum", "fulda", "bridgestone"]):
                     kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
                     if kljuc not in poslato:
-                        kandidati.append((int(20 - nova/1000), naslov[:90], 0, nova, link, slika, kat, kljuc))
+                        kandidati.append((18, naslov[:90], 0, nova, link, slika, kat, kljuc))
                 elif naslov and link and stara > nova > 100 and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
                     if 15 <= pop <= 80:
