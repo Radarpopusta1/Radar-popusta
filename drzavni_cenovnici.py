@@ -32,7 +32,7 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
             return kes[barkod]
         try:
             url = f"https://openfoodfacts.org{barkod}.json"
-            req = urllib.request.Request(url, headers={"User-Agent": "RadarPopustaSrbija/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "radarpopusta/1.0"})
             res = json.loads(urllib.request.urlopen(req, timeout=3).read().decode("utf-8", errors="ignore"))
             if res.get("status") == 1:
                 p = res.get("product", {})
