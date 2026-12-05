@@ -37,7 +37,7 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
                     return spojeno
         except Exception:
             pass
-    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.")):
+    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI")):
         return pun_csv
     return ""
 
@@ -79,7 +79,7 @@ def pokreni_drzavne():
                 kat = next((v for k, v in kljucevi.items() if "kategor" in k or "категор" in k), "")
                 vrsta = next((v for k, v in kljucevi.items() if "vrsta" in k or "врста" in k), "")
                 cena_s = next((v for k, v in kljucevi.items() if ("cena" in k or "цена" in k) and "jedin" not in k and "једин" not in k), "")
-                if not barkod or not cena_s:
+                if not barkod or not cena_s or len(set(re.sub(r"\D", "", barkod))) <= 2 or re.sub(r"\D", "", barkod).startswith("0000"):
                     continue
                 try:
                     cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
