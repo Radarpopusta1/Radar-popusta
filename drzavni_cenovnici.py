@@ -172,7 +172,7 @@ def pokreni_drzavne():
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
                 "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me/radarpopusta/5/726\n\n"
                 + "\n\n".join(_stavke)
-                + "\n\n👇 <b>Pošalji prijatelju da i on uštedi!</b>\n#katalog #akcije #marketi #usteda"
+                
             )
             posalji_telegram(_katalog_msg, soba_id=5)
             baza["_katalog_dan"] = _dan_kljuc
