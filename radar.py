@@ -660,7 +660,7 @@ def pokreni_radar():
                 "IKEA Srbija",
                 "Lesnina XXXL",
             ]:
-              ikonica, soba_id, prag = "🏠", 5, 10
+              ikonica, soba_id, prag = "🏠", 250, 10
             elif radnja in [
                 "Tehnika (ePonuda)",
                 "BC Group",
@@ -683,7 +683,7 @@ def pokreni_radar():
                 "Lavirint",
                 "Oddo Igračke",
             ]:
-              ikonica, soba_id, prag = "🧸", 4, 10
+              ikonica, soba_id, prag = "🧸", 7, 10
             elif radnja in [
                 "KonTiki",
                 "Filip Travel",
@@ -726,6 +726,37 @@ def pokreni_radar():
   for link, info in novi_podaci.items():
         if link not in baza_tg:
             baza_tg[link] = info
+        if "_r_poslato" not in locals():
+            _r_poslato = set(baza_tg.get("_radar_poslato", []))
+            _r_po_radnji = {}
+            _r_ukupno = 0
+        if link not in _r_poslato and _r_ukupno < 12:
+            _rad = info.get("radnja", "")
+            _naz = info.get("naziv", "")
+            _nov = info.get("cena", 0)
+            _str = info.get("stara_cena", 0)
+            _val = info.get("valuta", "RSD")
+            _tag = info.get("tag", "#akcija")
+            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= 1500:
+                _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
+                if _pop >= 15 or _str == 0:
+                    _soba, _iko = 2, "👟"
+                    if _rad in ["Jasmin", "Lilly Drogerie", "dm"]: _soba, _iko = 3, "🧴"
+                    elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
+                    elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
+                    elif _rad in ["Market (Cenoteka)"]: _soba, _iko = 5, "🛒"
+                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
+                    elif _rad in ["Tehnika (ePonuda)", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno"]: _soba, _iko = 6, "💻"
+                    elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"
+                    elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa"]: _soba, _iko = 9, "👗"
+                    _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
+                    _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
+                    _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
+                    posalji_telegram(_msg, _soba, link=link)
+                    _r_poslato.add(link)
+                    _r_po_radnji[_rad] = _r_po_radnji.get(_rad, 0) + 1
+                    _r_ukupno += 1
+                    baza_tg["_radar_poslato"] = list(_r_poslato)[-1500:]
   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
           json.dump(baza_tg, f, ensure_ascii=False, indent=2)
 
