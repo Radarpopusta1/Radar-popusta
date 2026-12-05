@@ -176,6 +176,7 @@ def pokreni():
                 _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
                 if _h_sr >= 23 or _h_sr < 7:
                     break
+                if soba == 2: continue
                 if ukupno >= 20 or ukupno_radnja >= 1:
                     break
                 PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000}

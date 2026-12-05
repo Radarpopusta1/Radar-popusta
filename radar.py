@@ -766,7 +766,7 @@ def pokreni_radar():
             _tag = info.get("tag", "#akcija")
             if _r_po_radnji.get(_rad, 0) < 1 and _nov >= 1500:
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
-                if _pop >= 15 or _str == 0:
+                if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
                     if _rad in ["Jasmin", "Lilly Drogerie", "dm"]: _soba, _iko = 3, "🧴"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
