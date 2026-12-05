@@ -762,6 +762,19 @@ def pokreni_radar():
             _val = info.get("valuta", "RSD")
             _tag = info.get("tag", "#akcija")
             if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 1500):
+                if "_soba2_patike" not in locals(): _soba2_patike = 0; _soba2_premijum = 0
+                if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
+                    _nl_sp = _naz.lower()
+                    if any(x in _nl_sp for x in ("carap", "čarap", "ves", "veš", "kacket", "kačket", "lopta", "rukavic", "kapa")):
+                        continue
+                    _je_patika = any(x in _nl_sp for x in ("patik", "cipel", "cizm", "čizm"))
+                    _je_premijum_zima = _pop >= 25 and any(x in _nl_sp for x in ("jakn", "prsluk", "ski", "skij", "pancer", "kacig", "trenerk", "duks"))
+                    if _je_patika:
+                        if _soba2_patike >= 2: continue
+                    elif _je_premijum_zima and _soba2_premijum < 1:
+                        pass
+                    else:
+                        _soba_override = 9
                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
                         continue
@@ -789,6 +802,13 @@ def pokreni_radar():
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
                     if any(x in link.lower() for x in ("eponuda.com", "shoppster.rs", "gymbeam.rs", "autogume.rs", "tirendo.rs")) or len(link.rstrip("/").split("/")) <= 3:
                         continue
+                    if "_soba_override" in locals():
+                        _soba = _soba_override
+                        _msg = _msg.replace("👟", "👗")
+                        del _soba_override
+                    elif _soba == 2:
+                        if any(x in _naz.lower() for x in ("patik", "cipel", "cizm", "čizm")): _soba2_patike += 1
+                        else: _soba2_premijum += 1
                     posalji_telegram(_msg, _soba, link=link)
                     _r_poslato.add(link)
                     _r_po_radnji[_rad] = _r_po_radnji.get(_rad, 0) + 1
