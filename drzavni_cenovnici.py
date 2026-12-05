@@ -17,7 +17,8 @@ def sacuvaj_json(f, data):
 def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
     barkod = re.sub(r"\D", "", str(barkod or ""))
     pun_csv = f"{marka_csv} {naziv_csv}".strip() if marka_csv and marka_csv.lower() not in naziv_csv.lower() else naziv_csv.strip()
-    if len(pun_csv.split()) >= 3 and len(pun_csv) >= 12 and not pun_csv.isupper():
+    _gen_kat = ("mlečni i mešoviti", "mlecni i mesoviti", "konditori i cerealije", "voće i povrće", "voce i povrce", "nije definisana", "sveže meso", "bezalkoholna pića")
+    if len(pun_csv.split()) >= 3 and len(pun_csv) >= 12 and not pun_csv.isupper() and not any(g in pun_csv.lower() for g in _gen_kat):
         return pun_csv
     if len(barkod) in (8, 12, 13, 14):
         if barkod in kes:
@@ -37,7 +38,7 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
                     return spojeno
         except Exception:
             pass
-    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA", "BOMBON", "ŽVAK", "ZVAK", "LIZAL", "BANANIC", "KVASAC", "ZAČIN", "ZACIN", "SO ", "ŠEĆER", "SECER")):
+    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(g in pun_csv.lower() for g in _gen_kat) and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA", "BOMBON", "ŽVAK", "ZVAK", "LIZAL", "BANANIC", "KVASAC", "ZAČIN", "ZACIN", "SO ", "ŠEĆER", "SECER")):
         return pun_csv
     return ""
 
@@ -74,8 +75,9 @@ def pokreni_drzavne():
                     break
                 kljucevi = {k.lower().strip(): (v or "").strip() for k, v in row.items() if k}
                 barkod = next((v for k, v in kljucevi.items() if "barkod" in k or "ean" in k or "gtin" in k), "")
-                naziv = next((v for k, v in kljucevi.items() if "naziv" in k or "назив" in k), "")
+                naziv = next((v for k, v in kljucevi.items() if ("naziv" in k or "назив" in k) and "kategor" not in k and "категор" not in k and "mark" not in k and "марк" not in k), "")
                 marka = next((v for k, v in kljucevi.items() if "marka" in k or "марка" in k or "brend" in k), "")
+                if "nije definisana" in marka.lower(): marka = "" 
                 kat = next((v for k, v in kljucevi.items() if "kategor" in k or "категор" in k), "")
                 vrsta = next((v for k, v in kljucevi.items() if "vrsta" in k or "врста" in k), "")
                 cena_s = next((v for k, v in kljucevi.items() if ("cena" in k or "цена" in k) and "jedin" not in k and "једин" not in k), "")
