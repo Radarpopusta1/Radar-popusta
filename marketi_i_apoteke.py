@@ -88,6 +88,7 @@ def pokreni():
                         vec_p = set(pod.get("poslato", []))
                         ut = "@" + pod["user"] if pod.get("user") and not str(pod["user"]).startswith("@") else str(pod.get("user", "Kupac"))
                         th = int(pod.get("thread", 242))
+                        kandidati = _izabrani[:20]
                         for _pop, _naslov, _stara, _nova, _link, _slika, _soba, _kljuc in kandidati:
                             if tr_l in _naslov.lower() and _link not in vec_p:
                                 z_msg = f"🎯 <b>PRONAĐENO ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
