@@ -768,7 +768,8 @@ def pokreni_radar():
                     if any(x in _nl_sp for x in ("carap", "čarap", "ves", "veš", "kacket", "kačket", "lopta", "rukavic", "kapa")):
                         continue
                     _je_patika = any(x in _nl_sp for x in ("patik", "cipel", "cizm", "čizm"))
-                    _je_premijum_zima = _pop >= 25 and any(x in _nl_sp for x in ("jakn", "prsluk", "ski", "skij", "pancer", "kacig", "trenerk", "duks"))
+                    _pop_tmp = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
+                    _je_premijum_zima = _pop_tmp >= 25 and any(x in _nl_sp for x in ("jakn", "prsluk", "ski", "skij", "pancer", "kacig", "trenerk", "duks"))
                     if _je_patika:
                         if _soba2_patike >= 2: continue
                     elif _je_premijum_zima and _soba2_premijum < 1:
