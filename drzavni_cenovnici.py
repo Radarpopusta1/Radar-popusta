@@ -37,7 +37,7 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
                     return spojeno
         except Exception:
             pass
-    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA")):
+    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA", "BOMBON", "ŽVAK", "ZVAK", "LIZAL", "BANANIC", "KVASAC", "ZAČIN", "ZACIN", "SO ", "ŠEĆER", "SECER")):
         return pun_csv
     return ""
 
@@ -85,7 +85,7 @@ def pokreni_drzavne():
                     cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
                 except Exception:
                     continue
-                if cena < 180 or cena > 2800:
+                if cena < 350 or cena > 2800:
                     continue
 
                 kljuc_ean = f"{lanac}:{barkod}"
