@@ -51,7 +51,7 @@ def povuci_drzavne_linkove(limit_lanaca=8):
     return izvori[:limit_lanaca]
 
 def pokreni_drzavne():
-    from radar import posalji_telegram
+    from radar import posalji_telegram, proveri_eponuda_cenu
     baza = ucitaj_json(BAZA_FAJL)
     drz_cene = baza.setdefault("_drzavni_ean", {})
     drz_poslato = set(baza.setdefault("_drzavni_poslato", []))
@@ -121,6 +121,11 @@ def pokreni_drzavne():
             f"🔢 Barkod (EAN): <code>{barkod}</code>\n"
             f"{tag}"
         )
+        _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=300)
+        if not _ok_d:
+            continue
+        if _zn_d:
+            msg = _zn_d + msg
         posalji_telegram(msg, soba_id=soba)
         drz_poslato.add(kljuc_ean)
         poslato += 1

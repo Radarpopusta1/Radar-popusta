@@ -1,5 +1,5 @@
-def proveri_eponuda_cenu(naziv, nasa_cena):
-    if nasa_cena < 5000:
+def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
+    if nasa_cena < min_prag:
         return True, ""
     try:
         import urllib.request, urllib.parse, re
