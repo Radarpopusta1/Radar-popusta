@@ -183,7 +183,10 @@ def pokreni():
                     _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
                     if not ("shoppster" in link.lower() and _sport_brend and popust >= 35 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
                         continue
-                if ukupno >= 20 or ukupno_radnja >= (2 if "gymbeam" in link.lower() and soba == 274 else 1):
+                if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
+                _klj_sr = f"{soba}:{ime}"
+                _max_sr = 2 if (("gymbeam" in link.lower() and soba == 274) or ("shoppster" in link.lower() and soba == 3)) else 1
+                if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
                     break
                 PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000}
                 if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
@@ -200,7 +203,7 @@ def pokreni():
                     msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
-                ukupno += 1; ukupno_radnja += 1
+                ukupno += 1; ukupno_radnja += 1; _po_sobi_radnja[_klj_sr] = _po_sobi_radnja.get(_klj_sr, 0) + 1
         except Exception as e:
             print(radnja, "info:", e)
     _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
