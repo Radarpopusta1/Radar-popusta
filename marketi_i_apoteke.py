@@ -147,7 +147,7 @@ def pokreni():
                 _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
                 if _h_sr >= 23 or _h_sr < 7:
                     break
-                if ukupno >= 20 or ukupno_radnja >= (4 if "shoppster" in link.lower() else 2):
+                if ukupno >= 20 or ukupno_radnja >= 1:
                     break
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
