@@ -158,9 +158,9 @@ def pokreni_drzavne():
             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
             _katalog_msg = (
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
-                "<i>Međusobno upoređeno po barkodu (Najtraženije kućne namirnice) — sačuvaj i pošalji u grupu!</i>\n\n"
+                "<i>Najniže cene iz zvaničnih cenovnika (Najtraženije kućne namirnice)</i>\n\n"
                 + "\n\n".join(_stavke)
-                + "\n\n📲 <b>Prati sve popuste uživo:</b> @RadarPopustaSrbija\n#katalog #akcije #marketi #usteda"
+                + "\n\n👇 <b>Pošalji prijatelju da i on uštedi:</b>\n👉 https://t.me\n#katalog #akcije #marketi #usteda"
             )
             posalji_telegram(_katalog_msg, soba_id=5)
             baza["_katalog_dan"] = _dan_kljuc
