@@ -105,9 +105,10 @@ def pokreni_drzavne():
         except Exception as e:
             print(f"Preskocen {lanac}: {e}", flush=True)
 
-    kandidati.sort(key=lambda x: x[0], reverse=True)
+    NIV1 = ("kafa", "nescafe", "jacobs", "grand", "doncafe", "lavazza", "ariel", "persil", "lenor", "silan", "fairy", "finish", "somat", "zewa", "perfex", "ulje", "maslinov", "prsut", "pršut", "kulen", "pecenic", "pečenic", "kackavalj", "kačkavalj", "tunjevin", "rio mare", "milka", "ferrero", "raffaello", "bajadera", "plazma", "nutella", "pampers", "violeta", "aptamil", "hipp")
+    kandidati.sort(key=lambda x: (1 if any(w in x[1].lower() for w in NIV1) else 0, x[0]), reverse=True)
     poslato = 0
-    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in kandidati[:3]:
+    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in kandidati[:2]:
         iko = "💊" if soba == 274 else "🛒"
         tag = "#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija"
         usteda = stara - cena
