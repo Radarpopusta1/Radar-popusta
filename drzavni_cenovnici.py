@@ -14,6 +14,15 @@ def ucitaj_json(f):
 def sacuvaj_json(f, data):
     json.dump(data, open(f, "w", encoding="utf-8"), ensure_ascii=False)
 
+def ocisti_srpski_naziv(txt):
+    import re
+    for pref in ("ABV-", "ABV ", "REC.BENCKISER", "RECKITT BENCKISER", "DELHAIZE DOO", "DELHAIZE", "D.O.O.", "DOO", "A.D.", "AD "):
+        txt = re.sub(re.escape(pref), "", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bPCS\b", "kom", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bTABS\b", "tableta", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\s+", " ", txt).strip(" -.,")
+    return txt.title() if txt.isupper() else txt
+
 def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
     barkod = re.sub(r"\D", "", str(barkod or ""))
     pun_csv = f"{marka_csv} {naziv_csv}".strip() if marka_csv and marka_csv.lower() not in naziv_csv.lower() else naziv_csv.strip()
@@ -33,11 +42,11 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
                 spojeno = " ".join(x for x in [br, ime, kolicina] if x).strip()
                 if len(spojeno) >= 6:
                     kes[barkod] = spojeno
-                    return spojeno
+                    return ocisti_srpski_naziv(spojeno)
         except Exception:
             pass
     if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(g in pun_csv.lower() for g in _gen_kat) and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA", "BOMBON", "ŽVAK", "ZVAK", "LIZAL", "BANANIC", "KVASAC", "ZAČIN", "ZACIN", "SO ", "ŠEĆER", "SECER")):
-        return pun_csv
+        return ocisti_srpski_naziv(pun_csv)
     return ""
 
 def povuci_drzavne_linkove(limit_lanaca=8):
@@ -149,7 +158,7 @@ def pokreni_drzavne():
             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
             _katalog_msg = (
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
-                "<i>Međusobno upoređeno po barkodu (Grupa 1 i 2) — sačuvaj i pošalji u grupu!</i>\n\n"
+                "<i>Međusobno upoređeno po barkodu (Najtraženije kućne namirnice) — sačuvaj i pošalji u grupu!</i>\n\n"
                 + "\n\n".join(_stavke)
                 + "\n\n📲 <b>Prati sve popuste uživo:</b> @RadarPopustaSrbija\n#katalog #akcije #marketi #usteda"
             )
