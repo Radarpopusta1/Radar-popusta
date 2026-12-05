@@ -105,9 +105,9 @@ def pokreni_drzavne(test_katalog=False):
                     if pun_naziv and kljuc_ean not in drz_poslato:
                         soba = 274 if any(w in (kat + " " + lanac).lower() for w in ("apotek", "lek", "zdravl", "vitamin", "benu", "lilly", "drmax")) else 5
                         kandidati.append((popust, pun_naziv, stara, cena, lanac, cist_ean, soba, kljuc_ean))
-                if len(sve_grupa1) < 35 and (cist_ean in kes or any(w in (naziv + " " + marka).lower() for w in NIV1)):
+                if len(sve_grupa1) < 35 and any(w in (naziv + " " + marka).lower() for w in NIV1):
                     pb = prevedi_barkod(cist_ean, naziv, marka, kes)
-                    if pb and any(w in pb.lower() for w in NIV1):
+                    if pb:
                         sve_grupa1.append((0, pb, 0, cena, lanac, cist_ean, 5, kljuc_ean))
                 drz_cene[kljuc_ean] = cena
         except Exception as e:
@@ -131,7 +131,7 @@ def pokreni_drzavne(test_katalog=False):
     if test_katalog or (sad_bg.weekday() in (0, 3) and 8 <= sad_bg.hour <= 10 and baza.get("_katalog_dan") != dan_kljuc):
         naj_po_ean = {}
         for item_k in (kandidati + sve_grupa1):
-            if item_k[6] != 5 or not any(w in item_k[1].lower() for w in NIV1):
+            if item_k[6] != 5:
                 continue
             bar_k, cn_k = item_k[5], item_k[3]
             if bar_k not in naj_po_ean or cn_k < naj_po_ean[bar_k][3]:
