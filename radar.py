@@ -762,6 +762,9 @@ def pokreni_radar():
             _val = info.get("valuta", "RSD")
             _tag = info.get("tag", "#akcija")
             if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 1500):
+                if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
+                    if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
+                        continue
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"

@@ -181,7 +181,7 @@ def pokreni():
                     break
                 if soba == 2:
                     _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
-                    if not ("shoppster" in link.lower() and _sport_brend and popust >= 35):
+                    if not ("shoppster" in link.lower() and _sport_brend and popust >= 35 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
                         continue
                 if ukupno >= 20 or ukupno_radnja >= (2 if "gymbeam" in link.lower() and soba == 274 else 1):
                     break
