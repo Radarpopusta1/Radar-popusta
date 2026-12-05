@@ -1,3 +1,30 @@
+def proveri_eponuda_cenu(naziv, nasa_cena):
+    if nasa_cena < 5000:
+        return True, ""
+    try:
+        import urllib.request, urllib.parse, re
+        reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naziv).split() if len(w) >= 2][:5]
+        if len(reci) < 2:
+            return True, ""
+        q = urllib.parse.quote(" ".join(reci))
+        req = urllib.request.Request(f"https://eponuda.com{q}", headers={"User-Agent": "Mozilla/5.0"})
+        html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
+        cene = []
+        for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
+            val = float(m.replace(".", ""))
+            if nasa_cena * 0.45 <= val <= nasa_cena * 2.2:
+                cene.append(val)
+        if cene:
+            najmanja = min(cene)
+            if najmanja < nasa_cena * 0.96:
+                print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naziv[:45]}", flush=True)
+                return False, ""
+            if nasa_cena <= najmanja:
+                return True, "🏆 <b>PROVERENO NAJNIŽA CENA U SRBIJI</b>\n"
+    except Exception:
+        pass
+    return True, ""
+
 import dodaci
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
