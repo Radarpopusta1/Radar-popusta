@@ -37,6 +37,8 @@ pravila = [
     ("Pametni Deal Scoring + Srpski brendovi", "def deal_score(" in m and "SR_HITOVI =" in m),
     ("Soba 242 pametna pretraga po svim recima", "all(w in _nl for w in reci)" in m),
     ("Bezbedno raspakivanje PLAYWRIGHT_SAJTOVI (3 ili 4 elem.)", "len(_x) > 3" in r),
+    ("Zabrana gole pocetne strane sajta za sve prodavnice", "split(\"/\")) <= 3" in r),
+    ("Zabrana XML-a u sobi 2 i alati u sobi 250", "if soba == 2: continue" in m and "i-boxx" in m),
 ]
 for naziv, ok in pravila:
     print(f"  [{'OK' if ok else 'GRESKA'}] {naziv}")
