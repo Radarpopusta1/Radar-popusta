@@ -173,7 +173,7 @@ def pokreni_drzavne():
             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
             _katalog_msg = (
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
-                "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me5\n\n"
+                "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me/radarpopusta/5\n\n"
                 + "\n\n".join(_stavke)
                 + "\n\n👇 <b>Pošalji prijatelju da i on uštedi!</b>\n#katalog #akcije #marketi #usteda"
             )
