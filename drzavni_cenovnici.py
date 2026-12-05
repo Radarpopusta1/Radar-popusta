@@ -142,7 +142,7 @@ def pokreni_drzavne():
     import datetime
     _sad_bg = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
     _dan_kljuc = _sad_bg.strftime("%Y-%m-%d")
-    if _sad_bg.weekday() in (0, 3) and 8 <= _sad_bg.hour <= 10 and baza.get("_katalog_dan") != _dan_kljuc and len(kandidati) >= 3:
+    if _sad_bg.weekday() in (0, 3) and 8 <= _sad_bg.hour <= 10 and baza.get("_katalog_dan") != _dan_kljuc:
         _naj_po_ean = {}
         for item_k in kandidati:
             pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _ = item_k
@@ -150,11 +150,26 @@ def pokreni_drzavne():
                 continue
             if bar_k not in _naj_po_ean or cn_k < _naj_po_ean[bar_k][3]:
                 _naj_po_ean[bar_k] = item_k
-        _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if any(w in x[1].lower() for w in NIV1) else 0, x[0]), reverse=True)
+        if len(_naj_po_ean) < 7:
+            for k_b, v_b in drz_cene.items():
+                if ":" not in k_b or ":0000" in k_b or not (350 <= v_b <= 1900):
+                    continue
+                lan_b, bar_b = k_b.split(":", 1)
+                if bar_b in _naj_po_ean or bar_b not in kes:
+                    continue
+                naz_b = kes[bar_b]
+                if any(w in naz_b.lower() for w in NIV1):
+                    _naj_po_ean[bar_b] = (0, naz_b, 0, v_b, lan_b, bar_b, 5, k_b)
+                if len(_naj_po_ean) >= 12:
+                    break
+        _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if x[0] > 0 else 0, x[0], -x[3]), reverse=True)
         _stavke = []
         for idx_k, (pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _) in enumerate(_pobednici[:7], 1):
-            _stavke.append(f"{idx_k}️⃣ <b>{naz_k}</b> — <b>{lan_k}</b>\n   ✅ <b>{cn_k:,.0f} RSD</b> <s>{st_k:,.0f}</s> (-{pop_k}%, ušteda {(st_k-cn_k):,.0f} RSD)")
-        if len(_stavke) >= 3:
+            if pop_k > 0 and st_k > cn_k:
+                _stavke.append(f"{idx_k}️⃣ <b>{naz_k}</b> — <b>{lan_k}</b>\n   ✅ <b>{cn_k:,.0f} RSD</b> <s>{st_k:,.0f}</s> (-{pop_k}%, ušteda {(st_k-cn_k):,.0f} RSD)")
+            else:
+                _stavke.append(f"{idx_k}️⃣ <b>{naz_k}</b> — <b>{lan_k}</b>\n   ✅ Najniža cena: <b>{cn_k:,.0f} RSD</b>")
+        if len(_stavke) >= 1:
             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
             _katalog_msg = (
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
