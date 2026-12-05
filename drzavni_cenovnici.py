@@ -17,9 +17,7 @@ def sacuvaj_json(f, data):
 def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
     barkod = re.sub(r"\D", "", str(barkod or ""))
     pun_csv = f"{marka_csv} {naziv_csv}".strip() if marka_csv and marka_csv.lower() not in naziv_csv.lower() else naziv_csv.strip()
-    _gen_kat = ("mlečni i mešoviti", "mlecni i mesoviti", "konditori i cerealije", "voće i povrće", "voce i povrce", "nije definisana", "sveže meso", "bezalkoholna pića")
-    if len(pun_csv.split()) >= 3 and len(pun_csv) >= 12 and not pun_csv.isupper() and not any(g in pun_csv.lower() for g in _gen_kat):
-        return pun_csv
+    _gen_kat = ("mlečni i mešoviti", "mlecni i mesoviti", "konditori i cerealije", "voće i povrće", "voce i povrce", "nije definisana", "sveže meso", "bezalkoholna pića", "kutija", "paket", "displej", "display", "karton")
     if len(barkod) in (8, 12, 13, 14):
         if barkod in kes:
             return kes[barkod]
@@ -87,7 +85,7 @@ def pokreni_drzavne():
                     cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
                 except Exception:
                     continue
-                if cena < 350 or cena > 2800:
+                if cena < 350 or cena > 1900:
                     continue
 
                 kljuc_ean = f"{lanac}:{barkod}"
@@ -139,7 +137,7 @@ def pokreni_drzavne():
         _naj_po_ean = {}
         for item_k in kandidati:
             pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _ = item_k
-            if sob_k != 5:
+            if sob_k != 5 or not any(w in naz_k.lower() for w in NIV1):
                 continue
             if bar_k not in _naj_po_ean or cn_k < _naj_po_ean[bar_k][3]:
                 _naj_po_ean[bar_k] = item_k
