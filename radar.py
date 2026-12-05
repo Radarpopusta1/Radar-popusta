@@ -783,6 +783,8 @@ def pokreni_radar():
                     if not _ok_ep: continue
                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
+                    if len(link.rstrip("/").split("/")) <= 3:
+                        continue
                     posalji_telegram(_msg, _soba, link=link)
                     _r_poslato.add(link)
                     _r_po_radnji[_rad] = _r_po_radnji.get(_rad, 0) + 1
