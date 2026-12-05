@@ -1,3 +1,31 @@
+
+def proveri_eponuda_cenu(naziv, nasa_cena):
+    if nasa_cena < 5000:
+        return True, ""
+    try:
+        import urllib.request, urllib.parse, re
+        reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naziv).split() if len(w) >= 2][:5]
+        if len(reci) < 2:
+            return True, ""
+        q = urllib.parse.quote(" ".join(reci))
+        req = urllib.request.Request(f"https://eponuda.com{q}", headers={"User-Agent": "Mozilla/5.0"})
+        html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
+        cene = []
+        for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
+            val = float(m.replace(".", ""))
+            if nasa_cena * 0.45 <= val <= nasa_cena * 2.2:
+                cene.append(val)
+        if cene:
+            najmanja = min(cene)
+            if najmanja < nasa_cena * 0.96:
+                print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naziv[:45]}", flush=True)
+                return False, ""
+            if nasa_cena <= najmanja:
+                return True, "🏆 <b>PROVERENO NAJNIŽA CENA U SRBIJI</b>\n"
+    except Exception:
+        pass
+    return True, ""
+
 import subprocess, gzip, json, os, re, html
 
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:190]))
@@ -149,6 +177,19 @@ def pokreni():
                     break
                 if ukupno >= 20 or ukupno_radnja >= 1:
                     break
+                PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000}
+                if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
+                    continue
+                if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:
+                    continue
+                _ok_ep, _znacka = proveri_eponuda_cenu(naslov, nova)
+                if not _ok_ep:
+                    continue
+                _usteda = stara - nova
+                if _znacka:
+                    msg = _znacka + msg
+                if "Ušteda:" not in msg and _usteda >= 500:
+                    msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
                 ukupno += 1; ukupno_radnja += 1

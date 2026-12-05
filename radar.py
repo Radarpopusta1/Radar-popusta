@@ -752,6 +752,10 @@ def pokreni_radar():
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
+                    _ok_ep, _znacka = proveri_eponuda_cenu(_naz, _nov)
+                    if not _ok_ep: continue
+                    _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
+                    _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
                     posalji_telegram(_msg, _soba, link=link)
                     _r_poslato.add(link)
                     _r_po_radnji[_rad] = _r_po_radnji.get(_rad, 0) + 1
