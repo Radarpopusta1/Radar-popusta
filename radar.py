@@ -541,9 +541,6 @@ PLAYWRIGHT_SAJTOVI = [
     ("Ananas Kuća", "https://ananas.rs", "/kategorije/kuca-i-basta", "#kuca"),
     ("Ananas Alati", "https://ananas.rs", "/kategorije/alati", "#alati"),
     ("Ananas Parfemi", "https://ananas.rs", "/kategorije/parfemi", "#parfemi"),
-    ("Shoppster", "https://shoppster.rs", "/c/F0101", "#tehnika"),
-    ("Shoppster", "https://shoppster.rs", "/c/F04", "#kuca"),
-    ("Shoppster", "https://shoppster.rs", "/c/F06", "#igracke"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
@@ -784,7 +781,7 @@ def pokreni_radar():
                     if not _ok_ep: continue
                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
-                    if "eponuda.com" in link.lower() or len(link.rstrip("/").split("/")) <= 3:
+                    if any(x in link.lower() for x in ("eponuda.com", "shoppster.rs", "gymbeam.rs", "autogume.rs", "tirendo.rs")) or len(link.rstrip("/").split("/")) <= 3:
                         continue
                     posalji_telegram(_msg, _soba, link=link)
                     _r_poslato.add(link)
