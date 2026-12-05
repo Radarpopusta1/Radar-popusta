@@ -55,7 +55,7 @@ def pokreni():
             tekst = raw.decode("utf-8", errors="ignore")
             blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)\b[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
             print(radnja, "ucitano artikala:", len(blokovi))
-            kandidati = []
+            kandidati = []; ukupno_radnja = 0
             for b in blokovi:
                 naslov = izvuci_tag(b, ["title", "productname", "name"])
                 link = izvuci_tag(b, ["link", "url"])
@@ -147,11 +147,11 @@ def pokreni():
                 _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
                 if _h_sr >= 23 or _h_sr < 7:
                     break
-                if ukupno >= 20:
+                if ukupno >= 20 or ukupno_radnja >= 2:
                     break
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
-                ukupno += 1
+                ukupno += 1; ukupno_radnja += 1
         except Exception as e:
             print(radnja, "info:", e)
     _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
