@@ -69,6 +69,7 @@ def pokreni_drzavne():
     print(f"Pronadjeno drzavnih CSV cenovnika: {len(izvori)}", flush=True)
 
     kandidati = []
+    dopuna_g1 = []
     for lanac, url in izvori:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -110,6 +111,10 @@ def pokreni_drzavne():
                         continue
                     soba = 274 if any(w in (kat + " " + lanac).lower() for w in ("apotek", "lek", "zdravl", "vitamin", "benu", "lilly", "drmax")) else 5
                     kandidati.append((popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean))
+                if len(dopuna_g1) < 50 and any(w in (naziv + " " + marka).lower() for w in ("kafa","nescafe","jacobs","grand","doncafe","lavazza","ariel","persil","lenor","silan","fairy","finish","somat","zewa","perfex","ulje","maslinov","prsut","pršut","kulen","pecenic","pečenic","kackavalj","kačkavalj","tunjevin","rio mare","milka","ferrero","raffaello","bajadera","plazma","nutella","pampers","violeta","aptamil","hipp")):
+                    _ime_g1 = ocisti_srpski_naziv(f"{marka} {naziv}".strip() if marka and marka.lower() not in naziv.lower() else naziv.strip())
+                    if len(_ime_g1) >= 6:
+                        dopuna_g1.append((0, _ime_g1, 0, cena, lanac, cist_ean, 5, kljuc_ean))
                 drz_cene[kljuc_ean] = cena
         except Exception as e:
             print(f"Preskocen {lanac}: {e}", flush=True)
@@ -151,17 +156,9 @@ def pokreni_drzavne():
             if bar_k not in _naj_po_ean or cn_k < _naj_po_ean[bar_k][3]:
                 _naj_po_ean[bar_k] = item_k
         if len(_naj_po_ean) < 7:
-            for k_b, v_b in drz_cene.items():
-                if ":" not in k_b or ":0000" in k_b or not (350 <= v_b <= 1900):
-                    continue
-                lan_b, bar_b = k_b.split(":", 1)
-                if bar_b in _naj_po_ean or bar_b not in kes:
-                    continue
-                naz_b = kes[bar_b]
-                if any(w in naz_b.lower() for w in NIV1):
-                    _naj_po_ean[bar_b] = (0, naz_b, 0, v_b, lan_b, bar_b, 5, k_b)
-                if len(_naj_po_ean) >= 12:
-                    break
+            for item_g1 in dopuna_g1:
+                if item_g1[5] not in _naj_po_ean or item_g1[3] < _naj_po_ean[item_g1[5]][3]:
+                    _naj_po_ean[item_g1[5]] = item_g1
         _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if x[0] > 0 else 0, x[0], -x[3]), reverse=True)
         _stavke = []
         for idx_k, (pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _) in enumerate(_pobednici[:7], 1):
@@ -173,7 +170,7 @@ def pokreni_drzavne():
             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
             _katalog_msg = (
                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
-                "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me/radarpopusta/5\n\n"
+                "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me/radarpopusta/5/726\n\n"
                 + "\n\n".join(_stavke)
                 + "\n\n👇 <b>Pošalji prijatelju da i on uštedi!</b>\n#katalog #akcije #marketi #usteda"
             )
