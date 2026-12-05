@@ -764,16 +764,17 @@ def pokreni_radar():
             _str = info.get("stara_cena", 0)
             _val = info.get("valuta", "RSD")
             _tag = info.get("tag", "#akcija")
-            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if _rad == "Market (Cenoteka)" else 1500):
+            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 1500):
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
                     if _rad in ["Jasmin", "Lilly Drogerie", "dm"]: _soba, _iko = 3, "🧴"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
-                    elif _rad in ["Market (Cenoteka)"]: _soba, _iko = 5, "🛒"
+                    elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi")): _soba, _iko = 5, "🛒"
+                    elif "Apoteka" in _rad: _soba, _iko = 274, "💊" 
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
-                    elif _rad in ["Tehnika (ePonuda)", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno"]: _soba, _iko = 6, "💻"
+                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas")): _soba, _iko = 6, "💻"
                     elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"
                     elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa"]: _soba, _iko = 9, "👗"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
