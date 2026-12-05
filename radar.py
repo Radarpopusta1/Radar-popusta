@@ -764,7 +764,7 @@ def pokreni_radar():
             _str = info.get("stara_cena", 0)
             _val = info.get("valuta", "RSD")
             _tag = info.get("tag", "#akcija")
-            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= 1500:
+            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if _rad == "Market (Cenoteka)" else 1500):
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
