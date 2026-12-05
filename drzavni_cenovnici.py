@@ -105,7 +105,7 @@ def pokreni_drzavne(test_katalog=False):
                     if pun_naziv and kljuc_ean not in drz_poslato:
                         soba = 274 if any(w in (kat + " " + lanac).lower() for w in ("apotek", "lek", "zdravl", "vitamin", "benu", "lilly", "drmax")) else 5
                         kandidati.append((popust, pun_naziv, stara, cena, lanac, cist_ean, soba, kljuc_ean))
-                if len(sve_grupa1) < 60 and any(w in (naziv + " " + marka).lower() for w in NIV1):
+                if len(sve_grupa1) < 35 and (cist_ean in kes or any(w in (naziv + " " + marka).lower() for w in NIV1)):
                     pb = prevedi_barkod(cist_ean, naziv, marka, kes)
                     if pb and any(w in pb.lower() for w in NIV1):
                         sve_grupa1.append((0, pb, 0, cena, lanac, cist_ean, 5, kljuc_ean))
