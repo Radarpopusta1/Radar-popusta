@@ -35,6 +35,9 @@ _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exist
 poslato = set(_pc.get("_xml_poslato", []))
 
 def odredi_sobu(naslov, kat="", def_soba=None):
+    _nl = (naslov + " " + kat).lower()
+    if any(w in _nl for w in ("bosch", "makita", "dewalt", "einhell", "metabo", "parkside", "i-boxx", "l-boxx", "gedore", "alata", "brusilic", "busilic", "bušilic", "srafilic", "šrafilic")):
+        return 250, "#alati" 
     t = (naslov + " " + kat).lower()
     if any(w in t for w in ["garnitura", "krevet", "dušek", "dusek", "ormar", "komoda", "fotelja", "trpezarij", "stolica", "tepih", "zavesa", "posteljina", "lampa", "luster", "bušilica", "busilica", "brusilica", "usisivač", "usisivac", "nameštaj", "namestaj", "kuhinj", "kupatil"]):
         return 250, "#kuca"
