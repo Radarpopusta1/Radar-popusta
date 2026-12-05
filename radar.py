@@ -539,7 +539,7 @@ def skeniraj_sa_chromeom(baza):
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            for radnja, domen, kat, tag in PLAYWRIGHT_SAJTOVI:
+            for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in PLAYWRIGHT_SAJTOVI]:
                 print(f"Chrome skenira {radnja} ({kat})...")
                 try:
                     page.goto(f"{domen}{kat}", timeout=25000, wait_until="domcontentloaded")
