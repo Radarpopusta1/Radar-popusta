@@ -1,3 +1,4 @@
+import random
 
 def proveri_eponuda_cenu(naziv, nasa_cena):
     if nasa_cena < 5000:
