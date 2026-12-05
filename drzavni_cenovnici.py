@@ -114,7 +114,7 @@ def pokreni_drzavne():
                 if len(dopuna_g1) < 50 and any(w in (naziv + " " + marka).lower() for w in ("kafa","nescafe","jacobs","grand","doncafe","lavazza","ariel","persil","lenor","silan","fairy","finish","somat","zewa","perfex","ulje","maslinov","prsut","pršut","kulen","pecenic","pečenic","kackavalj","kačkavalj","tunjevin","rio mare","milka","ferrero","raffaello","bajadera","plazma","nutella","pampers","violeta","aptamil","hipp")):
                     _ime_g1 = ocisti_srpski_naziv(f"{marka} {naziv}".strip() if marka and marka.lower() not in naziv.lower() else naziv.strip())
                     if len(_ime_g1) >= 6:
-                        dopuna_g1.append((0, _ime_g1, 0, cena, lanac, cist_ean, 5, kljuc_ean))
+                        dopuna_g1.append((0, _ime_g1, 0, cena, lanac, barkod, 5, kljuc_ean))
                 drz_cene[kljuc_ean] = cena
         except Exception as e:
             print(f"Preskocen {lanac}: {e}", flush=True)
