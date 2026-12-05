@@ -111,15 +111,16 @@ def pokreni():
                 if zelje and isinstance(zelje, dict):
                     z_promena = False
                     for tr, pod in zelje.items():
-                        tr_l = tr.strip().lower()
-                        if len(tr_l) < 3: continue
+                        reci = [w for w in tr.strip().lower().replace("/", " ").split() if len(w) >= 2]
+                        if not reci: continue
                         vec_p = set(pod.get("poslato", []))
                         ut = "@" + pod["user"] if pod.get("user") and not str(pod["user"]).startswith("@") else str(pod.get("user", "Kupac"))
                         th = int(pod.get("thread", 242))
-                        pass
                         for _pop, _naslov, _stara, _nova, _link, _slika, _soba, _kljuc in kandidati:
-                            if tr_l in _naslov.lower() and _link not in vec_p:
-                                z_msg = f"🎯 <b>PRONAĐENO ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
+                            _nl = _naslov.lower().replace("/", " ")
+                            if all(w in _nl for w in reci) and _link not in vec_p:
+                                _ust_z = _stara - _nova
+                                z_msg = f"🎯 <b>PRONAĐENO U BAZI ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n💰 Ušteda: <b>{_ust_z:,.0f} RSD</b>\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
                                 posalji_telegram(z_msg, soba_id=th, slika=_slika, link=_link)
                                 pod.setdefault("poslato", []).append(_link)
                                 vec_p.add(_link)
@@ -129,7 +130,6 @@ def pokreni():
                         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             except Exception as e:
                 print("Zelje XML greska:", e, flush=True)
-            import random
             PRAGOVI = {6:(8000,20,2), 2:(9999999,99,0), 9:(3500,35,2), 3:(2200,25,2), 250:(2500,15,2), 4:(1500,25,2), 7:(1500,25,2), 274:(1000,25,2), 271:(3500,5,2), 5:(200,30,2)}
             BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
             SR_HITOVI = ("patike","trenerka","busilica","bušilica","brusilica","srafilica","šrafilica","testera","kompresor","set alata","gedore","kolica","auto sedi","krevetac","hranilica","pelene","trotinet","televizor","smart tv","air fryer","friteza","usisiva","aparat za kafu","espresso","pametni sat","smartwatch","slusalic","slušalic","laptop","parfem","eau de parfum","whey","protein","kreatin","kolagen","omega","magnezijum","garnitura","krevet","dusek","dušek","ormar","komoda","fotelja","trpezarij","tepih","posteljina","zimske gume","kofer","zimska jakna","perjana jakna","kaput","dukserica","farmerke","haljina","prsluk")
