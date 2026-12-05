@@ -49,7 +49,7 @@ def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
                     return ocisti_srpski_naziv(spojeno)
         except Exception:
             pass
-    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(g in pun_csv.lower() for g in gen_kat) and not any(x in pun_csv.upper() for x in BLOK_RECI):
+    if ((len(pun_csv.split()) >= 2 and len(pun_csv) >= 10) or (len(pun_csv) >= 6 and any(w in pun_csv.lower() for w in NIV1))) and not any(g in pun_csv.lower() for g in gen_kat) and not any(x in pun_csv.upper() for x in BLOK_RECI):
         return ocisti_srpski_naziv(pun_csv)
     return ""
 
