@@ -143,6 +143,12 @@ def pokreni():
                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
                 naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
                 msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
+                import datetime as _dt
+                _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
+                if _h_sr >= 23 or _h_sr < 7:
+                    break
+                if ukupno >= 20:
+                    break
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
                 ukupno += 1
