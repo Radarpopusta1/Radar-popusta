@@ -769,7 +769,10 @@ def pokreni_radar():
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi")): _soba, _iko = 5, "🛒"
-                    elif "Apoteka" in _rad: _soba, _iko = 274, "💊" 
+                    elif "Apoteka" in _rad:
+                        if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
+                            continue
+                        _soba, _iko = 274, "💊"  
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas")): _soba, _iko = 6, "💻"
                     elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"

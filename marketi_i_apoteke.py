@@ -183,7 +183,7 @@ def pokreni():
                     _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
                     if not ("shoppster" in link.lower() and _sport_brend and popust >= 35):
                         continue
-                if ukupno >= 20 or ukupno_radnja >= 1:
+                if ukupno >= 20 or ukupno_radnja >= (2 if "gymbeam" in link.lower() and soba == 274 else 1):
                     break
                 PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000}
                 if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
