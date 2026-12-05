@@ -1,0 +1,133 @@
+import csv, io, json, os, re, urllib.request
+
+BARKOD_KES_FAJL = "barkod_kes.json"
+BAZA_FAJL = "prodavnice_cene.json"
+
+def ucitaj_json(f):
+    if os.path.exists(f):
+        try:
+            return json.load(open(f, encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+def sacuvaj_json(f, data):
+    json.dump(data, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+
+def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
+    barkod = re.sub(r"\D", "", str(barkod or ""))
+    pun_csv = f"{marka_csv} {naziv_csv}".strip() if marka_csv and marka_csv.lower() not in naziv_csv.lower() else naziv_csv.strip()
+    if len(pun_csv.split()) >= 3 and len(pun_csv) >= 12 and not pun_csv.isupper():
+        return pun_csv
+    if len(barkod) in (8, 12, 13, 14):
+        if barkod in kes:
+            return kes[barkod]
+        try:
+            url = f"https://openfoodfacts.org{barkod}.json"
+            req = urllib.request.Request(url, headers={"User-Agent": "RadarPopustaSrbija/1.0"})
+            res = json.loads(urllib.request.urlopen(req, timeout=3).read().decode("utf-8", errors="ignore"))
+            if res.get("status") == 1:
+                p = res.get("product", {})
+                ime = p.get("product_name_sr") or p.get("product_name") or ""
+                br = (p.get("brands") or "").split(",")[0].strip()
+                kolicina = p.get("quantity") or ""
+                spojeno = " ".join(x for x in [br, ime, kolicina] if x).strip()
+                if len(spojeno) >= 6:
+                    kes[barkod] = spojeno
+                    return spojeno
+        except Exception:
+            pass
+    if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.")):
+        return pun_csv
+    return ""
+
+def povuci_drzavne_linkove(limit_lanaca=8):
+    izvori = [
+        ("Prima Nova / Zlatan Trag", "https://primanova.rs/cene-proizvoda-primanova-zlatantrag.csv"),
+        ("Svetofor Market", "https://svetofor.rs/wp-content/uploads/prices/cene_proizvoda_Beltorg_DOO.csv"),
+        ("VUM Marketi", "https://vumdoo.com/cene/cene_proizvoda_vumdoo.csv"),
+        ("Uradi Sam Hemija", "https://data.gov.rs/sr/datasets/r/881886b4-a9d3-495f-94b1-312c080fcde0"),
+    ]
+    return izvori[:limit_lanaca]
+
+def pokreni_drzavne():
+    from radar import posalji_telegram
+    baza = ucitaj_json(BAZA_FAJL)
+    drz_cene = baza.setdefault("_drzavni_ean", {})
+    drz_poslato = set(baza.setdefault("_drzavni_poslato", []))
+    kes = ucitaj_json(BARKOD_KES_FAJL)
+
+    izvori = povuci_drzavne_linkove(limit_lanaca=6)
+    print(f"Pronadjeno drzavnih CSV cenovnika: {len(izvori)}", flush=True)
+
+    kandidati = []
+    for lanac, url in izvori:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            raw = urllib.request.urlopen(req, timeout=12).read(1_500_000).decode("utf-8-sig", errors="ignore")
+            sep = ";" if raw.count(";") > raw.count(",") else ","
+            reader = csv.DictReader(io.StringIO(raw), delimiter=sep)
+            brojac_reda = 0
+            for row in reader:
+                brojac_reda += 1
+                if brojac_reda > 1200:
+                    break
+                kljucevi = {k.lower().strip(): (v or "").strip() for k, v in row.items() if k}
+                barkod = next((v for k, v in kljucevi.items() if "barkod" in k or "ean" in k or "gtin" in k), "")
+                naziv = next((v for k, v in kljucevi.items() if "naziv" in k or "назив" in k), "")
+                marka = next((v for k, v in kljucevi.items() if "marka" in k or "марка" in k or "brend" in k), "")
+                kat = next((v for k, v in kljucevi.items() if "kategor" in k or "категор" in k), "")
+                vrsta = next((v for k, v in kljucevi.items() if "vrsta" in k or "врста" in k), "")
+                cena_s = next((v for k, v in kljucevi.items() if ("cena" in k or "цена" in k) and "jedin" not in k and "једин" not in k), "")
+                if not barkod or not cena_s:
+                    continue
+                try:
+                    cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
+                except Exception:
+                    continue
+                if cena < 180 or cena > 15000:
+                    continue
+
+                kljuc_ean = f"{lanac}:{barkod}"
+                stara = drz_cene.get(kljuc_ean, 0)
+                if stara == 0:
+                    drz_cene[kljuc_ean] = cena
+                    continue
+                if cena < stara * 0.85 and cena >= stara * 0.35:
+                    popust = round(((stara - cena) / stara) * 100)
+                    pun_naziv = prevedi_barkod(barkod, naziv, marka, kes)
+                    if not pun_naziv or kljuc_ean in drz_poslato:
+                        drz_cene[kljuc_ean] = cena
+                        continue
+                    soba = 274 if any(w in (kat + " " + lanac).lower() for w in ("apotek", "lek", "zdravl", "vitamin", "benu", "lilly", "drmax")) else 5
+                    kandidati.append((popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean))
+                drz_cene[kljuc_ean] = cena
+        except Exception as e:
+            print(f"Preskocen {lanac}: {e}", flush=True)
+
+    kandidati.sort(key=lambda x: x[0], reverse=True)
+    poslato = 0
+    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in kandidati[:3]:
+        iko = "💊" if soba == 274 else "🛒"
+        tag = "#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija"
+        usteda = stara - cena
+        msg = (
+            f"🏛️ <b>ZVANIČNI CENOVNIK ({lanac}) -{popust}%</b>\n\n"
+            f"{iko} <b>{pun_naziv}</b>\n"
+            f"❌ Prethodna cena: <s>{stara:,.0f} RSD</s>\n"
+            f"✅ Nova cena: <b>{cena:,.0f} RSD</b>\n"
+            f"💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n"
+            f"🔢 Barkod (EAN): <code>{barkod}</code>\n"
+            f"{tag}"
+        )
+        posalji_telegram(msg, soba_id=soba)
+        drz_poslato.add(kljuc_ean)
+        poslato += 1
+
+    baza["_drzavni_poslato"] = list(drz_poslato)[-2000:]
+    sacuvaj_json(BAZA_FAJL, baza)
+    sacuvaj_json(BARKOD_KES_FAJL, kes)
+    print(f"DRZAVNI CENOVNICI POSLATO: {poslato} (praceno barkodova: {len(drz_cene)})", flush=True)
+
+if __name__ == "__main__":
+    pokreni_drzavne()

@@ -207,3 +207,9 @@ def pokreni():
 
 if __name__ == "__main__":
     pokreni()
+
+try:
+    import drzavni_cenovnici
+    drzavni_cenovnici.pokreni_drzavne()
+except Exception as _ed:
+    print("Drzavni info:", _ed, flush=True)
