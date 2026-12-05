@@ -102,7 +102,7 @@ def pokreni():
             except Exception as e:
                 print("Zelje XML greska:", e, flush=True)
             import random
-            PRAGOVI = {6:(8000,20,2), 2:(3000,30,2), 9:(3500,35,2), 3:(2200,25,2), 250:(2500,15,2), 4:(1500,25,2), 7:(1500,25,2), 274:(1000,25,2), 271:(3500,15,2), 5:(200,30,2)}
+            PRAGOVI = {6:(8000,20,2), 2:(3000,30,2), 9:(3500,35,2), 3:(2200,25,2), 250:(2500,15,2), 4:(1500,25,2), 7:(1500,25,2), 274:(1000,25,2), 271:(3500,5,2), 5:(200,30,2)}
             BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
             SR_HITOVI = ("patike","trenerka","busilica","bušilica","brusilica","srafilica","šrafilica","testera","kompresor","set alata","gedore","kolica","auto sedi","krevetac","hranilica","pelene","trotinet","televizor","smart tv","air fryer","friteza","usisiva","aparat za kafu","espresso","pametni sat","smartwatch","slusalic","slušalic","laptop","parfem","eau de parfum","whey","protein","kreatin","kolagen","omega","magnezijum","garnitura","krevet","dusek","dušek","ormar","komoda","fotelja","trpezarij","tepih","posteljina","zimske gume","kofer","zimska jakna","perjana jakna","kaput","dukserica","farmerke","haljina","prsluk")
             def deal_score(x):
@@ -147,7 +147,7 @@ def pokreni():
                 _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
                 if _h_sr >= 23 or _h_sr < 7:
                     break
-                if ukupno >= 20 or ukupno_radnja >= 2:
+                if ukupno >= 20 or ukupno_radnja >= (4 if "shoppster" in link.lower() else 2):
                     break
                 posalji_telegram(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
