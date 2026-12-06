@@ -95,7 +95,7 @@ def pokreni_drzavne():
                         _nz = (_r_dm.get("Naziv proizvoda") or "").strip()
                         _pun = f"{_mrk} {_nz}".strip() if _mrk and _mrk.lower() not in _nz.lower() else _nz
                         _kat = (_r_dm.get("KATEGORIJA") or "").lower()
-                        _sb = 11 if any(w in _kat for w in ("zdravlj", "suplement", "protein", "vitamin")) else 10
+                        _sb = 274 if any(w in _kat for w in ("zdravlj", "suplement", "protein", "vitamin")) else 3
                         _klj = f"dm drogerie markt:{_bk}"
                         if _klj not in drz_poslato:
                             kandidati.append((_pop, _pun, _red, _sniz, "dm drogerie markt", _bk, _sb, _klj))
