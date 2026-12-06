@@ -1,4 +1,5 @@
 import os, re, json, random, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "@radarpopusta")
@@ -47,9 +48,10 @@ def posalji_tg(tekst, soba):
 def pokreni():
     baza = json.load(open(BAZA_FAJL, encoding="utf-8")) if os.path.exists(BAZA_FAJL) else {}
     poslato_zb = baza.setdefault("_zeleni_poslato", [])
-    uzorak = random.sample(SAJTOVI, min(16, len(SAJTOVI)))
     kandidati = []
-    for kat, radnja, bazni_url in uzorak:
+    def obradi_sajt(stavka):
+        kat, radnja, bazni_url = stavka
+        lok = []
         for suf in (chr(47) + "akcija", chr(47) + "akcije", chr(47) + "popusti", chr(47) + "snizenje", ""):
             url = bazni_url.rstrip(chr(47)) + suf
             try:
@@ -72,12 +74,19 @@ def pokreni():
                             if kljuc in poslato_zb: continue
                             if any(isinstance(v_a, (int, float)) and v_a > 0 and nova >= v_a * 0.90 and all(w in k_a.lower() for w in naslov.lower().split()[:2]) for k_a, v_a in baza.items()): continue
                             link = href if href.startswith("http") else bazni_url.rstrip(chr(47)) + chr(47) + href.lstrip(chr(47))
-                            kandidati.append((popust, kat, radnja, naslov, stara, nova, link, kljuc))
-                if kandidati: break
+                            lok.append((popust, kat, radnja, naslov, stara, nova, link, kljuc))
+                if lok: break
             except Exception:
                 continue
+        return lok
+    with ThreadPoolExecutor(max_workers=18) as ex:
+        for r_l in ex.map(obradi_sajt, SAJTOVI):
+            kandidati.extend(r_l)
     kandidati.sort(key=lambda x: x[0], reverse=True)
-    for popust, kat, radnja, naslov, stara, nova, link, kljuc in kandidati[:5]:
+    poslato_sad = 0
+    koriscene_sobe = set()
+    for popust, kat, radnja, naslov, stara, nova, link, kljuc in kandidati[:15]:
+        if kat in koriscene_sobe: continue
         if eponuda_ok(naslov, nova):
             soba, iko, tag, share = SOBNA_MAPA.get(kat, (6, "🔥", "#akcija #popusti", "https://t.me/radarpopusta"))
             usteda = int(round(stara - nova))
@@ -93,7 +102,9 @@ def pokreni():
             baza["_zeleni_poslato"] = poslato_zb[-800:]
             json.dump(baza, open(BAZA_FAJL, "w", encoding="utf-8"), ensure_ascii=False)
             print("ZELENI BAZEN POSLAO:", radnja, naslov, nova)
-            break
+            koriscene_sobe.add(kat)
+            poslato_sad += 1
+            if poslato_sad >= 2: break
 
 if __name__ == "__main__":
     pokreni()
