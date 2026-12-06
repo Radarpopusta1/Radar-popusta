@@ -804,6 +804,7 @@ def pokreni_radar():
                             _n_tm = _naz.lower()
                             if any(isinstance(v_a, (int, float)) and v_a > 0 and _nov >= v_a * 0.90 and all(w in k_a.lower() for w in _n_tm.split()[:2]) for k_a, v_a in baza.items()): continue
                             baza["_tm_cnt_" + _tm_slot] = baza.get("_tm_cnt_" + _tm_slot, 0) + 1
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/704"
                     elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"
                     elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa"]: _soba, _iko = 9, "👗"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
