@@ -176,11 +176,11 @@ def pokreni_drzavne():
             baza["_dm_slot"] = f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}"
     for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in _za_slanje:
         iko = "💊" if soba == 274 else "🛒"
-        tag = "#apoteke #zdravlje" if soba == 274 else "{"#dm #drogerija #kozmetika #akcija" if "dm drogerie" in lanac else "#hrana #marketi #akcija"}"
+        tag = "#apoteke #zdravlje" if soba == 274 else " + ("#dm #drogerija #kozmetika #akcija\nPodeli sobu: https://t.me/radarpopusta/3/749" if "dm drogerie" in lanac else "#hrana #marketi #akcija") + "
         usteda = stara - cena
         msg = (
             f"🏛️ <b>ZVANIČNI CENOVNIK ({lanac}) -{popust}%</b>\n\n"
-            f"{iko} <b>{pun_naziv}</b>\n"
+            f"{chr(0x1f484) if "dm drogerie" in lanac else chr(0x1f6d2)} <b>{pun_naziv}</b>\n"
             f"❌ Prethodna cena: <s>{stara:,.0f} RSD</s>\n"
             f"✅ Nova cena: <b>{cena:,.0f} RSD</b>\n"
             f"💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n"
