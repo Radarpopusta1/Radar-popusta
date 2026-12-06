@@ -55,6 +55,7 @@ def povuci_drzavne_linkove(limit_lanaca=8):
         ("Svetofor Market", "https://svetofor.rs/wp-content/uploads/prices/cene_proizvoda_Beltorg_DOO.csv"),
         ("VUM Marketi", "https://vumdoo.com/cene/cene_proizvoda_vumdoo.csv"),
         ("Uradi Sam Hemija", "https://data.gov.rs/sr/datasets/r/881886b4-a9d3-495f-94b1-312c080fcde0"),
+        ("dm drogerie markt", "https://data.gov.rs/sr/datasets/r/796d17e2-fa90-4e06-9b58-f25bf381c027"),
     ]
     return izvori[:limit_lanaca]
 
@@ -125,7 +126,25 @@ def pokreni_drzavne():
     import datetime as _dt_k
     _bg_k = _dt_k.datetime.now(_dt_k.timezone(_dt_k.timedelta(hours=1)))
     _je_katalog_termin = (_bg_k.weekday() in (0, 3) and 8 <= _bg_k.hour <= 10 and baza.get("_katalog_dan") != _bg_k.strftime("%Y-%m-%d"))
-    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in ([] if _je_katalog_termin else kandidati[:2]):
+    _dm_lista = [k for k in kandidati if k[4] == "dm drogerie markt"]
+    _ostali_lista = [k for k in kandidati if k[4] != "dm drogerie markt"]
+    _za_slanje = [] if _je_katalog_termin else _ostali_lista[:2]
+    if _bg_k.hour in (10, 11, 18, 19) and baza.get("_dm_slot") != f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}":
+        _dm_ok = []
+        for _dm_it in _dm_lista:
+            _n_dm = _dm_it[1].lower()
+            _ima_jeftinije_aff = any(
+                v_aff > 0 and _dm_it[3] >= v_aff * 0.90 and all(w in k_aff.lower() for w in _n_dm.split()[:2])
+                for k_aff, v_aff in baza.items() if isinstance(v_aff, (int, float))
+            )
+            if not _ima_jeftinije_aff:
+                _dm_ok.append(_dm_it)
+            if len(_dm_ok) >= 2:
+                break
+        if _dm_ok:
+            _za_slanje.extend(_dm_ok)
+            baza["_dm_slot"] = f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}"
+    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in _za_slanje:
         iko = "💊" if soba == 274 else "🛒"
         tag = "#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija"
         usteda = stara - cena
