@@ -1,11 +1,11 @@
 import random
 
-def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
+def proveri_eponuda_cenu(naslov, nasa_cena, min_prag=2000):
     if nasa_cena < min_prag:
         return True, ""
     try:
         import urllib.request, urllib.parse, re
-        reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naziv).split() if len(w) >= 2][:5]
+        reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naslov).split() if len(w) >= 2][:5]
         if len(reci) < 2:
             return True, ""
         q = urllib.parse.quote(" ".join(reci))
@@ -19,7 +19,7 @@ def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
         if cene:
             najmanja = min(cene)
             if najmanja < nasa_cena * 0.96:
-                print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naziv[:45]}", flush=True)
+                print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naslov[:45]}", flush=True)
                 return False, ""
             if nasa_cena <= najmanja:
                 return True, "🏆 <b>PROVERENO NAJNIŽA CENA U SRBIJI</b>\n"
@@ -66,8 +66,8 @@ def parsiraj_cenu(s):
     except: return 0.0
 
 def izvuci_tag(blok, imena):
-    for naziv in imena:
-        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{naziv}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{naziv}>", blok, re.I | re.S)
+    for naslov in imena:
+        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{naslov}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{naslov}>", blok, re.I | re.S)
         if m and m.group(1).strip():
             return html.unescape(m.group(1).strip())
     return ""
@@ -184,7 +184,7 @@ def pokreni():
                     if not ("shoppster" in link.lower() and _sport_brend and popust >= 35 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
                         continue
                 if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
-                _klj_sr = f"{soba}:{naziv}"
+                _klj_sr = f"{soba}:{naslov}"
                 _max_sr = 2 if (("gymbeam" in link.lower() and soba == 274) or ("shoppster" in link.lower() and soba == 3)) else 1
                 if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
                     break
