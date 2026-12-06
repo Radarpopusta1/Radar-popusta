@@ -176,6 +176,7 @@ def pokreni_drzavne():
             )
             posalji_telegram(_katalog_msg, soba_id=5)
             baza["_katalog_dan"] = _dan_kljuc
+            for _it_p in _pobednici[:7]: drz_poslato.add(_it_p[7])
     baza["_drzavni_poslato"] = list(drz_poslato)[-2000:]
     sacuvaj_json(BAZA_FAJL, baza)
     sacuvaj_json(BARKOD_KES_FAJL, kes)
