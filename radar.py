@@ -136,7 +136,7 @@ def nadji_sliku(link):
         pass
     return ""
 
-def posalji_telegram(tekst, soba_id=None, link=None):
+def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
     if _sat_sr >= 23 or _sat_sr < 7:
