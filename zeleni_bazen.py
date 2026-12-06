@@ -69,7 +69,7 @@ def pokreni():
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla" + chr(47) + "5.0"})
                 html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", errors="ignore")
-                blokovi = [(m.group(1), p.split(">", 1)[1][:450] if ">" in p else p[:450]) for p in html.split("<a ")[1:] for m in [re.search(r"href=[\x22\x27]([^\x22\x27]+)[\x22\x27]", p[:180], re.I)] if m]
+                blokovi = [(m.group(1), p.split(">", 1)[1][:450] if ">" in p else p[:1400]) for p in html.split("<a ")[1:] for m in [re.search(r"href=[\x22\x27]([^\x22\x27]+)[\x22\x27]", p[:180], re.I)] if m]
                 for href, unut in blokovi[:120]:
                     cist = " ".join(re.sub(r"<[^>]+>", " ", unut).split())
                     if len(cist) < 12 or len(cist) > 130: continue
@@ -81,7 +81,7 @@ def pokreni():
                             popust = round((1 - nova / stara) * 100)
                             naslov = re.sub(r"\d[\d\.,\s]*(?:RSD|din).*", "", cist, flags=re.I).strip(" -|•")
                             naslov = re.sub(r"\b(?:Brzi pregled|Dodaj u korpu|Detaljnije|Pogledaj|Kupi)\b", "", naslov, flags=re.I).strip(" -|•")
-                            if len(naslov) < 8: continue
+                            if len(naslov) < 8 or any(w in naslov.lower() for w in ["dostav", "isporuk", "besplatn", "korp", "prijav", "newsletter"]): continue
                             kljuc = f"{radnja}:{naslov[:40].lower()}"
                             if kljuc in poslato_zb: continue
                             if any(isinstance(v_a, (int, float)) and v_a > 0 and nova >= v_a * 0.90 and all(w in k_a.lower() for w in naslov.lower().split()[:2]) for k_a, v_a in baza.items()): continue
