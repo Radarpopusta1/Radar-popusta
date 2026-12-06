@@ -10,19 +10,19 @@ SAJTOVI = [('Tehnika', 'ComputerLand', 'https://www.computerland.rs'), ('Tehnika
 from marketi_i_apoteke import odredi_sobu
 
 SOBNA_MAPA = {
-    "Tehnika": (6, "💻", "#tehnika #akcija", "https://t.me/radarpopusta/6/704"),
-    "Sport i patike": (2, "👟", "#sport #patike #akcija", "https://t.me/radarpopusta"),
-    "Moda i obuca": (9, "👗", "#moda #obuca #akcija", "https://t.me/radarpopusta"),
-    "Kozmetika i apoteke": (3, "💄", "#kozmetika #drogerija #akcija", "https://t.me/radarpopusta/750"),
-    "Dom i namestaj": (5, "🏠", "#dom #namestaj #akcija", "https://t.me/radarpopusta"),
-    "Alati i basta": (5, "🛠️", "#alati #basta #akcija", "https://t.me/radarpopusta"),
-    "Deca i igracke": (7, "🧸", "#deca #igracke #akcija", "https://t.me/radarpopusta"),
-    "Satovi i naocare": (9, "⌚", "#satovi #naocare #akcija", "https://t.me/radarpopusta"),
-    "Putovanja": (8, "✈️", "#putovanja #letovanje #akcija", "https://t.me/radarpopusta"),
-    "Hrana i marketi": (10, "🛒", "#hrana #marketi #akcija", "https://t.me/radarpopusta"),
-    "Knjige i pokloni": (7, "📚", "#knjige #pokloni #akcija", "https://t.me/radarpopusta"),
-    "Auto i gume": (6, "🚗", "#auto #gume #akcija", "https://t.me/radarpopusta"),
-    "Pet shop": (5, "🐾", "#petshop #ljubimci #akcija", "https://t.me/radarpopusta"),
+    "Tehnika": (6, "💻", "#tehnika #akcija"),
+    "Sport i patike": (2, "👟", "#sport #patike #akcija"),
+    "Moda i obuca": (9, "👗", "#moda #obuca #akcija"),
+    "Kozmetika i apoteke": (3, "💄", "#kozmetika #drogerija #akcija"),
+    "Dom i namestaj": (250, "🏠", "#dom #namestaj #akcija"),
+    "Alati i basta": (250, "🛠️", "#alati #basta #akcija"),
+    "Deca i igracke": (4, "🧸", "#deca #igracke #akcija"),
+    "Satovi i naocare": (9, "⌚", "#satovi #naocare #akcija"),
+    "Putovanja": (8, "✈️", "#putovanja #letovanje #akcija"),
+    "Hrana i marketi": (10, "🛒", "#hrana #marketi #akcija"),
+    "Knjige i pokloni": (4, "📚", "#knjige #pokloni #akcija"),
+    "Auto i gume": (271, "🚗", "#auto #gume #akcija"),
+    "Pet shop": (250, "🐾", "#petshop #ljubimci #akcija"),
 }
 
 def eponuda_ok(naziv, cena):
@@ -43,7 +43,7 @@ def eponuda_ok(naziv, cena):
 def posalji_tg(tekst, soba):
     if not TOKEN: return
     u = "https:" + chr(47)*2 + "api.telegram.org" + chr(47) + "bot" + TOKEN + chr(47) + "sendMessage"
-    data = json.dumps({"chat_id": CHAT_ID, "message_thread_id": soba, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True}).encode("utf-8")
+    data = json.dumps({"chat_id": CHAT_ID, "message_thread_id": soba, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": False}).encode("utf-8")
     req = urllib.request.Request(u, data=data, headers={"Content-Type": "application" + chr(47) + "json"})
     urllib.request.urlopen(req, timeout=12).read()
 
@@ -59,7 +59,7 @@ def pokreni():
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla" + chr(47) + "5.0"})
                 html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", errors="ignore")
-                blokovi = re.findall(r"<a[^>]+href=[\"\']([^\"\']+)[\"\'][^>]*>(.*?)<" + chr(47) + "a>", html, re.S | re.I)
+                blokovi = re.findall(r"<(?:article|li|div)[^>]{0,120}(?:product|item|card|artikal|ponuda)[^>]*>.*?<a[^>]+href=[\"\\x27]([^\"\\x27]+)[\"\\x27][^>]*>(.*?)<" + s + "(?:article|li|div)>", html, re.S | re.I) + re.findall(r"<a[^>]+href=[\"\\x27]([^\"\\x27]+)[\"\\x27][^>]*>(.*?)<" + s + "a>", html, re.S | re.I)
                 for href, unut in blokovi[:120]:
                     cist = " ".join(re.sub(r"<[^>]+>", " ", unut).split())
                     if len(cist) < 12 or len(cist) > 130: continue
@@ -90,7 +90,7 @@ def pokreni():
     for popust, kat, radnja, naslov, stara, nova, link, kljuc in kandidati[:15]:
         if kat in koriscene_sobe: continue
         if eponuda_ok(naslov, nova):
-            def_s, iko, tag, share = SOBNA_MAPA.get(kat, (6, "🔥", "#akcija #popusti", "https://t.me/radarpopusta"))
+            def_s, iko, tag = SOBNA_MAPA.get(kat, (6, "🔥", "#akcija #popusti"))
             soba, _ = odredi_sobu(naslov, kat, def_s)
             usteda = int(round(stara - nova))
             msg = (
@@ -98,7 +98,7 @@ def pokreni():
                 f"🏪 <b>{radnja}</b>\n"
                 f"💰 <s>{int(round(stara)):,} RSD</s> ➡️ <b>{int(round(nova)):,} RSD</b> (-{popust}% | ušteda {usteda:,} RSD)\n"
                 f"🔗 <a href=\"{link}\">Pogledaj ponudu<" + chr(47) + "a>\n\n"
-                f"{tag}\nPodeli sobu: {share}"
+                f"{tag} | @radarpopusta"
             ).replace(",", ".")
             posalji_tg(msg, soba)
             poslato_zb.append(kljuc)
