@@ -66,6 +66,7 @@ def pokreni():
                         if stara > nova * 1.15 and nova >= stara * 0.25:
                             popust = round((1 - nova / stara) * 100)
                             naslov = re.sub(r"\d[\d\.,\s]*(?:RSD|din).*", "", cist, flags=re.I).strip(" -|•")
+                            naslov = re.sub(r"\b(?:Brzi pregled|Dodaj u korpu|Detaljnije|Pogledaj|Kupi)\b", "", naslov, flags=re.I).strip(" -|•")
                             if len(naslov) < 8: continue
                             kljuc = f"{radnja}:{naslov[:40].lower()}"
                             if kljuc in poslato_zb: continue
