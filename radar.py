@@ -1,3 +1,4 @@
+import sys
 def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
     if nasa_cena < min_prag:
         return True, ""
@@ -559,6 +560,7 @@ PLAYWRIGHT_SAJTOVI = [
 
 def skeniraj_sa_chromeom(baza):
     try:
+        if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
@@ -582,6 +584,7 @@ def skeniraj_bebe(baza):
 
 def skeniraj_cenoteku(baza):
     try:
+        if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
