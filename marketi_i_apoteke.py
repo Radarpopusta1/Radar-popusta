@@ -162,7 +162,7 @@ def pokreni():
                     if _kljuc in _izabrani_kljucevi: continue
                     if _soba in (9, 2) and _pop > 72: continue
                     _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
-                    if _prolaz == 1 and ((_soba, _dom) in _po_prod_sobi or _po_prod_ukupno.get(_dom, 0) >= 3): continue
+                    if (_soba, _dom) in _po_prod_sobi or _po_prod_ukupno.get(_dom, 0) >= 2: continue
                     _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
                     if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
                         _izabrani.append(_x)

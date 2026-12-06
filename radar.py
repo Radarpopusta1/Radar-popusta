@@ -153,7 +153,7 @@ def posalji_telegram(tekst, soba_id=None, link=None):
                 bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
                 crlf = bytes([13, 10])
                 delovi = []
-                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": True}
+                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in text)}
                 if soba_id:
                     polja["message_thread_id"] = str(soba_id)
                 for k, v in polja.items():
@@ -167,7 +167,7 @@ def posalji_telegram(tekst, soba_id=None, link=None):
         except Exception:
             pass
     url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
-    parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True}
+    parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in text)}
     if soba_id:
         parametri["message_thread_id"] = soba_id
     podaci = urllib.parse.urlencode(parametri).encode("utf-8")
