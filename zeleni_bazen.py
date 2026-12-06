@@ -69,7 +69,7 @@ def pokreni():
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla" + chr(47) + "5.0"})
                 html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", errors="ignore")
-                blokovi = [(m.group(1), p[:450]) for p in html.split("<a ")[1:] for m in [re.search(r"href=[\x22\x27]([^\x22\x27]+)[\x22\x27]", p[:180], re.I)] if m]
+                blokovi = [(m.group(1), p.split(">", 1)[1][:450] if ">" in p else p[:450]) for p in html.split("<a ")[1:] for m in [re.search(r"href=[\x22\x27]([^\x22\x27]+)[\x22\x27]", p[:180], re.I)] if m]
                 for href, unut in blokovi[:120]:
                     cist = " ".join(re.sub(r"<[^>]+>", " ", unut).split())
                     if len(cist) < 12 or len(cist) > 130: continue
