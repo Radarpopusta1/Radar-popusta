@@ -122,7 +122,10 @@ def pokreni_drzavne():
     NIV1 = ("kafa", "nescafe", "jacobs", "grand", "doncafe", "lavazza", "ariel", "persil", "lenor", "silan", "fairy", "finish", "somat", "zewa", "perfex", "ulje", "maslinov", "prsut", "pršut", "kulen", "pecenic", "pečenic", "kackavalj", "kačkavalj", "tunjevin", "rio mare", "milka", "ferrero", "raffaello", "bajadera", "plazma", "nutella", "pampers", "violeta", "aptamil", "hipp")
     kandidati.sort(key=lambda x: (1 if any(w in x[1].lower() for w in NIV1) else 0, x[0]), reverse=True)
     poslato = 0
-    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in kandidati[:2]:
+    import datetime as _dt_k
+    _bg_k = _dt_k.datetime.now(_dt_k.timezone(_dt_k.timedelta(hours=1)))
+    _je_katalog_termin = (_bg_k.weekday() in (0, 3) and 8 <= _bg_k.hour <= 10 and baza.get("_katalog_dan") != _bg_k.strftime("%Y-%m-%d"))
+    for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in ([] if _je_katalog_termin else kandidati[:2]):
         iko = "💊" if soba == 274 else "🛒"
         tag = "#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija"
         usteda = stara - cena
