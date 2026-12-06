@@ -796,11 +796,11 @@ def pokreni_radar():
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas")):
                         _soba, _iko = 6, "💻"
-                        if "Tehnomanija" in _rad:
+                        if "Tehnomanija" in _rad or "Gigatron" in _rad:
                             import datetime as _dt_tm
                             _bg_tm = _dt_tm.datetime.now(_dt_tm.timezone(_dt_tm.timedelta(hours=1)))
-                            _tm_slot = f"{_bg_tm.strftime('%Y-%m-%d')}_{_bg_tm.hour // 6}"
-                            if _bg_tm.hour not in (10, 11, 18, 19) or baza.get("_tm_cnt_" + _tm_slot, 0) >= 2: continue
+                            _tm_slot = ("_tm_11_" if "Tehnomanija" in _rad else "_gg_17_") + _bg_tm.strftime('%Y-%m-%d')
+                            if _bg_tm.hour not in ((10, 11) if "Tehnomanija" in _rad else (16, 17)) or baza.get("_tm_cnt_" + _tm_slot, 0) >= 1: continue
                             _n_tm = _naz.lower()
                             if any(isinstance(v_a, (int, float)) and v_a > 0 and _nov >= v_a * 0.90 and all(w in k_a.lower() for w in _n_tm.split()[:2]) for k_a, v_a in baza.items()): continue
                             baza["_tm_cnt_" + _tm_slot] = baza.get("_tm_cnt_" + _tm_slot, 0) + 1
