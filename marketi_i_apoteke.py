@@ -29,7 +29,7 @@ def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
 
 import subprocess, gzip, json, os, re, html
 
-exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:190]))
+exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:191]))
 BAZA = "dognet_poslato.json"
 _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
 poslato = set(_pc.get("_xml_poslato", []))
