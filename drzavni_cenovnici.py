@@ -156,10 +156,7 @@ def pokreni_drzavne():
             if bar_k not in _naj_po_ean or cn_k < _naj_po_ean[bar_k][3]:
                 _naj_po_ean[bar_k] = item_k
         if len(_naj_po_ean) < 7:
-            for item_g1 in dopuna_g1:
-                if item_g1[5] not in _naj_po_ean or item_g1[3] < _naj_po_ean[item_g1[5]][3]:
-                    _naj_po_ean[item_g1[5]] = item_g1
-        _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if x[0] > 0 else 0, x[0], -x[3]), reverse=True)
+            _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if x[0] > 0 else 0, x[0], -x[3]), reverse=True)
         _stavke = []
         for idx_k, (pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _) in enumerate(_pobednici[:7], 1):
             if pop_k > 0 and st_k > cn_k:
