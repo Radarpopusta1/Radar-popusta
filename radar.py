@@ -757,14 +757,14 @@ def pokreni_radar():
             _r_poslato = set(baza_tg.get("_radar_poslato", []))
             _r_po_radnji = {}
             _r_ukupno = 0
-        if link not in _r_poslato and _r_ukupno < 12:
+        if link not in _r_poslato and _r_ukupno < 6:
             _rad = info.get("radnja", "")
             _naz = info.get("naziv", "")
             _nov = info.get("cena", 0)
             _str = info.get("stara_cena", 0)
             _val = info.get("valuta", "RSD")
             _tag = info.get("tag", "#akcija")
-            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 1500):
+            if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 650):
                 if "_soba2_patike" not in locals(): _soba2_patike = 0; _soba2_premijum = 0
                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
                     _nl_sp = _naz.lower()
