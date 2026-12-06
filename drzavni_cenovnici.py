@@ -72,6 +72,36 @@ def pokreni_drzavne():
     kandidati = []
     dopuna_g1 = []
     for lanac, url in izvori:
+        if lanac == "dm drogerie markt":
+            try:
+                import csv as _csv_dm, io as _io_dm, urllib.request as _ur_dm
+                _req_dm = _ur_dm.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                _raw_dm = _ur_dm.urlopen(_req_dm, timeout=25).read().decode("utf-8", errors="ignore")
+                _rdr_dm = _csv_dm.DictReader(_io_dm.StringIO(_raw_dm), delimiter=";")
+                _vidjeno_dm = set()
+                for _r_dm in _rdr_dm:
+                    _bk = "".join(c for c in (_r_dm.get("Barkod proizvoda") or "") if c.isdigit())
+                    if len(_bk) < 8 or _bk in _vidjeno_dm: continue
+                    _vidjeno_dm.add(_bk)
+                    try:
+                        _red = float((_r_dm.get("Redovna cena") or "0").replace(",", "."))
+                        _sniz = float((_r_dm.get("Snižena cena") or "0").replace(",", "."))
+                    except Exception:
+                        continue
+                    if _sniz >= 350 and _red > _sniz * 1.12:
+                        _pop = round((1 - _sniz / _red) * 100)
+                        if _pop > 75: continue
+                        _mrk = (_r_dm.get("Robna marka") or "").strip()
+                        _nz = (_r_dm.get("Naziv proizvoda") or "").strip()
+                        _pun = f"{_mrk} {_nz}".strip() if _mrk and _mrk.lower() not in _nz.lower() else _nz
+                        _kat = (_r_dm.get("KATEGORIJA") or "").lower()
+                        _sb = 11 if any(w in _kat for w in ("zdravlj", "suplement", "protein", "vitamin")) else 10
+                        _klj = f"dm drogerie markt:{_bk}"
+                        if _klj not in drz_poslato:
+                            kandidati.append((_pop, _pun, _red, _sniz, "dm drogerie markt", _bk, _sb, _klj))
+            except Exception as _e_dm:
+                print("dm greska:", _e_dm)
+            continue
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             raw = urllib.request.urlopen(req, timeout=12).read(1_500_000).decode("utf-8-sig", errors="ignore")
