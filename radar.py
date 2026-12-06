@@ -796,7 +796,7 @@ def pokreni_radar():
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas")):
                         _soba, _iko = 6, "💻"
-                        if "Tehnomanija" in _rad or "Gigatron" in _rad:
+                        if "CT Shop" in _rad:
                             import datetime as _dt_tm
                             _bg_tm = _dt_tm.datetime.now(_dt_tm.timezone(_dt_tm.timedelta(hours=1)))
                             _tm_slot = ("_tm_11_" if "Tehnomanija" in _rad else "_gg_17_") + _bg_tm.strftime('%Y-%m-%d')
