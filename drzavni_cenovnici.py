@@ -185,7 +185,7 @@ def pokreni_drzavne():
             f"✅ Nova cena: <b>{cena:,.0f} RSD</b>\n"
             f"💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n"
             f"🔢 Barkod (EAN): <code>{barkod}</code>\n"
-        "{tag}"
+        + tag
         )
         _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=300)
         if not _ok_d:
