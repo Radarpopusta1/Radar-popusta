@@ -66,8 +66,8 @@ def parsiraj_cenu(s):
     except: return 0.0
 
 def izvuci_tag(blok, imena):
-    for ime in imena:
-        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{ime}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{ime}>", blok, re.I | re.S)
+    for naziv in imena:
+        m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{naziv}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{naziv}>", blok, re.I | re.S)
         if m and m.group(1).strip():
             return html.unescape(m.group(1).strip())
     return ""
@@ -184,7 +184,7 @@ def pokreni():
                     if not ("shoppster" in link.lower() and _sport_brend and popust >= 35 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
                         continue
                 if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
-                _klj_sr = f"{soba}:{ime}"
+                _klj_sr = f"{soba}:{naziv}"
                 _max_sr = 2 if (("gymbeam" in link.lower() and soba == 274) or ("shoppster" in link.lower() and soba == 3)) else 1
                 if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
                     break

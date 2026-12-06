@@ -81,8 +81,8 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
             msg=u.get("message") or u.get("channel_post") or {}
             tekst=str(msg.get("text","")).strip()
             if tekst.lower().startswith("/prati "):
-                tr=tekst[7:].strip().lower(); kor=msg.get("from",{}); ime=kor.get("username") or kor.get("first_name","Kupac")
-                zelje[tr]={"user":ime,"thread":msg.get("message_thread_id"),"poslato":[]}
+                tr=tekst[7:].strip().lower(); kor=msg.get("from",{}); naziv=kor.get("username") or kor.get("first_name","Kupac")
+                zelje[tr]={"user":naziv,"thread":msg.get("message_thread_id"),"poslato":[]}
                 posalji_telegram(f"DODATO U RADAR: Pratimo za vas {tr} u svim prodavnicama!",soba_id=msg.get("message_thread_id"))
         for tr,pod in list(zelje.items()):
             for link,info in novi_podaci.items():
