@@ -40,7 +40,7 @@ pravila = [
     ("Link sobe Tehnika (6/704)", "6/704" in r),
     ("dm drogerie markt aktivan (11h i 19h)", "dm drogerie markt" in d and "(10, 11, 18, 19)" in d),
     ("Link sobe Parfemi/drogerija (750)", "750" in d),
-    ("Katalog ponedeljkom i cetvrtkom (09h)", "(0, 3)" in d and "(8, 9)" in d),
+    ("Katalog ponedeljkom i cetvrtkom (09h)", "(0, 3)" in d and "8 <= _sad_bg.hour <= 10" in d),
     ("Android Chrome zastita", "Android preskace Chrome" in r),
     ("XML promenljiva naslov cista", "name 'naziv'" not in m and "naslov = izvuci_tag" in m),
     ("f-string linija 183 ociscen", "+ tag" in d),
