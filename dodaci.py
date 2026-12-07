@@ -73,15 +73,15 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
     try:
         import time as _tp
         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-        res = json.loads(urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
+        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
         lista_u = res.get("result", [])
         if lista_u:
-            try: urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+            try: urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
             except Exception: pass
         def _posalji_dm(uid, txt):
             try:
                 dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
-                urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt, timeout=10)
+                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt, timeout=10)
                 return True
             except Exception:
                 return False
@@ -96,15 +96,15 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 if uid and tr:
                     klj_z = f"{uid}_{tr}"
                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
-                    if not _posalji_dm(uid, f"🔍 <b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najniže cene u svim prodavnicama narednih 7 dana i javljamo čim naiđe pravi popust!"):
-                        posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start da ti stignu ponude za <b>{tr}</b> bez mešanja sa drugima!", soba_id=msg.get("message_thread_id"))
+                    if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najnize cene u svim prodavnicama narednih 7 dana i javljamo cim naidje pravi popust!"):
+                        posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start da ti stignu ponude za <b>{tr}</b> bez mesanja sa drugima!", soba_id=msg.get("message_thread_id"))
         aff_imena = ("shoppster", "gymbeam", "jasmin", "tirendo", "autogume", "dognet", "movem", "bata", "tom tailor", "beosport")
         for klj_z, pod in list(zelje.items()):
             tr = pod.get("tr", klj_z.split("_", 1)[-1])
             uid = pod.get("uid")
             if not uid: continue
             if _tp.time() - pod.get("kreirano", _tp.time()) > 7 * 86400:
-                _posalji_dm(uid, f"⏳ Isteklo je 7 dana praćenja za <b>{tr}</b> bez nove akcije. Pošalji opet <code>/prati {tr}</code> kad god poželiš!")
+                _posalji_dm(uid, f"Isteklo je 7 dana pracenja za <b>{tr}</b> bez nove akcije. Posalji opet <code>/prati {tr}</code> kad god pozelis!")
                 del zelje[klj_z]
                 continue
             krug = pod.get("krug", 0)
@@ -119,13 +119,13 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
             posl_sad = 0
             for _, _, link, info in kand[:limit]:
                 r = info.get("radnja", ""); n = info.get("naziv", ""); c = int(info.get("cena", 0))
-                if _posalji_dm(uid, f"🎯 <b>PRONADJENO ZA VAS!</b>\n🏪 {r} — <b>{n}</b>\n💰 Cena: <b>{c:,} RSD</b>\n🔗 {link}".replace(",", ".")):
+                if _posalji_dm(uid, f"<b>PRONADJENO ZA VAS!</b>\n{r} — <b>{n}</b>\nCena: <b>{c:,} RSD</b>\n{link}".replace(",", ".")):
                     pod.setdefault("poslato", []).append(link)
                     posl_sad += 1
             if posl_sad > 0:
                 pod["krug"] = krug + 1
                 if pod["krug"] >= 2:
-                    _posalji_dm(uid, f"✅ Pronašli smo ponudu za <b>{tr}</b> i ugasili ovo praćenje. Ako želiš da pratiš ponovo, pošalji opet <code>/prati {tr}</code>.")
+                    _posalji_dm(uid, f"Pronasli smo ponudu za <b>{tr}</b> i ugasili ovo pracenje. Ako zelis da pratis ponovo, posalji opet <code>/prati {tr}</code>.")
                     del zelje[klj_z]
         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     except Exception: pass
