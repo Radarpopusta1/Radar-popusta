@@ -204,34 +204,35 @@ def nadji_sliku_pw(link):
 
 
 try:
-    import urllib.request as _ur_av, re as _re_av, datetime as _dt_av
-    _dan_av = _dt_av.datetime.now().strftime('%Y-%m-%d')
-    _av_url = "https:" + chr(47)*2 + "www.avio.rs" + chr(47) + "jeftine-avio-karte" + chr(47)
-    _req_av = _ur_av.Request(_av_url, headers={"User-Agent": "Mozilla/5.0"})
-    _html_av = _ur_av.urlopen(_req_av, timeout=15).read().decode("utf-8", "ignore")
-    _stavke_av = _re_av.findall(r"(Beograd[^<]{3,60}?)<[^>]+>[^0-9]{0,20}(\d{2,4})\s*(?:€|EUR|eur)", _html_av, _re_av.I)
-    _posl_av = 0
-    for _ruta, _cena_s in _stavke_av:
-        _ruta_c = _re_av.sub(r"\s+", " ", _ruta).strip(" -–|:")
-        _cena_av = int(_cena_s)
-        if not _ruta_c.lower().startswith("beograd") or _cena_av < 15 or _cena_av > 450:
-            continue
-        _klj_av = f"_avio_beg_{_dan_av}_{_ruta_c.lower()[:28]}"
-        if _klj_av in baza:
-            continue
-        baza[_klj_av] = _cena_av
-        _msg_av = (
-            f"✈️ <b>AVIO OFFER IZ BEOGRADA</b>\n\n"
-            f"✈️ <b>{_ruta_c}</b>\n"
-            f"✅ Cena od: <b>{_cena_av} EUR</b>\n"
-            f"👉 <a href=\"" + av + "\">Rezerviši najjeftiniju kartu (Aviasales)</a>\n"
-            f"📶 Internet bez rominga (Yesim eSIM): " + ye + "\n"
+    import urllib.request as _u_tp, json as _j_tp, datetime as _dt_tp
+    _gradovi = {"MIL":"Milano","MXP":"Milano","BGY":"Milano (Bergamo)","ROM":"Rim","FCO":"Rim","BCN":"Barselona","MAD":"Madrid","VIE":"Bec","IST":"Istanbul","SAW":"Istanbul","ATH":"Atina","PAR":"Pariz","BVA":"Pariz","CDG":"Pariz","LCA":"Larnaka","LIS":"Lisabon","LON":"London","LTN":"London","BER":"Berlin","FRA":"Frankfurt","ZRH":"Cirih","AMS":"Amsterdam","BUD":"Budimpesta","TIV":"Tivat","TGD":"Podgorica","DXB":"Dubai","AUH":"Abu Dabi","MLA":"Malta","SKG":"Solun","CFU":"Krf","ZTH":"Zakintos"}
+    _req_tp = _u_tp.Request("https://https://travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=15&token=bf259ab521e9dd38daebbeda773263a0", headers={"User-Agent": "Mozilla/5.0"})
+    _pod = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")).get("data", [])
+    _posl_tp = 0
+    for _f in _pod:
+        _dst = _f.get("destination", "")
+        _cena = _f.get("price", 0)
+        _pol = (_f.get("departure_at", ""))[:10]
+        _avk = _f.get("airline", "")
+        _rel = _f.get("link", "")
+        if not _dst or not _cena or _cena > 220 or not _rel: continue
+        _klj = f"_tp_beg_{_dst}_{_pol}"
+        if _klj in baza: continue
+        baza[_klj] = _cena
+        _ime_g = _gradovi.get(_dst, _dst)
+        _aff = "https:" + chr(47)*2 + "https://aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
+        _msg = (
+            f"\u2708\ufe0f <b>AVIO OFFER IZ BEOGRADA</b>\n\n"
+            f"<b>Beograd (BEG) - {_ime_g} ({_dst})</b>\n"
+            f"Datum polaska: <b>{_pol}</b> | Avio-kompanija: <b>{_avk}</b>\n"
+            f"\u2705 Cena karte: <b>{_cena} EUR</b>\n"
+            f"<a href=\"" + "{_aff}" + "\">Rezervisi ovu kartu (Aviasales)</a>\n"
+            f"Yesim eSIM internet bez rominga: https://yesim.tpo.lu/tmdcCvxN\n"
             f"#aviokarte #beograd #putovanja"
         )
-        posalji_telegram(_msg_av, 8, av)
-        _posl_av += 1
-        if _posl_av >= 2:
-            break
-    print(f"Avio.rs (Beograd) skenirano ponuda: {len(_stavke_av)}, poslato: {_posl_av}")
-except Exception as _e_av:
-    print("Avio Beograd info:", _e_av)
+        posalji_telegram(_msg, 8, _aff)
+        _posl_tp += 1
+        if _posl_tp >= 2: break
+    print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
+except Exception as _e_tp:
+    print("Aviasales API info:", _e_tp)
