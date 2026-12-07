@@ -283,7 +283,7 @@ except Exception as _e_tp:
         _klj_r = "_vecerasnji_raport_" + _bg_r.strftime("%Y-%m-%d")
         if _bg_r.hour == 20 and not novi_podaci.get(_klj_r):
             _zelje_r = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-            _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")}
+            _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")} | ({int(os.environ["ADMIN_ID"])} if os.environ.get("ADMIN_ID") else set())
             for _u in _uids:
                 dt_r = urllib.parse.urlencode({"chat_id": _u, "text": f"👮‍♂️ <b>Dnevni raport Radara ({_bg_r.strftime('%d.%m.')}):</b>\n✅ Policajac-dijagnostičar: Svi fajlovi 100% čisti\n📦 Baza aktivnih ponuda: <b>{len(novi_podaci)}</b> artikala\n🚀 Svi skeneri i sobe rade redovno.", "parse_mode": "HTML"}).encode()
                 urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt_r, timeout=10)
