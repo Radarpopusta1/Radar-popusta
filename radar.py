@@ -880,7 +880,9 @@ def pokreni_radar():
                             _rad = _rad + " | Podeli sobu: " + "https://t.me/radarpopusta/750"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
-                    elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")): _soba, _iko = 5, "🛒"
+                    elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")):
+                        _soba, _iko = 5, "🛒"
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/5/745"
                     elif "Apoteka" in _rad:
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
