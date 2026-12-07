@@ -148,6 +148,13 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     elif soba == 274:
         if nova < 700 or nova > 15000 or pop < 20:
             return False
+    nl = naslov.lower()
+    if any(w in nl for w in ("patik", "cipel", "cizm", "čizm", "sneaker")):
+        if nova < 2800 or nova > 28000 or pop < 25:
+            return False
+    elif any(w in nl for w in ("jakn", "duks", "majic", "farmerk", "trenerk", "haljin")):
+        if nova < 1500 or nova > 25000 or pop < 25:
+            return False
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
