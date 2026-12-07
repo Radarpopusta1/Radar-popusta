@@ -86,7 +86,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 posalji_telegram(f"DODATO U RADAR: Pratimo za vas {tr} u svim prodavnicama!",soba_id=msg.get("message_thread_id"))
         for tr,pod in list(zelje.items()):
             for link,info in novi_podaci.items():
-                if tr in info.get("naziv","").lower() and link not in pod.get("poslato",[]):
+                if all(w in info.get("naziv","").lower().replace("/"," ") for w in tr.replace("/"," ").split() if len(w)>=2) and link not in pod.get("poslato",[]):
                     ut="@"+pod["user"] if not pod["user"].startswith("@") else pod["user"]
                     r=info.get("radnja",""); n=info.get("naziv",""); c=int(info.get("cena",0))
                     posalji_telegram(f"PRONADJENO ZA {ut}! - {r} - {n} - Cena: {c:,} RSD - {link}",soba_id=pod.get("thread"),link=link)
