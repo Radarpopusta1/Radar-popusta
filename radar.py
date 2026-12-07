@@ -942,6 +942,8 @@ def pokreni_radar():
                         _kat2 = "#patike" if any(w in _nl2 for w in ("patike", "sneaker", "air max", "pegasus", "samba", "gazelle", "ultraboost")) else ("#ski" if any(w in _nl2 for w in ("ski", "skij", "panceric", "snowboard", "brile")) else ("#bicikli" if any(w in _nl2 for w in ("bicikl", "e-bike", "ciklo", "totalbike")) else ("#jakne" if any(w in _nl2 for w in ("jakn", "prsluk", "parka", "softshell")) else ("#trenerke" if any(w in _nl2 for w in ("trenerk", "duks", "helank", "komplet")) else "#sport"))))
                         import datetime as _dt2
                         _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
+                        if _kat2 == "#ski" and not (3000 <= _nov <= 75000): continue
+                        if _kat2 == "#bicikli" and not (2500 <= _nov <= 110000): continue
                         _lim2 = 4 if _kat2 == "#patike" else 2
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1
