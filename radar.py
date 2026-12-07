@@ -136,6 +136,20 @@ def nadji_sliku(link):
         pass
     return ""
 
+def _proveri_naucni_prag(soba, naslov, stara, nova):
+    if not stara or not nova or stara <= nova:
+        return True
+    pop = (stara - nova) / stara * 100
+    if soba == 3:
+        if nova < 600 or nova > 20000 or pop < 25:
+            return False
+        if "parfem" in naslov.lower() and nova < 1500:
+            return False
+    elif soba == 274:
+        if nova < 700 or nova > 15000 or pop < 20:
+            return False
+    return True
+
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     import re as _re_h
     _m_h = _re_h.search(r"(-?\d{2})%", str(tekst))
