@@ -137,6 +137,13 @@ def nadji_sliku(link):
     return ""
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    import re as _re_h
+    _m_h = _re_h.search(r"(-?\d{2})%", str(tekst))
+    if _m_h:
+        _p_h = abs(int(_m_h.group(1)))
+        _ht = "#popust50" if _p_h >= 50 else ("#popust40" if _p_h >= 40 else ("#popust30" if _p_h >= 30 else ("#popust20" if _p_h >= 20 else "")))
+        if _ht and _ht not in tekst:
+            tekst = tekst.rstrip() + "\n" + _ht
     import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
     if _sat_sr >= 23 or _sat_sr < 7:
