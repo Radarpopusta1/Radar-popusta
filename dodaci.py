@@ -129,22 +129,6 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                     del zelje[klj_z]
         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     except Exception: pass
-        for u in lista_u:
-            msg=u.get("message") or u.get("channel_post") or {}
-            tekst=str(msg.get("text","")).strip()
-            if tekst.lower().startswith("/prati "):
-                tr=tekst[7:].strip().lower(); kor=msg.get("from",{}); naziv=kor.get("username") or kor.get("first_name","Kupac")
-                zelje[tr]={"user":naziv,"thread":msg.get("message_thread_id"),"poslato":[]}
-                posalji_telegram(f"DODATO U RADAR: Pratimo za vas {tr} u svim prodavnicama!",soba_id=msg.get("message_thread_id"))
-        for tr,pod in list(zelje.items()):
-            for link,info in novi_podaci.items():
-                if all(w in info.get("naziv","").lower().replace("/"," ") for w in tr.replace("/"," ").split() if len(w)>=2) and link not in pod.get("poslato",[]):
-                    ut="@"+pod["user"] if not pod["user"].startswith("@") else pod["user"]
-                    r=info.get("radnja",""); n=info.get("naziv",""); c=int(info.get("cena",0))
-                    posalji_telegram(f"PRONADJENO ZA {ut}! - {r} - {n} - Cena: {c:,} RSD - {link}",soba_id=pod.get("thread"),link=link)
-                    pod.setdefault("poslato",[]).append(link)
-        json.dump(zelje,open("zelje.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
-    except Exception: pass
 
 def proveri_kataloge(posalji_telegram, skini_stranicu):
     try:
