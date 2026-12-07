@@ -11,7 +11,7 @@ FEEDS = [
     ("Shoppster", "https://channable.com", 8),
     ("Shoppster", "https://channable.com", 3),
     ("Shoppster", "https://wakeupdata.com", 4),
-    ("Emmezeta", "https://emmezeta.hr", 8),
+    ("Emmezeta", "https://s3.emmezeta.hr/feeds/kika_smind.xml", 250),
     ("Autogume", "https://emina24.de", 276),
     ("Autogume", "https://emina24.de", 276),
     ("Tirendo", "https://emina24.de", 276),
