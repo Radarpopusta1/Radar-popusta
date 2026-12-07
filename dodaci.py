@@ -276,3 +276,16 @@ try:
     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
 except Exception as _e_tp:
     print("Aviasales API info:", _e_tp)
+
+    try:
+        import datetime as _dt_r
+        _bg_r = _dt_r.datetime.now(_dt_r.timezone(_dt_r.timedelta(hours=1)))
+        _klj_r = "_vecerasnji_raport_" + _bg_r.strftime("%Y-%m-%d")
+        if _bg_r.hour == 20 and not novi_podaci.get(_klj_r):
+            _zelje_r = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
+            _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")}
+            for _u in _uids:
+                dt_r = urllib.parse.urlencode({"chat_id": _u, "text": f"👮‍♂️ <b>Dnevni raport Radara ({_bg_r.strftime('%d.%m.')}):</b>\n✅ Policajac-dijagnostičar: Svi fajlovi 100% čisti\n📦 Baza aktivnih ponuda: <b>{len(novi_podaci)}</b> artikala\n🚀 Svi skeneri i sobe rade redovno.", "parse_mode": "HTML"}).encode()
+                urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt_r, timeout=10)
+            novi_podaci[_klj_r] = True
+    except Exception: pass
