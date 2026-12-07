@@ -888,6 +888,8 @@ def pokreni_radar():
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
                         _soba, _iko = 6, chr(0x1f4bb)
+                    if _nov < 1500: continue
+                    _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/913"
                     _je_aff = "Avio karte" in _rad
                     if not _je_aff:
                         import datetime as _dt_g
