@@ -596,6 +596,34 @@ PLAYWRIGHT_SAJTOVI = [
     ("Movem", "https://movem.rs", "/muskarci", "#moda"),
     ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
     ("Legend", "https://legend.rs", "/zene", "#moda"),
+    ("Simpo", "https://simpo.rs", "/popusti-i-akcije/", "#kuca"),
+    ("Univerexport", "https://univerexport.rs", "/sr/akcije", "#hrana"),
+    ("Shoppster", "https://shoppster.rs", "/shoppster-akcija", "#akcija"),
+    ("Lama", "https://www.lama.rs", "/suplementi-na-akciji", "#akcija"),
+    ("Kontiki", "https://kontiki.rs", "/sr/hotel/rotator/last-minute-15-dana-do-putovanja-hurgada-3-novo", "#putovanja"),
+    ("Jysk", "https://jysk.rs", "/akcija", "#kuca"),
+    ("Djaksport", "https://djaksport.com", "/praznicni-popusti?erp_gender=ds_muskarci", "#patike #sport"),
+    ("Kemoimpex", "https://kemoimpex.com", "/akcija/best-buy-4-zimske-gume-4-felne", "#akcija"),
+    ("Apotekasunce", "https://www.apotekasunce.rs", "/sr/akcijski-proizvodi", "#apoteke"),
+    ("Belvi", "https://belvi.rs", "/last-minute/", "#akcija"),
+    ("Calix", "https://www.calix.rs", "/sr/akcije", "#tehnika"),
+    ("Miamaya", "https://miamaya.rs", "/outlet", "#akcija"),
+    ("Unitech", "https://www.unitech.rs", "/lista/proizvodi-na-akciji", "#tehnika"),
+    ("Cikloberza", "https://cikloberza.com", "/last-minute-voznje/", "#patike #sport"),
+    ("Wayout", "https://wayout.rs", "/sr/last-minute", "#putovanja"),
+    ("Alexandar Cosmetics", "https://alexandar-cosmetics.com", "/index.php/akcija", "#kozmetika"),
+    ("Totalbike", "https://totalbike.rs", "/akcija", "#patike #sport"),
+    ("Sportvision", "https://www.sportvision.rs", "/proizvodi/outlet-ponuda", "#patike #sport"),
+    ("Petspot", "https://petspot.rs", "/proizvodi_na_akciji", "#akcija"),
+    ("Bonatti", "https://bonatti.rs", "/outlet/zene", "#moda"),
+    ("Matis", "https://matis.rs", "/outlet/", "#kuca"),
+    ("Bigblue", "https://bigblue.rs", "/sr/crna-gora-specijalne-ponude", "#putovanja"),
+    ("Elakolije", "https://elakolije.rs", "/2000120/polica/specijalne-vrste-hleba", "#akcija"),
+    ("Bomar", "https://bomar.rs", "/akcija/", "#akcija"),
+    ("Makita", "https://www.makita.rs", "/akcijski-letci.html", "#tehnika"),
+    ("Bosch Home", "https://www.bosch-home.rs", "/akcije-i-novosti", "#kuca"),
+    ("Stefantekstil", "https://www.stefantekstil.rs", "/kategorija/akcija", "#akcija"),
+    ("Beyondhealthfood", "https://beyondhealthfood.com", "/nasi-artikli/artikli-na-snizenju", "#akcija"),
 ]
 
 
@@ -826,16 +854,16 @@ def pokreni_radar():
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
-                    if _rad in ["Jasmin", "Lilly Drogerie", "dm"]: _soba, _iko = 3, "🧴"
+                    if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics"]: _soba, _iko = 3, "🧴"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
-                    elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi")): _soba, _iko = 5, "🛒"
+                    elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")): _soba, _iko = 5, "🛒"
                     elif "Apoteka" in _rad:
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
                         _soba, _iko = 274, "💊"  
-                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter"]: _soba, _iko = 250, "🏠"
-                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas")):
+                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
+                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Calix", "Unitech", "Makita")):
                         _soba, _iko = 6, "💻"
                         if "CT Shop" in _rad:
                             import datetime as _dt_tm
@@ -846,8 +874,8 @@ def pokreni_radar():
                             if any(isinstance(v_a, (int, float)) and v_a > 0 and _nov >= v_a * 0.90 and all(w in k_a.lower() for w in _n_tm.split()[:2]) for k_a, v_a in baza.items()): continue
                             baza["_tm_cnt_" + _tm_slot] = baza.get("_tm_cnt_" + _tm_slot, 0) + 1
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/704"
-                    elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"
-                    elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa"]: _soba, _iko = 9, "👗"
+                    elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)", "Kontiki", "Wayout", "Bigblue"]: _soba, _iko = 8, "✈️"
+                    elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa", "Bonatti"]: _soba, _iko = 9, "👗"
                     if _soba == 8: _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
