@@ -886,19 +886,20 @@ def pokreni_radar():
                             continue
                         _soba, _iko = 274, "💊"  
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
-                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Ekupi", "Atom", "Calix", "Unitech", "Makita")):
-                        _soba, _iko = 6, "💻"
-                        if "CT Shop" in _rad:
-                            import datetime as _dt_tm
-                            _bg_tm = _dt_tm.datetime.now(_dt_tm.timezone(_dt_tm.timedelta(hours=1)))
-                            _tm_slot = ("_tm_11_" if "Tehnomanija" in _rad else "_gg_17_") + _bg_tm.strftime('%Y-%m-%d')
-                            if _bg_tm.hour not in ((10, 11) if "Tehnomanija" in _rad else (16, 17)) or baza.get("_tm_cnt_" + _tm_slot, 0) >= 1: continue
-                            _n_tm = _naz.lower()
-                            if any(isinstance(v_a, (int, float)) and v_a > 0 and _nov >= v_a * 0.90 and all(w in k_a.lower() for w in _n_tm.split()[:2]) for k_a, v_a in baza.items()): continue
-                            baza["_tm_cnt_" + _tm_slot] = baza.get("_tm_cnt_" + _tm_slot, 0) + 1
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/704"
-                    elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)", "Kontiki", "Wayout", "Bigblue"]: _soba, _iko = 8, "✈️"
-                    elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa", "Bonatti"]: _soba, _iko = 9, "👗"
+                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
+                        _soba, _iko = 6, chr(0x1f4bb)
+                    _je_aff = "Avio karte" in _rad
+                    if not _je_aff:
+                        import datetime as _dt_g
+                        _bg_g = _dt_g.datetime.now(_dt_g.timezone(_dt_g.timedelta(hours=1)))
+                        _dan_g = _bg_g.strftime('%Y-%m-%d')
+                        if not (10 <= _bg_g.hour <= 20): continue
+                        if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
+                        if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= 2: continue
+                        _ng = _naz.lower()
+                        if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
+                        baza["_na_rad_" + _rad + "_" + _dan_g] = 1
+                        baza["_na_soba_" + str(_soba) + "_" + _dan_g] = baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) + 1
                     if _soba == 8: _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
