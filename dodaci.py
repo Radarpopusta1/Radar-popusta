@@ -243,6 +243,8 @@ def nadji_sliku_pw(link):
 
 
 try:
+    import os as _os_tp, json as _js_tp
+    novi_podaci = _js_tp.load(open("prodavnice_cene.json", encoding="utf-8")) if _os_tp.path.exists("prodavnice_cene.json") else {}
     import urllib.request as _u_tp, json as _j_tp, datetime as _dt_tp
     _avio_k = {"W6":"Wizz Air","FR":"Ryanair","JU":"Air Serbia","LH":"Lufthansa","OS":"Austrian Airlines","TK":"Turkish Airlines","PC":"Pegasus","U2":"easyJet","A3":"Aegean Airlines","FZ":"flydubai"}
     _gradovi = {"MIL":"Milano","MXP":"Milano","BGY":"Milano (Bergamo)","ROM":"Rim","FCO":"Rim","BCN":"Barselona","MAD":"Madrid","VIE":"Bec","IST":"Istanbul","SAW":"Istanbul","ATH":"Atina","PAR":"Pariz","BVA":"Pariz","CDG":"Pariz","LCA":"Larnaka","LIS":"Lisabon","LON":"London","LTN":"London","BER":"Berlin","FRA":"Frankfurt","ZRH":"Cirih","AMS":"Amsterdam","BUD":"Budimpesta","TIV":"Tivat","TGD":"Podgorica","DXB":"Dubai","AUH":"Abu Dabi","MLA":"Malta","SKG":"Solun","CFU":"Krf","ZTH":"Zakintos"}
@@ -274,6 +276,7 @@ try:
         _posl_tp += 1
         if _posl_tp >= 2: break
     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
+    _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 except Exception as _e_tp:
     print("Aviasales API info:", _e_tp)
 
