@@ -883,6 +883,11 @@ def pokreni_radar():
                             baza[_klj_p] = 1
                             _rad = _rad + " | Podeli sobu: " + "https://t.me/radarpopusta/750"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]: _soba, _iko = 4, "👶"
+                    elif any(w in (_rad + " " + _naz).lower() for w in ("kolica za bebe", "dečija kolica", "decija kolica", "auto sediste", "auto sedište", "krevetac", "hranilic", "dubak", "nosiljka za bebe", "pampers", "pelene", "mustela", "abcdem", "abcdrem", "cybex", "chicco", "maxi-cosi", "peg perego", "kinderkraft", "britax", "aksa")):
+                        _soba, _iko = 4, chr(0x1f476)
+                        _je_pelene = any(w in _naz.lower() for w in ("pampers", "pelene", "mustela", "abcdem", "abcdrem", "maramice", "krema za bebe"))
+                        if _nov < (1200 if _je_pelene else 2500): continue
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/4/201"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
                     elif any(w in (_rad + " " + _naz).lower() for w in ("lego", "igračk", "igrack", "lutk", "društvena igra", "drustvena igra", "plišani", "plisani", "trotinet", "barbie", "hot wheels", "paw patrol", "playmobil", "dexy", "pertini")):
                         _soba, _iko = 7, chr(0x1f9f8)
