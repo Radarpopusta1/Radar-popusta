@@ -934,6 +934,19 @@ def pokreni_radar():
                         _soba = _soba_override
                         _msg = _msg.replace("👟", "👗")
                         del _soba_override
+                    if _soba == 2:
+                        if _nov < 2200: continue
+                        _nl2 = _naz.lower()
+                        _vip_sport = ("nike", "adidas", "puma", "new balance", "asics", "salomon", "under armour", "reebok", "converse", "vans", "skechers", "hoka", "mizuno", "columbia", "north face", "wolfskin", "champion", "fila", "kappa", "helly hansen", "napapijri", "merrell", "icepeak", "beosport", "gymbeam", "patike", "trenerk", "jakn", "ski", "bicikl")
+                        if any(a in _rad.lower() for a in ("shoppster", "dognet", "ananas")) and not any(b in _nl2 for b in _vip_sport): continue
+                        _kat2 = "#patike" if any(w in _nl2 for w in ("patike", "sneaker", "air max", "pegasus", "samba", "gazelle", "ultraboost")) else ("#ski" if any(w in _nl2 for w in ("ski", "skij", "panceric", "snowboard", "brile")) else ("#bicikli" if any(w in _nl2 for w in ("bicikl", "e-bike", "ciklo", "totalbike")) else ("#jakne" if any(w in _nl2 for w in ("jakn", "prsluk", "parka", "softshell")) else ("#trenerke" if any(w in _nl2 for w in ("trenerk", "duks", "helank", "komplet")) else "#sport"))))
+                        import datetime as _dt2
+                        _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
+                        _lim2 = 4 if _kat2 == "#patike" else 2
+                        if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
+                        baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1
+                        _naz = _kat2 + " | " + _naz
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/2/677"
                     elif _soba == 2:
                         if any(x in _naz.lower() for x in ("patik", "cipel", "cizm", "čizm")): _soba2_patike += 1
                         else: _soba2_premijum += 1
