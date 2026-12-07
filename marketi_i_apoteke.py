@@ -224,3 +224,5 @@ try:
     drzavni_cenovnici.pokreni_drzavne()
 except Exception as _ed:
     print("Drzavni info:", _ed, flush=True)
+
+import telemetrija; telemetrija.generisi_izvestaj()
