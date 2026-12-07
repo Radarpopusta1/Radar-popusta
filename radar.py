@@ -628,6 +628,15 @@ PLAYWRIGHT_SAJTOVI = [
     ("Pansport", "https://www.pansport.rs", "/akcija", "#apoteke #suplementi"),
     ("Knjizare Vulkan", "https://www.knjizare-vulkan.rs", "/akcije", "#akcija"),
     ("Atom", "https://www.atom.rs", "/akcije", "#tehnika"),
+    ("Apotekasrbotrade", "https://www.apotekasrbotrade.rs", "/promocija", "#apoteke #suplementi"),
+    ("Fabuspot", "https://fabuspot.rs", "/fabuspot/fabu-box/winter-2026-proizvod-2695/?promotion=wczge44dd3d3", "#kozmetika"),
+    ("Buzzsneakers", "https://www.buzzsneakers.rs", "/proizvodi/buzz-running-offer-men/", "#patike #sport"),
+    ("Benu", "https://www.benu.rs", "/benu-plus-akcije", "#apoteke #suplementi"),
+    ("Ekupi", "https://www.ekupi.rs", "/rs/Philips-akcija", "#tehnika"),
+    ("Metropoliten", "https://metropoliten.rs", "/proizvodi/?special_view=wishlist&1796647856", "#kozmetika"),
+    ("Proteini", "https://www.proteini.si", "/akcija/", "#apoteke #suplementi"),
+    ("Junglebaby", "https://www.junglebaby.rs", "/proizvodi/akcija-outlet-novebar-2026", "#deca #igracke"),
+    ("Ogistra Nutrition Shop", "https://www.ogistra-nutrition-shop.com", "/108-super-akcije", "#apoteke #suplementi"),
 ]
 
 
@@ -748,9 +757,9 @@ def pokreni_radar():
           popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
-            if radnja in ["Jasmin", "Lilly Drogerie", "dm"]:
+            if radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
               ikonica, soba_id, prag = "🧴", 3, 10
-            elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land"]:
+            elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]:
               ikonica, soba_id, prag = "🍼", 4, 10
             elif radnja in [
                 "Market (Cenoteka)",
@@ -858,8 +867,8 @@ def pokreni_radar():
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
-                    if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics"]: _soba, _iko = 3, "🧴"
-                    elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land"]: _soba, _iko = 4, "👶"
+                    if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten", "Alexandar Cosmetics"]: _soba, _iko = 3, "🧴"
+                    elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")): _soba, _iko = 5, "🛒"
                     elif "Apoteka" in _rad:
@@ -867,7 +876,7 @@ def pokreni_radar():
                             continue
                         _soba, _iko = 274, "💊"  
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
-                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Atom", "Calix", "Unitech", "Makita")):
+                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Ekupi", "Atom", "Calix", "Unitech", "Makita")):
                         _soba, _iko = 6, "💻"
                         if "CT Shop" in _rad:
                             import datetime as _dt_tm
