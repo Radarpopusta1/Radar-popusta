@@ -227,8 +227,8 @@ try:
             f"<b>Beograd (BEG) - {_ime_g} ({_dst})</b>\n"
             f"Datum polaska: <b>{_pol}</b> | Avio-kompanija: <b>{_avio_k.get(_avk, _avk)}</b>\n"
             f"\u2705 Cena karte: <b>{_cena} EUR</b>\n"
-            f"Rezervisi ovu kartu (Aviasales): {_aff}\n"
-            f"Yesim eSIM internet bez rominga: https://yesim.tpo.lu/tmdcCvxN\n"
+            f"<a href='{_aff}'><b>Rezerviši ovu kartu (Aviasales)</b></a>\n"
+            f"<a href='https://yesim.tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
             f"#aviokarte #beograd #putovanja"
         )
         posalji_telegram(_msg, 8, _aff)
