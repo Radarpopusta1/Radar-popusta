@@ -1,3 +1,4 @@
+from radar import posalji_telegram
 import urllib.request, json, os, re, time, html
 
 exec("\n".join(open("radar.py", encoding="utf-8").read().splitlines()[:180]))
