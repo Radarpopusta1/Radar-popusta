@@ -624,6 +624,10 @@ PLAYWRIGHT_SAJTOVI = [
     ("Bosch Home", "https://www.bosch-home.rs", "/akcije-i-novosti", "#kuca"),
     ("Stefantekstil", "https://www.stefantekstil.rs", "/kategorija/akcija", "#akcija"),
     ("Beyondhealthfood", "https://beyondhealthfood.com", "/nasi-artikli/artikli-na-snizenju", "#akcija"),
+    ("Ikea", "https://www.ikea.com", "/rs/sr/offers/", "#kuca #namestaj"),
+    ("Pansport", "https://www.pansport.rs", "/akcija", "#apoteke #suplementi"),
+    ("Knjizare Vulkan", "https://www.knjizare-vulkan.rs", "/akcije", "#akcija"),
+    ("Atom", "https://www.atom.rs", "/akcije", "#tehnika"),
 ]
 
 
@@ -862,8 +866,8 @@ def pokreni_radar():
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
                         _soba, _iko = 274, "💊"  
-                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
-                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Calix", "Unitech", "Makita")):
+                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
+                    elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sistem", "VIP House", "Dr Techno", "Gigatron", "Tehnomanija", "Ananas", "Atom", "Calix", "Unitech", "Makita")):
                         _soba, _iko = 6, "💻"
                         if "CT Shop" in _rad:
                             import datetime as _dt_tm
