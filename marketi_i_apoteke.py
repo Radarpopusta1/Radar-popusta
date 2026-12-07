@@ -30,6 +30,11 @@ def proveri_eponuda_cenu(naslov, nasa_cena, min_prag=2000):
 import subprocess, gzip, json, os, re, html
 
 exec(open("radar.py", encoding="utf-8").read().split("\ndef ")[0])
+import urllib.request, urllib.parse
+def posalji_telegram(tekst, soba=None):
+    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True, **({"message_thread_id": soba} if soba else {})}).encode()
+    urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=data, timeout=15)
+
 BAZA = "dognet_poslato.json"
 _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
 poslato = set(_pc.get("_xml_poslato", []))
