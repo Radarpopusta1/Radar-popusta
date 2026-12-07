@@ -861,6 +861,10 @@ def pokreni_radar():
                         pass
                     else:
                         _soba_override = 9
+                        if _nov < 1000: continue
+                        _vip_moda = ("tommy", "hilfiger", "calvin", "klein", "guess", "armani", "boss", "lacoste", "levis", "levi's", "ralph", "polo", "diesel", "replay", "liu jo", "pinko", "karl", "lagerfeld", "desigual", "superdry", "jack", "jones", "vero moda", "only", "geox", "timberland", "ugg", "steve madden", "tom tailor", "legend", "bonatti", "lisca", "movem", "sinsay")
+                        if any(a in _rad.lower() for a in ("shoppster", "dognet", "ananas")) and not any(b in _naz.lower() for b in _vip_moda): continue
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/9/699"
                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
                         continue
