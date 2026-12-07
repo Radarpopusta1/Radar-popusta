@@ -867,7 +867,17 @@ def pokreni_radar():
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
                 if _pop >= 15 and _str > _nov:
                     _soba, _iko = 2, "👟"
-                    if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten", "Alexandar Cosmetics"]: _soba, _iko = 3, "🧴"
+                    if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
+                        _soba, _iko = 3, chr(0x1f484)
+                        if _rad in ["Jasmin", "Lilly Drogerie", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
+                            import datetime as _dt_p
+                            _bg_p = _dt_p.datetime.now(_dt_p.timezone(_dt_p.timedelta(hours=1)))
+                            _klj_p = "_p15_" + _rad + "_" + _bg_p.strftime('%Y-%m-%d')
+                            if _bg_p.hour not in (14, 15) or baza.get(_klj_p, 0) >= 1: continue
+                            _np = _naz.lower()
+                            if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _np.split()[:2]) for ka, va in baza.items()): continue
+                            baza[_klj_p] = 1
+                            _rad = _rad + " | Podeli sobu: " + "https://t.me/radarpopusta/750"
                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]: _soba, _iko = 4, "👶"
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")): _soba, _iko = 5, "🛒"
