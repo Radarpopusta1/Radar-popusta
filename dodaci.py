@@ -196,6 +196,8 @@ def skeniraj_marketi_pw(baza, fn_izvuci):
     try:
         from playwright.sync_api import sync_playwright
         kats=["/kategorija/kafa","/kategorija/deterdzenti-za-ves","/kategorija/pelene","/kategorija/mleko","/kategorija/ulje","/kategorija/cokolada","/kategorija/sokovi","/kategorija/pivo","/kategorija/sirevi","/kategorija/mesne-preradjevine","/kategorija/samponi","/kategorija/hrana-za-bebe"]
+        ("https://www.tehnomanija.rs/akcije", "Tehnomanija"),
+        ("https://gigatron.rs/akcije", "Gigatron"),
         with sync_playwright() as p:
             br=p.chromium.launch(headless=True)
             pg=br.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
