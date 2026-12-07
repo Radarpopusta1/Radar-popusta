@@ -31,7 +31,7 @@ import subprocess, gzip, json, os, re, html
 
 exec(open("radar.py", encoding="utf-8").read().split("\ndef ")[0])
 import urllib.request, urllib.parse
-def posalji_telegram(tekst, soba=None):
+def posalji_tg(tekst, soba=None):
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True, **({"message_thread_id": soba} if soba else {})}).encode()
     urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=data, timeout=15)
 
@@ -130,7 +130,7 @@ def pokreni():
                             if all(w in _nl for w in reci) and _link not in vec_p:
                                 _ust_z = _stara - _nova
                                 z_msg = f"🎯 <b>PRONAĐENO U BAZI ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n💰 Ušteda: <b>{_ust_z:,.0f} RSD</b>\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
-                                posalji_telegram(z_msg, soba_id=th, slika=_slika, link=_link)
+                                posalji_tg(z_msg, soba_id=th, slika=_slika, link=_link)
                                 pod.setdefault("poslato", []).append(_link)
                                 vec_p.add(_link)
                                 z_promena = True
@@ -206,7 +206,7 @@ def pokreni():
                     msg = _znacka + msg
                 if "Ušteda:" not in msg and _usteda >= 500:
                     msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
-                posalji_telegram(msg, soba_id=soba, link=link)
+                posalji_tg(msg, soba_id=soba, link=link)
                 poslato.add(kljuc)
                 ukupno += 1; ukupno_radnja += 1; _po_sobi_radnja[_klj_sr] = _po_sobi_radnja.get(_klj_sr, 0) + 1
         except Exception as e:
