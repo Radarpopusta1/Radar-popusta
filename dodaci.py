@@ -221,7 +221,7 @@ try:
         if _klj in baza: continue
         baza[_klj] = _cena
         _ime_g = _gradovi.get(_dst, _dst)
-        _aff = "https:" + chr(47)*2 + "https://aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
+        _aff = "https:" + chr(47)*2 + "www.aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
         _msg = (
             f"\u2708\ufe0f <b>AVIO OFFER IZ BEOGRADA</b>\n\n"
             f"<b>Beograd (BEG) - {_ime_g} ({_dst})</b>\n"
