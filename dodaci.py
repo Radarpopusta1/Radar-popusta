@@ -30,7 +30,7 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
             document.querySelectorAll("article, li, [class*=product], [class*=item], [class*=card], [class*=artikal], a[href]").forEach(box => {
                 const a = box.tagName === "A" ? box : box.querySelector("a[href]");
                 if (!a || !a.href || seen.has(a.href)) return;
-                const txt = (box.innerText || "").replace(/\s+/g, " ").trim();
+                const txt = (box.innerText || "").replace(/\\s+/g, " ").trim();
                 if (txt.length < 10 || txt.length > 1500) return;
                 const pEl = box.querySelector("[itemprop=price], [data-price], [class*=price], [class*=cena]");
                 const pTxt = pEl ? (pEl.getAttribute("content") || pEl.getAttribute("data-price") || pEl.innerText || "") : "";
@@ -38,7 +38,7 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
                 if (!m) return;
                 seen.add(a.href);
                 const hEl = box.querySelector("h1, h2, h3, h4, [class*=title], [class*=name]");
-                const naslov = (hEl ? hEl.innerText : txt).replace(/\s+/g, " ").trim();
+                const naslov = (hEl ? hEl.innerText : txt).replace(/\\s+/g, " ").trim();
                 const img = box.querySelector("img");
                 const slika = img ? (img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "") : "";
                 out.push({href: a.href, naslov: naslov, cena: m[1], img: slika});
@@ -170,7 +170,7 @@ def nadji_sliku_uni(link, skini_stranicu):
         for p in ps:
             m=re.search(p,h,re.I)
             if m:
-                u=m.group(1).replace("\/","/").strip()
+                u=m.group(1).replace(chr(47),"/").strip()
                 if not any(x in u.lower() for x in ["logo","icon","banner"]):
                     if u.startswith("//"): return "https:"+u
                     if u.startswith("/"): return d+u

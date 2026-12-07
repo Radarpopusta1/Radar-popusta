@@ -57,6 +57,29 @@ def generisi_izvestaj():
         "3_AKTIVNE_WEB_PRODAVNICE_SA_ZAPISIMA": dict(sorted(aktivni_web.items(), key=lambda x: -x[1])),
         "4_OSTALI_KONFIGURISANI_DOMENI": ostali_web
     }
+
+    try:
+        import glob as _g
+        prati_zelje = []
+        for fn in _g.glob("*prati*.json") + _g.glob("*zelje*.json") + _g.glob("*watch*.json"):
+            pod = json.load(open(fn, encoding="utf-8"))
+            if isinstance(pod, dict):
+                for _k, _v in pod.items():
+                    if isinstance(_v, list):
+                        for item in _v:
+                            pojam = item.get("pojam") or item.get("query") or (item if isinstance(item, str) else "")
+                            if pojam: prati_zelje.append(str(pojam).lower().strip())
+                    elif isinstance(_v, str):
+                        prati_zelje.append(_v.lower().strip())
+            elif isinstance(pod, list):
+                for item in pod:
+                    pojam = item.get("pojam") or item.get("query") or (item if isinstance(item, str) else "")
+                    if pojam: prati_zelje.append(str(pojam).lower().strip())
+        from collections import Counter
+        izvestaj["najtrazenije_prati"] = dict(Counter(prati_zelje).most_common(30))
+    except Exception:
+        izvestaj["najtrazenije_prati"] = {}
+
     json.dump(izvestaj, open("telemetrija_izvora.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"[TELEMETRIJA PRO] Affiliate: {len(aff_status)} | Aktivni web: {len(aktivni_web)} | Ukupno zapisa: {ukupno_zapisa}")
 
