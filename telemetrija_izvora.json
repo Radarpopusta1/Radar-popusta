@@ -1,7 +1,49 @@
 {
-  "poslednje_azuriranje": "2026-12-07 22:04",
-  "ukupno_konfigurisanih_domena": 86,
-  "aktivni_sa_zapisima": {
+  "poslednje_azuriranje": "2026-12-07 22:20",
+  "ukupno_zapisa_u_svim_bazama": 3022,
+  "1_AFFILIATE_PARTNERI_ZASTICENI": {
+    "Shoppster (XML Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "GymBeam (XML Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Emmezeta (Dognet Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Jasmin (Dognet Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 248
+    },
+    "Tirendo (XML Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Autogume (XML Affiliate)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Aviasales (Travelpayouts)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Yesim eSIM (Travelpayouts)": {
+      "status": "AKTIVAN_ZASTICEN",
+      "url_zapisa_u_bazi": 0
+    },
+    "Travelpayouts API": {
+      "status": "NIJE_U_KODU",
+      "url_zapisa_u_bazi": 0
+    }
+  },
+  "2_SOCIJALNI_PROGRAM": [
+    "Drzavni cenovnici (Maxi, Idea, Roda, Dis, Lidl, Univerexport)",
+    "dm drogerie markt (2x dnevno: 11h i 19h)"
+  ],
+  "3_AKTIVNE_WEB_PRODAVNICE_SA_ZAPISIMA": {
     "eponuda.com": 2358,
     "sportvision.rs": 168,
     "buzzsneakers.rs": 146,
@@ -10,7 +52,7 @@
     "ikea.com": 13,
     "formaideale.rs": 4
   },
-  "bez_url_zapisa_u_bazi": [
+  "4_OSTALI_KONFIGURISANI_DOMENI": [
     "",
     "akcijskikatalozi.rs",
     "aksa.rs",
@@ -23,7 +65,6 @@
     "argus.rs",
     "atom.rs",
     "autohub.rs",
-    "aviasales.tpo.lu",
     "bcgroup-online.com",
     "belvi.rs",
     "benu.rs",
@@ -42,7 +83,6 @@
     "drmax.rs",
     "ekupi.rs",
     "elakolije.rs",
-    "emmezeta.rs",
     "fabuspot.rs",
     "internet-prodaja-guma.com",
     "junglebaby.rs",
@@ -68,17 +108,19 @@
     "oddoigracke.rs",
     "ogistra-nutrition-shop.com",
     "online.idea.rs",
+    "openfoodfacts.org",
     "pansport.rs",
     "pepco.rs",
     "pertinionline.com",
     "petspot.rs",
+    "primanova.rs",
     "proteini.si",
     "sabra.rs",
     "shop.lilly.rs",
-    "shoppster.rs",
     "simpo.rs",
     "sinsay.com",
     "stefantekstil.rs",
+    "svetofor.rs",
     "tehnomanija.rs",
     "tom-tailor.rs",
     "totalbike.rs",
@@ -87,9 +129,8 @@
     "univerexport.rs",
     "uradi-sam.rs",
     "vivatravel.rs",
+    "vumdoo.com",
     "wayout.rs",
-    "wobyhaus.co.rs",
-    "yesim.tpo.lu"
-  ],
-  "xml_i_ostali_zapisi": 0
+    "wobyhaus.co.rs"
+  ]
 }
