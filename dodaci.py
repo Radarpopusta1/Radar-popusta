@@ -201,3 +201,37 @@ def nadji_sliku_pw(link):
             json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
             return res or ""
     except Exception: return ""
+
+
+try:
+    import urllib.request as _ur_av, re as _re_av, datetime as _dt_av
+    _dan_av = _dt_av.datetime.now().strftime('%Y-%m-%d')
+    _av_url = "https:" + chr(47)*2 + "www.avio.rs" + chr(47) + "jeftine-avio-karte" + chr(47)
+    _req_av = _ur_av.Request(_av_url, headers={"User-Agent": "Mozilla/5.0"})
+    _html_av = _ur_av.urlopen(_req_av, timeout=15).read().decode("utf-8", "ignore")
+    _stavke_av = _re_av.findall(r"(Beograd[^<]{3,60}?)<[^>]+>[^0-9]{0,20}(\d{2,4})\s*(?:€|EUR|eur)", _html_av, _re_av.I)
+    _posl_av = 0
+    for _ruta, _cena_s in _stavke_av:
+        _ruta_c = _re_av.sub(r"\s+", " ", _ruta).strip(" -–|:")
+        _cena_av = int(_cena_s)
+        if not _ruta_c.lower().startswith("beograd") or _cena_av < 15 or _cena_av > 450:
+            continue
+        _klj_av = f"_avio_beg_{_dan_av}_{_ruta_c.lower()[:28]}"
+        if _klj_av in baza:
+            continue
+        baza[_klj_av] = _cena_av
+        _msg_av = (
+            f"✈️ <b>AVIO OFFER IZ BEOGRADA</b>\n\n"
+            f"✈️ <b>{_ruta_c}</b>\n"
+            f"✅ Cena od: <b>{_cena_av} EUR</b>\n"
+            f"👉 <a href=\"" + av + "\">Rezerviši najjeftiniju kartu (Aviasales)</a>\n"
+            f"📶 Internet bez rominga (Yesim eSIM): " + ye + "\n"
+            f"#aviokarte #beograd #putovanja"
+        )
+        posalji_telegram(_msg_av, 8, av)
+        _posl_av += 1
+        if _posl_av >= 2:
+            break
+    print(f"Avio.rs (Beograd) skenirano ponuda: {len(_stavke_av)}, poslato: {_posl_av}")
+except Exception as _e_av:
+    print("Avio Beograd info:", _e_av)
