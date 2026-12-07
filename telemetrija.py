@@ -4,7 +4,6 @@ AFFILIATE_WHITELIST = {
     "shoppster.rs": "Shoppster (XML Affiliate)",
     "gymbeam.rs": "GymBeam (XML Affiliate)",
     "emmezeta.rs": "Emmezeta (Dognet Affiliate)",
-    "jasmin.rs": "Jasmin (Dognet Affiliate)",
     "tirendo.rs": "Tirendo (XML Affiliate)",
     "autogume.rs": "Autogume (XML Affiliate)",
     "aviasales.tpo.lu": "Aviasales (Travelpayouts)",

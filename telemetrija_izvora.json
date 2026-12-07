@@ -1,5 +1,5 @@
 {
-  "poslednje_azuriranje": "2026-12-07 22:20",
+  "poslednje_azuriranje": "2026-12-07 22:24",
   "ukupno_zapisa_u_svim_bazama": 3022,
   "1_AFFILIATE_PARTNERI_ZASTICENI": {
     "Shoppster (XML Affiliate)": {
@@ -13,10 +13,6 @@
     "Emmezeta (Dognet Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
       "url_zapisa_u_bazi": 0
-    },
-    "Jasmin (Dognet Affiliate)": {
-      "status": "AKTIVAN_ZASTICEN",
-      "url_zapisa_u_bazi": 248
     },
     "Tirendo (XML Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
