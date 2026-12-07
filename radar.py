@@ -888,6 +888,10 @@ def pokreni_radar():
                         _soba, _iko = 271, chr(0x1f697)
                         if _nov < 1500: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
+                    elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
+                        _soba, _iko = 271, chr(0x1f697)
+                        if _nov < 1500: continue
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
                     elif any(w in _rad.lower() for w in ("benu", "srbotrade", "pansport", "proteini", "ogistra", "apotek")):
                         _soba, _iko = 274, chr(0x1f48a)
                         if _nov < 700: continue
