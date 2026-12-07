@@ -35,7 +35,7 @@ def generisi_izvestaj():
         except Exception:
             pass
 
-    svi_fajlovi = ["radar.py", "dodaci.py", "marketi_i_apoteke.py", "drzavni_cenovnici.py"]
+    svi_fajlovi = [f for f in glob.glob("*.py") if f != "telemetrija.py"]
     kod = "\n".join(open(f, encoding="utf-8").read() for f in svi_fajlovi if glob.glob(f))
     svi_dom = re.findall(r"https?://([a-zA-Z0-9.-]+)", kod)
     preskoci = ("t.me", "telegram.org", "jina.ai", "google", "github", "w3.org", "mozilla.org", "data.gov.rs")

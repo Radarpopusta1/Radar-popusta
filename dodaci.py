@@ -101,7 +101,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
                     if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najnize cene u svim prodavnicama narednih 7 dana i javljamo cim naidje pravi popust!"):
                         posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start da ti stignu ponude za <b>{tr}</b> bez mesanja sa drugima!", soba_id=msg.get("message_thread_id"))
-        aff_imena = ("shoppster", "gymbeam", "jasmin", "tirendo", "autogume", "dognet", "movem", "bata", "tom tailor", "beosport")
+        aff_imena = ("shoppster", "gymbeam", "tirendo", "autogume", "dognet", "movem", "bata", "tom tailor", "beosport")
         for klj_z, pod in list(zelje.items()):
             tr = pod.get("tr", klj_z.split("_", 1)[-1])
             uid = pod.get("uid")
