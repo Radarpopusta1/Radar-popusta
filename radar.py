@@ -900,7 +900,12 @@ def pokreni_radar():
                         if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
                         baza["_na_rad_" + _rad + "_" + _dan_g] = 1
                         baza["_na_soba_" + str(_soba) + "_" + _dan_g] = baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) + 1
-                    if _soba == 8: _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
+                    if _soba == 8:
+                        _prag_put = 105 if "Avio karte" in _rad else 590
+                        _cena_eur = _nov / 117.0 if _nov > 1500 else _nov
+                        if _cena_eur > _prag_put or len(_naz.strip()) < 6: continue
+                        _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
