@@ -885,7 +885,10 @@ def pokreni_radar():
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
                         _soba, _iko = 274, "💊"  
-                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]: _soba, _iko = 250, "🏠"
+                    elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]:
+                        _soba, _iko = 250, "🏠"
+                        if _nov < 1200: continue
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/250/912"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
                         _soba, _iko = 6, chr(0x1f4bb)
                     if _nov < 1500: continue
@@ -897,7 +900,7 @@ def pokreni_radar():
                         _dan_g = _bg_g.strftime('%Y-%m-%d')
                         if not (10 <= _bg_g.hour <= 20): continue
                         if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
-                        if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= 2: continue
+                        if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= 4: continue
                         _ng = _naz.lower()
                         if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
                         baza["_na_rad_" + _rad + "_" + _dan_g] = 1
