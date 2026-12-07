@@ -869,7 +869,7 @@ def pokreni_radar():
                     _soba, _iko = 2, "👟"
                     if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
                         _soba, _iko = 3, chr(0x1f484)
-                        if _rad in ["Jasmin", "Lilly Drogerie", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
+                        if _rad in ["dm", "Jasmin", "Lilly Drogerie", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
                             import datetime as _dt_p
                             _bg_p = _dt_p.datetime.now(_dt_p.timezone(_dt_p.timedelta(hours=1)))
                             _klj_p = "_p15_" + _rad + "_" + _bg_p.strftime('%Y-%m-%d')
