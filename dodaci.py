@@ -93,6 +93,9 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 kor = msg.get("from", {})
                 uid = kor.get("id")
                 naziv_k = kor.get("username") or kor.get("first_name", "Kupac")
+                if msg.get("sender_chat") and uid == 1087968824:
+                    posalji_telegram(f"Za privatne ponude bez mešanja u grupi, pošalji <code>/prati {tr}</code> direktno u privatnom četu sa botom!", soba_id=msg.get("message_thread_id"))
+                    continue
                 if uid and tr:
                     klj_z = f"{uid}_{tr}"
                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
