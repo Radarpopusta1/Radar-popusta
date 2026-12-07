@@ -814,6 +814,7 @@ def pokreni_radar():
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/704"
                     elif _rad in ["KonTiki", "Filip Travel", "Big Blue", "Travelland", "Argus Tours", "Avio karte (LowCost)", "Avio karte (Avio.rs)"]: _soba, _iko = 8, "✈️"
                     elif _rad in ["Fashion & Friends", "Remiks", "XYZ Fashion", "Movem (Levi's/Hugo)", "Tom Tailor", "Legend", "P.S. Fashion", "Bata", "Obuća Metro", "Obuća Africa"]: _soba, _iko = 9, "👗"
+                    if _soba == 8: _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
