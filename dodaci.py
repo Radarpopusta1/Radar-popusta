@@ -1,3 +1,4 @@
+from radar import posalji_tg
 def ocisti_cenu_pw(txt):
     t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
     if not t: return 0.0
