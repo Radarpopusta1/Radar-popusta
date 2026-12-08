@@ -27,6 +27,10 @@ def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
     return True, ""
 
 import dodaci
+try:
+    from marketi_i_apoteke import BRENDOVI as _SR_BRENDOVI, SR_HITOVI as _SR_HITOVI
+except Exception:
+    _SR_BRENDOVI, _SR_HITOVI = (), ()
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
@@ -941,6 +945,9 @@ def pokreni_radar():
                         _dan_g = _bg_g.strftime('%Y-%m-%d')
                         if not (6 <= _bg_g.hour <= 21): continue
                         if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
+                        if _soba == 8 and any(w in _naz.lower() for w in ("jakna", "haljina", "farmerke", "dukserica", "patike", "cipele", "cizme", "čizme", "majica", "trenerka")): _soba, _iko = 9, "👗"
+                        if any(w in _naz.lower() for w in ("skije", "pancerice", "ski jakna", "ski pantalone", "ski oprema")): _soba, _iko = 2, "👟"
+                        if any(w in _naz.lower() for w in ("letnje gume", "zimske gume", "all season", "sve sezone")): _soba, _iko = 271, "🚗"
                         if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= (6 if _soba == 250 else 4): continue
                         _ng = _naz.lower()
                         if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
