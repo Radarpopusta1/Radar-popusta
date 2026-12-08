@@ -155,6 +155,8 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     elif any(w in nl for w in ("jakn", "duks", "majic", "farmerk", "trenerk", "haljin")):
         if nova < 1500 or nova > 25000 or pop < 25:
             return False
+    if soba in (6, 250) and pop < 25 and (stara - nova) < 2000:
+        return False
     if pop < 20:
         return False
     return True
