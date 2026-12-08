@@ -272,7 +272,7 @@ try:
             f"<a href='https://yesim.tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
             f"#aviokarte #beograd #putovanja"
         )
-        posalji_telegram(_msg, 8, _aff)
+        posalji_tg(_msg, 8)
         _posl_tp += 1
         if _posl_tp >= 2: break
     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
