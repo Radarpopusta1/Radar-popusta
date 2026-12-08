@@ -934,7 +934,7 @@ def pokreni_radar():
                         import datetime as _dt_g
                         _bg_g = _dt_g.datetime.now(_dt_g.timezone(_dt_g.timedelta(hours=1)))
                         _dan_g = _bg_g.strftime('%Y-%m-%d')
-                        if not (10 <= _bg_g.hour <= 20): continue
+                        if not (6 <= _bg_g.hour <= 21): continue
                         if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
                         if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= 4: continue
                         _ng = _naz.lower()
