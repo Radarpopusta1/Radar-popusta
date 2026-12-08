@@ -177,18 +177,16 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         _ht = "#popust50" if _p_h >= 50 else ("#popust40" if _p_h >= 40 else ("#popust30" if _p_h >= 30 else ("#popust20" if _p_h >= 20 else "")))
         if _ht and _ht not in tekst:
             tekst = tekst.rstrip() + "\n" + _ht
-    if "Ušteda:" not in str(tekst):
+    if "Ušteda:" not in str(tekst) and "Nova cena:" in str(tekst):
         _ms = _re_h.search(r"Stara cena:[^0-9]*([0-9.,]+)", str(tekst))
         _mn = _re_h.search(r"Nova cena:[^0-9]*([0-9.,]+)", str(tekst))
         if _ms and _mn:
-            try:
-                _s1, _n1 = _ms.group(1), _mn.group(1)
-                _vs = float(_s1.replace(",", "")) if ("." in _s1 and "," in _s1) else float(_s1.replace(".", "").replace(",", "."))
-                _vn = float(_n1.replace(",", "")) if ("." in _n1 and "," in _n1) else float(_n1.replace(".", "").replace(",", "."))
-                if _vs > _vn:
-                    _u_str = f"{(_vs - _vn):,.0f}".replace(",", ".")
-                    tekst = _re_h.sub(r"(Nova cena:[^" + nl + "]+)", r"\1" + nl + f"💰 Ušteda: <b>{_u_str} RSD</b>", str(tekst), count=1)
-            except Exception: pass
+            _s1, _n1 = _ms.group(1), _mn.group(1)
+            _vs = float(_s1.replace(",", "")) if ("." in _s1 and "," in _s1) else float(_s1.replace(".", "").replace(",", "."))
+            _vn = float(_n1.replace(",", "")) if ("." in _n1 and "," in _n1) else float(_n1.replace(".", "").replace(",", "."))
+            if _vs > _vn:
+                _u_str = f"{(_vs - _vn):,.0f}".replace(",", ".")
+                tekst = chr(10).join((ln + chr(10) + f"💰 Ušteda: <b>{_u_str} RSD</b>") if "Nova cena:" in ln else ln for ln in str(tekst).split(chr(10)))
     import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
     if _sat_sr >= 23 or _sat_sr < 7:
