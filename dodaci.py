@@ -136,13 +136,13 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
 def proveri_kataloge(posalji_telegram, skini_stranicu):
     try:
         pk=json.load(open("poslati_katalozi.json",encoding="utf-8")) if os.path.exists("poslati_katalozi.json") else []
-        h=brzi_skidac("katalozi.rs") or ""
+        h=brzi_skidac("https://katalozi.rs") or ""
         mk=["lidl","maxi","idea","roda","dis","univerexport","gomex","aman","metro"]
         for lnk,mt in re.findall(r'<a[^>]+href="(https://katalozi[.]rs/[^"]+)"[^>]>(.?)',h,re.S):
             if any(m in lnk.lower() for m in mk) and lnk not in pk and "<img" in mt:
                 nz=re.sub(r'<[^>]+>'," ",mt).strip()[:90]; pk.append(lnk)
                 posalji_telegram(f"NOVI KATALOG AKCIJA U MARKETU! - {nz} - {lnk}",soba_id=5,link=lnk)
-                if len(pk)>25: break
+                pk = pk[-150:]
         json.dump(pk,open("poslati_katalozi.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
     except Exception: pass
 
@@ -158,7 +158,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
                     pl=hr if hr.startswith("http") else "https://www."+a+("/" if not hr.startswith("/") else "")+hr
                     if pl not in pp:
                         pp.append(pl); posalji_telegram(f"LAST MINUTE PUTOVANJE ({a}) - {cs[:110]} - Cena od: {m.group(1)} EUR - {pl}",soba_id=8,link=pl)
-                        if len(pp)>15: break
+                        pp = pp[-150:]
         json.dump(pp,open("poslata_putovanja.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
     except Exception: pass
 

@@ -66,7 +66,7 @@ def pokreni_drzavne():
     drz_poslato = set(baza.setdefault("_drzavni_poslato", []))
     kes = ucitaj_json(BARKOD_KES_FAJL)
 
-    izvori = povuci_drzavne_linkove(limit_lanaca=6)
+    izvori = povuci_drzavne_linkove(limit_lanaca=12)
     print(f"Pronadjeno drzavnih CSV cenovnika: {len(izvori)}", flush=True)
 
     kandidati = []
@@ -187,7 +187,7 @@ def pokreni_drzavne():
             f"🔢 Barkod (EAN): <code>{barkod}</code>\n"
         + tag
         )
-        _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=300)
+        _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=1500)
         if not _ok_d:
             continue
         if _zn_d:
