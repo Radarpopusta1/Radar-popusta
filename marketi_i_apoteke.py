@@ -86,7 +86,8 @@ def pokreni():
         def_soba = int(def_soba)
         try:
             tmp = "/tmp/feed_trenutni.xml"
-            subprocess.run(["curl", "-s", "-L", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "-L", "--compressed", "--max-time", "60", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "-o", tmp, url], check=True)
+            if os.path.exists(tmp): os.remove(tmp)
+            subprocess.run(["curl", "-s", "-L", "--compressed", "--max-time", "60", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "-H", "Accept: application/xml,text/xml,*/*", "-o", tmp, url], check=True)
             raw = open(tmp, "rb").read()
             if raw[:2] == b"\x1f\x8b": raw = gzip.decompress(raw)
             tekst = raw.decode("utf-8", errors="ignore")

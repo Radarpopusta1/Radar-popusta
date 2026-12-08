@@ -4,4 +4,3 @@ Autogume|https://upload.emina24.de/e8ee329d707b96d60dc14fdad5dd3903.xml|271
 Autogume|https://upload.emina24.de/d448c96865e652259764de5a21455c02.xml|271
 Tirendo|https://upload.emina24.de/b1032dde6923f6b39687d815ab1b5a24.xml|271
 Emmezeta|https://s3.emmezeta.hr/feeds/kika_smind.xml|250
-Beosport|https://www.beosport.com/feed.xml|2
