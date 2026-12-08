@@ -9,7 +9,7 @@ def proveri_eponuda_cenu(naslov, nasa_cena, min_prag=2000):
         if len(reci) < 2:
             return True, ""
         q = urllib.parse.quote(" ".join(reci))
-        req = urllib.request.Request(f"https://https://eponuda.com/pretraga?q={q}", headers={"User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(f"https://eponuda.com/pretraga?q={q}", headers={"User-Agent": "Mozilla/5.0"})
         html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
         cene = []
         for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
