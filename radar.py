@@ -175,8 +175,71 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return False
     return True
 
+DNEVNI_LIMIT_SOBA = {2: 6, 3: 4, 5: 5, 6: 6, 8: 3, 9: 4, 250: 4, 271: 3, 274: 3}
+
+def _proveri_istoriju_i_limit(tekst, soba_id, link):
+    import os as _os, json as _js, re as _re, datetime as _dt
+    _fajl = "prodavnice_cene.json"
+    try:
+        _b = _js.load(open(_fajl, encoding="utf-8")) if _os.path.exists(_fajl) else {}
+    except Exception:
+        _b = {}
+    _dan = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=1))).strftime("%Y-%m-%d")
+    _lim_klj = f"_dnevno_soba_{_dan}"
+    _lim_mapa = _b.get(_lim_klj, {})
+    _s_klj = str(soba_id or "0")
+    _max_s = DNEVNI_LIMIT_SOBA.get(int(soba_id) if str(soba_id).isdigit() else 0, 3)
+    if _lim_mapa.get(_s_klj, 0) >= _max_s:
+        return False, "", _b, _lim_klj, _s_klj, None, 0, 0
+    _linije = [ln.strip() for ln in str(tekst).split(chr(10)) if ln.strip()]
+    _naziv = ""
+    for _l in _linije:
+        if any(x in _l for x in ("UŠTEDA", "POPUSTA", "Najniža", "Stara cena", "Nova cena", "Cena:", "Pogledaj", "http", "Podeli sobu")):
+            continue
+        _naziv = _re.sub(r"<[^>]+>", "", _l).strip().lower()
+        if len(_naziv) >= 5:
+            break
+    _mn = _re.search(r"(?:Nova cena|Cena):[^0-9]*([0-9.,]+)", str(tekst))
+    _ms = _re.search(r"Stara cena:[^0-9]*([0-9.,]+)", str(tekst))
+    _nova = float(_mn.group(1).replace(".", "").replace(",", "")) if _mn else 0.0
+    _stara = float(_ms.group(1).replace(".", "").replace(",", "")) if _ms else 0.0
+    _dom = link.split("/")[2].replace("www.", "") if link and "://" in link else ""
+    _art_klj = f"{_dom}:{_re.sub(r"[^a-z0-9čćžšđ]+", " ", _naziv)[:55].strip()}" if _naziv else (link or "")
+    _ist = _b.get("_istorija_objava", {})
+    _stari_zapis = _ist.get(_art_klj)
+    _oz = ""
+    if _stari_zapis and _nova > 0:
+        _pre_c = float(_stari_zapis.get("cena", 0))
+        _bio_redovan = bool(_stari_zapis.get("redovna", False))
+        if _bio_redovan:
+            _oz = "🔄 <b>PONOVO NA AKCIJI!</b>" + chr(10)
+        elif _pre_c > 0 and _nova <= _pre_c * 0.95 and (_pre_c - _nova) >= 500:
+            _oz = "📉 <b>NOVO DODATNO SNIŽENJE!</b>" + chr(10)
+        else:
+            return False, "", _b, _lim_klj, _s_klj, _art_klj, _nova, _stara
+    return True, _oz, _b, _lim_klj, _s_klj, _art_klj, _nova, _stara
+
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
-    import re as _re_h
+    import re as _re_h, json as _js_h
+    _ok_il, _oz_il, _b_il, _lk_il, _sk_il, _ak_il, _nv_il, _st_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
+    if not _ok_il:
+        return
+    if _oz_il and _oz_il.strip() not in str(tekst):
+        tekst = _oz_il + str(tekst)
+    _lim_m = _b_il.get(_lk_il, {})
+    _lim_m[_sk_il] = _lim_m.get(_sk_il, 0) + 1
+    _b_il[_lk_il] = _lim_m
+    if _ak_il and _nv_il > 0:
+        _ist_m = _b_il.get("_istorija_objava", {})
+        _ist_m[_ak_il] = {"cena": _nv_il, "stara": _st_il, "redovna": False}
+        if len(_ist_m) > 5000:
+            for _k_del in list(_ist_m.keys())[:-5000]:
+                del _ist_m[_k_del]
+        _b_il["_istorija_objava"] = _ist_m
+    try:
+        _js_h.dump(_b_il, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
     _m_h = _re_h.search(r"(-?\d{2})%", str(tekst))
     if _m_h:
         _p_h = abs(int(_m_h.group(1)))
