@@ -206,7 +206,7 @@ def pokreni():
                 _usteda = stara - nova
                 if _znacka:
                     msg = _znacka + msg
-                if "Ušteda:" not in msg and _usteda >= 500:
+                if "Ušteda:" not in msg and _usteda > 0:
                     msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
                 posalji_tg(msg, soba, link=link)
                 poslato.add(kljuc)

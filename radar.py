@@ -177,6 +177,16 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         _ht = "#popust50" if _p_h >= 50 else ("#popust40" if _p_h >= 40 else ("#popust30" if _p_h >= 30 else ("#popust20" if _p_h >= 20 else "")))
         if _ht and _ht not in tekst:
             tekst = tekst.rstrip() + "\n" + _ht
+    if "Ušteda:" not in str(tekst):
+        _ms = _re_h.search(r"Stara cena:[^0-9]*([0-9.,]+)", str(tekst))
+        _mn = _re_h.search(r"Nova cena:[^0-9]*([0-9.,]+)", str(tekst))
+        if _ms and _mn:
+            try:
+                _vs = float(_ms.group(1).replace(",", "")) if "." in _ms.group(1) and "," in _ms.group(1) else float(_ms.group(1).replace(".", "").replace(",", "."))
+                _vn = float(_mn.group(1).replace(",", "")) if "." in _mn.group(1) and "," in _mn.group(1) else float(_mn.group(1).replace(".", "").replace(",", "."))
+                if _vs > _vn:
+                    tekst = _re_h.sub(r"(Nova cena:[^\n]+)", r"\1" + nl + f"💰 Ušteda: <b>{(_vs - _vn):,.0f} RSD</b>", str(tekst), count=1)
+            except Exception: pass
     import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
     if _sat_sr >= 23 or _sat_sr < 7:
