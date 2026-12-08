@@ -27,10 +27,7 @@ def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
     return True, ""
 
 import dodaci
-try:
-    from marketi_i_apoteke import BRENDOVI as _SR_BRENDOVI, SR_HITOVI as _SR_HITOVI
-except Exception:
-    _SR_BRENDOVI, _SR_HITOVI = (), ()
+from marketi_i_apoteke import BRENDOVI as _SR_BRENDOVI, SR_HITOVI as _SR_HITOVI
 import gzip, json, os, re, time, urllib.parse, urllib.request
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
