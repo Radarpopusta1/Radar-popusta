@@ -294,7 +294,7 @@ try:
             f"<a href='https://yesim.tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
             f"#aviokarte #beograd #putovanja"
         )
-        from radar import posalji_tg
+        from radar import posalji_telegram as posalji_tg
         posalji_tg(_msg, 8)
         _posl_tp += 1
         if _posl_tp >= 2: break
