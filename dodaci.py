@@ -1,4 +1,3 @@
-from radar import posalji_tg
 def ocisti_cenu_pw(txt):
     t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
     if not t: return 0.0
@@ -295,6 +294,7 @@ try:
             f"<a href='https://yesim.tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
             f"#aviokarte #beograd #putovanja"
         )
+        from radar import posalji_tg
         posalji_tg(_msg, 8)
         _posl_tp += 1
         if _posl_tp >= 2: break
