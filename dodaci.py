@@ -154,7 +154,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
             for hr,tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]>(.?)',h,re.S):
                 cs=re.sub(r'<[^>]+>'," ",tx).strip()
                 m=re.search(r'(\d{2,3})\s*(EUR|eur|€)',cs)
-                if m and len(cs)>15:
+                if m and len(cs)>15 and (59 <= int(m.group(1)) <= 399):
                     pl=hr if hr.startswith("http") else "https://www."+a+("/" if not hr.startswith("/") else "")+hr
                     if pl not in pp:
                         pp.append(pl); posalji_telegram(f"LAST MINUTE PUTOVANJE ({a}) - {cs[:110]} - Cena od: {m.group(1)} EUR - {pl}",soba_id=8,link=pl)

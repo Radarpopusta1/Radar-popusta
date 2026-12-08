@@ -144,6 +144,9 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
             return 4500 <= nova <= 13500
         return 4500 <= nova <= 22000 and (((stara - nova) / stara * 100) >= 12 or (stara - nova) >= 1200)
     if not stara or not nova or stara <= nova:
+        if soba == 8:
+            _je_avio = any(w in nl_g for w in ("avio", "let", "flight", "wizz", "ryanair", "air serbia"))
+            return (15 <= nova <= 119 or 1750 <= nova <= 14000) if _je_avio else (59 <= nova <= 399 or 6900 <= nova <= 47000)
         return True
     pop = (stara - nova) / stara * 100
     if soba == 3:
