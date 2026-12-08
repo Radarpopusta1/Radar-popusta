@@ -60,7 +60,9 @@ def povuci_drzavne_linkove(limit_lanaca=8):
     return izvori[:limit_lanaca]
 
 def pokreni_drzavne():
-    from radar import posalji_telegram, proveri_eponuda_cenu
+    import radar as _rad_dc
+    posalji_telegram = lambda *a, **kw: _rad_dc.posalji_telegram(*a, **kw)
+    proveri_eponuda_cenu = lambda *a, **kw: _rad_dc.proveri_eponuda_cenu(*a, **kw)
     baza = ucitaj_json(BAZA_FAJL)
     drz_cene = baza.setdefault("_drzavni_ean", {})
     drz_poslato = set(baza.setdefault("_drzavni_poslato", []))

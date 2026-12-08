@@ -51,6 +51,12 @@ def eponuda_ok(naziv, cena):
         return True
 
 def posalji_tg(tekst, soba):
+    try:
+        from radar import posalji_telegram as _pt_z
+        _pt_z(tekst, soba_id=soba)
+        return
+    except Exception:
+        pass
     if not TOKEN: return
     u = "https:" + chr(47)*2 + "api.telegram.org" + chr(47) + "bot" + TOKEN + chr(47) + "sendMessage"
     data = json.dumps({"chat_id": CHAT_ID, "message_thread_id": soba, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": False}).encode("utf-8")

@@ -37,8 +37,8 @@ import urllib.request, urllib.parse
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "@radarpopusta")
 def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
     try:
-        from radar import posalji_telegram as _pt_glavni
-        _pt_glavni(tekst, soba_id=soba, link=link, slika=slika)
+        import radar as _rad_m
+        _rad_m.posalji_telegram(tekst, soba_id=soba, link=link, slika=slika)
         return
     except Exception:
         pass
