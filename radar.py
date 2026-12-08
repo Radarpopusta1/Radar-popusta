@@ -166,7 +166,9 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
             return False
     if soba == 271 and (pop < 20 or nova < 1500):
         return False
-    if soba in (6, 250) and pop < 25 and (stara - nova) < 2000:
+    if soba == 250:
+        return nova >= 2500 and (pop >= 30 or (stara - nova) >= 3500)
+    if soba == 6 and pop < 25 and (stara - nova) < 2000:
         return False
     if pop < 20:
         return False
