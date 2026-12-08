@@ -31,7 +31,7 @@ import subprocess, gzip, json, os, re, html
 
 exec(open("radar.py", encoding="utf-8").read().split("\ndef ")[0])
 import urllib.request, urllib.parse
-def posalji_tg(tekst, soba=None):
+def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True, **({"message_thread_id": soba} if soba else {})}).encode()
     urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=data, timeout=15)
 

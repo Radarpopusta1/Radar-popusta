@@ -260,7 +260,7 @@ try:
         if not _dst or not _cena or _cena > 220 or not _rel: continue
         _klj = f"_tp_beg_{_dst}_{_pol}"
         if _klj in novi_podaci: continue
-        baza[_klj] = _cena
+        novi_podaci[_klj] = _cena
         _ime_g = _gradovi.get(_dst, _dst)
         _aff = "https:" + chr(47)*2 + "www.aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
         _msg = (
