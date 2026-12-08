@@ -113,11 +113,33 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
             krug = pod.get("krug", 0)
             limit = 6 if krug == 0 else 4
             kand = []
+            _reci_tr = [w for w in tr.replace("/", " ").split() if len(w) >= 2]
             for link, info in novi_podaci.items():
                 if not isinstance(info, dict): continue
-                if all(w in info.get("naziv", "").lower().replace("/", " ") for w in tr.replace("/", " ").split() if len(w) >= 2) and link not in pod.get("poslato", []):
+                if _reci_tr and all(w in info.get("naziv", "").lower().replace("/", " ") for w in _reci_tr) and link not in pod.get("poslato", []):
                     je_aff = 1 if any(a_i in info.get("radnja", "").lower() for a_i in aff_imena) else 0
                     kand.append((je_aff, -int(info.get("popust", 0)), link, info))
+            for _rz in novi_podaci.get("_rezerva_ponuda_48h", []):
+                _rlink = _rz.get("link", "")
+                _rtxt = _rz.get("tekst", "")
+                if _rlink and _reci_tr and all(w in _rtxt.lower() for w in _reci_tr) and _rlink not in pod.get("poslato", []):
+                    je_aff = 1 if any(a_i in _rtxt.lower() for a_i in aff_imena) else 0
+                    _lin0 = [x for x in _rtxt.split(chr(10)) if x.strip() and "UŠTEDA" not in x and "POPUSTA" not in x]
+                    _naz_r = _lin0[0] if _lin0 else tr.title()
+                    kand.append((je_aff, -45, _rlink, {"radnja": "Akcija iz baze", "naziv": _naz_r, "cena": 0, "popust": 45, "_raw": _rtxt}))
+            if not kand and _reci_tr:
+                try:
+                    _q_live = urllib.parse.quote_plus(tr)
+                    _html_ep = skini_stranicu(f"https://eponuda.com{_q_live}")
+                    import re as _re_ep
+                    for _m_ep in _re_ep.finditer(r'href="(/(?:[a-z0-9-]+)-cene/[a-z0-9-]+)"[^>]*>([^<]{8,90})<', _html_ep or ""):
+                        _ep_l = "https://eponuda.com" + _m_ep.group(1)
+                        _ep_n = _m_ep.group(2).strip()
+                        if all(w in _ep_n.lower() for w in _reci_tr) and _ep_l not in pod.get("poslato", []):
+                            kand.append((0, -30, _ep_l, {"radnja": "ePonuda Live Pretraga", "naziv": _ep_n, "cena": 0, "popust": 30}))
+                            if len(kand) >= 3: break
+                except Exception:
+                    pass
             kand.sort(key=lambda x: (-x[0], x[1]))
             posl_sad = 0
             for _, _, link, info in kand[:limit]:

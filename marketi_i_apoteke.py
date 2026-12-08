@@ -130,7 +130,9 @@ def pokreni():
                 zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
                 if zelje and isinstance(zelje, dict):
                     z_promena = False
-                    for tr, pod in zelje.items():
+                    for _zk, pod in zelje.items():
+                        if not isinstance(pod, dict): continue
+                        tr = pod.get("tr") or (_zk.split("_", 1)[-1] if "_" in _zk else _zk)
                         reci = [w for w in tr.strip().lower().replace("/", " ").split() if len(w) >= 2]
                         if not reci: continue
                         vec_p = set(pod.get("poslato", []))
