@@ -137,6 +137,12 @@ def nadji_sliku(link):
     return ""
 
 def _proveri_naucni_prag(soba, naslov, stara, nova):
+    nl_g = naslov.lower()
+    if soba == 271 and any(w in nl_g for w in ("guma", "pneumat", "zimsk", "letnj", "all season")):
+        if not nova: return False
+        if not stara or stara <= nova:
+            return 4500 <= nova <= 13500
+        return 4500 <= nova <= 22000 and (((stara - nova) / stara * 100) >= 12 or (stara - nova) >= 1200)
     if not stara or not nova or stara <= nova:
         return True
     pop = (stara - nova) / stara * 100
@@ -155,6 +161,8 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     elif any(w in nl for w in ("jakn", "duks", "majic", "farmerk", "trenerk", "haljin")):
         if nova < 1500 or nova > 25000 or pop < 25:
             return False
+    if soba == 271 and (pop < 20 or nova < 1500):
+        return False
     if soba in (6, 250) and pop < 25 and (stara - nova) < 2000:
         return False
     if pop < 20:
