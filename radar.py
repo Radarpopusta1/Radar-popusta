@@ -941,7 +941,7 @@ def pokreni_radar():
                         _dan_g = _bg_g.strftime('%Y-%m-%d')
                         if not (6 <= _bg_g.hour <= 21): continue
                         if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
-                        if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= 4: continue
+                        if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= (6 if _soba == 250 else 4): continue
                         _ng = _naz.lower()
                         if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
                         baza["_na_rad_" + _rad + "_" + _dan_g] = 1
