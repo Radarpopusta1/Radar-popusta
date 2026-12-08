@@ -214,7 +214,7 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     _nova = float(_mn.group(1).replace(".", "").replace(",", "")) if _mn else 0.0
     _stara = float(_ms.group(1).replace(".", "").replace(",", "")) if _ms else 0.0
     _dom = link.split("/")[2].replace("www.", "") if link and "://" in link else ""
-    _art_klj = f"{_dom}:{_re.sub(r"[^a-z0-9čćžšđ]+", " ", _naziv)[:55].strip()}" if _naziv else (link or "")
+    _art_klj = _dom + ":" + _re.sub(r"[^a-z0-9čćžšđ]+", " ", _naziv[:55]).strip() if _naziv else (link or "")
     _ist = _b.get("_istorija_objava", {})
     _stari_zapis = _ist.get(_art_klj)
     _oz = ""
