@@ -141,7 +141,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return True
     pop = (stara - nova) / stara * 100
     if soba == 3:
-        if nova < 600 or nova > 20000 or pop < 25:
+        if nova < 600 or nova > 20000 or pop < 30:
             return False
         if "parfem" in naslov.lower() and nova < 1500:
             return False
@@ -155,6 +155,8 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     elif any(w in nl for w in ("jakn", "duks", "majic", "farmerk", "trenerk", "haljin")):
         if nova < 1500 or nova > 25000 or pop < 25:
             return False
+    if pop < 20:
+        return False
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
@@ -925,6 +927,7 @@ def pokreni_radar():
                         if _cena_eur > _prag_put or len(_naz.strip()) < 6: continue
                         _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
+                    if not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
