@@ -195,7 +195,7 @@ def pokreni():
                 _max_sr = 2 if (("gymbeam" in link.lower() and soba == 274) or ("shoppster" in link.lower() and soba == 3)) else 1
                 if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
                     break
-                PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:47000}
+                PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:69000}
                 if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
                     continue
                 if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:

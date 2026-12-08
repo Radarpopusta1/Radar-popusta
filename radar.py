@@ -146,7 +146,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     if not stara or not nova or stara <= nova:
         if soba == 8:
             _je_avio = any(w in nl_g for w in ("avio", "let", "flight", "wizz", "ryanair", "air serbia"))
-            return (15 <= nova <= 119 or 1750 <= nova <= 14000) if _je_avio else (59 <= nova <= 399 or 6900 <= nova <= 47000)
+            return (15 <= nova <= 105 or 1750 <= nova <= 12300) if _je_avio else (45 <= nova <= 590 or 5200 <= nova <= 69000)
         return True
     pop = (stara - nova) / stara * 100
     if soba == 3:
