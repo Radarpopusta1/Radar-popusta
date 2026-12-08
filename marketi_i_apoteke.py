@@ -115,7 +115,7 @@ def pokreni():
                         kandidati.append((18, naslov[:90], 0, nova, link, slika, kat, kljuc))
                 elif naslov and link and stara > nova > 100 and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
-                    if 15 <= pop <= 80:
+                    if (35 <= pop <= 80) or (20 <= pop <= 80 and stara >= 12000 and (stara - nova) >= 5000):
                         kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
                         if kljuc not in poslato:
                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
@@ -158,7 +158,7 @@ def pokreni():
                 if soba in (274, 3, 4, 7, 271, 6, 250, 2): s += 20
                 elif soba == 9: s -= 20
                 if (stara - nova) >= 3000: s += 15
-                if 20 <= pop <= 65: s += 10
+                s += (100 + int(pop)) if (pop >= 45 or (stara - nova) >= 10000) else ((50 + int(pop)) if (pop >= 35 or (stara - nova) >= 5000) else int(pop))
                 return s
             kandidati.sort(key=deal_score, reverse=True)
             _po_sobi = {}

@@ -33,7 +33,7 @@ import gzip, json, os, re, time, urllib.parse, urllib.request
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
 BAZA_FAJL = "prodavnice_cene.json"
-MIN_POPUST = 10
+MIN_POPUST = 20
 DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
 SV_MREZA = [
@@ -171,7 +171,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return nova >= 2500 and (pop >= 30 or (stara - nova) >= 3500)
     if soba == 6 and pop < 25 and (stara - nova) < 2000:
         return False
-    if pop < 20:
+    if not (pop >= 35 or (pop >= 20 and stara >= 12000 and (stara - nova) >= 5000)):
         return False
     return True
 
@@ -884,7 +884,7 @@ def pokreni_radar():
                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
                         continue
                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
-                if _pop >= 15 and _str > _nov:
+                if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) and _str > _nov:
                     _soba, _iko = 2, "👟"
                     if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
                         _soba, _iko = 3, chr(0x1f484)
@@ -957,8 +957,8 @@ def pokreni_radar():
                         _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
                     if not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
-                    _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if _pop >= 15 else ""
-                    _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if _pop >= 15 else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
+                    _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else ""
+                    _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
                     _ok_ep, _znacka = proveri_eponuda_cenu(_naz, _nov)
                     if not _ok_ep: continue
