@@ -182,10 +182,12 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         _mn = _re_h.search(r"Nova cena:[^0-9]*([0-9.,]+)", str(tekst))
         if _ms and _mn:
             try:
-                _vs = float(_ms.group(1).replace(",", "")) if "." in _ms.group(1) and "," in _ms.group(1) else float(_ms.group(1).replace(".", "").replace(",", "."))
-                _vn = float(_mn.group(1).replace(",", "")) if "." in _mn.group(1) and "," in _mn.group(1) else float(_mn.group(1).replace(".", "").replace(",", "."))
+                _s1, _n1 = _ms.group(1), _mn.group(1)
+                _vs = float(_s1.replace(",", "")) if ("." in _s1 and "," in _s1) else float(_s1.replace(".", "").replace(",", "."))
+                _vn = float(_n1.replace(",", "")) if ("." in _n1 and "," in _n1) else float(_n1.replace(".", "").replace(",", "."))
                 if _vs > _vn:
-                    tekst = _re_h.sub(r"(Nova cena:[^\n]+)", r"\1" + nl + f"💰 Ušteda: <b>{(_vs - _vn):,.0f} RSD</b>", str(tekst), count=1)
+                    _u_str = f"{(_vs - _vn):,.0f}".replace(",", ".")
+                    tekst = _re_h.sub(r"(Nova cena:[^" + nl + "]+)", r"\1" + nl + f"💰 Ušteda: <b>{_u_str} RSD</b>", str(tekst), count=1)
             except Exception: pass
     import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
