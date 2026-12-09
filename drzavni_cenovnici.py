@@ -89,7 +89,7 @@ def pokreni_drzavne():
                         _sniz = float((_r_dm.get("Snižena cena") or "0").replace(",", "."))
                     except Exception:
                         continue
-                    if _sniz >= 350 and _red > _sniz * 1.12:
+                    if _sniz >= 150 and _red > _sniz * 1.12:
                         _pop = round((1 - _sniz / _red) * 100)
                         if _pop > 75: continue
                         _mrk = (_r_dm.get("Robna marka") or "").strip()
@@ -127,7 +127,7 @@ def pokreni_drzavne():
                     cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
                 except Exception:
                     continue
-                if cena < 350 or cena > 1900:
+                if cena < 70 or cena > 1900:
                     continue
 
                 kljuc_ean = f"{lanac}:{barkod}"
@@ -159,7 +159,12 @@ def pokreni_drzavne():
     _je_katalog_termin = (_bg_k.weekday() in (0, 3) and 8 <= _bg_k.hour <= 10 and baza.get("_katalog_dan") != _bg_k.strftime("%Y-%m-%d"))
     _dm_lista = [k for k in kandidati if k[4] == "dm drogerie markt"]
     _ostali_lista = [k for k in kandidati if k[4] != "dm drogerie markt"]
-    _za_slanje = [] if _je_katalog_termin else _ostali_lista[:2]
+    _akc_plafoni = {"ulje": 155, "mleko": 115, "jogurt": 135, "maslac": 320, "pavlak": 95, "plazma": 165, "milka": 135, "nutella": 490, "tunjevin": 195, "rio mare": 450, "kafa": 310, "nescafe": 420, "grand": 310, "doncafe": 310, "jacobs": 450, "ariel": 1350, "persil": 1350, "lenor": 350, "silan": 350, "fairy": 240, "finish": 1250, "somat": 1250, "zewa": 450, "perfex": 360, "pampers": 1550, "violeta": 420, "prsut": 490, "kulen": 450, "kackavalj": 450, "piletin": 480, "brasno": 75, "pirinac": 160, "spaget": 110, "testen": 110}
+    if not _ostali_lista and dopuna_g1:
+        _jg1 = [d for d in dopuna_g1 if d[6] not in drz_poslato and any(k in d[1].lower() and d[3] <= p for k, p in _akc_plafoni.items())]
+        _jg1.sort(key=lambda x: x[3])
+        _ostali_lista = _jg1[:1]
+    _za_slanje = [] if _je_katalog_termin else _ostali_lista[:1]
     if _bg_k.hour in (10, 11, 18, 19) and baza.get("_dm_slot") != f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}":
         _dm_ok = []
         for _dm_it in _dm_lista:
@@ -178,6 +183,7 @@ def pokreni_drzavne():
     for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in _za_slanje:
         iko = "💊" if soba == 274 else "🛒"
         tag = ("#dm #drogerija #kozmetika #akcija\nPodeli sobu: https://t.me/radarpopusta/750") if 'dm drogerie' in lanac else ("#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija")
+        if stara == 0: stara = cena
         usteda = stara - cena
         msg = (
             f"🏛️ <b>ZVANIČNI CENOVNIK ({lanac}) -{popust}%</b>\n\n"
@@ -189,7 +195,7 @@ def pokreni_drzavne():
         + tag
         )
         _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=1500)
-        if not _ok_d:
+        if not _ok_d and stara > 0:
             continue
         if _zn_d:
             msg = _zn_d + msg
