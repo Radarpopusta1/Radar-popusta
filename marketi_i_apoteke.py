@@ -28,7 +28,7 @@ def proveri_eponuda_cenu(naslov, nasa_cena, min_prag=2000):
                 print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naslov[:45]}", flush=True)
                 return False, ""
             if nasa_cena <= najmanja:
-                return True, "🏆 <b>PROVERENO NAJNIŽA CENA U SRBIJI</b>\n"
+                return True, "✅ PROVERENO NAJNIŽA CENA"
     except Exception:
         pass
     return True, ""
