@@ -53,7 +53,6 @@ def povuci_drzavne_linkove(limit_lanaca=8):
     izvori = [
         ("Prima Nova / Zlatan Trag", "https://primanova.rs/cene-proizvoda-primanova-zlatantrag.csv"),
         ("Svetofor Market", "https://svetofor.rs/wp-content/uploads/prices/cene_proizvoda_Beltorg_DOO.csv"),
-        ("VUM Marketi", "https://vumdoo.com/cene/cene_proizvoda_vumdoo.csv"),
         ("Uradi Sam Hemija", "https://data.gov.rs/sr/datasets/r/881886b4-a9d3-495f-94b1-312c080fcde0"),
         ("dm drogerie markt", "https://data.gov.rs/sr/datasets/r/796d17e2-fa90-4e06-9b58-f25bf381c027"),
     ]
