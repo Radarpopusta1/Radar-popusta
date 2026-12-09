@@ -12,16 +12,16 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install playwright beautifulsoup4 requests && playwright install chromium
-      - name: Test Grupa 3 (14 novih radnji)
+      - name: Posalji 1 sat i 1 alat
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: python grupa3_js.py
+        run: python test_sat_alat.py
       - run: |
           git config user.name "Radar Bot"
           git config user.email "bot@radar.local"
-          git add prodavnice_cene.json
-          git commit -m "Test Grupa 3 cene" || exit 0
+          git add -A
+          git commit -m "Test sat i alat" || exit 0
           git pull --rebase origin main
           git push
 
