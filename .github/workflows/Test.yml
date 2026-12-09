@@ -11,12 +11,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install playwright && playwright install chromium
-      - run: python dubinski_test_g3.py
+      - run: pip install playwright beautifulsoup4 requests && playwright install chromium
+      - name: Test Grupa 3 (14 novih radnji)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python grupa3_js.py
       - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@github.com"
-          git add server_g3_proizvodi.txt
-          git commit -m "Dubinski izvestaj proizvoda za Grupu 3" || exit 0
+          git config user.name "Radar Bot"
+          git config user.email "bot@radar.local"
+          git add prodavnice_cene.json
+          git commit -m "Test Grupa 3 cene" || exit 0
+          git pull --rebase origin main
           git push
+
 
