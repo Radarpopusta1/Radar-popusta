@@ -252,3 +252,10 @@ if __name__ == "__main__":
         asyncio.run(grupa3_js.main())
     except Exception as _eg3:
         print("Grupa3 info:", _eg3, flush=True)
+
+if __name__ == "__main__":
+    try:
+        import os, cistac_7dana
+        cistac_7dana.ocisti_starije_od_7_dana(os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("CHAT_ID", ""))
+    except Exception:
+        pass

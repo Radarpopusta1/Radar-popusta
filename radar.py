@@ -321,7 +321,13 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
                 zahtev = urllib.request.Request(url, data=body, headers={"Content-Type": "multipart/form-data; boundary=" + bnd})
                 with urllib.request.urlopen(zahtev, timeout=20) as odgovor:
-                    return json.loads(odgovor.read().decode("utf-8"))
+                    _res_tg = json.loads(odgovor.read().decode("utf-8"))
+                    try:
+                        import cistac_7dana as _c7
+                        _c7.zabelezi_poruku(_res_tg, soba_id)
+                    except Exception:
+                        pass
+                    return _res_tg
         except Exception:
             pass
     url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
@@ -332,7 +338,13 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     zahtev = urllib.request.Request(url, data=podaci)
     try:
         with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
-            return json.loads(odgovor.read().decode("utf-8"))
+            _res_tg = json.loads(odgovor.read().decode("utf-8"))
+            try:
+                import cistac_7dana as _c7
+                _c7.zabelezi_poruku(_res_tg, soba_id)
+            except Exception:
+                pass
+            return _res_tg
     except Exception as e:
         print("Greska pri slanju na Telegram:", e)
 
