@@ -1,6 +1,6 @@
 {
-  "poslednje_azuriranje": "2026-12-07 22:31",
-  "ukupno_zapisa_u_svim_bazama": 3022,
+  "poslednje_azuriranje": "2026-12-09 09:34",
+  "ukupno_zapisa_u_svim_bazama": 3054,
   "1_AFFILIATE_PARTNERI_ZASTICENI": {
     "Shoppster (XML Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
@@ -41,9 +41,9 @@
   ],
   "3_AKTIVNE_WEB_PRODAVNICE_SA_ZAPISIMA": {
     "eponuda.com": 2358,
-    "jasmin.rs": 248,
-    "sportvision.rs": 168,
-    "buzzsneakers.rs": 146,
+    "jasmin.rs": 249,
+    "sportvision.rs": 199,
+    "buzzsneakers.rs": 147,
     "beo-car.rs": 20,
     "gigatron.rs": 15,
     "ikea.com": 13,
@@ -94,11 +94,11 @@
     "ekupi.rs",
     "elakolije.rs",
     "emina24.de",
-    "emmezeta.hr",
     "exceed.rs",
     "fabuspot.rs",
     "fibula.rs",
     "gama-alati.rs",
+    "gamecentar.rs",
     "games.rs",
     "garden.rs",
     "internet-prodaja-guma.com",
@@ -108,6 +108,7 @@
     "jysk.rs",
     "katalozi.rs",
     "kemoimpex.com",
+    "keramikajovanovic.rs",
     "kiddyjoy.rs",
     "kidsland.rs",
     "kitcommerce.rs",
@@ -162,6 +163,7 @@
     "primanova.rs",
     "proteini.si",
     "ringsport.rs",
+    "s3.emmezeta.hr",
     "sabra.rs",
     "shop.lilly.rs",
     "silux.rs",
@@ -185,9 +187,11 @@
     "vivatravel.rs",
     "vumdoo.com",
     "wakeupdata.com",
+    "watch.rs",
     "wayout.rs",
     "wobyhaus.co.rs",
     "womensecret.com",
     "xsport.rs"
-  ]
+  ],
+  "najtrazenije_prati": {}
 }
