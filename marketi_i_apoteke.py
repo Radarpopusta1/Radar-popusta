@@ -64,7 +64,7 @@ def odredi_sobu(naslov, kat="", def_soba=None):
 def odredi_sobu_orig(naslov, kat, def_soba):
     t = (naslov + " " + kat).lower()
     if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok", "sport"]): return 2, "#patike"
-    if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća"]): return 9, "#moda"
+    if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća", "prsluk", "kaput", "sako", "suknja", "komplet", "naočare", "naocare", "novčanik", "novcanik", "kaiš", "kais", "čizme", "cizme", "sandale"]): return 9, "#moda"
     if any(w in t for w in ["parfem", "krema", "serum", "sampon", "šampon", "smink", "šmink", "maskara", "kozmetik"]): return 3, "#parfemi"
     if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 274, "#apoteke"
     if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 4, "#bebe"
