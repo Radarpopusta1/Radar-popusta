@@ -241,4 +241,11 @@ try:
 except Exception as _ed:
     print("Drzavni info:", _ed, flush=True)
 
+
+try:
+    import asyncio, grupa3_js
+    asyncio.run(grupa3_js.main())
+except Exception as _eg3:
+    print("Grupa3 info:", _eg3, flush=True)
+
 import telemetrija; telemetrija.generisi_izvestaj()
