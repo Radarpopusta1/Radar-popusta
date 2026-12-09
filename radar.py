@@ -738,7 +738,7 @@ def skeniraj_sa_chromeom(baza):
                     page.wait_for_timeout(2500)
                     page.evaluate("window.scrollTo(0, document.body.scrollHeight/2);")
                     page.wait_for_timeout(1500)
-                    izvuci_artikle_univerzalno(page.content(), domen, radnja, tag, {})
+                    izvuci_artikle_univerzalno(page.content(), domen, radnja, tag, baza)
                 except Exception:
                     pass
             browser.close()
@@ -761,7 +761,7 @@ def skeniraj_cenoteku(baza):
                 try:
                     page.goto(f"https://cenoteka.rs{kat}", timeout=25000, wait_until="domcontentloaded")
                     page.wait_for_timeout(2500)
-                    izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", {})
+                    izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
                 except Exception:
                     pass
             browser.close()
