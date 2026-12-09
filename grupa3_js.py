@@ -7,14 +7,12 @@ from playwright.async_api import async_playwright
 
 PRODAVNICE_G3 = [
     ("Macola (Apple)", "https://macola.rs", 4),
-    ("Game Centar", "https://gamecentar.rs", 4),
     ("Konovo", "https://konovo.rs", 4),
     ("Gigatron", "https://gigatron.rs", 4),
     ("Planet Bike", "https://planetbike.rs", 2),
     ("Markoni Sport", "https://markonisport.rs", 2),
     ("Ring Sport", "https://ringsport.rs", 2),
     ("Okov", "https://okov.rs", 1188),
-    ("Keramika Jovanović", "https://keramikajovanovic.rs", 250),
     ("Oaza Zdravlja", "https://oazazdravlja.rs", 7),
     ("KiddyJoy", "https://kiddyjoy.rs", 3),
     ("Bio Špajz", "https://biospajz.rs", 7),
