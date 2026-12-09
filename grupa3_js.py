@@ -20,6 +20,14 @@ PRODAVNICE_G3 = [
     ("Bio Špajz", "https://biospajz.rs", 7),
     ("Watch.rs", "https://watch.rs", 9),
     ("Pet Centar", "https://pet-centar.rs", 3),
+    ("Aksa", "https://aksa.rs", 3),
+    ("Lavirint", "https://lavirint.rs", 3),
+    ("Legend", "https://legend.rs", 9),
+    ("Movem", "https://movem.rs", 9),
+    ("Bomar", "https://bomar.rs", 9),
+    ("Bosch Home", "https://bosch-home.rs", 6),
+    ("Simpo", "https://simpo.rs", 250),
+    ("Totalbike", "https://totalbike.rs", 2),
 ]
 
 TOP_BRENDOVI_SATOVA = (

@@ -79,9 +79,6 @@ DM_UPITI = [
 OFFICESHOES_KATEGORIJE = ["/patike"]
 SHOESTAR_KATEGORIJE = ["/patike"]
 BEBE_SAJTOVI = [
-    ("Aksa", "https://www.aksa.rs", "/kolica-i-autosedista"),
-    ("Aksa", "https://www.aksa.rs", "/auto-sedista"),
-    ("Aksa", "https://www.aksa.rs", "/oprema-za-bebe"),
     ("Dexy Co", "https://www.dexy.co.rs", "/oprema"),
     ("Dexy Co", "https://www.dexy.co.rs", "/odeca/uzrast-0-36-meseci"),
     ("Menda", "https://www.menda.rs", "/bebi-oprema"),
@@ -98,12 +95,8 @@ CENOTEKA_KATEGORIJE = [
     "/proizvodi/osnovne-namirnice/ulje",
 ]  
 IGRACKE_SAJTOVI = [
-    ("Pertini", "https://pertinionline.com", "/igracke"),
-    ("Pertini", "https://pertinionline.com", "/drustvene-igre"),
     ("Dexy Co Igračke", "https://www.dexy.co.rs", "/igracke"),
     ("Dexy Co Igračke", "https://www.dexy.co.rs", "/lego"),
-    ("Kocka Kockica", "https://kockakockica.rs", "/lego-kocke"),
-    ("Lavirint", "https://lavirint.rs", "/igracke"),
     ("Oddo Igračke", "https://oddoigracke.rs", "/igracke"),
 ]
 def nadji_sliku(link):
@@ -701,10 +694,6 @@ def skeniraj_dm(baza):
             
 
 PLAYWRIGHT_SAJTOVI = [
-    ("Sabra Travel Akcije", "https://sabra.rs", 8),
-    ("Viva Travel Last Minute", "https://vivatravel.rs", 8),
-    ("Argus Tours Akcije", "https://argus.rs", 8),
-    ("Travelland Akcije", "https://travelland.rs", 8),
     ("Ananas Tehnika", "https://ananas.rs", "/kategorije/tehnika", "#tehnika"),
     ("Ananas Telefoni", "https://ananas.rs", "/kategorije/mobilni-telefoni", "#tehnika"),
     ("Ananas Bebe", "https://ananas.rs", "/kategorije/bebe", "#bebe"),
@@ -721,36 +710,19 @@ PLAYWRIGHT_SAJTOVI = [
     ("Pepco", "https://pepco.rs", "/proizvodi/kuca/", "#kuca"),
     ("ePonuda", "https://eponuda.com", "/mobilni-telefoni-cene", "#tehnika"),
     ("ePonuda", "https://eponuda.com", "/televizori-cene", "#tehnika"),
-    ("Cenoteka", "https://cenoteka.rs", "/akcije", "#hrana"),
-    ("Movem", "https://movem.rs", "/muskarci", "#moda"),
     ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
-    ("Legend", "https://legend.rs", "/zene", "#moda"),
-    ("Simpo", "https://simpo.rs", "/popusti-i-akcije/", "#kuca"),
-    ("Univerexport", "https://univerexport.rs", "/sr/akcije", "#hrana"),
-    ("Shoppster", "https://shoppster.rs", "/shoppster-akcija", "#akcija"),
     ("Lama", "https://www.lama.rs", "/suplementi-na-akciji", "#akcija"),
-    ("Kontiki", "https://kontiki.rs", "/sr/hotel/rotator/last-minute-15-dana-do-putovanja-hurgada-3-novo", "#putovanja"),
     ("Jysk", "https://jysk.rs", "/akcija", "#kuca"),
     ("Djaksport", "https://djaksport.com", "/praznicni-popusti?erp_gender=ds_muskarci", "#patike #sport"),
-    ("Kemoimpex", "https://kemoimpex.com", "/akcija/best-buy-4-zimske-gume-4-felne", "#akcija"),
     ("Apotekasunce", "https://www.apotekasunce.rs", "/sr/akcijski-proizvodi", "#apoteke"),
-    ("Belvi", "https://belvi.rs", "/last-minute/", "#akcija"),
     ("Calix", "https://www.calix.rs", "/sr/akcije", "#tehnika"),
     ("Miamaya", "https://miamaya.rs", "/outlet", "#akcija"),
     ("Unitech", "https://www.unitech.rs", "/lista/proizvodi-na-akciji", "#tehnika"),
-    ("Cikloberza", "https://cikloberza.com", "/last-minute-voznje/", "#patike #sport"),
-    ("Wayout", "https://wayout.rs", "/sr/last-minute", "#putovanja"),
     ("Alexandar Cosmetics", "https://alexandar-cosmetics.com", "/index.php/akcija", "#kozmetika"),
-    ("Totalbike", "https://totalbike.rs", "/akcija", "#patike #sport"),
     ("Sportvision", "https://www.sportvision.rs", "/proizvodi/outlet-ponuda", "#patike #sport"),
     ("Petspot", "https://petspot.rs", "/proizvodi_na_akciji", "#akcija"),
     ("Bonatti", "https://bonatti.rs", "/outlet/zene", "#moda"),
     ("Matis", "https://matis.rs", "/outlet/", "#kuca"),
-    ("Bigblue", "https://bigblue.rs", "/sr/crna-gora-specijalne-ponude", "#putovanja"),
-    ("Elakolije", "https://elakolije.rs", "/2000120/polica/specijalne-vrste-hleba", "#akcija"),
-    ("Bomar", "https://bomar.rs", "/akcija/", "#akcija"),
-    ("Makita", "https://www.makita.rs", "/akcijski-letci.html", "#tehnika"),
-    ("Bosch Home", "https://www.bosch-home.rs", "/akcije-i-novosti", "#kuca"),
     ("Stefantekstil", "https://www.stefantekstil.rs", "/kategorija/akcija", "#akcija"),
     ("Beyondhealthfood", "https://beyondhealthfood.com", "/nasi-artikli/artikli-na-snizenju", "#akcija"),
     ("Ikea", "https://www.ikea.com", "/rs/sr/offers/", "#kuca #namestaj"),
@@ -762,7 +734,6 @@ PLAYWRIGHT_SAJTOVI = [
     ("Buzzsneakers", "https://www.buzzsneakers.rs", "/proizvodi/buzz-running-offer-men/", "#patike #sport"),
     ("Benu", "https://www.benu.rs", "/benu-plus-akcije", "#apoteke #suplementi"),
     ("Ekupi", "https://www.ekupi.rs", "/rs/Philips-akcija", "#tehnika"),
-    ("Metropoliten", "https://metropoliten.rs", "/proizvodi/?special_view=wishlist&1796647856", "#kozmetika"),
     ("Proteini", "https://www.proteini.si", "/akcija/", "#apoteke #suplementi"),
     ("Junglebaby", "https://www.junglebaby.rs", "/proizvodi/akcija-outlet-novebar-2026", "#deca #igracke"),
     ("Ogistra Nutrition Shop", "https://www.ogistra-nutrition-shop.com", "/108-super-akcije", "#apoteke #suplementi"),
@@ -858,9 +829,6 @@ def pokreni_radar():
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
-  skeniraj_magento(
-        "Lilly Drogerie", "shop.lilly.rs", LILLY_KATEGORIJE, novi_podaci
-    )
   skeniraj_dm(novi_podaci)
   skeniraj_bebe(novi_podaci)
   skeniraj_cenoteku(novi_podaci)

@@ -67,7 +67,6 @@ KATEGORIJE = [
     ("https://www.sportvision.rs/proizvodi?filters%5Bpromo%5D=1", "Sport Vision", "#patike", 2),
     ("https://www.planetasport.rs/akcija.html", "Planeta Sport", "#patike", 2),
     ("https://www.djaksport.com/akcija", "Djak Sport", "#patike", 2),
-    ("https://shop.lilly.rs/akcije", "Lilly Drogerie", "#parfemi", 2),
     ("https://www.dm.rs/novo/promocije", "dm Drogerie", "#parfemi", 2),
 
     ("https://www.eponuda.com/mobilni-telefoni-cene", "ePonuda Telefoni", "#tehnika", 3),

@@ -109,7 +109,6 @@
 [Alati i basta] Garden.rs (https://www.garden.rs) -> ZELENO (cene: 27)
 [Alati i basta] Seme.rs (https://www.seme.rs) -> CRVENO (<urlopen error [Errn)
 [Kozmetika i apoteke] Jasmin (https://www.jasmin.rs) -> ZELENO (cene: 2)
-[Kozmetika i apoteke] Lilly Drogerie (https://shop.lilly.rs) -> CRVENO (HTTP Error 403: Forb)
 [Kozmetika i apoteke] dm drogerie markt (https://www.dm.rs) -> ZUTO (JS cene)
 [Kozmetika i apoteke] Sephora Srbija (https://www.sephora.rs) -> CRVENO (<urlopen error [Errn)
 [Kozmetika i apoteke] Inglot (https://inglot.rs) -> CRVENO (HTTP Error 503: Serv)
