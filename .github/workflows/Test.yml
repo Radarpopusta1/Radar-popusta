@@ -15,7 +15,7 @@ jobs:
       - run: python tragac_g3.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot] github.com"
+          git config user.email "github-actions[bot]github.com"
           git add server_g3_spremni.txt
           git commit -m "Izvestaj za Grupu 3" || exit 0
           git push
