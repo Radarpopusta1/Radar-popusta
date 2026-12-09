@@ -270,10 +270,18 @@ try:
     import urllib.request as _u_tp, json as _j_tp, datetime as _dt_tp
     _avio_k = {"W6":"Wizz Air","FR":"Ryanair","JU":"Air Serbia","LH":"Lufthansa","OS":"Austrian Airlines","TK":"Turkish Airlines","PC":"Pegasus","U2":"easyJet","A3":"Aegean Airlines","FZ":"flydubai"}
     _gradovi = {"MIL":"Milano","MXP":"Milano","BGY":"Milano (Bergamo)","ROM":"Rim","FCO":"Rim","BCN":"Barselona","MAD":"Madrid","VIE":"Bec","IST":"Istanbul","SAW":"Istanbul","ATH":"Atina","PAR":"Pariz","BVA":"Pariz","CDG":"Pariz","LCA":"Larnaka","LIS":"Lisabon","LON":"London","LTN":"London","BER":"Berlin","FRA":"Frankfurt","ZRH":"Cirih","AMS":"Amsterdam","BUD":"Budimpesta","TIV":"Tivat","TGD":"Podgorica","DXB":"Dubai","AUH":"Abu Dabi","MLA":"Malta","SKG":"Solun","CFU":"Krf","ZTH":"Zakintos"}
-    _req_tp = _u_tp.Request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=15&token=bf259ab521e9dd38daebbeda773263a0", headers={"User-Agent": "Mozilla/5.0"})
+    _req_tp = _u_tp.Request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=80&token=bf259ab521e9dd38daebbeda773263a0", headers={"User-Agent": "Mozilla/5.0"})
+    import random as _rnd_tp, re as _re_ag, sys as _sys_ag
+    _dan_str_tp = _dt_tp.datetime.now(_dt_tp.timezone(_dt_tp.timedelta(hours=1))).strftime('%Y-%m-%d')
+    _danas_ts = _dt_tp.datetime.now().timestamp()
+    _istorija_tp = _j_tp.load(open('poslata_putovanja.json', encoding='utf-8')) if _os_tp.path.exists('poslata_putovanja.json') else {}
+    if _istorija_tp.get('_datum_avio') != _dan_str_tp: _istorija_tp.update({'_datum_avio': _dan_str_tp, '_brojac_avio': 0})
+    if _istorija_tp.get('_datum_ag') != _dan_str_tp: _istorija_tp.update({'_datum_ag': _dan_str_tp, '_brojac_ag': 0})
     _pod = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")).get("data", [])
+    _rnd_tp.shuffle(_pod)
     _posl_tp = 0
     for _f in _pod:
+        if _istorija_tp.get('_brojac_avio', 0) >= 2: break
         _dst = _f.get("destination", "")
         _cena = _f.get("price", 0)
         _pol = (_f.get("departure_at", ""))[:10]
@@ -282,6 +290,10 @@ try:
         if not _dst or not _cena or _cena > 220 or not _rel: continue
         _klj = f"_tp_beg_{_dst}_{_pol}"
         if _klj in novi_podaci: continue
+        _ime_g = _gradovi.get(_dst, _dst)
+        if _ime_g in ('Tivat', 'Podgorica') or (_danas_ts - _istorija_tp.get(f'grad_{_ime_g}', 0)) < 3 * 86400: continue
+        _istorija_tp[f'grad_{_ime_g}'] = _danas_ts
+        _istorija_tp['_brojac_avio'] = _istorija_tp.get('_brojac_avio', 0) + 1
         novi_podaci[_klj] = _cena
         _ime_g = _gradovi.get(_dst, _dst)
         _aff = "https:" + chr(47)*2 + "www.aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
@@ -297,9 +309,38 @@ try:
         from marketi_i_apoteke import posalji_tg
         posalji_tg(_msg, 8)
         _posl_tp += 1
-        if _posl_tp >= 2: break
+        if _posl_tp >= 1: break
     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
     _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
+        from playwright.sync_api import sync_playwright as _sp_ag
+        from marketi_i_apoteke import posalji_tg as _ptg_ag
+        _ag_liste = [('Viva Travel', 'https://vivatravel.rs'), ('Argus Tours', 'https://argus.rs'), ('Travelland', 'https://travelland.rs')]
+        _rnd_tp.shuffle(_ag_liste)
+        _posl_ag = 0
+        with _sp_ag() as _p_ag:
+            _br_ag = _p_ag.chromium.launch(headless=True)
+            _pg_ag = _br_ag.new_page(user_agent='Mozilla/5.0')
+            for _ag_ime, _ag_url in _ag_liste:
+                if _posl_ag >= 1 or _istorija_tp.get('_brojac_ag', 0) >= 2: break
+                try:
+                    _pg_ag.goto(_ag_url, timeout=20000, wait_until='domcontentloaded')
+                    _pg_ag.wait_for_timeout(3000)
+                    for _k in _pg_ag.evaluate("() => Array.from(document.querySelectorAll('a')).map(a => ({href: a.href, txt: (a.innerText || '').trim()})).filter(x => x.href.startsWith('http') && x.txt.length > 15 && x.txt.length < 300)"):
+                        _t, _h = ' '.join(_k['txt'].split()), _k['href']
+                        if any(b in _h.lower() for b in ('facebook', 'instagram', 'youtube', 'tel:', 'mailto:', '#')) or _h in _istorija_tp: continue
+                        _me = _re_ag.search(r'\b(\d{2,4})\s*(?:€|EUR)\b', _t, _re_ag.I)
+                        _mr = _re_ag.search(r'\b(\d{1,3}(?:[.,]\d{3})+)\s*(?:RSD|din)\b', _t, _re_ag.I)
+                        _cs = f'{int(_me.group(1))} EUR' if (_me and 45 <= int(_me.group(1)) <= 650) else (f"{int(_mr.group(1).replace('.','').replace(',','')):,} RSD".replace(',','.') if (_mr and 5000 <= int(_mr.group(1).replace('.','').replace(',','')) <= 76000) else '')
+                        _nas = _re_ag.sub(r'\b\d[\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
+                        if not _cs or len(_nas) < 8: continue
+                        _istorija_tp[_h], _istorija_tp['_brojac_ag'], _posl_ag = _danas_ts, _istorija_tp.get('_brojac_ag', 0) + 1, _posl_ag + 1
+                        _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://tpo.lu'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
+                        break
+                except Exception: pass
+            _br_ag.close()
+        print('Turisticke agencije poslato:', _posl_ag)
+    _js_tp.dump(_istorija_tp, open('poslata_putovanja.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 except Exception as _e_tp:
     print("Aviasales API info:", _e_tp)
 
