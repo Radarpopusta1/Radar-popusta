@@ -1,3 +1,7 @@
+import sys
+if "android" in sys.platform.lower():
+    print("Grupa3 info: Android preskace Playwright", flush=True)
+    sys.exit(0)
 import asyncio, datetime, json, os, re, time, urllib.request
 from playwright.async_api import async_playwright
 

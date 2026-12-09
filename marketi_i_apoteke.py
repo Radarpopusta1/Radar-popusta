@@ -98,7 +98,7 @@ def pokreni():
         radnja, url, def_soba = linija.split("|")
         def_soba = int(def_soba)
         try:
-            tmp = "/tmp/feed_trenutni.xml"
+            tmp = "feed_trenutni.xml"
             if os.path.exists(tmp): os.remove(tmp)
             subprocess.run(["curl", "-s", "-L", "--max-time", "60", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "-H", "Accept: application/xml,text/xml,*/*", "-o", tmp, url], check=True)
             raw = open(tmp, "rb").read()

@@ -1,4 +1,3 @@
-import radar as _rad_dc
 import csv, io, json, os, re, urllib.request
 
 BARKOD_KES_FAJL = "barkod_kes.json"
