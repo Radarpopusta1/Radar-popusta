@@ -230,6 +230,35 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return True, _oz, _b, _lim_klj, _s_klj, _art_klj, _nova, _stara
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    _txt_al = (str(tekst) + " " + str(link)).lower()
+    _rec_alat = (
+        "bušilic", "busilic", "бушилиц", "brusilic", "брусилиц", "tester", "тестер",
+        "trimer", "тример", "kosačic", "kosacic", "косачиц", "kosilic", "косилиц",
+        "šrafilic", "srafilic", "шрафилиц", "odvijač", "odvijac", "одвијач",
+        "kompresor", "компресор", "varenje", "варење", "zavariv", "заварив",
+        "agregat", "агрегат", "pumpa za vodu", "пумпа за воду", "hidropak", "хидропак",
+        "perač pod pritiskom", "perac pod pritiskom", "перач под притиском",
+        "ubodna", "убодна", "cirkular", "циркулар", "glodalic", "глодалиц",
+        "čekić", "cekic", "чекић", "ključev", "kljucev", "кључев", "gedor", "гедор",
+        "klešt", "klest", "клешт", "merdevin", "мердевин", "baštensk", "bastensk", "баштенск",
+        "prskalic", "прскалиц", "motokultivator", "мотокултиватор", "cepač", "cepac", "цепач",
+        "duvač lišća", "duvac lisca", "дувач лишћа", "živa ograda", "ziva ograda", "жива ограда",
+        "aku ", "аку ", "set alata", "сет алата", "kofer sa alatom", "кофер са алатом",
+        "makita", "макита", "dewalt", "деволт", "milwaukee", "милвоки", "einhell", "ајнхел",
+        "metabo", "метабо", "hilti", "хилти", "black+decker", "black & decker", "black&decker",
+        "stanley", "стенли", "skil", "скил", "ryobi", "риоби", "worx", "parkside", "парксајд",
+        "scheppach", "шепах", "fieldmann", "филдман", "iskra", "искра", "ingco", "ингко",
+        "womax", "вомакс", "graphite", "yato", "dremel", "дремел", "karcher", "kärcher", "керхер",
+        "lavor", "лавор", "stihl", "штил", "husqvarna", "хускварна", "villager", "вилиџер",
+        "al-ko", "gardena", "гардена", "fiskars", "фискарс", "oleo-mac", "unior", "униор",
+        "knipex", "книпекс", "wera", "wiha", "beta", "facom", "proxxon", "tactix", "hogert",
+        "kraft&dele", "kzubr", "bavaria", "stayer", "perles", "fein", "festool", "фестул",
+        "hikoki", "хикоки", "rotary", "rothenberger", "ridgid", "telwin", "hugong", "varstroj",
+        "варстрој", "okov", "оков", "woby", "воби", "uradi sam", "уради сам"
+    )
+    _nije_bela_tehnika = not any(b in _txt_al for b in ("veš mašin", "ves masin", "frižider", "frizider", "sudomašin", "sudomasin", "usisivač", "usisivac", "mikser", "blender", "pegla", "fen za kosu"))
+    if soba_id in (250, 4, 5, 3) and _nije_bela_tehnika and (any(k in _txt_al for k in _rec_alat) or ("bosch" in _txt_al and soba_id in (250, 5))):
+        soba_id = 1188
     import re as _re_h, json as _js_h
     _ok_il, _oz_il, _b_il, _lk_il, _sk_il, _ak_il, _nv_il, _st_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
     if not _ok_il:
