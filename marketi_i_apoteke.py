@@ -162,6 +162,7 @@ def pokreni():
                 pop, naslov, stara, nova, link, slika, soba, kljuc = x
                 nl = naslov.lower()
                 s = random.uniform(0, 12)
+                if any(a in link.lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo")): s += 30
                 if any(b in nl for b in BRENDOVI): s += 40
                 if any(h in nl for h in SR_HITOVI): s += 35
                 if 2500 <= nova <= 45000: s += 25
@@ -183,7 +184,9 @@ def pokreni():
                     if _kljuc in _izabrani_kljucevi: continue
                     if _soba in (9, 2) and _pop > 72: continue
                     _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
-                    if (_soba, _dom) in _po_prod_sobi or _po_prod_ukupno.get(_dom, 0) >= 2: continue
+                    _is_aff = any(a in _dom for a in ("shoppster", "gymbeam", "autogume", "tirendo"))
+                    if _po_prod_ukupno.get(_dom, 0) >= (4 if _is_aff else 2): continue
+                    if not _is_aff and (_soba, _dom) in _po_sobi: continue
                     _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
                     if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
                         _izabrani.append(_x)
@@ -254,8 +257,4 @@ if __name__ == "__main__":
         print("Grupa3 info:", _eg3, flush=True)
 
 if __name__ == "__main__":
-    try:
-        import os, cistac_7dana
-        cistac_7dana.ocisti_starije_od_7_dana(os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("CHAT_ID", ""))
-    except Exception:
-        pass
+    pokreni()
