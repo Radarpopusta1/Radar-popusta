@@ -1,6 +1,5 @@
 import asyncio, datetime, json, os, re, time, urllib.request
 from playwright.async_api import async_playwright
-import radar as _rad
 
 PRODAVNICE_G3 = [
     ("Macola (Apple)", "https://macola.rs", 4),
@@ -78,7 +77,7 @@ def proveri_zelje_g3(pronadjeni_artikli):
         except Exception:
             pass
 
-async def skeniraj_radnju(sem, ctx, naziv_radnje, url, soba, poslato_set, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat):
+async def skeniraj_radnju(_rad, sem, ctx, naziv_radnje, url, soba, poslato_set, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat):
     rezultati, svi_za_zelje = [], []
     je_sat = (naziv_radnje == "Watch.rs")
     if je_sat and sat_vec_poslat:
@@ -172,6 +171,7 @@ async def skeniraj_radnju(sem, ctx, naziv_radnje, url, soba, poslato_set, sat_ve
     return rezultati, svi_za_zelje
 
 async def main():
+    import radar as _rad
     sad = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
     danas = sad.strftime("%Y-%m-%d")
     nedelja_kljuc = f"{sad.isocalendar()[0]}-W{sad.isocalendar()[1]:02d}"
@@ -186,7 +186,7 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         ctx = await browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", locale="sr-RS")
-        odgovori = await asyncio.gather(*[skeniraj_radnju(sem, ctx, r, u, s, poslato, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat) for r, u, s in PRODAVNICE_G3])
+        odgovori = await asyncio.gather(*[skeniraj_radnju(_rad, sem, ctx, r, u, s, poslato, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat) for r, u, s in PRODAVNICE_G3])
         for r_lista, z_lista in odgovori:
             svi_artikli_zelje.extend(z_lista)
             for item in r_lista:
