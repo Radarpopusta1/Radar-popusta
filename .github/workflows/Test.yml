@@ -12,10 +12,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install playwright && playwright install chromium
-      - run: python tragac_g3.py
+      - run: python dubinski_test_g3.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]github.com"
-          git add server_g3_spremni.txt
-          git commit -m "Izvestaj za Grupu 3" || exit 0
+          git config user.email "github-actions[bot]@github.com"
+          git add server_g3_proizvodi.txt
+          git commit -m "Dubinski izvestaj proizvoda za Grupu 3" || exit 0
           git push
+
