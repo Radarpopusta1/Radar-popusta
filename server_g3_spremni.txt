@@ -18,7 +18,6 @@
 [G3] planetbike.rs (Planet Bike | Biciklizam| Zimski Sportov) -> https://planetbike.rs/blog/post/outlet.html
 [G3] markonisport.rs (Prodaja, servis i rentiranje bike&ski op) -> https://www.markonisport.rs/ski-oprema/skije/skije-na-akciji
 [G3] ringsport.rs (Trake za trčanje, fitnes i sportska opre) -> https://www.ringsport.rs/akcije
-[G3] lcwaikiki.rs (LC Waikiki: Shop Fashion, Clothing, & Ho) -> https://www.lcwaikiki.rs/mvc/women-sales
 [G3] myspringfield.com (Springfield | Nueva Colección Otoño - In) -> https://myspringfield.com/es/es/mujer/promociones/christmas-special
 [G3] womensecret.com (Women'secret | Nueva colección Otoño - I) -> https://womensecret.com/es/es/promociones/2-unidad-al-50
 [G3] obucametro.rs (Ženske, Muške i Dečije cipele online pro) -> https://www.obucametro.rs/obuca/popusti_do80
