@@ -335,7 +335,7 @@ try:
                         _nas = _re_ag.sub(r'\b\d[\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
                         if not _cs or len(_nas) < 8: continue
                         _istorija_tp[_h], _istorija_tp['_brojac_ag'], _posl_ag = _danas_ts, _istorija_tp.get('_brojac_ag', 0) + 1, _posl_ag + 1
-                        _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://tpo.lu'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
+                        _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://yesim.tpo.lu/tmdcCvxN'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
                         break
                 except Exception: pass
             _br_ag.close()
