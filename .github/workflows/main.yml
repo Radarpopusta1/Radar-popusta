@@ -29,7 +29,8 @@ jobs:
         run: |
           git config --global user.name "Radar Bot"
           git config --global user.email "bot@radar.local"
-          git add prodavnice_cene.json marketi_poslato.json
+          git add -f *.json 2>/dev/null || true
+
           git commit -m "Azurirane cene" || exit 0
           git push
   
