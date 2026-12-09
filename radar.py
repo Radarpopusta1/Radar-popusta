@@ -175,7 +175,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return False
     return True
 
-DNEVNI_LIMIT_SOBA = {2: 6, 3: 4, 5: 5, 6: 6, 8: 3, 9: 4, 250: 4, 271: 3, 274: 3}
+DNEVNI_LIMIT_SOBA = {2: 6, 3: 4, 5: 5, 6: 6, 8: 3, 9: 4, 250: 4, 1188: 5, 271: 3, 274: 3}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, re as _re, datetime as _dt

@@ -10,7 +10,7 @@ PRODAVNICE_G3 = [
     ("Planet Bike", "https://planetbike.rs", 2),
     ("Markoni Sport", "https://markonisport.rs", 2),
     ("Ring Sport", "https://ringsport.rs", 2),
-    ("Okov", "https://okov.rs", 250),
+    ("Okov", "https://okov.rs", 1188),
     ("Keramika Jovanović", "https://keramikajovanovic.rs", 250),
     ("Oaza Zdravlja", "https://oazazdravlja.rs", 7),
     ("KiddyJoy", "https://kiddyjoy.rs", 3),
@@ -25,7 +25,7 @@ TOP_BRENDOVI_SATOVA = (
     "michael kors", "swatch", "timex", "police", "nautica", "jaguar", "candino"
 )
 
-PLAFONI = {2: 18000, 3: 14500, 9: 28000, 274: 11000, 271: 18000, 4: 45000, 7: 18000, 250: 45000, 6: 85000, 5: 60000, 8: 69000}
+PLAFONI = {2: 18000, 3: 14500, 9: 28000, 274: 11000, 271: 18000, 4: 45000, 7: 18000, 250: 45000, 1188: 55000, 6: 85000, 5: 60000, 8: 69000}
 
 def ocisti_cenu(txt):
     m = re.findall(r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{4,6}(?:,\d{2})?)\s*(?:rsd|din)", txt, re.I)
