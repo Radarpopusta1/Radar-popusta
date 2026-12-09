@@ -22,7 +22,6 @@
 [Tehnika] Dudi Co (https://www.dudi.co.rs) -> CRVENO (<urlopen error [Errn)
 [Tehnika] Tehnomanija (https://www.tehnomanija.rs) -> CRVENO (HTTP Error 403: Forb)
 [Tehnika] Gigatron (https://gigatron.rs) -> ZELENO (cene: 150)
-[Tehnika] Ananas (https://ananas.rs) -> ZELENO (cene: 5)
 [Sport i patike] Buzz Sneakers (https://www.buzzsneakers.rs) -> ZUTO (JS cene)
 [Sport i patike] Sport Vision (https://www.sportvision.rs) -> ZUTO (JS cene)
 [Sport i patike] Planeta Sport (https://planetasport.rs) -> CRVENO (HTTP Error 403: Forb)

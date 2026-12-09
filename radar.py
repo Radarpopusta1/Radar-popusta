@@ -694,13 +694,6 @@ def skeniraj_dm(baza):
             
 
 PLAYWRIGHT_SAJTOVI = [
-    ("Ananas Tehnika", "https://ananas.rs", "/kategorije/tehnika", "#tehnika"),
-    ("Ananas Telefoni", "https://ananas.rs", "/kategorije/mobilni-telefoni", "#tehnika"),
-    ("Ananas Bebe", "https://ananas.rs", "/kategorije/bebe", "#bebe"),
-    ("Ananas Igračke", "https://ananas.rs", "/kategorije/igracke", "#igracke"),
-    ("Ananas Kuća", "https://ananas.rs", "/kategorije/kuca-i-basta", "#kuca"),
-    ("Ananas Alati", "https://ananas.rs", "/kategorije/alati", "#alati"),
-    ("Ananas Parfemi", "https://ananas.rs", "/kategorije/parfemi", "#parfemi"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
@@ -960,7 +953,7 @@ def pokreni_radar():
                         _soba_override = 9
                         if _nov < 1000: continue
                         _vip_moda = ("tommy", "hilfiger", "calvin", "klein", "guess", "armani", "boss", "lacoste", "levis", "levi's", "ralph", "polo", "diesel", "replay", "liu jo", "pinko", "karl", "lagerfeld", "desigual", "superdry", "jack", "jones", "vero moda", "only", "geox", "timberland", "ugg", "steve madden", "tom tailor", "legend", "bonatti", "lisca", "movem", "sinsay")
-                        if any(a in _rad.lower() for a in ("shoppster", "dognet", "ananas")) and not any(b in _naz.lower() for b in _vip_moda): continue
+                        if any(a in _rad.lower() for a in ("shoppster", "dognet")) and not any(b in _naz.lower() for b in _vip_moda): continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/9/699"
                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
@@ -1056,7 +1049,7 @@ def pokreni_radar():
                         if _nov < 2200: continue
                         _nl2 = _naz.lower()
                         _vip_sport = ("nike", "adidas", "puma", "new balance", "asics", "salomon", "under armour", "reebok", "converse", "vans", "skechers", "hoka", "mizuno", "columbia", "north face", "wolfskin", "champion", "fila", "kappa", "helly hansen", "napapijri", "merrell", "icepeak", "beosport", "gymbeam", "patike", "trenerk", "jakn", "ski", "bicikl")
-                        if any(a in _rad.lower() for a in ("shoppster", "dognet", "ananas")) and not any(b in _nl2 for b in _vip_sport): continue
+                        if any(a in _rad.lower() for a in ("shoppster", "dognet")) and not any(b in _nl2 for b in _vip_sport): continue
                         _kat2 = "#patike" if any(w in _nl2 for w in ("patike", "sneaker", "air max", "pegasus", "samba", "gazelle", "ultraboost")) else ("#ski" if any(w in _nl2 for w in ("ski", "skij", "panceric", "snowboard", "brile")) else ("#bicikli" if any(w in _nl2 for w in ("bicikl", "e-bike", "ciklo", "totalbike")) else ("#jakne" if any(w in _nl2 for w in ("jakn", "prsluk", "parka", "softshell")) else ("#trenerke" if any(w in _nl2 for w in ("trenerk", "duks", "helank", "komplet")) else "#sport"))))
                         import datetime as _dt2
                         _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
