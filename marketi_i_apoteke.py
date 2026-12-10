@@ -155,7 +155,7 @@ def pokreni():
                         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             except Exception as e:
                 print("Zelje XML greska:", e, flush=True)
-            PRAGOVI = {6:(5000,25,2), 2:(2800,30,2), 9:(1800,30,2), 3:(1500,30,2), 250:(2500,25,3), 4:(1500,20,2), 7:(1500,20,2), 274:(1000,20,2), 271:(1500,15,2), 5:(200,25,2), 8:(1500,15,2)}
+            PRAGOVI = {6:(2000,30,2), 2:(2800,30,2), 9:(1800,30,2), 3:(1500,30,2), 250:(2500,25,3), 4:(1500,20,2), 1188:(1500,25,2), 274:(1000,25,2), 271:(1500,15,2), 5:(200,25,2), 8:(1500,15,2)}
             BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","sonax","turtle wax","liqui moly","motul","castrol","varta","exide","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
             SR_HITOVI = ("patike","trenerka","busilica","bušilica","brusilica","srafilica","šrafilica","testera","kompresor","set alata","gedore","kolica","auto sedi","krevetac","hranilica","pelene","trotinet","televizor","smart tv","air fryer","friteza","usisiva","aparat za kafu","espresso","pametni sat","smartwatch","slusalic","slušalic","laptop","parfem","eau de parfum","whey","protein","kreatin","kolagen","omega","magnezijum","garnitura","krevet","dusek","dušek","ormar","komoda","fotelja","trpezarij","tepih","posteljina","zimske gume","letnje gume","all season","sve sezone","skije","pancerice","ski jakna","ski pantalone","ski oprema","kofer","zimska jakna","perjana jakna","akumulator","motorno ulje","autokozmetika","patosnice","brisaci","punjac akumulatora","kaput","dukserica","farmerke","haljina","prsluk")
             def deal_score(x):
@@ -167,7 +167,7 @@ def pokreni():
                 if any(h in nl for h in SR_HITOVI): s += 35
                 if 2500 <= nova <= 45000: s += 25
                 elif nova > 45000: s += 15
-                if soba in (274, 3, 4, 7, 271, 6, 250, 2): s += 20
+                if soba in (274, 3, 4, 1188, 271, 6, 250, 2): s += 20
                 elif soba == 9 and 'shoppster' in link.lower(): s += 35
                 if (stara - nova) >= 3000: s += 15
                 s += (100 + int(pop)) if (pop >= 45 or (stara - nova) >= 10000) else ((50 + int(pop)) if (pop >= 35 or (stara - nova) >= 5000) else int(pop))
@@ -196,7 +196,7 @@ def pokreni():
                         _po_prod_ukupno[_dom] = _po_prod_ukupno.get(_dom, 0) + 1
             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
-                if soba in (2, 9):
+                if soba in (2, 6, 9):
                     _ok_ep, _ = proveri_eponuda_cenu(naslov, nova)
                     if not _ok_ep: continue
                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
