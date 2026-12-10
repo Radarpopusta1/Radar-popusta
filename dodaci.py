@@ -277,7 +277,7 @@ try:
     _istorija_tp = _j_tp.load(open('poslata_putovanja.json', encoding='utf-8')) if _os_tp.path.exists('poslata_putovanja.json') else {}
     if _istorija_tp.get('_datum_avio') != _dan_str_tp: _istorija_tp.update({'_datum_avio': _dan_str_tp, '_brojac_avio': 0})
     if _istorija_tp.get('_datum_ag') != _dan_str_tp: _istorija_tp.update({'_datum_ag': _dan_str_tp, '_brojac_ag': 0})
-    _pod = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")).get("data", [])
+    _raw_tp = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")); _pod = _raw_tp.get("data", []) if isinstance(_raw_tp, dict) else (_raw_tp if isinstance(_raw_tp, list) else [])
     _rnd_tp.shuffle(_pod)
     _posl_tp = 0
     for _f in _pod:
