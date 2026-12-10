@@ -199,7 +199,9 @@ def pokreni_drzavne():
             continue
         if _zn_d:
             msg = _zn_d + msg
-        posalji_telegram(msg, soba_id=soba)
+        _b_map = {"maxi": "maxi.png", "idea": "idea.png", "roda": "roda.png", "lidl": "lidl.png", "dis": "dis.png", "univer": "univerexport.png", "dm": "dm.png", "svetofor": "svetofor.png", "prima": "primanova.png"}
+        _b_slika = next((f"brend_baneri/{v}" for k, v in _b_map.items() if k in lanac.lower()), None)
+        posalji_telegram(msg, soba_id=soba, slika=_b_slika)
         drz_poslato.add(kljuc_ean)
         poslato += 1
 
