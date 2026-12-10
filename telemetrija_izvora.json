@@ -1,6 +1,6 @@
 {
-  "poslednje_azuriranje": "2026-12-10 02:40",
-  "ukupno_zapisa_u_svim_bazama": 3157,
+  "poslednje_azuriranje": "2026-12-10 08:05",
+  "ukupno_zapisa_u_svim_bazama": 3189,
   "1_AFFILIATE_PARTNERI_ZASTICENI": {
     "Shoppster (XML Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
@@ -46,12 +46,14 @@
     "buzzsneakers.rs": 148,
     "ikea.com": 28,
     "beo-car.rs": 20,
+    "apotekasrbotrade.rs": 18,
     "fabuspot.rs": 16,
     "gigatron.rs": 15,
+    "atom.rs": 12,
     "stefantekstil.rs": 12,
+    "sinsay.com": 5,
     "unitech.rs": 5,
     "formaideale.rs": 4,
-    "sinsay.com": 4,
     "knjizare-vulkan.rs": 2
   },
   "4_OSTALI_KONFIGURISANI_DOMENI": [
@@ -64,11 +66,9 @@
     "api.travelpayouts.com",
     "apotekajankovic.rs",
     "apotekaonline.rs",
-    "apotekasrbotrade.rs",
     "apotekasunce.rs",
     "apotekavalerijana.rs",
     "argus.rs",
-    "atom.rs",
     "autohub.rs",
     "balkanfun.rs",
     "bcgroup-online.com",
