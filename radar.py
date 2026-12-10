@@ -296,8 +296,24 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     import time; time.sleep(3.5)
     domen = "api.telegram.org"
     slika = slika or (nadji_sliku(link) if link else "")
-    if not slika and link and "jasmin.rs" in link.lower() and os.path.exists("brend_baneri/jasmin.png"):
-        slika = "brend_baneri/jasmin.png"
+    if not slika and link:
+        _b_dom = {
+            "jasmin.rs": "jasmin.png", "fabuspot": "fabuspot.png", "alexandar": "alexandar.png",
+            "unitech": "unitech.png", "sinsay": "sinsay.png", "pepco": "pepco.png",
+            "aksa.rs": "aksa.png", "dexy": "dexyco.png", "lavirint": "lavirint.png",
+            "kiddyjoy": "kiddyjoy.png", "legend.rs": "legend.png", "movem.rs": "movem.png",
+            "bomar.rs": "bomar.png", "watch.rs": "watch.png", "bosch-home": "bosch.png",
+            "gigatron": "gigatron.png", "macola": "macola.png", "konovo": "konovo.png",
+            "simpo": "simpo.png", "ikea": "ikea.png", "jysk": "jysk.png", "okov": "okov.png",
+            "totalbike": "totalbike.png", "planetbike": "planetbike.png", "djaksport": "djaksport.png",
+            "n-sport": "nsport.png", "intersport": "intersport.png", "decathlon": "decathlon.png",
+            "benu.rs": "benu.png", "srbotrade": "srbotrade.png", "oazazdravlja": "oazazdravlja.png",
+            "vivatravel": "vivatravel.png", "argus.rs": "argus.png", "travelland": "travelland.png"
+        }
+        for _kd, _vf in _b_dom.items():
+            if _kd in link.lower() and os.path.exists(f"brend_baneri/{_vf}"):
+                slika = f"brend_baneri/{_vf}"
+                break
     if slika:
         try:
             if os.path.exists(slika):
