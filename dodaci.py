@@ -275,6 +275,7 @@ try:
     _dan_str_tp = _dt_tp.datetime.now(_dt_tp.timezone(_dt_tp.timedelta(hours=1))).strftime('%Y-%m-%d')
     _danas_ts = _dt_tp.datetime.now().timestamp()
     _istorija_tp = _j_tp.load(open('poslata_putovanja.json', encoding='utf-8')) if _os_tp.path.exists('poslata_putovanja.json') else {}
+    if not isinstance(_istorija_tp, dict): _istorija_tp = {}
     if _istorija_tp.get('_datum_avio') != _dan_str_tp: _istorija_tp.update({'_datum_avio': _dan_str_tp, '_brojac_avio': 0})
     if _istorija_tp.get('_datum_ag') != _dan_str_tp: _istorija_tp.update({'_datum_ag': _dan_str_tp, '_brojac_ag': 0})
     _raw_tp = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")); _pod = _raw_tp.get("data", []) if isinstance(_raw_tp, dict) else (_raw_tp if isinstance(_raw_tp, list) else [])
