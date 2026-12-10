@@ -295,7 +295,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         return
     import time; time.sleep(3.5)
     domen = "api.telegram.org"
-    slika = nadji_sliku(link) if link else ""
+    slika = slika or (nadji_sliku(link) if link else "")
     if slika:
         try:
             req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})
@@ -304,7 +304,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
                 crlf = bytes([13, 10])
                 delovi = []
-                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst)}
+                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst), "link_preview_options": json.dumps({"prefer_large_media": True})}
                 if soba_id:
                     polja["message_thread_id"] = str(soba_id)
                 for k, v in polja.items():

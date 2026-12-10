@@ -158,7 +158,7 @@ async def skeniraj_radnju(_rad, sem, ctx, naziv_radnje, url, soba, poslato_set, 
                     naslov_tag = f"{znacka}🚲 <b>BICIKL NEDELJE (-{popust}%) | {naziv_radnje}</b>\n"
                 else:
                     naslov_tag = f"{znacka}🔥 <b>-{popust}% | {naziv_radnje}</b>\n"
-                msg = naslov_tag + f"📦 {naslov[:110]}\n💰 Nova cena: <b>{nova:,.0f} RSD</b> (bila {stara:,.0f} RSD)\n💵 Ušteda: <b>{usteda:,.0f} RSD</b>\n".replace(",", ".")
+                msg = naslov_tag + f"📦 <b>{naslov[:110]}</b>\n❌ Stara cena: <s>{stara:,.0f} RSD</s>\n✅ Nova cena: <b>{nova:,.0f} RSD</b>\n💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n".replace(",", ".") + f"👉 <a href='{k['link']}'>Pogledaj ponudu</a>"
                 if je_sat:
                     kandidati_sat.append((popust, usteda, kljuc, soba, msg, k["link"], k["slika"], "sat"))
                 elif sezonski_mod and je_ski:
