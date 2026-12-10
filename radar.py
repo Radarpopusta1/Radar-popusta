@@ -131,44 +131,36 @@ def nadji_sliku(link):
     return ""
 
 def _proveri_naucni_prag(soba, naslov, stara, nova):
-    nl_g = naslov.lower()
-    if soba == 271 and any(w in nl_g for w in ("guma", "pneumat", "zimsk", "letnj", "all season")):
-        if not nova: return False
-        if not stara or stara <= nova:
-            return 4500 <= nova <= 13500
-        return 4500 <= nova <= 22000 and (((stara - nova) / stara * 100) >= 12 or (stara - nova) >= 1200)
-    if not stara or not nova or stara <= nova:
-        if soba == 8:
-            _je_avio = any(w in nl_g for w in ("avio", "let", "flight", "wizz", "ryanair", "air serbia"))
-            return (15 <= nova <= 105 or 1750 <= nova <= 12300) if _je_avio else (45 <= nova <= 590 or 5200 <= nova <= 69000)
-        return True
-    pop = (stara - nova) / stara * 100
-    if soba == 3:
-        if nova < 600 or nova > 20000 or pop < 30:
-            return False
-        if "parfem" in naslov.lower() and nova < 1500:
-            return False
-    elif soba == 274:
-        if nova < 700 or nova > 15000 or pop < 20:
-            return False
-    nl = naslov.lower()
-    if any(w in nl for w in ("patik", "cipel", "cizm", "čizm", "sneaker")):
-        if nova < 2800 or nova > 28000 or pop < 25:
-            return False
-    elif any(w in nl for w in ("jakn", "duks", "majic", "farmerk", "trenerk", "haljin")):
-        if nova < 1500 or nova > 25000 or pop < 25:
-            return False
-    if soba == 271 and (pop < 20 or nova < 1500):
+    if not stara or stara <= nova or nova <= 0:
         return False
-    if soba == 250:
-        return nova >= 2500 and (pop >= 30 or (stara - nova) >= 3500)
-    if soba == 6 and pop < 25 and (stara - nova) < 2000:
+    pop = ((stara - nova) / stara) * 100.0
+    ust = stara - nova
+    if pop > 82:
         return False
-    if pop < 30:
-        return False
-    return True
-
-DNEVNI_LIMIT_SOBA = {2: 9, 3: 4, 4: 4, 5: 9, 6: 6, 8: 3, 9: 4, 250: 4, 1188: 5, 271: 3, 274: 3}
+    s = int(soba) if str(soba).isdigit() else 0
+    if s == 2:
+        return (pop >= 30 and ust >= 2000) or (pop >= 25 and ust >= 4500)
+    if s in (3, 750):
+        return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+    if s == 4:
+        return (pop >= 25 and ust >= 1000) or (pop >= 20 and ust >= 4000)
+    if s == 5:
+        return pop >= 25 or ust >= 150
+    if s == 6:
+        return (pop >= 28 and ust >= 2500) or (pop >= 20 and ust >= 6000)
+    if s == 7:
+        return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+    if s == 9:
+        return (pop >= 30 and ust >= 1200) or (pop >= 25 and ust >= 4000)
+    if s == 250:
+        return (pop >= 30 and ust >= 1500) or (pop >= 22 and ust >= 5000)
+    if s == 271:
+        return (pop >= 25 and ust >= 1200) or (pop >= 18 and ust >= 2500)
+    if s == 274:
+        return (pop >= 25 and ust >= 600) or (pop >= 20 and ust >= 2000)
+    if s == 1188:
+        return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
+    return pop >= 30 and ust >= 1200
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
@@ -842,7 +834,7 @@ def pokreni_radar():
                 "Uradi Sam",
                 "Crafter",
             ]:
-              ikonica, soba_id, prag = "💻", 6, 10
+              ikonica, soba_id, prag = "💻", 6, 20
             elif radnja in [
                 "Pertini",
                 "Dexy Co Igračke",
@@ -850,7 +842,7 @@ def pokreni_radar():
                 "Lavirint",
                 "Oddo Igračke",
             ]:
-              ikonica, soba_id, prag = "🧸", 7, 10
+              ikonica, soba_id, prag = "🧸", 7, 25
             elif radnja in [
                 "KonTiki",
                 "Filip Travel",
@@ -860,7 +852,7 @@ def pokreni_radar():
                 "Avio karte (LowCost)",
                 "Avio karte (Avio.rs)",
             ]:
-              ikonica, soba_id, prag = "✈️", 8, 10
+              ikonica, soba_id, prag = "✈️", 8, 15
             elif radnja in [
                 "Fashion & Friends",
                 "Remiks",
@@ -877,7 +869,7 @@ def pokreni_radar():
             else:
               ikonica, soba_id, prag = "👟", 2, 30
 
-            if popust >= prag:
+            if popust >= prag and (soba_id == 8 or _proveri_naucni_prag(soba_id, naslov, stara_cena, nova_cena)):
                 if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
                 if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
                 broj_snizenja += 1

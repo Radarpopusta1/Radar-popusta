@@ -196,7 +196,8 @@ def pokreni():
                         _po_prod_ukupno[_dom] = _po_prod_ukupno.get(_dom, 0) + 1
             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
-                if soba in (2, 6, 9):
+                if not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova): continue
+                if soba in (2, 6, 9, 250, 1188):
                     _ok_ep, _ = proveri_eponuda_cenu(naslov, nova)
                     if not _ok_ep: continue
                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"

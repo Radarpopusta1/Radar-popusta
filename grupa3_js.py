@@ -19,7 +19,7 @@ PRODAVNICE_G3 = [
     ("Watch.rs", "https://watch.rs", 9),
     ("Pet Centar", "https://pet-centar.rs", 3),
     ("Aksa", "https://aksa.rs", 4),
-    ("Lavirint", "https://lavirint.rs", 4),
+    ("Lavirint", "https://lavirint.rs", 7),
     ("Legend", "https://legend.rs", 9),
     ("Movem", "https://movem.rs", 9),
     ("Bomar", "https://bomar.rs", 9),
@@ -132,7 +132,7 @@ async def skeniraj_radnju(_rad, sem, ctx, naziv_radnje, url, soba, poslato_set, 
                 if stara <= nova or nova > PLAFONI.get(soba, 45000):
                     continue
                 popust = round((1 - nova / stara) * 100)
-                if popust < (25 if je_sat else 20) or popust > 80:
+                if not _rad._proveri_naucni_prag(soba, naslov, stara, nova):
                     continue
                 kljuc = f"g3|{naziv_radnje}|{naslov[:45].lower()}|{int(nova)}"
                 if kljuc in poslato_set:
