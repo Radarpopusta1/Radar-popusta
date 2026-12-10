@@ -1,6 +1,6 @@
 {
-  "poslednje_azuriranje": "2026-12-10 02:19",
-  "ukupno_zapisa_u_svim_bazama": 3099,
+  "poslednje_azuriranje": "2026-12-10 02:40",
+  "ukupno_zapisa_u_svim_bazama": 3157,
   "1_AFFILIATE_PARTNERI_ZASTICENI": {
     "Shoppster (XML Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
@@ -42,12 +42,17 @@
   "3_AKTIVNE_WEB_PRODAVNICE_SA_ZAPISIMA": {
     "eponuda.com": 2358,
     "jasmin.rs": 249,
-    "sportvision.rs": 242,
+    "sportvision.rs": 245,
     "buzzsneakers.rs": 148,
+    "ikea.com": 28,
     "beo-car.rs": 20,
+    "fabuspot.rs": 16,
     "gigatron.rs": 15,
-    "ikea.com": 13,
-    "formaideale.rs": 4
+    "stefantekstil.rs": 12,
+    "unitech.rs": 5,
+    "formaideale.rs": 4,
+    "sinsay.com": 4,
+    "knjizare-vulkan.rs": 2
   },
   "4_OSTALI_KONFIGURISANI_DOMENI": [
     "",
@@ -88,7 +93,6 @@
     "ekupi.rs",
     "emina24.de",
     "exceed.rs",
-    "fabuspot.rs",
     "fibula.rs",
     "gama-alati.rs",
     "games.rs",
@@ -103,7 +107,6 @@
     "kiddyjoy.rs",
     "kidsland.rs",
     "kitcommerce.rs",
-    "knjizare-vulkan.rs",
     "kocka.rs",
     "konovo.rs",
     "laptopcentar.rs",
@@ -150,8 +153,6 @@
     "ringsport.rs",
     "silux.rs",
     "simpo.rs",
-    "sinsay.com",
-    "stefantekstil.rs",
     "supervero.rs",
     "svetofor.rs",
     "tehnomanija.rs",
@@ -161,7 +162,6 @@
     "travelland.rs",
     "ultrasun.rs",
     "underarmour.rs",
-    "unitech.rs",
     "uradi-sam.rs",
     "viphouse.rs",
     "vitapur.rs",
