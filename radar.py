@@ -296,10 +296,15 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     import time; time.sleep(3.5)
     domen = "api.telegram.org"
     slika = slika or (nadji_sliku(link) if link else "")
+    if not slika and link and "jasmin.rs" in link.lower() and os.path.exists("brend_baneri/jasmin.png"):
+        slika = "brend_baneri/jasmin.png"
     if slika:
         try:
-            req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})
-            img_bytes = urllib.request.urlopen(req_img, timeout=12).read()
+            if os.path.exists(slika):
+                img_bytes = open(slika, "rb").read()
+            else:
+                req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})
+                img_bytes = urllib.request.urlopen(req_img, timeout=12).read()
             if len(img_bytes) > 1500:
                 bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
                 crlf = bytes([13, 10])
