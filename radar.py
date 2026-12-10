@@ -304,7 +304,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
                 crlf = bytes([13, 10])
                 delovi = []
-                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst), "link_preview_options": json.dumps({"prefer_large_media": True})}
+                polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst), "link_preview_options": json.dumps({"url": "https://yesim.app", "prefer_large_media": True} if soba_id == 8 else ({"url": re.match(r"https?://[^/]+", link).group(0), "prefer_large_media": True} if (link and "jasmin.rs" in link.lower()) else {"prefer_large_media": True}))}
                 if soba_id:
                     polja["message_thread_id"] = str(soba_id)
                 for k, v in polja.items():
