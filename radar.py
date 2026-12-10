@@ -164,11 +164,11 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return nova >= 2500 and (pop >= 30 or (stara - nova) >= 3500)
     if soba == 6 and pop < 25 and (stara - nova) < 2000:
         return False
-    if not (pop >= 35 or (pop >= 20 and stara >= 12000 and (stara - nova) >= 5000)):
+    if pop < 30:
         return False
     return True
 
-DNEVNI_LIMIT_SOBA = {2: 6, 3: 4, 4: 4, 5: 9, 6: 6, 8: 3, 9: 4, 250: 4, 1188: 5, 271: 3, 274: 3}
+DNEVNI_LIMIT_SOBA = {2: 9, 3: 4, 4: 4, 5: 9, 6: 6, 8: 3, 9: 4, 250: 4, 1188: 5, 271: 3, 274: 3}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, re as _re, datetime as _dt
@@ -894,11 +894,13 @@ def pokreni_radar():
                 "Obuća Metro",
                 "Obuća Africa",
             ]:
-              ikonica, soba_id, prag = "👗", 9, 10
+              ikonica, soba_id, prag = "👗", 9, 30
             else:
-              ikonica, soba_id, prag = "👟", 2, 10
+              ikonica, soba_id, prag = "👟", 2, 30
 
             if popust >= prag:
+                if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
+                if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
                 broj_snizenja += 1
                 poruka = (
                 f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
@@ -1044,9 +1046,12 @@ def pokreni_radar():
                         _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
                         if _kat2 == "#ski" and not (3000 <= _nov <= 75000): continue
                         if _kat2 == "#bicikli" and not (2500 <= _nov <= 110000): continue
-                        _lim2 = 4 if _kat2 == "#patike" else 2
+                        if _pop < 30: continue
+                        if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
+                        if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
+                        _lim2 = 4 if _kat2 == "#patike" else (3 if _kat2 in ("#jakne", "#trenerke", "#sport") else 2)
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
-                        baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1
+                        baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
                         _naz = _kat2 + " | " + _naz
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/2/677"
                     elif _soba == 2:
