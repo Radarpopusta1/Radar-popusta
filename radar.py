@@ -162,6 +162,8 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
     return pop >= 30 and ust >= 1200
 
+DNEVNI_LIMIT_SOBA = {2: 9, 3: 4, 750: 4, 4: 4, 5: 9, 6: 6, 7: 4, 8: 4, 9: 4, 250: 4, 1188: 5, 271: 4, 274: 4}
+
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
     _fajl = "prodavnice_cene.json"
