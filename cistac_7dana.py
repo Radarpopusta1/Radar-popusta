@@ -38,7 +38,7 @@ def ocisti_starije_od_7_dana(token, chat_id):
                 continue
             if sad - ts >= granica:
                 try:
-                    url = f"https://telegram.org{token}/deleteMessage"
+                    url = f"https://api.telegram.org/bot{token}/deleteMessage"
                     data = urllib.parse.urlencode({"chat_id": chat_id, "message_id": mid}).encode("utf-8")
                     req = urllib.request.Request(url, data=data)
                     urllib.request.urlopen(req, timeout=8)

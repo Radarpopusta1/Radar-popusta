@@ -74,7 +74,7 @@ def proveri_zelje_g3(pronadjeni_artikli):
                 msg = f"<b>PRONADJENO ZA VAS!</b>\n{art['radnja']} - <b>{art['naziv']}</b>\nCena: <b>{int(art['cena']):,} RSD</b>\n{link}".replace(",", ".")
                 try:
                     data = json.dumps({"chat_id": uid, "text": msg, "parse_mode": "HTML"}).encode("utf-8")
-                    req = urllib.request.Request(f"https://telegram.org{tok}/sendMessage", data=data, headers={"Content-Type": "application/json"})
+                    req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, headers={"Content-Type": "application/json"})
                     urllib.request.urlopen(req, timeout=10)
                     pod.setdefault("poslato", []).append(link)
                     promenjeno = True

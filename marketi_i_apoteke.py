@@ -46,7 +46,7 @@ def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
     except Exception:
         pass
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True, **({"message_thread_id": soba} if soba else {})}).encode()
-    urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=data, timeout=15)
+    urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=15)
 
 BAZA = "dognet_poslato.json"
 _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
