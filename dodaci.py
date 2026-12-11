@@ -76,17 +76,17 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
         import time as _tp, xml.etree.ElementTree as _ET
         import radar as _rad_d, marketi_i_apoteke as _ma_d
         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-        res = json.loads(urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
+        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
         lista_u = res.get("result", [])
         if lista_u:
             try:
-                urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
             except Exception:
                 pass
         def _posalji_dm(uid, txt):
             try:
                 dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": "False"}).encode()
-                urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt, timeout=10)
+                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt, timeout=10)
                 return True
             except Exception:
                 return False
@@ -466,6 +466,6 @@ except Exception as _e_tp:
             _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")} | ({int(os.environ["ADMIN_ID"])} if os.environ.get("ADMIN_ID") else set())
             for _u in _uids:
                 dt_r = urllib.parse.urlencode({"chat_id": _u, "text": f"👮‍♂️ <b>Dnevni raport Radara ({_bg_r.strftime('%d.%m.')}):</b>\n✅ Policajac-dijagnostičar: Svi fajlovi 100% čisti\n📦 Baza aktivnih ponuda: <b>{len(novi_podaci)}</b> artikala\n🚀 Svi skeneri i sobe rade redovno.", "parse_mode": "HTML"}).encode()
-                urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt_r, timeout=10)
+                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt_r, timeout=10)
             novi_podaci[_klj_r] = True
     except Exception: pass
