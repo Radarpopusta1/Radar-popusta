@@ -197,6 +197,21 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     try:
+        _is_aff_r = any(a in (str(link) + " " + str(tekst)).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "dognet", "tpo.lu"))
+        if not _is_aff_r and str(soba_id) not in ("0", "5", "8", "242"):
+            _m_rad = re.search(r"(?:\(|\|\s*)([A-Za-zČĆŽŠĐčćžšđ0-9 ._-]{3,25})(?:\)|\n)", str(tekst).splitlines()[0])
+            if _m_rad:
+                _r_ime = _m_rad.group(1).strip().lower()
+                import datetime as _dt_r
+                _sat_klj = f"_sat_radnja_{_dt_r.datetime.now().strftime('%Y%m%d%H')}_{soba_id}_{_r_ime}"
+                _bz_r = _js_h.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+                if _bz_r.get(_sat_klj, 0) >= 1:
+                    return False
+                _bz_r[_sat_klj] = 1
+                _js_h.dump(_bz_r, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+    try:
         _sid_i = int(soba_id) if str(soba_id).isdigit() else 0
         if _sid_i not in (0, 5, 8) and "Stara cena:" in str(tekst) and "Nova cena:" in str(tekst):
             _m_st2 = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))

@@ -180,7 +180,7 @@ def pokreni():
             _izabrani_kljucevi = set()
             for _prolaz in (1, 2):
                 for _x in kandidati:
-                    _pop, _nova, _link, _soba, _kljuc = _x[0], _x[3], _x[4], _x[6], _x[7]
+                    _pop, _nova, _link, _soba, _kljuc = _x[0], _x[3], _x[4], odredi_sobu(_x[1], _x[6], def_soba)[0], _x[7]
                     if _kljuc in _izabrani_kljucevi: continue
                     if _soba in (9, 2) and _pop > 72: continue
                     _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
