@@ -289,7 +289,11 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         soba_id = 1188
     import re as _re_h, json as _js_h
     _ok_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
-    _oz_il = _b_il = _lk_il = _sk_il = _ak_il = None; _nv_il = _st_il = 0
+    _oz_il = _ak_il = None; _nv_il = _st_il = 0
+    _b_il = _js_h.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+    import datetime as _dt_h
+    _lk_il = f"_dnevno_soba_{_dt_h.datetime.now(_dt_h.timezone(_dt_h.timedelta(hours=1))).strftime('%Y-%m-%d')}"
+    _sk_il = str(soba_id or "0")
 
     if not _ok_il:
         return
