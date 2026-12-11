@@ -67,7 +67,7 @@ def odredi_sobu_orig(naslov, kat, def_soba):
     if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća", "prsluk", "kaput", "sako", "suknja", "komplet", "naočare", "naocare", "novčanik", "novcanik", "kaiš", "kais", "čizme", "cizme", "sandale"]): return 9, "#moda"
     if any(w in t for w in ["parfem", "krema", "serum", "sampon", "šampon", "smink", "šmink", "maskara", "kozmetik"]): return 3, "#parfemi"
     if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 274, "#apoteke"
-    if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 4, "#bebe"
+    if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 7, "#igracke" if any(k in t for k in ("igračk", "igrack", "lego", "lutka", "slagalic")) else 4, "#bebe"
     if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
     if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 250, "#kuca"
     tags = {271:"#auto",9:"#moda",3:"#parfemi",274:"#apoteke",4:"#bebe",6:"#tehnika",2:"#patike",250:"#kuca"}
