@@ -192,8 +192,8 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
                 _js.dump(_b, open(_fajl, "w", encoding="utf-8"), ensure_ascii=False)
         except Exception:
             pass
-        return True
-    return False
+        return False
+    return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     try:
