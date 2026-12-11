@@ -1,6 +1,6 @@
 {
-  "poslednje_azuriranje": "2026-12-11 18:31",
-  "ukupno_zapisa_u_svim_bazama": 3236,
+  "poslednje_azuriranje": "2026-12-11 18:56",
+  "ukupno_zapisa_u_svim_bazama": 3291,
   "1_AFFILIATE_PARTNERI_ZASTICENI": {
     "Shoppster (XML Affiliate)": {
       "status": "AKTIVAN_ZASTICEN",
@@ -41,10 +41,10 @@
   ],
   "3_AKTIVNE_WEB_PRODAVNICE_SA_ZAPISIMA": {
     "eponuda.com": 2358,
-    "sportvision.rs": 263,
+    "sportvision.rs": 316,
     "jasmin.rs": 249,
     "buzzsneakers.rs": 149,
-    "atom.rs": 30,
+    "atom.rs": 32,
     "ikea.com": 28,
     "beo-car.rs": 20,
     "apotekasrbotrade.rs": 19,
