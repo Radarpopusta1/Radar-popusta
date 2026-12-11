@@ -76,7 +76,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
         import time as _tp, xml.etree.ElementTree as _ET
         import radar as _rad_d, marketi_i_apoteke as _ma_d
         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
+        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1", timeout=10).read().decode("utf-8"))
         lista_u = res.get("result", [])
         if lista_u:
             try:
@@ -121,7 +121,10 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 continue
 
             # Novi upit u Sobi 242 ili /prati u DM-u
-            if t_low.startswith("/prati ") or (tid == 242 and not t_low.startswith("/") and len(tekst) >= 2):
+            if t_low.startswith("/start") and uid and not tid:
+                _posalji_dm(uid, "👋 <b>Dobrodošao u Lični Radar Popusta!</b>\n\nNapiši šta želiš da pratimo za tebe:\n👉 <code>/prati nike patike</code>\n👉 <code>/prati air fryer</code>\n\n🛑 Kada pronađeš proizvod, napiši <b>stop</b> i pretraga se zaustavlja.")
+                continue
+            if t_low.startswith("/prati ") and uid:
                 tr = tekst[7:].strip().lower() if t_low.startswith("/prati ") else tekst.strip().lower()
                 if not tr or len(tr) < 2:
                     continue
@@ -256,9 +259,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                         f"✅ Cena: <b>{int(round(nova)):,} RSD</b>\n"
                         f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
                     ).replace(",", ".")
-                if pod.get("thread") == 242:
-                    posalji_telegram(txt, soba_id=242, link=link)
-                elif pod.get("uid"):
+                if pod.get("uid"):
                     _posalji_dm(pod["uid"], txt)
                 pod.setdefault("poslato", []).append(link)
             pod["krug"] = pod.get("krug", 0) + 1
