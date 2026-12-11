@@ -197,6 +197,46 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     try:
+        _sid_i = int(soba_id) if str(soba_id).isdigit() else 0
+        if _sid_i not in (0, 5, 8) and "Stara cena:" in str(tekst) and "Nova cena:" in str(tekst):
+            _m_st2 = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
+            _m_nv2 = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
+            _m_nz2 = re.search(r"📦\s*([^\n]+)", str(tekst))
+            if _m_st2 and _m_nv2:
+                def _pn2(v):
+                    v = v.strip()
+                    if "," in v and "." in v: return float(v.replace(".", "").replace(",", "."))
+                    if "." in v and len(v.split(".")[-1]) == 3: return float(v.replace(".", ""))
+                    return float(v.replace(",", "."))
+                _vst2, _vnv2 = _pn2(_m_st2.group(1)), _pn2(_m_nv2.group(1))
+                _realna_st = _vst2
+                if link and os.path.exists("prodavnice_cene.json"):
+                    _bz2 = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+                    _rec2 = _bz2.get(link)
+                    if isinstance(_rec2, dict):
+                        _ist_c = float(_rec2.get("stara_cena") or _rec2.get("cena") or 0)
+                        if _vnv2 < _ist_c < _realna_st:
+                            _realna_st = _ist_c
+                if _m_nz2 and ((_vst2 - _vnv2) / _vst2) >= 0.45:
+                    _ok_ep2, _ep_min2 = proveri_eponuda_cenu(_m_nz2.group(1), _vnv2)
+                    if not _ok_ep2:
+                        return False
+                    if _ep_min2 and _vnv2 < _ep_min2 < _realna_st:
+                        _realna_st = float(_ep_min2)
+                if _realna_st < _vst2:
+                    if not _proveri_naucni_prag(_sid_i, _m_nz2.group(1) if _m_nz2 else "", _realna_st, _vnv2):
+                        return False
+                    _npop2 = int(round(((_realna_st - _vnv2) / _realna_st) * 100))
+                    _nust2 = int(round(_realna_st - _vnv2))
+                    _fmt_st2 = f"{int(round(_realna_st)):,}".replace(",", ".")
+                    _fmt_ust2 = f"{_nust2:,}".replace(",", ".")
+                    tekst = re.sub(r"Stara cena:\s*<s>[^<]+</s>", f"Stara cena: <s>{_fmt_st2} RSD</s>", str(tekst), count=1)
+                    tekst = re.sub(r"Ušteda:\s*<b>[^<]+</b>", f"Ušteda: <b>{_fmt_ust2} RSD</b>", str(tekst), count=1)
+                    tekst = re.sub(r"-\d+(?:[.,]\d+)?%", f"-{_npop2}%", str(tekst), count=1)
+    except Exception:
+        pass
+
+    try:
         _m_st = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
         _m_nv = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
         if _m_st and _m_nv:
