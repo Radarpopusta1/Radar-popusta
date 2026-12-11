@@ -184,7 +184,7 @@ def pokreni():
                     if _kljuc in _izabrani_kljucevi: continue
                     if _soba in (9, 2) and _pop > 72: continue
                     _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
-                    _is_aff = any(a in _dom for a in ("shoppster", "gymbeam", "autogume", "tirendo"))
+                    _is_aff = any(a in (_dom + " " + str(_x[1])).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet", "tpo.lu"))
                     if _po_prod_ukupno.get(_dom, 0) >= (4 if _is_aff else 2): continue
                     if (not _is_aff or _soba == 271) and (_soba, _dom) in _po_sobi: continue
                     _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
@@ -217,7 +217,7 @@ def pokreni():
                         continue
                 if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
                 _klj_sr = f"{soba}:{naslov}"
-                _max_sr = 2 if (("gymbeam" in link.lower() and soba == 274) or ("shoppster" in link.lower() and soba == 3)) else 1
+                _max_sr = 3 if any(a in (link + " " + radnja).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet")) else 1
                 if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
                     break
                 PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:69000}
