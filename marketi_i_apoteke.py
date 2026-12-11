@@ -213,7 +213,7 @@ def pokreni():
                     break
                 if soba == 2:
                     _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
-                    if not (_sport_brend and popust >= 25 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
+                    if not (_sport_brend and pop >= 25 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
                         continue
                 if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
                 _klj_sr = f"{soba}:{naslov}"
