@@ -196,6 +196,28 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return False
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    try:
+        _m_st = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
+        _m_nv = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
+        if _m_st and _m_nv:
+            def _p_num(v):
+                v = v.strip()
+                if "," in v and "." in v:
+                    return float(v.replace(".", "").replace(",", "."))
+                if "." in v and len(v.split(".")[-1]) == 3:
+                    return float(v.replace(".", ""))
+                return float(v.replace(",", "."))
+            _v_st, _v_nv = _p_num(_m_st.group(1)), _p_num(_m_nv.group(1))
+            if _v_st >= 10000 and _v_st > _v_nv:
+                _ust_100 = f"{int(round(_v_st - _v_nv)):,}".replace(",", ".")
+                tekst = re.sub(
+                    r"(?:PAD CENE|AKCIJA|POPUST)\s*\(([^)]+)\)\s*(-?\d+(?:[.,]\d+)?%)",
+                    rf"UŠTEDA {_ust_100} RSD (\1) \2",
+                    str(tekst),
+                    count=1
+                )
+    except Exception:
+        pass
     _txt_al = (str(tekst) + " " + str(link)).lower()
     _rec_alat = (
         "bušilic", "busilic", "бушилиц", "brusilic", "брусилиц", "tester", "тестер",
