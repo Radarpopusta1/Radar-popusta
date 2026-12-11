@@ -893,7 +893,7 @@ def pokreni_radar():
             else:
               ikonica, soba_id, prag = "👟", 2, 30
 
-            if popust >= prag and (soba_id == 8 or _proveri_naucni_prag(soba_id, naslov, stara_cena, nova_cena)):
+            if popust >= prag and (soba_id == 8 or _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
                 if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
                 if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
                 broj_snizenja += 1
