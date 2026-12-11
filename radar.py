@@ -248,7 +248,9 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     if soba_id in (250, 4, 5, 3) and _nije_bela_tehnika and (any(k in _txt_al for k in _rec_alat) or ("bosch" in _txt_al and soba_id in (250, 5))):
         soba_id = 1188
     import re as _re_h, json as _js_h
-    _ok_il, _oz_il, _b_il, _lk_il, _sk_il, _ak_il, _nv_il, _st_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
+    _ok_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
+    _oz_il = _b_il = _lk_il = _sk_il = _ak_il = None; _nv_il = _st_il = 0
+
     if not _ok_il:
         return
     if _oz_il and _oz_il.strip() not in str(tekst):
