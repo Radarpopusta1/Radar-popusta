@@ -68,92 +68,204 @@ def brzi_skidac(u, fn):
 
 import os, re, json, urllib.request
 def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
-    try: novi_podaci=json.load(open("prodavnice_cene.json",encoding="utf-8"))
-    except Exception: novi_podaci={}
     try:
-        import time as _tp
+        novi_podaci = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+    except Exception:
+        novi_podaci = {}
+    try:
+        import time as _tp, xml.etree.ElementTree as _ET
+        import radar as _rad_d, marketi_i_apoteke as _ma_d
         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
+        res = json.loads(urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?timeout=1&offset=-1", timeout=10).read().decode("utf-8"))
         lista_u = res.get("result", [])
         if lista_u:
-            try: urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
-            except Exception: pass
+            try:
+                urllib.request.urlopen(f"https://telegram.org{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+            except Exception:
+                pass
         def _posalji_dm(uid, txt):
             try:
-                dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
-                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt, timeout=10)
+                dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": "False"}).encode()
+                urllib.request.urlopen(f"https://telegram.org{TOKEN}/sendMessage", data=dt, timeout=10)
                 return True
             except Exception:
                 return False
+
         for u in lista_u:
             msg = u.get("message") or {}
             tekst = str(msg.get("text", "")).strip()
-            if tekst.lower().startswith("/prati "):
-                tr = tekst[7:].strip().lower()
-                kor = msg.get("from", {})
-                uid = kor.get("id")
-                naziv_k = kor.get("username") or kor.get("first_name", "Kupac")
-                if msg.get("sender_chat") and uid == 1087968824:
-                    posalji_telegram(f"Za privatne ponude bez mešanja u grupi, pošalji <code>/prati {tr}</code> direktno u privatnom četu sa botom!", soba_id=msg.get("message_thread_id"))
+            if not tekst:
+                continue
+            tid = msg.get("message_thread_id")
+            kor = msg.get("from", {})
+            uid = kor.get("id")
+            naziv_k = kor.get("username") or kor.get("first_name", "Kupac")
+            t_low = tekst.lower()
+
+            # Komanda STOP u Sobi 242 ili privatno
+            if t_low == "stop" or t_low.startswith("stop ") or t_low.startswith("/stop"):
+                meta = t_low.replace("/stop", "").replace("stop", "", 1).strip()
+                obrisano = []
+                for k_z in list(zelje.keys()):
+                    p_z = zelje[k_z]
+                    if (uid and p_z.get("uid") == uid) or (tid == 242 and p_z.get("thread") == 242 and (not meta or meta in p_z.get("tr", k_z).lower())):
+                        if not meta or meta in p_z.get("tr", k_z).lower():
+                            obrisano.append(p_z.get("tr", k_z))
+                            del zelje[k_z]
+                if obrisano:
+                    odg = f"🛑 Pretraga za <b>{', '.join(obrisano)}</b> je zaustavljena."
+                    if tid == 242:
+                        posalji_telegram(odg, soba_id=242)
+                    elif uid:
+                        _posalji_dm(uid, odg)
+                continue
+
+            # Novi upit u Sobi 242 ili /prati u DM-u
+            if t_low.startswith("/prati ") or (tid == 242 and not t_low.startswith("/") and len(tekst) >= 2):
+                tr = tekst[7:].strip().lower() if t_low.startswith("/prati ") else tekst.strip().lower()
+                if not tr or len(tr) < 2:
                     continue
-                if uid and tr:
+                if tid == 242 and not t_low.startswith("/prati "):
+                    klj_z = f"242_{uid or naziv_k}_{tr}"
+                    zelje[klj_z] = {"uid": uid, "user": naziv_k, "thread": 242, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
+                    posalji_telegram(f"🔎 Tražim <b>{tr}</b> u svim prodavnicama i katalozima (70/30 ponude + provera najniže cene)...\n<i>Napiši <b>stop</b> kada pronađeš proizvod.</i>", soba_id=242)
+                elif uid:
                     klj_z = f"{uid}_{tr}"
                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
-                    if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najnize cene u svim prodavnicama narednih 7 dana i javljamo cim naidje pravi popust!"):
-                        posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start da ti stignu ponude za <b>{tr}</b> bez mesanja sa drugima!", soba_id=msg.get("message_thread_id"))
-        aff_imena = ("shoppster", "gymbeam", "emmezeta", "tirendo", "autogume", "dognet", "beosport", "travelpayouts", "aviasales", "yesim")
+                    if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najniže cene narednih 7 dana (napiši <b>stop</b> za prekid)."):
+                        posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start za privatne ponude za <b>{tr}</b>!", soba_id=tid)
+
+        if not zelje:
+            json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            return
+
+        # Ucitavanje aktivnih upita
+        aktivni = []
         for klj_z, pod in list(zelje.items()):
-            tr = pod.get("tr", klj_z.split("_", 1)[-1])
-            uid = pod.get("uid")
-            if not uid: continue
+            tr = pod.get("tr", klj_z.split("_")[-1]).lower()
             if _tp.time() - pod.get("kreirano", _tp.time()) > 7 * 86400:
-                _posalji_dm(uid, f"Isteklo je 7 dana pracenja za <b>{tr}</b> bez nove akcije. Posalji opet <code>/prati {tr}</code> kad god pozelis!")
                 del zelje[klj_z]
                 continue
-            krug = pod.get("krug", 0)
-            limit = 6 if krug == 0 else 4
-            kand = []
-            _reci_tr = [w for w in tr.replace("/", " ").split() if len(w) >= 2]
-            for link, info in novi_podaci.items():
-                if not isinstance(info, dict): continue
-                if _reci_tr and all(w in info.get("naziv", "").lower().replace("/", " ") for w in _reci_tr) and link not in pod.get("poslato", []):
-                    je_aff = 1 if any(a_i in info.get("radnja", "").lower() for a_i in aff_imena) else 0
-                    kand.append((je_aff, -int(info.get("popust", 0)), link, info))
-            for _rz in novi_podaci.get("_rezerva_ponuda_48h", []):
-                _rlink = _rz.get("link", "")
-                _rtxt = _rz.get("tekst", "")
-                if _rlink and _reci_tr and all(w in _rtxt.lower() for w in _reci_tr) and _rlink not in pod.get("poslato", []):
-                    je_aff = 1 if any(a_i in _rtxt.lower() for a_i in aff_imena) else 0
-                    _lin0 = [x for x in _rtxt.split(chr(10)) if x.strip() and "UŠTEDA" not in x and "POPUSTA" not in x]
-                    _naz_r = _lin0[0] if _lin0 else tr.title()
-                    kand.append((je_aff, -45, _rlink, {"radnja": "Akcija iz baze", "naziv": _naz_r, "cena": 0, "popust": 45, "_raw": _rtxt}))
-            if not kand and _reci_tr:
+            reci = [w for w in tr.replace("/", " ").split() if len(w) >= 2]
+            if reci:
+                aktivni.append((klj_z, pod, tr, reci))
+
+        if not aktivni:
+            json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            return
+
+        aff_imena = ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "tpo.lu", "dognet")
+        kand_po_klj = {klj_z: [] for klj_z, _, _, _ in aktivni}
+
+        # 1. Pretraga lokalne baze sajtova + drzavnih cenovnika (prodavnice_cene.json)
+        for link, info in novi_podaci.items():
+            if not isinstance(info, dict) or not str(link).startswith("http"):
+                continue
+            naz = str(info.get("naziv", ""))
+            rad = str(info.get("radnja", ""))
+            nova = float(info.get("cena", 0) or 0)
+            stara = float(info.get("stara_cena", 0) or info.get("stara", 0) or 0)
+            if nova <= 0 or not naz:
+                continue
+            nl = (naz + " " + rad).lower()
+            for klj_z, pod, tr, reci in aktivni:
+                if link not in pod.get("poslato", []) and all(w in nl for w in reci):
+                    is_aff = any(a in (link + " " + rad).lower() for a in aff_imena)
+                    pop = int(round(((stara - nova) / stara) * 100)) if stara > nova else int(info.get("popust", 0) or 0)
+                    sc = _ma_d.deal_score(naz, stara if stara > nova else nova * 1.3, nova, link, 5 if "market" in rad.lower() else 6)
+                    kand_po_klj[klj_z].append((is_aff, sc, rad, naz, stara, nova, pop, link, "market" in rad.lower()))
+
+        # 2. Pretraga svih Affiliate XML feedova (feed_urlovi.txt)
+        if os.path.exists("feed_urlovi.txt"):
+            for fl in open("feed_urlovi.txt", encoding="utf-8"):
+                fl = fl.strip()
+                if not fl or fl.startswith("#") or "|" not in fl:
+                    continue
+                rad_xml, url_xml = fl.split("|", 1)
                 try:
-                    _q_live = urllib.parse.quote_plus(tr)
-                    _html_ep = skini_stranicu(f"https://eponuda.com{_q_live}")
-                    import re as _re_ep
-                    for _m_ep in _re_ep.finditer(r'href="(/(?:[a-z0-9-]+)-cene/[a-z0-9-]+)"[^>]*>([^<]{8,90})<', _html_ep or ""):
-                        _ep_l = "https://eponuda.com" + _m_ep.group(1)
-                        _ep_n = _m_ep.group(2).strip()
-                        if all(w in _ep_n.lower() for w in _reci_tr) and _ep_l not in pod.get("poslato", []):
-                            kand.append((0, -30, _ep_l, {"radnja": "ePonuda Live Pretraga", "naziv": _ep_n, "cena": 0, "popust": 30}))
-                            if len(kand) >= 3: break
+                    raw_x = skini_stranicu(url_xml.strip())
+                    if not raw_x:
+                        continue
+                    root = _ET.fromstring(raw_x)
+                    for item in root.iter():
+                        if item.tag.endswith(("item", "SHOPITEM", "product")):
+                            naz_x = link_x = ""
+                            st_x = nv_x = 0.0
+                            for ch in item:
+                                tg = ch.tag.split("}")[-1].lower()
+                                tx = (ch.text or "").strip()
+                                if tg in ("title", "productname", "product", "name") and not naz_x:
+                                    naz_x = tx
+                                elif tg in ("link", "url") and tx.startswith("http") and not link_x:
+                                    link_x = tx
+                                elif tg in ("price", "price_vat", "sale_price"):
+                                    v = float(re.sub(r"[^0-9.]", "", tx.replace(",", ".")) or 0)
+                                    if v > 0:
+                                        nv_x = v
+                                elif tg in ("old_price", "regular_price", "price_before_discount"):
+                                    v = float(re.sub(r"[^0-9.]", "", tx.replace(",", ".")) or 0)
+                                    if v > 0:
+                                        st_x = v
+                            if naz_x and link_x and nv_x > 0:
+                                nl_x = naz_x.lower()
+                                for klj_z, pod, tr, reci in aktivni:
+                                    if link_x not in pod.get("poslato", []) and all(w in nl_x for w in reci):
+                                        pop_x = int(round(((st_x - nv_x) / st_x) * 100)) if st_x > nv_x else 0
+                                        sc_x = _ma_d.deal_score(naz_x, st_x if st_x > nv_x else nv_x * 1.3, nv_x, link_x, 6)
+                                        kand_po_klj[klj_z].append((True, sc_x, rad_xml.strip(), naz_x, st_x, nv_x, pop_x, link_x, False))
                 except Exception:
-                    pass
-            kand.sort(key=lambda x: (-x[0], x[1]))
-            posl_sad = 0
-            for _, _, link, info in kand[:limit]:
-                r = info.get("radnja", ""); n = info.get("naziv", ""); c = int(info.get("cena", 0))
-                if _posalji_dm(uid, f"<b>PRONADJENO ZA VAS!</b>\n{r} — <b>{n}</b>\nCena: <b>{c:,} RSD</b>\n{link}".replace(",", ".")):
-                    pod.setdefault("poslato", []).append(link)
-                    posl_sad += 1
-            if posl_sad > 0:
-                pod["krug"] = krug + 1
-                if pod["krug"] >= 2:
-                    _posalji_dm(uid, f"Pronasli smo ponudu za <b>{tr}</b> i ugasili ovo pracenje. Ako zelis da pratis ponovo, posalji opet <code>/prati {tr}</code>.")
-                    del zelje[klj_z]
+                    continue
+
+        # 3. Filtriranje (naucni prag + tihi ePonuda <= +4% za ne-markete) i 70/30 slanje
+        for klj_z, pod, tr, reci in aktivni:
+            kand = kand_po_klj.get(klj_z, [])
+            if not kand:
+                continue
+            kand.sort(key=lambda x: -x[1])
+            aff_valid, neaff_valid = [], []
+            for is_aff, sc, rad, naz, stara, nova, pop, link, je_market in kand[:25]:
+                if len(aff_valid) >= 4 and len(neaff_valid) >= 2:
+                    break
+                if not je_market:
+                    if stara > nova and not _rad_d._proveri_naucni_prag(6, naz, stara, nova):
+                        continue
+                    ok_ep, _ = _rad_d.proveri_eponuda_cenu(naz, nova)
+                    if not ok_ep:
+                        continue
+                if is_aff and len(aff_valid) < 4:
+                    aff_valid.append((rad, naz, stara, nova, pop, link))
+                elif not is_aff and len(neaff_valid) < 2:
+                    neaff_valid.append((rad, naz, stara, nova, pop, link))
+
+            izabrani = (aff_valid[:3] + neaff_valid[:1]) if pod.get("thread") == 242 else (aff_valid[:2] + neaff_valid[:1])
+            for rad, naz, stara, nova, pop, link in izabrani:
+                ust = int(round(stara - nova)) if stara > nova else 0
+                if stara > nova:
+                    txt = (
+                        f"🔥 PAD CENE ({rad}) -{pop}%\n"
+                        f"📦 {naz[:95]}\n"
+                        f"❌ Stara cena: <s>{int(round(stara)):,} RSD</s>\n"
+                        f"✅ Nova cena: <b>{int(round(nova)):,} RSD</b>\n"
+                        f"💰 Ušteda: <b>{ust:,} RSD</b>\n"
+                        f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
+                    ).replace(",", ".")
+                else:
+                    txt = (
+                        f"🏷️ AKCIJSKA CENA ({rad})\n"
+                        f"📦 {naz[:95]}\n"
+                        f"✅ Cena: <b>{int(round(nova)):,} RSD</b>\n"
+                        f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
+                    ).replace(",", ".")
+                if pod.get("thread") == 242:
+                    posalji_telegram(txt, soba_id=242, link=link)
+                elif pod.get("uid"):
+                    _posalji_dm(pod["uid"], txt)
+                pod.setdefault("poslato", []).append(link)
+            pod["krug"] = pod.get("krug", 0) + 1
+
         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    except Exception: pass
+    except Exception as _e_d:
+        print(f"Dodaci info: {_e_d}")
 
 def proveri_kataloge(posalji_telegram, skini_stranicu):
     try:
