@@ -162,7 +162,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
     return pop >= 30 and ust >= 1200
 
-DNEVNI_LIMIT_SOBA = {2: 9, 3: 4, 750: 4, 4: 4, 5: 9, 6: 6, 7: 4, 8: 4, 9: 4, 250: 4, 1188: 5, 271: 4, 274: 4}
+DNEVNI_LIMIT_SOBA = {2: 5, 3: 3, 750: 3, 4: 3, 5: 6, 6: 4, 7: 3, 8: 3, 9: 3, 250: 3, 1188: 3, 271: 3, 274: 2}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
@@ -1022,7 +1022,7 @@ def pokreni_radar():
                         if _pop < 30: continue
                         if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
                         if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
-                        _lim2 = 4 if _kat2 == "#patike" else (3 if _kat2 in ("#jakne", "#trenerke", "#sport") else 2)
+                        _lim2 = 2 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
                         _naz = _kat2 + " | " + _naz
