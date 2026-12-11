@@ -4,6 +4,16 @@ import json, os, time, base64, urllib.request, urllib.parse
 BOT_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
 REPO = "Radarpopusta1/Radar-popusta"
+def norm(s):
+    s = str(s).lower()
+    for a, b in (("š", "s"), ("č", "c"), ("ć", "c"), ("ž", "z"), ("đ", "dj")):
+        s = s.replace(a, b)
+    return s
+
+def gh_get_raw(path):
+    url = "https://raw." + "githubusercontent.com" + "/" + REPO + "/main/" + path
+    req = urllib.request.Request(url, headers={"Authorization": f"token {GH_TOKEN}"})
+    return json.loads(urllib.request.urlopen(req, timeout=8).read().decode("utf-8"))
 
 def tg_send(chat_id, text):
     url = "https://api." + "telegram.org/bot" + BOT_TOKEN + "/sendMessage"
@@ -76,9 +86,9 @@ class handler(BaseHTTPRequestHandler):
                 tr = tekst[7:].strip().lower()
                 if len(tr) >= 2:
                     try:
-                        baza, _ = gh_get_file("prodavnice_cene.json")
+                        baza = gh_get_raw("prodavnice_cene.json")
                         zelje, sha = gh_get_file("zelje.json")
-                        reci = [w for w in tr.replace("/", " ").split() if len(w) >= 2]
+                        reci = [w for w in norm(tr).replace("/", " ").split() if len(w) >= 2]
                         nadjeni = []
                         for lnk, info in baza.items():
                             if not isinstance(info, dict) or not str(lnk).startswith("http"):
@@ -89,7 +99,7 @@ class handler(BaseHTTPRequestHandler):
                             stara = float(info.get("stara_cena", 0) or 0)
                             if nova <= 0 or not naz:
                                 continue
-                            nl = (naz + " " + rad).lower()
+                            nl = (naz + " " + rad)
                             if all(w in nl for w in reci):
                                 pop = int(round(((stara - nova) / stara) * 100)) if stara > nova else 0
                                 nadjeni.append((pop, rad, naz, stara, nova, lnk))
