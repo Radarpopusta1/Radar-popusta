@@ -1,10 +1,12 @@
 {
-  "_datum_avio": "2026-12-11",
+  "_datum_avio": "2026-12-12",
   "_brojac_avio": 2,
-  "_datum_ag": "2026-12-11",
+  "_datum_ag": "2026-12-12",
   "_brojac_ag": 0,
   "grad_NCE": 1796866381.786829,
   "grad_FMM": 1796885922.986607,
   "grad_London": 1796978217.592887,
-  "grad_Barselona": 1796979849.00108
+  "grad_Barselona": 1796979849.00108,
+  "grad_STO": 1797057621.775346,
+  "grad_Berlin": 1797058057.430809
 }
