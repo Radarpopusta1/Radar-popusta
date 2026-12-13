@@ -1,3 +1,4 @@
+import re
 def ocisti_cenu_pw(txt):
     t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
     if not t: return 0.0
@@ -124,7 +125,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
             if t_low.startswith("/start") and uid and not tid:
                 _posalji_dm(uid, "👋 <b>Dobrodošao u Lični Radar Popusta!</b>\n\nNapiši šta želiš da pratimo za tebe:\n👉 <code>/prati nike patike</code>\n👉 <code>/prati air fryer</code>\n\n🛑 Kada pronađeš proizvod, napiši <b>stop</b> i pretraga se zaustavlja.")
                 continue
-            if t_low.startswith("/prati ") and uid:
+            if (t_low.startswith("/prati ") or t_low.startswith("prati ")) and uid:
                 tr = tekst[7:].strip().lower() if t_low.startswith("/prati ") else tekst.strip().lower()
                 if not tr or len(tr) < 2:
                     continue
