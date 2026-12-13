@@ -95,7 +95,7 @@ def pokreni():
     for linija in open("feed_urlovi.txt", encoding="utf-8"):
         linija = linija.strip()
         if not linija or "|" not in linija: continue
-        radnja, url, def_soba = linija.split("|")
+        delovi_f=linija.split("|"); radnja,url=delovi_f[0].strip(),delovi_f[1].strip(); def_soba=int(delovi_f[2].strip()) if len(delovi_f)>2 else 6
         def_soba = int(def_soba)
         try:
             tmp = "feed_trenutni.xml"
@@ -197,49 +197,49 @@ def pokreni():
             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 _je_guma_r = False
-            if soba == 271 and any(r in naslov.lower() for r in ("r15", "r16", "r17", "r18")) and 4500 <= nova <= 16500:
-                if soba in (8, 271):
-                    ok_ep, ep_min = True, 0
-                    _ok_g_ep = True
-                else:
-                    _ok_g_ep, _ = proveri_eponuda_cenu(naslov, nova)
-                _je_guma_r = _ok_g_ep
-                if not _je_guma_r and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova): continue
-                if soba in (2, 6, 9, 250, 1188):
-                    _ok_ep, _ = proveri_eponuda_cenu(naslov, nova)
-                    if not _ok_ep: continue
-                cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
-                naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
-                msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
-                import datetime as _dt
-                _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
-                if _h_sr >= 23 or _h_sr < 7:
-                    break
-                if soba == 2:
-                    _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
-                    if not (_sport_brend and pop >= 25 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
+                if soba == 271 and any(r in naslov.lower() for r in ("r15", "r16", "r17", "r18")) and 4500 <= nova <= 16500:
+                    if soba in (8, 271):
+                        ok_ep, ep_min = True, 0
+                        _ok_g_ep = True
+                    else:
+                        _ok_g_ep, _ = proveri_eponuda_cenu(naslov, nova)
+                    _je_guma_r = _ok_g_ep
+                    if not _je_guma_r and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova): continue
+                    if soba in (2, 6, 9, 250, 1188):
+                        _ok_ep, _ = proveri_eponuda_cenu(naslov, nova)
+                        if not _ok_ep: continue
+                    cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
+                    naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
+                    msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
+                    import datetime as _dt
+                    _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
+                    if _h_sr >= 23 or _h_sr < 7:
+                        break
+                    if soba == 2:
+                        _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
+                        if not (_sport_brend and pop >= 25 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
+                            continue
+                    if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
+                    _klj_sr = f"{soba}:{naslov}"
+                    _max_sr = 3 if any(a in (link + " " + radnja).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet")) else 1
+                    if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
+                        break
+                    PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:69000}
+                    if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
                         continue
-                if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
-                _klj_sr = f"{soba}:{naslov}"
-                _max_sr = 3 if any(a in (link + " " + radnja).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet")) else 1
-                if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
-                    break
-                PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:69000}
-                if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
-                    continue
-                if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:
-                    continue
-                _ok_ep, _znacka = (True, "") if soba in (8, 271) else proveri_eponuda_cenu(" ".join(__import__("re").sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov, nova)
-                if not _ok_ep:
-                    continue
-                _usteda = stara - nova
-                if _znacka:
-                    msg = _znacka + msg
-                if "Ušteda:" not in msg and _usteda > 0:
-                    msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
-                if not _rad_m.posalji_telegram(msg, soba_id=soba, link=link, slika=slika): continue
-                poslato.add(kljuc)
-                ukupno += 1; ukupno_radnja += 1; _po_sobi_radnja[_klj_sr] = _po_sobi_radnja.get(_klj_sr, 0) + 1
+                    if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:
+                        continue
+                    _ok_ep, _znacka = (True, "") if soba in (8, 271) else proveri_eponuda_cenu(" ".join(__import__("re").sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov, nova)
+                    if not _ok_ep:
+                        continue
+                    _usteda = stara - nova
+                    if _znacka:
+                        msg = _znacka + msg
+                    if "Ušteda:" not in msg and _usteda > 0:
+                        msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
+                    if not _rad_m.posalji_telegram(msg, soba_id=soba, link=link, slika=slika): continue
+                    poslato.add(kljuc)
+                    ukupno += 1; ukupno_radnja += 1; _po_sobi_radnja[_klj_sr] = _po_sobi_radnja.get(_klj_sr, 0) + 1
         except Exception as e:
             print(radnja, "info:", e)
     _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
@@ -268,5 +268,3 @@ if __name__ == "__main__":
     except Exception as _eg3:
         print("Grupa3 info:", _eg3, flush=True)
 
-if __name__ == "__main__":
-    pokreni()

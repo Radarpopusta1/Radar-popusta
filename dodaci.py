@@ -185,7 +185,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 fl = fl.strip()
                 if not fl or fl.startswith("#") or "|" not in fl:
                     continue
-                rad_xml, url_xml = fl.split("|", 1)
+                delovi_x=fl.split("|"); rad_xml,url_xml=delovi_x[0],delovi_x[1]
                 try:
                     raw_x = skini_stranicu(url_xml.strip())
                     if not raw_x:
@@ -272,7 +272,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
 def proveri_kataloge(posalji_telegram, skini_stranicu):
     try:
         pk=json.load(open("poslati_katalozi.json",encoding="utf-8")) if os.path.exists("poslati_katalozi.json") else []
-        h=brzi_skidac("https://katalozi.rs") or ""
+        h=brzi_skidac("https://katalozi.rs", skini_stranicu) or ""
         mk=["lidl","maxi","idea","roda","dis","univerexport","gomex","aman","metro"]
         for lnk,mt in re.findall(r'<a[^>]+href="(https://katalozi[.]rs/[^"]+)"[^>]>(.?)',h,re.S):
             if any(m in lnk.lower() for m in mk) and lnk not in pk and "<img" in mt:

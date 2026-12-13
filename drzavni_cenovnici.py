@@ -195,7 +195,7 @@ def pokreni_drzavne():
         + tag
         )
         _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=1500)
-        if not _ok_d and stara > 0:
+        if soba != 5 and not _ok_d and stara > 0:
             continue
         if _zn_d:
             msg = _zn_d + msg

@@ -1086,7 +1086,7 @@ def pokreni_radar():
                     if not _ok_ep: continue
                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
-                    if any(x in link.lower() for x in ("eponuda.com", "shoppster.rs", "gymbeam.rs", "autogume.rs", "tirendo.rs")) or len(link.rstrip("/").split("/")) <= 3:
+                    if "eponuda.com" in link.lower() or len(link.rstrip("/").split("/")) <= 3:
                         continue
                     if "_soba_override" in locals():
                         _soba = _soba_override
@@ -1174,7 +1174,7 @@ try:
             _novo_rez = []
             _posl_t = 0
             for _it in _rez_t:
-                _s_it = str(_it.get("soba", "0"))
+                _s_it = str(_it.get("soba_id") or _it.get("soba") or "0")
                 if _posl_t < 6 and _dn_t.get(_s_it, 0) < 2:
                     if posalji_telegram(_it.get("tekst", ""), soba_id=int(_s_it), link=_it.get("link"), slika=_it.get("slika")):
                         _posl_t += 1
