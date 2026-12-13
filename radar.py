@@ -213,7 +213,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         pass
     try:
         _sid_i = int(soba_id) if str(soba_id).isdigit() else 0
-        if _sid_i not in (0, 5, 8) and "Stara cena:" in str(tekst) and "Nova cena:" in str(tekst):
+        if _sid_i not in (0, 5, 8, 271) and "Stara cena:" in str(tekst) and "Nova cena:" in str(tekst):
             _m_st2 = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
             _m_nv2 = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
             _m_nz2 = re.search(r"📦\s*([^\n]+)", str(tekst))
@@ -311,7 +311,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     _sk_il = str(soba_id or "0")
 
     if not _ok_il:
-        return
+        return False
     if _oz_il and _oz_il.strip() not in str(tekst):
         tekst = _oz_il + str(tekst)
     _lim_m = _b_il.get(_lk_il, {})
