@@ -1161,3 +1161,27 @@ def dopuni_iz_rezerve_48h():
 if __name__ == "__main__":
     pokreni_radar()
     dopuni_iz_rezerve_48h()
+
+
+try:
+    if os.path.exists("prodavnice_cene.json"):
+        _bt = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+        _rez_t = _bt.get("_rezerva_ponuda_48h", [])
+        import datetime as _dt_t
+        _dan_t = _dt_t.datetime.now(_dt_t.timezone(_dt_t.timedelta(hours=1))).strftime("%Y-%m-%d")
+        _dn_t = _bt.get(f"_dnevno_soba_{_dan_t}", {})
+        if _rez_t:
+            _novo_rez = []
+            _posl_t = 0
+            for _it in _rez_t:
+                _s_it = str(_it.get("soba", "0"))
+                if _posl_t < 6 and _dn_t.get(_s_it, 0) < 2:
+                    if posalji_telegram(_it.get("tekst", ""), soba_id=int(_s_it), link=_it.get("link"), slika=_it.get("slika")):
+                        _posl_t += 1
+                        _dn_t[_s_it] = _dn_t.get(_s_it, 0) + 1
+                        continue
+                _novo_rez.append(_it)
+            _bt["_rezerva_ponuda_48h"] = _novo_rez[-120:]
+            json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+except Exception:
+    pass
