@@ -1122,7 +1122,9 @@ def pokreni_radar():
           json.dump(baza_tg, f, ensure_ascii=False, indent=2)
 
           pass
-          dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
+  dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {})
+  dodaci.proveri_kataloge(posalji_telegram, skini_stranicu)
+  dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
           
 
 def dopuni_iz_rezerve_48h():
