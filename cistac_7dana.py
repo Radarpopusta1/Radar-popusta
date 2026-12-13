@@ -1,4 +1,4 @@
-import json, os, time, urllib.request
+import json, os, time, urllib.parse, urllib.request
 
 IZUZETE_SOBE = {1, "1"}  # General / Prati / Trazi ostaju netaknute
 

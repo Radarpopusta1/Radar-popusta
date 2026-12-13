@@ -364,7 +364,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 if soba_id:
                     polja["message_thread_id"] = str(soba_id)
                 for k, v in polja.items():
-                    delovi.append(("--" + bnd).encode("utf-8") + crlf + ("Content-Disposition: form-data; name="" + k + """).encode("utf-8") + crlf + crlf + v.encode("utf-8") + crlf)
+                    delovi.append(("--" + bnd).encode("utf-8") + crlf + ("Content-Disposition: form-data; name=' + k + '").encode("utf-8") + crlf + crlf + v.encode("utf-8") + crlf)
                 delovi.append((b"--" + bnd.encode() + crlf + b"Content-Disposition: form-data; name=photo; filename=slika.jpg" + crlf + b"Content-Type: image/jpeg" + crlf + crlf + img_bytes + crlf + b"--" + bnd.encode() + b"--" + crlf))
                 body = b"".join(delovi)
                 url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
@@ -1055,8 +1055,8 @@ def pokreni_radar():
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/250/912"
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
                         _soba, _iko = 6, chr(0x1f4bb)
-                    if _nov < 1500: continue
-                    _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/913"
+                        if _nov < 1500: continue
+                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/913"
                     _je_aff = "Avio karte" in _rad
                     if not _je_aff:
                         import datetime as _dt_g
