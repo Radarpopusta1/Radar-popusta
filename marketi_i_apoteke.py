@@ -103,7 +103,7 @@ def pokreni():
                 if not naslov or not link:
                     continue
                 reg = parsiraj_cenu(izvuci_tag(b, ["regularPrice", "regular_price", "old_price", "price_before_discount"]))
-                pr = parsiraj_cenu(izvuci_tag(b, ["price"]))
+                pr = parsiraj_cenu(izvuci_tag(b, ["price", "price_vat"]))
                 sale = parsiraj_cenu(izvuci_tag(b, ["sale_price", "clubPrice", "price_vat", "discount_price", "special_price"]))
                 if reg > pr > 0: stara, nova = reg, pr
                 elif pr > sale > 0: stara, nova = pr, sale
