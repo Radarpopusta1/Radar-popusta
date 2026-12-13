@@ -17,7 +17,7 @@ def odredi_sobu(naslov, kat="", def_soba=6):
     if any(w in t for w in ("whey","protein","kreatin","kolagen","omega","magnezijum","vitamin","suplement","tlakomer","inhalator","apotek","zdravlj")): return 274, "#apoteke"
     if any(w in t for w in ("televizor","smart tv","laptop","telefon","iphone","samsung galaxy","slušalic","slusalic","frižider","frizider","veš mašin","ves masin","mašina za sudove","usisivač","usisivac","air fryer","friteza","aparat za kafu","espresso","klima","monitor","playstation","ps5","pegla","mikser","blender")): return 6, "#tehnika"
     if any(w in t for w in ("garnitura","krevet","dušek","dusek","ormar","komoda","fotelja","trpezarij","stolica","tepih","zavesa","posteljina","nameštaj","namestaj","tiganj","šerpa","serpa")): return 250, "#kuca"
-    if any(w in t for w in ("haljin","jakn","majic","džemper","dzemper","duks","farmer","pantalone","cipele","čizme","cizme","sandale","torb","ranac","kofer","kaput","prsluk","sako","suknja","novčanik","novcanik")): return 9, "#moda"
+    if any(w in t for w in ("helank","šorts","sorts","grudnjak","sportski top","haljin","jakn","majic","džemper","dzemper","duks","farmer","pantalone","cipele","čizme","cizme","sandale","torb","ranac","kofer","kaput","prsluk","sako","suknja","novčanik","novcanik","čarape","carape","kapa")): return 9, "#moda"
     tags = {271:"#auto",9:"#moda",750:"#parfemi",3:"#parfemi",274:"#apoteke",4:"#bebe",7:"#igracke",6:"#tehnika",2:"#patike",250:"#kuca",1188:"#alati",8:"#putovanja",5:"#marketi"}
     s = int(def_soba) if str(def_soba).isdigit() else 6
     return s, tags.get(s, "#akcija")
