@@ -198,7 +198,10 @@ def pokreni():
                 soba, tag = odredi_sobu(naslov, kat, def_soba)
                 _je_guma_r = False
             if soba == 271 and any(r in naslov.lower() for r in ("r15", "r16", "r17", "r18")) and 4500 <= nova <= 16500:
-                _ok_g_ep, _ = proveri_eponuda_cenu(naslov, nova)
+                if soba in (8, 271):
+                    ok_ep, ep_min = True, 0
+                else:
+                    _ok_g_ep, _ = proveri_eponuda_cenu(naslov, nova)
                 _je_guma_r = _ok_g_ep
                 if not _je_guma_r and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova): continue
                 if soba in (2, 6, 9, 250, 1188):
