@@ -48,12 +48,15 @@ def deal_score(naslov, stara, nova, link, soba):
     pop = round((1 - nova / stara) * 100) if stara > nova > 0 else 30
     s = random.uniform(0, 10)
     if any(a in str(link).lower() for a in ("shoppster","gymbeam","autogume","tirendo","dognet","tpo.lu")): s += 45
-    if any(b in nl for b in BRENDOVI): s += 40
+    if any(b in nl for b in BRENDOVI): s += 90
     if any(h in nl for h in SR_HITOVI): s += 35
     if 2500 <= nova <= 45000: s += 25
     if int(soba) in (274, 750, 4, 7, 1188, 271, 6, 250, 2): s += 20
-    if stara > nova and (stara - nova) >= 3000: s += 15
-    return s + int(pop)
+    ust = (stara - nova) if stara > nova else 0
+    if ust >= 15000: s += 60
+    elif ust >= 8000: s += 35
+    elif ust >= 3000: s += 15
+    return s + round(int(pop) * 1.2)
 
 def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
     try:
@@ -136,7 +139,9 @@ def pokreni():
             for sc, pop, naslov, stara, nova, link, slika, soba, tag, kljuc, je_guma in kandidati:
                 if ukupno >= 20:
                     break
-                min_c, min_p, max_k = PRAGOVI.get(soba, (1200, 20, 6))
+                min_c, _, max_k = PRAGOVI.get(soba, (1200, 20, 6))
+                je_br = any(b in naslov.lower() for b in BRENDOVI)
+                min_p = ({2:30,6:15,1188:15,750:18,4:18,274:18,271:18,9:25,7:25,250:25}.get(soba,20) if je_br else {2:35,6:30,1188:30,750:32,4:32,274:32,271:32,9:35,7:35,250:35}.get(soba,30))
                 if nova < min_c or nova > PLAFONI.get(soba, 48000) or pop < min_p or po_sobi_kand.get(soba, 0) >= max_k:
                     continue
                 if not je_guma and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova):
