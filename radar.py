@@ -369,7 +369,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 body = b"".join(delovi)
                 url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
                 zahtev = urllib.request.Request(url, data=body, headers={"Content-Type": "multipart/form-data; boundary=" + bnd})
-                with urllib.request.urlopen(zahtev, timeout=20) as odgovor:
+                with urllib.request.urlopen(zahtev, timeout=8) as odgovor:
                     _res_tg = json.loads(odgovor.read().decode("utf-8"))
                     try:
                         import cistac_7dana as _c7
@@ -386,7 +386,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     podaci = urllib.parse.urlencode(parametri).encode("utf-8")
     zahtev = urllib.request.Request(url, data=podaci)
     try:
-        with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+        with urllib.request.urlopen(zahtev, timeout=8) as odgovor:
             _res_tg = json.loads(odgovor.read().decode("utf-8"))
             try:
                 import cistac_7dana as _c7
@@ -396,6 +396,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
             return _res_tg
     except Exception as e:
         print("Greska pri slanju na Telegram:", e)
+        if slika: return posalji_telegram(tekst, soba_id=soba_id, link=link, slika=None)
 
 def skini_stranicu(url):
     zaglavlje = {
@@ -412,7 +413,7 @@ def skini_stranicu(url):
     for meta_url in kandidati:
         try:
             zahtev = urllib.request.Request(meta_url, headers=zaglavlje)
-            with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+            with urllib.request.urlopen(zahtev, timeout=8) as odgovor:
                 podaci = odgovor.read()
                 if odgovor.info().get("Content-Encoding") == "gzip":
                     podaci = gzip.decompress(podaci)
@@ -426,7 +427,7 @@ def skini_stranicu(url):
     try:
         jina_url = f"https://jina.ai{url}"
         zahtev_jina = urllib.request.Request(jina_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(zahtev_jina, timeout=20) as odgovor:
+        with urllib.request.urlopen(zahtev_jina, timeout=8) as odgovor:
             return odgovor.read().decode("utf-8", errors="ignore")
     except Exception:
         return ""
@@ -728,7 +729,7 @@ def skeniraj_dm(baza):
         try:
             url = f"https://dm.rs{kat}"
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=15) as r:
+            with urllib.request.urlopen(req, timeout=8) as r:
                 podaci = json.loads(r.read().decode("utf-8"))
             for p in podaci.get("products", []):
                 naziv = f"{p.get('brandName', '')} {p.get('title', '')}".strip()
@@ -788,7 +789,7 @@ def skeniraj_sa_chromeom(baza):
             for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in PLAYWRIGHT_SAJTOVI]:
                 print(f"Chrome skenira {radnja} ({kat})...")
                 try:
-                    page.goto(f"{domen}{kat}", timeout=25000, wait_until="domcontentloaded")
+                    page.goto(f"{domen}{kat}", timeout=8000, wait_until="domcontentloaded")
                     page.wait_for_timeout(2500)
                     page.evaluate("window.scrollTo(0, document.body.scrollHeight/2);")
                     page.wait_for_timeout(1500)
@@ -813,7 +814,7 @@ def skeniraj_cenoteku(baza):
             for kat in kategorije:
                 print(f"Chrome skenira Cenoteka ({kat})...")
                 try:
-                    page.goto(f"https://cenoteka.rs{kat}", timeout=25000, wait_until="domcontentloaded")
+                    page.goto(f"https://cenoteka.rs{kat}", timeout=8000, wait_until="domcontentloaded")
                     page.wait_for_timeout(2500)
                     izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
                 except Exception:
