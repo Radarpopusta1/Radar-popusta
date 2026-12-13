@@ -35,7 +35,7 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
                 if (txt.length < 10 || txt.length > 1500) return;
                 const pEl = box.querySelector("[itemprop=price], [data-price], [class*=price], [class*=cena]");
                 const pTxt = pEl ? (pEl.getAttribute("content") || pEl.getAttribute("data-price") || pEl.innerText || "") : "";
-                const m = (pTxt + " " + txt).match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,6}(?:[.,]\d{2})?)/);
+                const m = (pTxt + " " + txt).match(/(\\d{1,3}(?:[.,]\\d{3})+(?:[.,]\\d{2})?|\\d{4,6}(?:[.,]\\d{2})?)/);
                 if (!m) return;
                 seen.add(a.href);
                 const hEl = box.querySelector("h1, h2, h3, h4, [class*=title], [class*=name]");
@@ -51,7 +51,7 @@ def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
             if not lnk.startswith("http") or len(lnk) < len(dom) + 5: continue
             c = ocisti_cenu_pw(st.get("cena", ""))
             if not (50 <= c <= 2500000): continue
-            naz = re.sub(r"\d[\d.,\s]*(?:RSD|din|DIN|дин|ДИН|,-).*", "", st.get("naslov", "")).strip()[:110]
+            naz = re.sub(r"\\d[\\d.,\s]*(?:RSD|din|DIN|дин|ДИН|,-).*", "", st.get("naslov", "")).strip()[:110]
             if len(naz) < 4: continue
             if lnk not in baza:
                 baza[lnk] = {"naziv": naz, "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": st.get("img", "")}
@@ -289,7 +289,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
             h=brzi_skidac("https://www."+a+"/last-minute",skini_stranicu) or ""
             for hr,tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]>(.?)',h,re.S):
                 cs=re.sub(r'<[^>]+>'," ",tx).strip()
-                m=re.search(r'(\d{2,3})\s*(EUR|eur|€)',cs)
+                m=re.search(r'(\\d{2,3})\s*(EUR|eur|€)',cs)
                 if m and len(cs)>15 and (45 <= int(m.group(1)) <= 590):
                     pl=hr if hr.startswith("http") else "https://www."+a+("/" if not hr.startswith("/") else "")+hr
                     if pl not in pp:
@@ -315,7 +315,7 @@ def nadji_sliku_uni(link, skini_stranicu):
     return ""
 
 def nadji_cenu_uni(h):
-    for p in [r'"price"\s*:\s*"?(\d+[.,]?\d*)',r'price:amount"[^>]+content="([\d.,]+)"',r'itemprop="price"[^>]+content="([\d.,]+)"',r'data-price="([\d.,]+)"',r'(\d{1,3}(?:[.]\d{3})+)\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)']:
+    for p in [r'"price"\s*:\s*"?(\\d+[.,]?\\d*)',r'price:amount"[^>]+content="([\\d.,]+)"',r'itemprop="price"[^>]+content="([\\d.,]+)"',r'data-price="([\\d.,]+)"',r'(\\d{1,3}(?:[.]\\d{3})+)\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)']:
         m=re.search(p,h,re.I)
         if m:
             try:
@@ -444,10 +444,10 @@ try:
                     for _k in _pg_ag.evaluate("() => Array.from(document.querySelectorAll('a')).map(a => ({href: a.href, txt: (a.innerText || '').trim()})).filter(x => x.href.startsWith('http') && x.txt.length > 15 && x.txt.length < 300)"):
                         _t, _h = ' '.join(_k['txt'].split()), _k['href']
                         if any(b in _h.lower() for b in ('facebook', 'instagram', 'youtube', 'tel:', 'mailto:', '#')) or _h in _istorija_tp: continue
-                        _me = _re_ag.search(r'\b(\d{2,4})\s*(?:€|EUR)\b', _t, _re_ag.I)
-                        _mr = _re_ag.search(r'\b(\d{1,3}(?:[.,]\d{3})+)\s*(?:RSD|din)\b', _t, _re_ag.I)
+                        _me = _re_ag.search(r'\b(\\d{2,4})\s*(?:€|EUR)\b', _t, _re_ag.I)
+                        _mr = _re_ag.search(r'\b(\\d{1,3}(?:[.,]\\d{3})+)\s*(?:RSD|din)\b', _t, _re_ag.I)
                         _cs = f'{int(_me.group(1))} EUR' if (_me and 45 <= int(_me.group(1)) <= 650) else (f"{int(_mr.group(1).replace('.','').replace(',','')):,} RSD".replace(',','.') if (_mr and 5000 <= int(_mr.group(1).replace('.','').replace(',','')) <= 76000) else '')
-                        _nas = _re_ag.sub(r'\b\d[\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
+                        _nas = _re_ag.sub(r'\b\\d[\\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
                         if not _cs or len(_nas) < 8: continue
                         _istorija_tp[_h], _istorija_tp['_brojac_ag'], _posl_ag = _danas_ts, _istorija_tp.get('_brojac_ag', 0) + 1, _posl_ag + 1
                         _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://tpo.lu/tmdcCvxN'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
