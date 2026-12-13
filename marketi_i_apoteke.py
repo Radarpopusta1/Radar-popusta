@@ -229,7 +229,7 @@ def pokreni():
                     continue
                 if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:
                     continue
-                _ok_ep, _znacka = proveri_eponuda_cenu(naslov, nova)
+                _ok_ep, _znacka = (True, "") if soba in (8, 271) else proveri_eponuda_cenu(" ".join(__import__("re").sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov, nova)
                 if not _ok_ep:
                     continue
                 _usteda = stara - nova
