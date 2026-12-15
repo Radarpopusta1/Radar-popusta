@@ -213,7 +213,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                             if naz_x and link_x and nv_x > 0:
                                 nl_x = naz_x.lower()
                                 for klj_z, pod, tr, reci in aktivni:
-                                    if link_x not in pod.get("poslato", []) and all(w in nl_x for w in reci):
+                                    if link_x not in pod.get("poslato", []) and all((w in nl_x or (w=="42" and ("42\"" in nl_x or "43\"" in nl_x))) for w in reci):
                                         pop_x = int(round(((st_x - nv_x) / st_x) * 100)) if st_x > nv_x else 0
                                         sc_x = _ma_d.deal_score(naz_x, st_x if st_x > nv_x else nv_x * 1.3, nv_x, link_x, 6)
                                         kand_po_klj[klj_z].append((True, sc_x, rad_xml.strip(), naz_x, st_x, nv_x, pop_x, link_x, False))
