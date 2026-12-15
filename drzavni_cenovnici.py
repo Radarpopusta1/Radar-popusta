@@ -1,8 +1,12 @@
-import csv, io, json, os, re, urllib.request
+import csv, io, json, re, urllib.request
 from radar import posalji_telegram
 
 SOBA_MARKETI = 5
-API_URL = "https://data.gov.rs"
+UPITI = [
+    "https://data.gov.rs",
+    "https://data.gov.rs",
+    "https://data.gov.rs",
+]
 
 def ocisti_naziv(naziv):
     n = re.sub(r"\b\d{8,14}\b", "", str(naziv))
@@ -10,45 +14,49 @@ def ocisti_naziv(naziv):
     return n[:75]
 
 def pokreni():
-    try:
-        req = urllib.request.Request(API_URL, headers={"User-Agent": "Mozilla/5.0"})
-        data = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore"))
-    except Exception as e:
-        print("Drzavni API greska:", e)
-        return 0
-
     kandidati = []
-    for ds in data.get("data", [])[:12]:
-        lanac = ds.get("title", "Market").split("-")[0].split("(")[0].strip()[:28]
-        csv_res = [r for r in ds.get("resources", []) if str(r.get("format", "")).lower() == "csv" or str(r.get("url", "")).lower().endswith(".csv")]
-        if not csv_res:
-            continue
-        csv_url = csv_res[-1].get("url", "")
-        if not csv_url:
-            continue
+    vidjeni_ds = set()
+    for api_url in UPITI:
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(csv_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=12).read().decode("utf-8-sig", "ignore")
-            delim = ";" if raw[:500].count(";") >= raw[:500].count(",") else ","
-            reader = csv.DictReader(io.StringIO(raw), delimiter=delim)
-            for row in reader:
-                r_low = {str(k).lower().strip(): str(v).strip() for k, v in row.items() if k}
-                naziv = next((v for k, v in r_low.items() if any(x in k for x in ("naziv", "artikal", "proizvod", "ime"))), "")
-                redovna = next((v for k, v in r_low.items() if any(x in k for x in ("redovn", "stara", "maloprodajn"))), "")
-                akcija = next((v for k, v in r_low.items() if any(x in k for x in ("akcij", "snizen", "snižen", "popust"))), "")
-                if not (naziv and redovna and akcija):
-                    continue
-                try:
-                    c_red = float(re.sub(r"[^\d.,]", "", redovna).replace(".", "").replace(",", "."))
-                    c_akc = float(re.sub(r"[^\d.,]", "", akcija).replace(".", "").replace(",", "."))
-                except Exception:
-                    continue
-                if c_red > c_akc > 40 and c_red < 15000:
-                    pop = round((1 - c_akc / c_red) * 100)
-                    if 25 <= pop <= 75:
-                        usteda = int(round(c_red - c_akc))
-                        kandidati.append((pop, usteda, ocisti_naziv(naziv), lanac, int(round(c_red)), int(round(c_akc)), csv_url))
+            req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
+            data = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8", "ignore"))
         except Exception:
             continue
+        for ds in data.get("data", [])[:15]:
+            ds_id = ds.get("id", "")
+            if ds_id in vidjeni_ds:
+                continue
+            vidjeni_ds.add(ds_id)
+            lanac = ds.get("title", "Market").split("-")[0].split("(")[0].strip()[:28]
+            csv_res = [r for r in ds.get("resources", []) if str(r.get("format", "")).lower() == "csv" or str(r.get("url", "")).lower().endswith(".csv")]
+            if not csv_res:
+                continue
+            csv_url = csv_res[-1].get("url", "")
+            if not csv_url:
+                continue
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(csv_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read().decode("utf-8-sig", "ignore")
+                delim = ";" if raw[:500].count(";") >= raw[:500].count(",") else ","
+                reader = csv.DictReader(io.StringIO(raw), delimiter=delim)
+                for row in reader:
+                    r_low = {str(k).lower().strip(): str(v).strip() for k, v in row.items() if k}
+                    naziv = next((v for k, v in r_low.items() if any(x in k for x in ("naziv", "artikal", "proizvod", "ime", "назив", "артикал"))), "")
+                    redovna = next((v for k, v in r_low.items() if any(x in k for x in ("redovn", "stara", "maloprodajn", "редовн", "стара"))), "")
+                    akcija = next((v for k, v in r_low.items() if any(x in k for x in ("akcij", "snizen", "snižen", "popust", "акциј", "снижен"))), "")
+                    if not (naziv and redovna and akcija):
+                        continue
+                    try:
+                        c_red = float(re.sub(r"[^\d.,]", "", redovna).replace(".", "").replace(",", "."))
+                        c_akc = float(re.sub(r"[^\d.,]", "", akcija).replace(".", "").replace(",", "."))
+                    except Exception:
+                        continue
+                    if c_red > c_akc > 40 and c_red < 15000:
+                        pop = round((1 - c_akc / c_red) * 100)
+                        if 25 <= pop <= 75:
+                            usteda = int(round(c_red - c_akc))
+                            kandidati.append((pop, usteda, ocisti_naziv(naziv), lanac, int(round(c_red)), int(round(c_akc)), csv_url))
+            except Exception:
+                continue
 
     kandidati.sort(key=lambda x: (x[0], x[1]), reverse=True)
     poslato = 0
