@@ -2,11 +2,7 @@ import csv, io, json, re, urllib.request
 from radar import posalji_telegram
 
 SOBA_MARKETI = 5
-UPITI = [
-    "https://data.gov.rs",
-    "https://data.gov.rs",
-    "https://data.gov.rs",
-]
+UPITI = ['https://data.gov.rs/api/1/datasets/?q=cenovnici&page_size=20', 'https://data.gov.rs/api/1/datasets/?q=%D1%86%D0%B5%D0%BD%D0%BE%D0%B2%D0%BD%D0%B8%D1%86%D0%B8&page_size=20', 'https://data.gov.rs/api/1/datasets/?q=%D1%82%D1%80%D0%B3%D0%BE%D0%B2%D0%B8%D0%BD&page_size=20']
 
 def ocisti_naziv(naziv):
     n = re.sub(r"\b\d{8,14}\b", "", str(naziv))
