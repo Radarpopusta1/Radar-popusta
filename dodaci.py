@@ -1,3 +1,4 @@
+import radar_baza, licni_radar
 import re
 def ocisti_cenu_pw(txt):
     t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
@@ -70,6 +71,10 @@ def brzi_skidac(u, fn):
 import os, re, json, urllib.request
 def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
     try:
+        radar_baza.osvezi_bazu()
+    except Exception:
+        pass
+    try:
         novi_podaci = json.load(open("prodavnice_cene.json", encoding="utf-8"))
     except Exception:
         novi_podaci = {}
@@ -126,17 +131,15 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 _posalji_dm(uid, "👋 <b>Dobrodošao u Lični Radar Popusta!</b>\n\nNapiši šta želiš da pratimo za tebe:\n👉 <code>/prati nike patike</code>\n👉 <code>/prati air fryer</code>\n\n🛑 Kada pronađeš proizvod, napiši <b>stop</b> i pretraga se zaustavlja.")
                 continue
             if (t_low.startswith("/prati ") or t_low.startswith("prati ")) and uid:
-                tr = tekst[7:].strip().lower() if t_low.startswith("/prati ") else tekst.strip().lower()
+                tr, budzet = licni_radar.parsiraj_upit(tekst)
                 if not tr or len(tr) < 2:
                     continue
-                if tid == 242 and not t_low.startswith("/prati "):
-                    klj_z = f"242_{uid or naziv_k}_{tr}"
-                    zelje[klj_z] = {"uid": uid, "user": naziv_k, "thread": 242, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
-                    posalji_telegram(f"🔎 Tražim <b>{tr}</b> u svim prodavnicama i katalozima (70/30 ponude + provera najniže cene)...\n<i>Napiši <b>stop</b> kada pronađeš proizvod.</i>", soba_id=242)
-                elif uid:
-                    klj_z = f"{uid}_{tr}"
-                    zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
-                    if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najniže cene narednih 7 dana (napiši <b>stop</b> za prekid)."):
+                ponude, min_c = licni_radar.nadji_70_30_ponude(tr, budzet=budzet, max_ukupno=15)
+                dm_tekst = licni_radar.formatiraj_dm_odgovor(tr, budzet, ponude)
+                klj_z = f"{uid}_{tr}"
+                zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "budzet": budzet, "min_cena": min_c, "poslato": [p["link"] for p in ponude if p.get("link")], "kreirano": int(_tp.time()), "krug": 0}
+                if not _posalji_dm(uid, dm_tekst):
+                    if tid != 242:
                         posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start za privatne ponude za <b>{tr}</b>!", soba_id=tid)
 
         if not zelje:
