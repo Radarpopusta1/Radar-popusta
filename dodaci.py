@@ -1,3 +1,4 @@
+import paralelni_skener
 import radar_baza, licni_radar
 import re
 def ocisti_cenu_pw(txt):
@@ -71,6 +72,7 @@ def brzi_skidac(u, fn):
 import os, re, json, urllib.request
 def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
     try:
+        paralelni_skener.pokreni_paralelni_skener()
         radar_baza.osvezi_bazu()
     except Exception:
         pass
