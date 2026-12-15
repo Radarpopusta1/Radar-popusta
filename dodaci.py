@@ -185,7 +185,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                     kand_po_klj[klj_z].append((is_aff, sc, rad, naz, stara, nova, pop, link, "market" in rad.lower()))
 
         # 2. Pretraga svih Affiliate XML feedova (feed_urlovi.txt)
-        if os.path.exists("feed_urlovi.txt"):
+        if False and os.path.exists("feed_urlovi.txt"):
             for fl in open("feed_urlovi.txt", encoding="utf-8"):
                 fl = fl.strip()
                 if not fl or fl.startswith("#") or "|" not in fl:
