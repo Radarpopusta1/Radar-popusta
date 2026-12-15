@@ -196,6 +196,14 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    _pl=set(json.load(open("poslati_linkovi.json",encoding="utf-8"))) if os.path.exists("poslati_linkovi.json") else set()
+    _cl=str(link).split("?")[0].rstrip("/") if link else ""
+    _m_t=re.search(r"📦\s*(?:<b>)?([^<\n]{8,60})",str(tekst))
+    _cn=_m_t.group(1).strip().lower()[:45] if _m_t else ""
+    if (_cl and _cl in _pl) or (_cn and f"n:{_cn}" in _pl): return False
+    if _cl: _pl.add(_cl)
+    if _cn: _pl.add(f"n:{_cn}")
+    json.dump(list(_pl)[-6000:],open("poslati_linkovi.json","w",encoding="utf-8"),ensure_ascii=False)
     try:
         _is_aff_r = any(a in (str(link) + " " + str(tekst)).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "dognet", "tpo.lu"))
         if not _is_aff_r and str(soba_id) not in ("0", "5", "8", "242"):
