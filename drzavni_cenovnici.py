@@ -29,7 +29,7 @@ def pokreni():
             data = json.loads(urllib.request.urlopen(req, timeout=5).read().decode("utf-8", "ignore"))
         except Exception:
             continue
-        for ds in data.get("data", [])[:4]:
+        for ds in data.get("data", [])[:10]:
             ds_id = ds.get("id", "")
             if ds_id in vidjeni_ds:
                 continue
@@ -86,11 +86,11 @@ def pokreni():
         for cena, lanac, cist_naziv, csv_url in ponude:
             if lanac not in po_lancu or cena < po_lancu[lanac][0]:
                 po_lancu[lanac] = (cena, cist_naziv, csv_url)
-        if len(po_lancu) >= 3:
+        if len(po_lancu) >= 2:
             sortirano = sorted(po_lancu.items(), key=lambda x: x[1][0])
             min_lanac, (min_c, min_naziv, min_url) = sortirano[0]
             max_lanac, (max_c, _, _) = sortirano[-1]
-            if max_c > min_c and (max_c - min_c) / max_c >= 0.25:
+            if max_c > min_c and (max_c - min_c) / max_c >= 0.18:
                 poredjenja.append((max_c - min_c, min_naziv, sortirano, min_url, ean))
 
     poredjenja.sort(key=lambda x: x[0], reverse=True)
