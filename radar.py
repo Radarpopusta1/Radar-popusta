@@ -1093,11 +1093,11 @@ def pokreni_radar():
                         if _cena_eur > _prag_put or len(_naz.strip()) < 6: continue
                         _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
-                    if not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
+                    if _soba != 8 and not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
-                    _ok_ep, _znacka = proveri_eponuda_cenu(_naz, _nov)
+                    _ok_ep, _znacka = (True, "") if _soba == 8 else proveri_eponuda_cenu(_naz, _nov)
                     if not _ok_ep: continue
                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
