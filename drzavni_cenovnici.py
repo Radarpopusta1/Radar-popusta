@@ -26,10 +26,10 @@ def pokreni():
     for api_url in UPITI:
         try:
             req = urllib.request.Request(api_url, headers={"User-Agent": "Mozilla/5.0"})
-            data = json.loads(urllib.request.urlopen(req, timeout=5).read().decode("utf-8", "ignore"))
+            data = json.loads(urllib.request.urlopen(req, timeout=5).read(1500000).decode("utf-8", "ignore"))
         except Exception:
             continue
-        for ds in data.get("data", [])[:10]:
+        for ds in data.get("data", [])[:5]:
             ds_id = ds.get("id", "")
             if ds_id in vidjeni_ds:
                 continue
@@ -44,7 +44,7 @@ def pokreni():
             if not csv_url:
                 continue
             try:
-                raw = urllib.request.urlopen(urllib.request.Request(csv_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=5).read().decode("utf-8-sig", "ignore")
+                raw = urllib.request.urlopen(urllib.request.Request(csv_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=5).read(1500000).decode("utf-8-sig", "ignore")
                 delim = ";" if raw[:500].count(";") >= raw[:500].count(",") else ","
                 reader = csv.DictReader(io.StringIO(raw), delimiter=delim)
                 for row in reader:
