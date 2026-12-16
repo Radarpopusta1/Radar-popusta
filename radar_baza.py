@@ -79,6 +79,18 @@ def osvezi_bazu():
 
     conn.commit()
     conn.close()
+
+    try:
+        conn2 = init_db()
+        c2 = conn2.cursor()
+        c2.execute("SELECT naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link FROM proizvodi ORDER BY popust DESC, cena ASC LIMIT 2000")
+        redovi = [{"n": r[0], "nn": r[1], "p": r[2], "c": r[3], "s": r[4], "d": r[5], "l": r[6]} for r in c2.fetchall()]
+        conn2.close()
+        with open("radar_indeks.json", "w", encoding="utf-8") as f:
+            json.dump(redovi, f, ensure_ascii=False)
+    except Exception:
+        pass
+
     print(f"[BAZA v2] Osvezeno stavki u radar.db: {uneto}")
     return uneto
 
