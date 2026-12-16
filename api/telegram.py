@@ -167,7 +167,8 @@ def sastavi_stranu(pojam, budzet, sve, strana=0):
         pt = f" (<b>-{p['d']}%</b>)" if p["d"] >= 5 else ""
         ct = f"<b>{p['c']:,} RSD</b>".replace(",", ".")
         if p["l"]:
-            lin.append(f"{idx}. {ik}<a href=\"{p['l']}\">{p['n'][:54]}</a> — {ct}{pt} <i>[{p['p']}]</i>")
+            go_u = "https://radar-popusta." + "vercel.app/api/go?s=" + urllib.parse.quote(p["p"]) + "&u=" + urllib.parse.quote(p["l"])
+            lin.append(f"{idx}. {ik}<a href=\"{go_u}\">{p['n'][:54]}</a> — {ct}{pt} <i>[{p['p']}]</i>")
         else:
             lin.append(f"{idx}. {ik}{p['n'][:54]} — {ct}{pt} <i>[{p['p']}]</i>")
 
@@ -233,7 +234,18 @@ class handler(BaseHTTPRequestHandler):
             self.send_response(200); self.end_headers(); return
 
         t_low = txt.lower()
-        if t_low.startswith("/start") and ctype == "private":
+        if t_low.startswith("/statistika") and ctype == "private":
+            try:
+                u_st = "https://raw." + f"githubusercontent.com{repo}/main/klikovi_statistika.json?t={int(time.time())}"
+                st = json.loads(urllib.request.urlopen(u_st, timeout=5).read().decode("utf-8"))
+                uk = st.get("ukupno", 0)
+                radnje_s = "\n".join([f"• <b>{k}:</b> {v} klikova" for k, v in sorted(st.get("po_radnji", {}).items(), key=lambda x: -x[1])[:12]]) or "• Još nema zabeleženih klikova"
+                dani_s = "\n".join([f"• {k}: <b>{v}</b>" for k, v in sorted(st.get("po_danu", {}).items(), reverse=True)[:7]]) or "• Nema podataka"
+                txt_st = f"📊 <b>STATISTIKA KLIKOVA (Radar Popusta)</b>\n\n🖱️ <b>Ukupno klikova ka radnjama:</b> {uk}\n\n🏪 <b>Po prodavnicama:</b>\n{radnje_s}\n\n📅 <b>Poslednjih 7 dana:</b>\n{dani_s}"
+            except Exception:
+                txt_st = "📊 <b>STATISTIKA KLIKOVA:</b> 0 (klikni na neku ponudu iz bota da zabeleži prvi klik!)"
+            tg_poziv(token, "sendMessage", {"chat_id": uid, "text": txt_st, "parse_mode": "HTML"})
+        elif t_low.startswith("/start") and ctype == "private":
             pozdrav = (
                 "📡 <b>Dobrodošli u Moj Radar Cena!</b>\n\n"
                 "Pošaljite mi šta tražite i za <b>1 sekundu</b> izdvajam najbolje akcije iz prodavnica i marketa u Srbiji + stražarim 7 dana za svaki novi pad cene:\n\n"
