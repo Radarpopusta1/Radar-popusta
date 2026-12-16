@@ -1,9 +1,9 @@
 {
-  "_datum_avio": "2026-12-15",
+  "_datum_avio": "2026-12-16",
   "_brojac_avio": 2,
-  "_datum_ag": "2026-12-15",
+  "_datum_ag": "2026-12-16",
   "_brojac_ag": 0,
-  "grad_NCE": 1796866381.786829,
+  "grad_NCE": 1797400578.142896,
   "grad_FMM": 1796885922.986607,
   "grad_London": 1797317740.007267,
   "grad_Barselona": 1796979849.00108,
@@ -12,5 +12,6 @@
   "grad_Larnaka": 1797145944.0237,
   "grad_GOT": 1797146320.524236,
   "grad_INI": 1797232388.67254,
-  "grad_Milano": 1797232707.476606
+  "grad_Milano": 1797232707.476606,
+  "grad_Memingen (Nemačka)": 1797400281.380302
 }

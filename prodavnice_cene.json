@@ -18013,7 +18013,7 @@
   "https://www.buzzsneakers.rs/patike/355743-new-balance-patike-1906": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 1906",
-    "cena": 12999.0,
+    "cena": 10999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -18552,7 +18552,7 @@
   "https://www.buzzsneakers.rs/suskavac/353080-nike-suskavac-tech-woven-fz": {
     "radnja": "Buzz",
     "naziv": "NIKE Šuškavac Tech Woven+ FZ",
-    "cena": 13599.0,
+    "cena": 10999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -18636,7 +18636,7 @@
   "https://www.buzzsneakers.rs/dukserica/358878-adidas-dukserica-italy": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Italy",
-    "cena": 14199.0,
+    "cena": 10999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -18706,7 +18706,7 @@
   "https://www.buzzsneakers.rs/dukserica/372384-adidas-dukserica-ljubav": {
     "radnja": "Buzz",
     "naziv": "ADIDAS Dukserica Ljubav",
-    "cena": 9499.0,
+    "cena": 7499.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -19267,7 +19267,7 @@
   "https://www.sportvision.rs/dukserica/70157270-nike-club": {
     "radnja": "Sport Vision",
     "naziv": "Nike Club",
-    "cena": 8599.0,
+    "cena": 3999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -19589,7 +19589,7 @@
   "https://www.sportvision.rs/dukserica/70152764-adidas-soft-lux-winter": {
     "radnja": "Sport Vision",
     "naziv": "adidas Soft Lux Winter",
-    "cena": 5999.21,
+    "cena": 7499.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24209,7 +24209,7 @@
   "https://www.extrasports.com/SRB_rs/patike/318185-new-balance-patike-725": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike 725",
-    "cena": 9239.3,
+    "cena": 9199.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24223,7 +24223,7 @@
   "https://www.extrasports.com/SRB_rs/patike/286947-new-balance-patike-878": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike 878",
-    "cena": 10009.3,
+    "cena": 9999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24300,7 +24300,7 @@
   "https://www.extrasports.com/SRB_rs/patike/231373-skechers-patike-road-walker": {
     "radnja": "Extra Sports",
     "naziv": "SKECHERS Patike Road Walker",
-    "cena": 8399.3,
+    "cena": 9499.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -26572,20 +26572,6 @@
     "tag": "#sport"
   },
   "_rezerva_ponuda_48h": [
-    {
-      "tekst": "🔥 <b>PAD CENE (Tirendo) TOP CENA</b>\n\n📦 <b>Kleber Dynaxer HP 4 ( 215/55 R16 93W )</b>\n✅ Akcijska cena: <b>13.913 RSD</b>\n👉 <a href=\"https://www.tirendo.rs/product/R-388775?ID=aff_rdt_rs_dognet&Country=TRS\">Pogledaj ponudu</a>\n#auto",
-      "soba_id": 271,
-      "link": "https://www.tirendo.rs/product/R-388775?ID=aff_rdt_rs_dognet&Country=TRS",
-      "ts": 1797368632.7728388,
-      "is_aff": true
-    },
-    {
-      "tekst": "🔥 <b>PAD CENE (Tirendo) TOP CENA</b>\n\n📦 <b>Bridgestone Blizzak LM 005 ( 185/65 R15 92T XL EVc )</b>\n✅ Akcijska cena: <b>12.736 RSD</b>\n👉 <a href=\"https://www.tirendo.rs/product/R-402574?ID=aff_rdt_rs_dognet&Country=TRS\">Pogledaj ponudu</a>\n#auto",
-      "soba_id": 271,
-      "link": "https://www.tirendo.rs/product/R-402574?ID=aff_rdt_rs_dognet&Country=TRS",
-      "ts": 1797368632.7346046,
-      "is_aff": true
-    },
     {
       "tekst": "🔥 <b>PAD CENE (Tirendo) TOP CENA</b>\n\n📦 <b>Michelin CrossClimate 2 ( 195/60 R15 92V XL EV Suitable )</b>\n✅ Akcijska cena: <b>13.536 RSD</b>\n👉 <a href=\"https://www.tirendo.rs/product/R-442726?ID=aff_rdt_rs_dognet&Country=TRS\">Pogledaj ponudu</a>\n#auto",
       "soba_id": 271,
@@ -30861,5 +30847,21 @@
     "cena": 303180.0,
     "valuta": "RSD",
     "tag": "#tehnika"
-  }
+  },
+  "_tp_beg_FMM_2027-01-19": 28,
+  "https://www.atom.rs/?sid=\n\n43905": {
+    "radnja": "Atom",
+    "naziv": "opsirnije »»",
+    "cena": 57800.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "https://www.atom.rs/?sid=\n\n37375": {
+    "radnja": "Atom",
+    "naziv": "opsirnije »»",
+    "cena": 23680.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "_tp_beg_NCE_2027-01-07": 35
 }
