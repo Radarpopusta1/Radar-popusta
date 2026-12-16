@@ -1,0 +1,13 @@
+{
+  "aktivna_kampanja": {
+    "naziv": "Zima, Skijanje i Praznici",
+    "reci": [
+      "skij", "panceric", "snowboard", "snoubord", "ski jakn", "ski pantalon", "ski odel",
+      "ski naocar", "brile", "ski kacig", "ski stap", "ski rukavic", "aktivni ves", "aktivni veš",
+      "termo", "flis", "sanke", "klizaljk", "krplj", "zimske gume", "zimska guma", "lanci za sneg",
+      "grejalic", "konvektor", "norveski radijator", "norveški radijator", "novogodišnj", "novogodisnj"
+    ]
+  },
+  "zima_meseci": [11, 12, 1, 2, 3],
+  "leto_meseci": [5, 6, 7, 8]
+}
