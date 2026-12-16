@@ -1,10 +1,10 @@
 {
-  "ukupno": 2,
+  "ukupno": 3,
   "po_radnji": {
     "Www": 1,
-    "Drive": 1
+    "Drive": 2
   },
   "po_danu": {
-    "2026-12-16": 2
+    "2026-12-16": 3
   }
 }
