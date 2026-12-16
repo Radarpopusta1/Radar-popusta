@@ -11,7 +11,7 @@ def ime_radnje(url):
 def upisi_klik(gh_token, repo, radnja, url):
     if not (gh_token and repo):
         return
-    api_url = "https://api." + f"github.comrepos/{repo}/contents/klikovi_statistika.json"
+    api_url = "https://api." + f"github.com/repos/{repo}/contents/klikovi_statistika.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarClicks"}
     try:
         req = urllib.request.Request(api_url, headers=headers)

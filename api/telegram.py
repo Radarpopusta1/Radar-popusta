@@ -72,7 +72,7 @@ def tg_poziv(token, metod, payload):
 def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato):
     if not (gh_token and repo):
         return
-    api_url = "https://api." + f"github.comrepos/{repo}/contents/zelje.json"
+    api_url = "https://api." + f"github.com/repos/{repo}/contents/zelje.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarBot"}
     try:
         req = urllib.request.Request(api_url, headers=headers)
@@ -236,7 +236,7 @@ class handler(BaseHTTPRequestHandler):
         t_low = txt.lower()
         if t_low.startswith("/statistika") and ctype == "private":
             try:
-                u_st = "https://raw." + f"githubusercontent.com{repo}/main/klikovi_statistika.json?t={int(time.time())}"
+                u_st = "https://raw." + f"githubusercontent.com/{repo}/main/klikovi_statistika.json?t={int(time.time())}"
                 st = json.loads(urllib.request.urlopen(u_st, timeout=5).read().decode("utf-8"))
                 uk = st.get("ukupno", 0)
                 radnje_s = "\n".join([f"• <b>{k}:</b> {v} klikova" for k, v in sorted(st.get("po_radnji", {}).items(), key=lambda x: -x[1])[:12]]) or "• Još nema zabeleženih klikova"
