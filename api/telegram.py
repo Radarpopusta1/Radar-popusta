@@ -84,9 +84,10 @@ def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato)
         pass
 
 def pretrazi_indeks(repo, pojam, budzet):
-    url = f"https://raw.githubusercontent.com{repo}/main/radar_indeks.json?t={int(time.time()//300)}"
     try:
-        stavke = json.loads(urllib.request.urlopen(url, timeout=6).read().decode("utf-8"))
+        putanja = os.path.join(os.path.dirname(__file__), "..", "radar_indeks.json")
+        with open(putanja, encoding="utf-8") as f:
+            stavke = json.load(f)
     except Exception:
         return [], 0
     n_pojam = norm(pojam)
