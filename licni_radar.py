@@ -20,6 +20,16 @@ AFFILIATE_DOMENI = (
     "emmezeta", "hespo", "lapiel", "reserved", "mohito", "cropp", "zepter", "booking"
 )
 
+def ime_radnje(prod, link):
+    p = str(prod or "").strip()
+    if p and p.lower() != "web shop":
+        return p
+    m = re.search(r"https?://(?:www\.)?([^/]+)", str(link or ""))
+    if m:
+        dom = m.group(1).split(".")[0]
+        return dom.upper() if len(dom) <= 4 else dom.capitalize()
+    return "Web Shop"
+
 def _aff_link(link, prodavnica=""):
     if not link:
         return ""
@@ -98,7 +108,7 @@ def nadji_70_30_ponude(pojam, budzet=None, max_ukupno=15):
         aff_url = _aff_link(link, prod)
         rekord = cena <= prosek_cene * 0.78 and len(cene) >= 4
         stavka = {
-            "naziv": naziv, "prod": prod, "cena": cena,
+            "naziv": naziv, "prod": ime_radnje(prod, aff_url), "cena": cena,
             "stara": stara, "pop": pop, "link": aff_url,
             "aff": je_affiliate(aff_url, prod), "rekord": rekord
         }

@@ -20,6 +20,16 @@ AFFILIATE_DOMENI = (
     "emmezeta", "hespo", "lapiel", "reserved", "mohito", "cropp", "zepter", "booking"
 )
 
+def ime_radnje(prod, link):
+    p = str(prod or "").strip()
+    if p and p.lower() != "web shop":
+        return p
+    m = re.search(r"https?://(?:www\.)?([^/]+)", str(link or ""))
+    if m:
+        dom = m.group(1).split(".")[0]
+        return dom.upper() if len(dom) <= 4 else dom.capitalize()
+    return "Web Shop"
+
 def norm(t):
     t = str(t).lower()
     for a, b in (("č","c"),("ć","c"),("ž","z"),("š","s"),("đ","dj")):
@@ -112,7 +122,7 @@ def pretrazi_indeks(repo, pojam, budzet):
         vidjeno.add(klj)
         lnk = aff_link(it.get("l", ""))
         je_aff = any(d in f"{lnk} {it.get('p','')}".lower() for d in AFFILIATE_DOMENI)
-        obj = {"n": it.get("n", ""), "p": it.get("p", ""), "c": c, "d": int(it.get("d", 0)), "l": lnk}
+        obj = {"n": it.get("n", ""), "p": ime_radnje(it.get("p", ""), lnk), "c": c, "d": int(it.get("d", 0)), "l": lnk}
         (aff if je_aff else ost).append(obj)
 
     aff.sort(key=lambda x: (-x["d"], x["c"]))
