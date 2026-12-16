@@ -72,7 +72,7 @@ def tg_poziv(token, metod, payload):
 def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato):
     if not (gh_token and repo):
         return
-    api_url = "https://api." + f"github.com{repo}/contents/zelje.json"
+    api_url = "https://api." + f"github.comrepos/{repo}/contents/zelje.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarBot"}
     try:
         req = urllib.request.Request(api_url, headers=headers)
