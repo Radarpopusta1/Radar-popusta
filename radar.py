@@ -198,12 +198,13 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
-    if link and str(link).startswith("http") and "/api/go?" not in str(link):
+    _orig_u = str(link or "")
+    if link and _orig_u.startswith("http") and "/api/go?" not in _orig_u:
         _m = re.search(r"https?://(?:www\\.)?([^/]+)", str(link))
         _s = (_m.group(1).split(".")[0].capitalize()) if _m else "Grupa"
         link = "https://radar-popusta." + "vercel.app/api/go?s=" + urllib.parse.quote(_s) + "&u=" + urllib.parse.quote(str(link))
     _pl=set(json.load(open("poslati_linkovi.json",encoding="utf-8"))) if os.path.exists("poslati_linkovi.json") else set()
-    _cl=str(link).split("?")[0].rstrip("/") if link else ""
+    _cl=_orig_u.split("?")[0].rstrip("/") if link else ""
     _m_t=re.search(r"📦\s*(?:<b>)?([^<\n]{8,60})",str(tekst))
     _cn=_m_t.group(1).strip().lower()[:45] if _m_t else ""
     if (_cl and _cl in _pl) or (_cn and f"n:{_cn}" in _pl): return False
@@ -211,7 +212,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     if _cn: _pl.add(f"n:{_cn}")
     json.dump(list(_pl)[-6000:],open("poslati_linkovi.json","w",encoding="utf-8"),ensure_ascii=False)
     try:
-        _is_aff_r = any(a in (str(link) + " " + str(tekst)).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "dognet", "tpo.lu"))
+        _is_aff_r = any(a in (_orig_u + " " + str(tekst)).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "dognet", "tpo.lu"))
         if not _is_aff_r and str(soba_id) not in ("0", "5", "8", "242"):
             _m_rad = re.search(r"(?:\(|\|\s*)([A-Za-zČĆŽŠĐčćžšđ0-9 ._-]{3,25})(?:\)|\n)", str(tekst).splitlines()[0])
             if _m_rad:
