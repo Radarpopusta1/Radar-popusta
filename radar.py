@@ -1,3 +1,4 @@
+import urllib.parse
 import sys
 def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
     if nasa_cena < min_prag:
@@ -196,6 +197,10 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    if link and str(link).startswith("http") and "/api/go?" not in str(link):
+        _m = re.search(r"https?://(?:www\\.)?([^/]+)", str(link))
+        _s = (_m.group(1).split(".")[0].capitalize()) if _m else "Grupa"
+        link = "https://radar-popusta." + "vercel.app/api/go?s=" + urllib.parse.quote(_s) + "&u=" + urllib.parse.quote(str(link))
     _pl=set(json.load(open("poslati_linkovi.json",encoding="utf-8"))) if os.path.exists("poslati_linkovi.json") else set()
     _cl=str(link).split("?")[0].rstrip("/") if link else ""
     _m_t=re.search(r"📦\s*(?:<b>)?([^<\n]{8,60})",str(tekst))
