@@ -32,5 +32,8 @@ jobs:
           git add -f *.json 2>/dev/null || true
 
           git commit -m "Azurirane cene" || exit 0
+          git pull --rebase -X ours origin main
           git push
+
+          
   
