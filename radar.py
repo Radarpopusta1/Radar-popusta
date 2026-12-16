@@ -1,3 +1,4 @@
+import soba_klasifikator
 import urllib.parse
 import sys
 def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
@@ -1102,6 +1103,7 @@ def pokreni_radar():
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
                     if "eponuda.com" in link.lower() or len(link.rstrip("/").split("/")) <= 3:
                         continue
+                    _soba, _iko = soba_klasifikator.koriguj_sobu(_rad, _naz, _soba, _iko)
                     if "_soba_override" in locals():
                         _soba = _soba_override
                         _msg = _msg.replace("👟", "👗")
