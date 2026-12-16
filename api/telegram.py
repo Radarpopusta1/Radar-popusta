@@ -128,7 +128,7 @@ def pretrazi_indeks(repo, pojam, budzet):
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
-        token = os.environ.get("BOT_TOKEN", "")
+        token = (os.environ.get("BOT_TOKEN") or os.environ.get("TOKEN") or "")
         gh_token = os.environ.get("GH_TOKEN", "")
         repo = os.environ.get("GH_REPO", "radarpopusta1/Radar-popusta")
         length = int(self.headers.get("Content-Length", 0))
