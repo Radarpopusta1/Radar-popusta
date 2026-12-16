@@ -50,7 +50,7 @@ def parsiraj(txt):
     return re.sub(r"\s+", " ", raw).strip(" -–|,.").lower(), budzet
 
 def posalji_tg(token, chat_id, text):
-    url = f"https://telegram.org{token}/sendMessage"
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
     data = json.dumps({"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
     try:
@@ -62,7 +62,7 @@ def posalji_tg(token, chat_id, text):
 def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato):
     if not (gh_token and repo):
         return
-    api_url = f"https://github.com{repo}/contents/zelje.json"
+    api_url = f"https://api.github.com{repo}/contents/zelje.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarBot"}
     try:
         req = urllib.request.Request(api_url, headers=headers)
@@ -84,7 +84,7 @@ def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato)
         pass
 
 def pretrazi_indeks(repo, pojam, budzet):
-    url = f"https://githubusercontent.com{repo}/main/radar_indeks.json?t={int(time.time()//300)}"
+    url = f"https://raw.githubusercontent.com{repo}/main/radar_indeks.json?t={int(time.time()//300)}"
     try:
         stavke = json.loads(urllib.request.urlopen(url, timeout=6).read().decode("utf-8"))
     except Exception:
