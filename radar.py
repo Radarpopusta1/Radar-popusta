@@ -183,8 +183,8 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     _max_s = DNEVNI_LIMIT_SOBA.get(int(soba_id) if str(soba_id).isdigit() else 0, 3)
     _l_low = str(link or "").lower()
     _is_aff = any(a in _l_low for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "tpo.lu", "yesim", "dognet"))
-    _max_neaff = _max_s if str(soba_id) == "5" else max(1, int(round(_max_s * 0.30)))
-    _prekoracen = (_lim_mapa.get(_s_klj, 0) >= _max_s) or (not _is_aff and str(soba_id) != "5" and _lim_na_mapa.get(_s_klj, 0) >= _max_neaff)
+    _max_neaff = _max_s if str(soba_id) in ("5", "8") else max(1, int(round(_max_s * 0.30)))
+    _prekoracen = (_lim_mapa.get(_s_klj, 0) >= _max_s) or (not _is_aff and str(soba_id) not in ("5", "8") and _lim_na_mapa.get(_s_klj, 0) >= _max_neaff)
     if _prekoracen:
         try:
             _sad_r = _tm_r.time()
@@ -996,7 +996,7 @@ def pokreni_radar():
             else:
               ikonica, soba_id, prag = "👟", 2, 30
 
-            if popust >= prag and (soba_id == 8 or _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
+            if (soba_id == 8 and nova_cena > 0 and nova_cena <= 650) or (popust >= prag and _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
                 if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
                 if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
                 broj_snizenja += 1
