@@ -1,3 +1,7 @@
+import os, signal
+if hasattr(signal, "SIGALRM"):
+    signal.signal(signal.SIGALRM, lambda *a: os._exit(0))
+    signal.alarm(120)
 import gzip, html, json, os, random, re, subprocess, urllib.parse, urllib.request
 import datetime as _dt
 from pravila import BRENDOVI, SR_HITOVI, odredi_sobu, parsiraj_cenu

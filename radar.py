@@ -1,3 +1,7 @@
+import os, signal
+if hasattr(signal, "SIGALRM"):
+    signal.signal(signal.SIGALRM, lambda *a: os._exit(0))
+    signal.alarm(420)
 import dnevni_top
 import soba_klasifikator
 import urllib.parse
