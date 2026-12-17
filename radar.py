@@ -1,3 +1,4 @@
+import dnevni_top
 import soba_klasifikator
 import urllib.parse
 import sys
@@ -1201,6 +1202,11 @@ def dopuni_iz_rezerve_48h():
         _js.dump(_b2, open(_fajl, "w", encoding="utf-8"), ensure_ascii=False)
     except Exception:
         pass
+
+try:
+    dnevni_top.proveri_i_posalji_general(posalji_telegram)
+except Exception:
+    pass
 
 if __name__ == "__main__":
     pokreni_radar()
