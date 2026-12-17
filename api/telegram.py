@@ -128,15 +128,7 @@ def pretrazi_sve(pojam, budzet):
 
     aff.sort(key=lambda x: (-x["d"], x["c"]))
     ost.sort(key=lambda x: (x["c"], -x["d"]))
-    spojeno = []
-    ai, oi = 0, 0
-    while ai < len(aff) or oi < len(ost):
-        for _ in range(10):
-            if ai < len(aff):
-                spojeno.append(aff[ai]); ai += 1
-        for _ in range(5):
-            if oi < len(ost):
-                spojeno.append(ost[oi]); oi += 1
+    spojeno = aff + ost
     mc = min((x["c"] for x in spojeno[:15]), default=0)
     return spojeno, mc
 
