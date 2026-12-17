@@ -198,6 +198,31 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     return True
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    if tekst and soba_id:
+        _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n<]+)", str(tekst))
+        _nas_t = _m_nas.group(1).strip() if _m_nas else str(tekst)[:120]
+        _nova_s, _ = soba_klasifikator.koriguj_sobu("", _nas_t, int(soba_id), "")
+        if _nova_s != int(soba_id):
+            soba_id = _nova_s
+            _tag_map = {2: "#sport", 4: "#bebe", 5: "#hrana", 6: "#tehnika", 7: "#igracke", 8: "#putovanja", 9: "#moda", 250: "#dom", 271: "#auto", 274: "#apoteka"}
+            if _nova_s in _tag_map:
+                tekst = re.sub(r"#(?:sport|bebe|hrana|tehnika|igracke|putovanja|moda|dom|auto|apoteka)\b", _tag_map[_nova_s], str(tekst))
+        # 7-dnevna zastita od duplih naslova (i kad radnja promeni URL)
+        try:
+            import json as _jn, time as _tn, os as _on
+            _klj_n = re.sub(r"\W+", "", _nas_t.lower())[:55]
+            if len(_klj_n) >= 8 and int(soba_id) not in (5, 8):
+                _bn = _jn.load(open("prodavnice_cene.json", encoding="utf-8")) if _on.path.exists("prodavnice_cene.json") else {}
+                _nd = _bn.setdefault("_naslovi_7d", {})
+                _sad = int(_tn.time())
+                _nd = {k: v for k, v in _nd.items() if _sad - int(v) < 7 * 86400}
+                if _klj_n in _nd:
+                    return False
+                _nd[_klj_n] = _sad
+                _bn["_naslovi_7d"] = _nd
+                _jn.dump(_bn, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        except Exception:
+            pass
     _orig_u = str(link or "")
     if link and _orig_u.startswith("http") and "/api/go?" not in _orig_u:
         _m = re.search(r"https?://(?:www\\.)?([^/]+)", str(link))

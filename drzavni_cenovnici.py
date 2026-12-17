@@ -49,7 +49,7 @@ def pokreni():
                 reader = csv.DictReader(io.StringIO(raw), delimiter=delim)
                 for row in reader:
                     r_low = {str(k).lower().strip(): str(v).strip() for k, v in row.items() if k}
-                    naziv = next((v for k, v in r_low.items() if any(x in k for x in ("naziv", "artikal", "proizvod", "ime", "назив", "артикал"))), "")
+                    naziv = next((v for k, v in r_low.items() if any(x in k for x in ("naziv proizvoda", "naziv artikla", "artikal", "proizvod", "opis", "naziv", "ime", "назив", "артикал"))), "")
                     redovna = next((v for k, v in r_low.items() if any(x in k for x in ("redovn", "stara", "maloprodajn", "редовн", "стара"))), "")
                     akcija = next((v for k, v in r_low.items() if any(x in k for x in ("akcij", "snizen", "snižen", "popust", "акциј", "снижен"))), "")
                     ean = next((re.sub(r"\D", "", v) for k, v in r_low.items() if any(x in k for x in ("ean", "barkod", "bar_kod", "баркод", "шифра"))), "")
