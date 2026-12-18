@@ -201,11 +201,11 @@ def proveri_let_uzivo(pojam):
     datum = m_dat.group(1) if m_dat else ""
     av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
     ddmm = (datum[8:10] + datum[5:7]) if datum else ""
-    d_url = f"https://www." + "https://aviasales.com{ddmm}{dest}1?marker=509346"
+    d_url = f"https://https://aviasales.com{ddmm}{dest}1?marker=509346" + "https://aviasales.com{ddmm}{dest}1?marker=509346"
     cena_eur, avio_komp = 0, ""
     if av_tok:
         try:
-            q = f"https://api." + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
+            q = f"https://https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}" + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
             if datum:
                 q += f"&departure_at={datum}"
             res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
