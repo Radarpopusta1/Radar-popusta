@@ -185,6 +185,40 @@ def sastavi_stranu(pojam, budzet, sve, strana=0):
     markup = {"inline_keyboard": [dugmad]} if dugmad else None
     return "\n".join(lin), markup
 
+GRADOVI_IATA = {
+    "milano": "MIL", "milan": "MIL", "rim": "ROM", "pariz": "PAR", "istanbul": "IST",
+    "barselona": "BCN", "bec": "VIE", "beč": "VIE", "london": "LON", "frankfurt": "FRA",
+    "minhen": "MUC", "cirih": "ZRH", "amsterdam": "AMS", "madrid": "MAD", "atina": "ATH",
+    "larnaka": "LCA", "tivat": "TIV", "podgorica": "TGD", "dubai": "DXB", "malta": "MLA"
+}
+
+def proveri_let_uzivo(pojam):
+    dest = next((kod for gr, kod in GRADOVI_IATA.items() if gr in pojam), None)
+    if not dest and not any(w in pojam for w in ("let ", "avio", "avion")):
+        return None
+    dest = dest or "MIL"
+    m_dat = re.search(r"(202\d-\d{2}-\d{2})", pojam)
+    datum = m_dat.group(1) if m_dat else ""
+    av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
+    ddmm = (datum[8:10] + datum[5:7]) if datum else ""
+    d_url = f"https://aviasales.com{ddmm}{dest}1?marker=509346"
+    cena_eur, avio_komp = 0, ""
+    if av_tok:
+        try:
+            q = f"https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
+            if datum:
+                q += f"&departure_at={datum}"
+            res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
+            pod = res.get("data") or []
+            if pod:
+                cena_eur = int(pod[0].get("price", 0))
+                avio_komp = pod[0].get("airline", "")
+                if pod[0].get("link"):
+                    d_url = "https://aviasales.com" + pod[0]["link"] + ("&" if "?" in pod[0]["link"] else "?") + "marker=509346"
+        except Exception:
+            pass
+    return dest, datum, cena_eur, avio_komp, d_url
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         token = os.environ.get("BOT_TOKEN") or os.environ.get("TOKEN") or ""
@@ -270,10 +304,26 @@ class handler(BaseHTTPRequestHandler):
         elif t_low.startswith(("/prati ", "/trazi ")) or (t_low.startswith(("prati ", "trazi ")) and ctype == "private"):
             pojam, budzet = parsiraj(txt)
             if len(pojam) >= 2:
-                if any(w in pojam for w in ("let ", "avio", "milano", "milan", "rim", "pariz", "istanbul", "barselona", "bec", "beč")):
-                    avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote("https://www." + "https://aviasales.com")
-                    tg_poziv(token, "sendMessage", {"chat_id": uid, "text": f"✈️ <b>AVIO KARTE ZA:</b> <i>{pojam}</i>\n\n• <a href=\x27{avia_u}\x27>Proveri najjeftinije letove iz Beograda uživo (Aviasales)</a>", "parse_mode": "HTML", "disable_web_page_preview": True})
-                    self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
+                av_res = proveri_let_uzivo(pojam)
+                if av_res is not None:
+                    dest, datum, c_eur, komp, d_url = av_res
+                    avia_u = "https://vercel.app" + urllib.parse.quote(d_url)
+                    dat_t = f" ({datum})" if datum else ""
+                    if c_eur > 0:
+                        c_rsd = int(c_eur * 117)
+                        k_txt = f" [{komp}]" if komp else ""
+                        cena_lin = f"💰 <b>Trenutno najniža cena: {c_eur} EUR (~{c_rsd:,} RSD)</b>{k_txt}".replace(",", ".") + chr(10)
+                    else:
+                        cena_lin = "🔎 <i>Proveri trenutne cene po satnicama na linku ispod:</i>" + chr(10)
+                    txt_av = (
+                        f"✈️ <b>AVIO KARTA BEOGRAD (BEG) → {dest}{dat_t}</b>" + chr(10) + chr(10) +
+                        cena_lin +
+                        f"• <a href=\"{avia_u}\">Otvori ponudu i kupi kartu (Aviasales)</a>" + chr(10) + chr(10) +
+                        "🛡️ <b>Stražarim narednih 7 dana</b> i javljam ti čim cena karte još padne (napiši <b>stop</b> za prekid)."
+                    )
+                    tg_poziv(token, "sendMessage", {"chat_id": uid, "text": txt_av, "parse_mode": "HTML", "disable_web_page_preview": True})
+                    upisi_zelju_github(gh_token, repo, uid, user, f"AVIO:{dest}:{datum}", None, int(c_eur * 117) if c_eur > 0 else 0, [d_url])
+                    self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); returnrn
                 sve, mc = pretrazi_sve(pojam, budzet)
                 odg, markup = sastavi_stranu(pojam, budzet, sve, strana=0)
                 payload = {"chat_id": uid, "text": odg, "parse_mode": "HTML", "disable_web_page_preview": True}
