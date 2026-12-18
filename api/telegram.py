@@ -49,7 +49,7 @@ def aff_link(link):
     return link
 
 def parsiraj(txt):
-    raw = re.sub(r"^/?(?:prati|trazi)\s+", "", str(txt).strip(), flags=re.I).strip()
+    raw = re.sub(r"^/?prati\s+", "", str(txt).strip(), flags=re.I).strip()
     budzet = None
     m = re.search(r"(?:ispod|do|manje\s+od|<|<=)\s*(\d[\d\.\s]*)\s*(?:rsd|din|dinara|e|eur)?", raw, flags=re.I)
     if m:
@@ -128,7 +128,15 @@ def pretrazi_sve(pojam, budzet):
 
     aff.sort(key=lambda x: (-x["d"], x["c"]))
     ost.sort(key=lambda x: (x["c"], -x["d"]))
-    spojeno = aff + ost
+    spojeno = []
+    ai, oi = 0, 0
+    while ai < len(aff) or oi < len(ost):
+        for _ in range(10):
+            if ai < len(aff):
+                spojeno.append(aff[ai]); ai += 1
+        for _ in range(5):
+            if oi < len(ost):
+                spojeno.append(ost[oi]); oi += 1
     mc = min((x["c"] for x in spojeno[:15]), default=0)
     return spojeno, mc
 
@@ -208,8 +216,8 @@ class handler(BaseHTTPRequestHandler):
                     sve, _ = pretrazi_sve(pojam, budzet)
                     odg, markup = sastavi_stranu(pojam, budzet, sve, strana=strana)
                     payload = {"chat_id": chat_id, "message_id": msg_id, "text": odg, "parse_mode": "HTML", "disable_web_page_preview": True}
-                        if markup:
-                            payload["reply_markup"] = markup
+                    if markup:
+                        payload["reply_markup"] = markup
                     tg_poziv(token, "editMessageText", payload)
             tg_poziv(token, "answerCallbackQuery", {"callback_query_id": cb_id})
             self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
@@ -247,21 +255,16 @@ class handler(BaseHTTPRequestHandler):
                 "• <code>stop</code> (za prekid praćenja)"
             )
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": pozdrav, "parse_mode": "HTML"})
-        elif t_low.startswith(("/prati ", "/trazi ")) or (t_low.startswith(("prati ", "trazi ")) and ctype == "private"):
+        elif t_low.startswith("/prati ") or (t_low.startswith("prati ") and ctype == "private"):
             pojam, budzet = parsiraj(txt)
             if len(pojam) >= 2:
-                if any(w in pojam for w in ("let ", "avio", "milano", "milan", "rim", "pariz", "istanbul", "barselona", "bec", "beč")):
-                avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote("https://aviasales.com")
-                odg_av = f"✈️ <b>PRETRAGA AVIO KARATA ZA:</b> <i>{pojam}</i>\n\n• <a href=\"{avia_u}\">Proveri najjeftinije letove iz Beograda uživo (Aviasales)</a>\n\n🛡️ <i>Pratim i aranžmane agencija u bazi narednih 7 dana!</i>"
-                tg_poziv(token, "sendMessage", {"chat_id": uid, "text": odg_av, "parse_mode": "HTML", "disable_web_page_preview": True})
-            else:
                 sve, mc = pretrazi_sve(pojam, budzet)
-                    odg, markup = sastavi_stranu(pojam, budzet, sve, strana=0)
-                    payload = {"chat_id": uid, "text": odg, "parse_mode": "HTML", "disable_web_page_preview": True}
-                    if markup:
-                        payload["reply_markup"] = markup
-                    tg_poziv(token, "sendMessage", payload)
-                    upisi_zelju_github(gh_token, repo, uid, user, pojam, budzet, mc, [p["l"] for p in sve[:15] if p.get("l")])
+                odg, markup = sastavi_stranu(pojam, budzet, sve, strana=0)
+                payload = {"chat_id": uid, "text": odg, "parse_mode": "HTML", "disable_web_page_preview": True}
+                if markup:
+                    payload["reply_markup"] = markup
+                tg_poziv(token, "sendMessage", payload)
+                upisi_zelju_github(gh_token, repo, uid, user, pojam, budzet, mc, [p["l"] for p in sve[:15] if p.get("l")])
 
         self.send_response(200)
         self.end_headers()
