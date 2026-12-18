@@ -201,11 +201,11 @@ def proveri_let_uzivo(pojam):
     datum = m_dat.group(1) if m_dat else ""
     av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
     ddmm = (datum[8:10] + datum[5:7]) if datum else ""
-    d_url = f"https://aviasales.com{ddmm}{dest}1?marker=509346"
+    d_url = f"https://www." + "https://aviasales.com{ddmm}{dest}1?marker=509346"
     cena_eur, avio_komp = 0, ""
     if av_tok:
         try:
-            q = f"https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
+            q = f"https://api." + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
             if datum:
                 q += f"&departure_at={datum}"
             res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
@@ -214,7 +214,7 @@ def proveri_let_uzivo(pojam):
                 cena_eur = int(pod[0].get("price", 0))
                 avio_komp = pod[0].get("airline", "")
                 if pod[0].get("link"):
-                    d_url = "https://aviasales.com" + pod[0]["link"] + ("&" if "?" in pod[0]["link"] else "?") + "marker=509346"
+                    d_url = "https://www." + "aviasales.com" + pod[0]["link"] + ("&" if "?" in pod[0]["link"] else "?") + "marker=509346"
         except Exception:
             pass
     return dest, datum, cena_eur, avio_komp, d_url
@@ -307,7 +307,7 @@ class handler(BaseHTTPRequestHandler):
                 av_res = proveri_let_uzivo(pojam)
                 if av_res is not None:
                     dest, datum, c_eur, komp, d_url = av_res
-                    avia_u = "https://vercel.app" + urllib.parse.quote(d_url)
+                    avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote(d_url)
                     dat_t = f" ({datum})" if datum else ""
                     if c_eur > 0:
                         c_rsd = int(c_eur * 117)
