@@ -247,7 +247,7 @@ class handler(BaseHTTPRequestHandler):
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": txt_st, "parse_mode": "HTML"})
         elif t_low in ("stop", "/stop") and ctype == "private":
             try:
-                api_url = "https://github.com" + f"{repo}/contents/zelje.json"
+                api_url = "https://api." + "https://github.com" + f"{repo}/contents/zelje.json"
                 hdrs = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarBot"}
                 res = json.loads(urllib.request.urlopen(urllib.request.Request(api_url, headers=hdrs), timeout=6).read().decode("utf-8"))
                 zelje = json.loads(base64.b64decode(res["content"]).decode("utf-8"))
