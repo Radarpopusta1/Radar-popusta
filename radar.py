@@ -224,6 +224,16 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _nd = {k: v for k, v in _nd.items() if _sad - int(v) < 7 * 86400}
                 if _klj_n in _nd:
                     return False
+                _rad_m = re.search(r"🏪\s*<b>([^<]+)</b>", str(tekst))
+                _rad_ime = (_rad_m.group(1).strip().lower() if _rad_m else "ostalo")
+                _rs_k = f"_rs_{soba_id}_{_rad_ime}_{_sad // 14400}"
+                _rd_k = f"_rd_{soba_id}_{_rad_ime}_{time.strftime('%Y-%m-%d')}"
+                if "gymbeam" in _rad_ime and int(soba_id) == 9 and (int(_bn.get(_rs_k, 0)) >= 1 or int(_bn.get(_rd_k, 0)) >= 2):
+                    return False
+                _bn[_rs_k] = int(_bn.get(_rs_k, 0)) + 1
+                _bn[_rd_k] = int(_bn.get(_rd_k, 0)) + 1
+                _dan_s = f"_dan_{soba_id}_{time.strftime('%Y-%m-%d')}"
+                _bn[_dan_s] = int(_bn.get(_dan_s, 0)) + 1
                 _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
                 if int(_bn.get(_sat_k, 0)) >= 2 and int(soba_id) not in (0, 5, 8):
                     return False
