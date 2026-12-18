@@ -245,6 +245,18 @@ class handler(BaseHTTPRequestHandler):
             except Exception:
                 txt_st = "📊 <b>STATISTIKA KLIKOVA:</b> 0 (klikni na neku ponudu iz bota da zabeleži prvi klik!)"
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": txt_st, "parse_mode": "HTML"})
+        elif t_low in ("stop", "/stop") and ctype == "private":
+            try:
+                api_url = "https://github.com" + f"{repo}/contents/zelje.json"
+                hdrs = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarBot"}
+                res = json.loads(urllib.request.urlopen(urllib.request.Request(api_url, headers=hdrs), timeout=6).read().decode("utf-8"))
+                zelje = json.loads(base64.b64decode(res["content"]).decode("utf-8"))
+                nove = {k: v for k, v in zelje.items() if str(v.get("uid")) != str(uid)}
+                body = {"message": f"Webhook: stop za {uid}", "sha": res["sha"], "content": base64.b64encode(json.dumps(nove, ensure_ascii=False, indent=2).encode("utf-8")).decode("utf-8")}
+                urllib.request.urlopen(urllib.request.Request(api_url, data=json.dumps(body).encode("utf-8"), headers=hdrs, method="PUT"), timeout=6)
+            except Exception:
+                pass
+            tg_poziv(token, "sendMessage", {"chat_id": uid, "text": "🛑 <b>Praćenje je zaustavljeno.</b> Više nećeš dobijati obaveštenja (pošalji novi <code>/trazi ...</code> kad god poželiš).", "parse_mode": "HTML"})
         elif t_low.startswith("/start") and ctype == "private":
             pozdrav = (
                 "📡 <b>Dobrodošli u Moj Radar Cena!</b>\n\n"
