@@ -90,7 +90,7 @@ def nadji_70_30_ponude(pojam, budzet=None, max_ukupno=15):
             return [], 0
         try:
             import urllib.request
-            q = "https://api." + "https://travelpayouts.com" + f"?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
+            q = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates" + f"?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
             if datum:
                 q += f"&departure_at={datum}"
             res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=8).read().decode("utf-8"))
