@@ -1,0 +1,5 @@
+
+feed_trenutni.xml
+*.xml
+__pycache__/
+*.pyc
