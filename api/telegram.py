@@ -49,7 +49,7 @@ def aff_link(link):
     return link
 
 def parsiraj(txt):
-    raw = re.sub(r"^/?prati\s+", "", str(txt).strip(), flags=re.I).strip()
+    raw = re.sub(r"^/?(?:prati|trazi)\s+", "", str(txt).strip(), flags=re.I).strip()
     budzet = None
     m = re.search(r"(?:ispod|do|manje\s+od|<|<=)\s*(\d[\d\.\s]*)\s*(?:rsd|din|dinara|e|eur)?", raw, flags=re.I)
     if m:
@@ -255,9 +255,13 @@ class handler(BaseHTTPRequestHandler):
                 "• <code>stop</code> (za prekid praćenja)"
             )
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": pozdrav, "parse_mode": "HTML"})
-        elif t_low.startswith("/prati ") or (t_low.startswith("prati ") and ctype == "private"):
+        elif t_low.startswith(("/prati ", "/trazi ")) or (t_low.startswith(("prati ", "trazi ")) and ctype == "private"):
             pojam, budzet = parsiraj(txt)
             if len(pojam) >= 2:
+                if any(w in pojam for w in ("let ", "avio", "milano", "milan", "rim", "pariz", "istanbul", "barselona", "bec", "beč")):
+                    avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote("https://www." + "https://aviasales.com")
+                    tg_poziv(token, "sendMessage", {"chat_id": uid, "text": f"✈️ <b>AVIO KARTE ZA:</b> <i>{pojam}</i>\n\n• <a href=\x27{avia_u}\x27>Proveri najjeftinije letove iz Beograda uživo (Aviasales)</a>", "parse_mode": "HTML", "disable_web_page_preview": True})
+                    self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
                 sve, mc = pretrazi_sve(pojam, budzet)
                 odg, markup = sastavi_stranu(pojam, budzet, sve, strana=0)
                 payload = {"chat_id": uid, "text": odg, "parse_mode": "HTML", "disable_web_page_preview": True}
