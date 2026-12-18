@@ -204,7 +204,8 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     if tekst and soba_id:
-        _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n<]+)", str(tekst))
+        _txt_cist = re.sub(r"<[^>]+>", "", str(tekst))
+        _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n]+)", _txt_cist)
         _nas_t = _m_nas.group(1).strip() if _m_nas else str(tekst)[:120]
         _nova_s, _ = soba_klasifikator.koriguj_sobu("", _nas_t, int(soba_id), "")
         if _nova_s != int(soba_id):
@@ -223,6 +224,10 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _nd = {k: v for k, v in _nd.items() if _sad - int(v) < 7 * 86400}
                 if _klj_n in _nd:
                     return False
+                _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
+                if int(_bn.get(_sat_k, 0)) >= 2 and int(soba_id) not in (0, 5, 8):
+                    return False
+                _bn[_sat_k] = int(_bn.get(_sat_k, 0)) + 1
                 _nd[_klj_n] = _sad
                 _bn["_naslovi_7d"] = _nd
                 _jn.dump(_bn, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
