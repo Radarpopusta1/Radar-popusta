@@ -81,6 +81,30 @@ def prosiri_pojmove(pojam):
     return list(dict.fromkeys(varijante))
 
 def nadji_70_30_ponude(pojam, budzet=None, max_ukupno=15):
+    if str(pojam).upper().startswith("AVIO:"):
+        delovi = str(pojam).split(":", 2)
+        dest = delovi[1] if len(delovi) > 1 else "MIL"
+        datum = delovi[2] if len(delovi) > 2 else ""
+        av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
+        if not av_tok:
+            return [], 0
+        try:
+            import urllib.request
+            q = "https://api." + "https://travelpayouts.com" + f"?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
+            if datum:
+                q += f"&departure_at={datum}"
+            res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=8).read().decode("utf-8"))
+            pod = res.get("data") or []
+            if pod:
+                c_eur = int(pod[0].get("price", 0))
+                c_rsd = int(c_eur * 117)
+                if c_rsd > 0:
+                    d_url = "https://www." + "aviasales.com" + pod[0].get("link", f"/search/BEG{dest}1") + ("&" if "?" in pod[0].get("link", "") else "?") + "marker=509346"
+                    st = [{"naziv": f"Avio karta BEG → {dest} ({datum}) — {c_eur} EUR", "prod": "Aviasales", "cena": c_rsd, "stara": 0, "pop": 20, "link": d_url, "aff": True, "rekord": True}]
+                    return st, c_rsd
+        except Exception:
+            pass
+        return [], 0
     if not os.path.exists(radar_baza.DB_PATH):
         radar_baza.osvezi_bazu()
     varijante = prosiri_pojmove(pojam)
