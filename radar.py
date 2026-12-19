@@ -1107,11 +1107,11 @@ def pokreni_radar():
                         _soba, _iko = 7, chr(0x1f9f8)
                         if _nov < 1000: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/7/208"
-                    elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
+                    elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "auto akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
                         _soba, _iko = 271, chr(0x1f697)
                         if _nov < 1500: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
-                    elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
+                    elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "auto akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
                         _soba, _iko = 271, chr(0x1f697)
                         if _nov < 1500: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
