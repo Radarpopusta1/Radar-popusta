@@ -205,6 +205,21 @@ def proveri_let_uzivo(pojam):
     cena_eur, avio_komp = 0, ""
     if av_tok:
         try:
+            q1 = f"https://api.travelpayouts.com/v1/prices/cheap?origin=BEG&destination={dest}&currency=eur&token={av_tok}"
+            if datum:
+                q1 += f"&depart_date={datum[:7]}"
+            r1 = json.loads(urllib.request.urlopen(urllib.request.Request(q1, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
+            d_map = ((r1.get("data") or {}).get(dest) or {})
+            if d_map:
+                best = min(d_map.values(), key=lambda x: int(x.get("price", 999999)))
+                cena_eur = int(best.get("price", 0))
+                dep_s = str(best.get("departure_at", ""))[:10]
+                if dep_s and not datum:
+                    datum = dep_s
+        except Exception:
+            pass
+    if av_tok and cena_eur == 0:
+        try:
             q = f"https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}" + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
             if datum:
                 q += f"&departure_at={datum[:7]}"
@@ -212,7 +227,7 @@ def proveri_let_uzivo(pojam):
             pod = res.get("data") or []
             if pod:
                 cena_eur = int(pod[0].get("price", 0))
-                avio_komp = pod[0].get("airline", "")
+                avio_komp = ""
                 if pod[0].get("link"):
                     d_url = "https://www." + "aviasales.com" + pod[0]["link"] + ("&" if "?" in pod[0]["link"] else "?") + "marker=509346"
         except Exception:
