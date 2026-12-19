@@ -1283,6 +1283,32 @@ try:
                         continue
                 _novo_rez.append(_it)
             _bt["_rezerva_ponuda_48h"] = _novo_rez[-120:]
+            try:
+                _h_rez = int(time.strftime("%H"))
+                if 7 <= _h_rez < 23 and os.path.exists("radar_indeks.json"):
+                    _d_rez = time.strftime("%Y-%m-%d")
+                    _stav_rez = _bn.get(f"_rev_{_d_rez}") or []
+                    _ok_danas = sum(1 for x in _stav_rez if "✅" in x)
+                    if _ok_danas < (_h_rez - 6) * 3:
+                        _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
+                        _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
+                        random.shuffle(_lista_ind)
+                        _dop = 0
+                        for _it in _lista_ind:
+                            if _dop >= 2: break
+                            _naz = str(_it.get("n") or "").strip()
+                            _rad = str(_it.get("p") or "Web Shop").strip()
+                            _lnk = str(_it.get("l") or "").strip()
+                            _cn, _cs = float(_it.get("c") or 0), float(_it.get("s") or 0)
+                            if not _naz or not _lnk or _cn <= 0 or _cs <= _cn: continue
+                            _pop = int(round((1 - _cn / _cs) * 100))
+                            if _pop < 25: continue
+                            _sid = soba_klasifikator.odredi_sobu(_naz, _it.get("k",""), _rad, _cn)
+                            if int(_sid) == 0: continue
+                            _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n💰 Akcija: <b>{int(_cn):,} RSD</b> (<s>{int(_cs):,} RSD</s>)\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
+                            if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk): _dop += 1
+            except Exception:
+                pass
             json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 except Exception:
     pass
