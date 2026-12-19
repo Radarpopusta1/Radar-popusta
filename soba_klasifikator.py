@@ -127,11 +127,15 @@ if __name__ == "__main__":
 
 def odredi_sobu(naziv, kat="", prod="", trenutna=0):
     nn = _norm(f"{naziv} {kat}")
+    if any(w in nn for w in ("trimer za lice", "trimer za kosu", "trimer za bradu", "masinica za sisanje", "epilator", "depilator")):
+        return 10
+    if any(w in nn for w in ("obujmica", "plafonski nosac", "nosac za", "tipl", "sraf", "makita", "einhell", "dewalt", "prskalica", "karcher", "metla", "akumulatorsk", "18v")) or ("bosch" in nn and not any(k in nn for k in ("usisivac", "ves masina", "masina za", "frizider", "mikser", "blender", "pegla", "fen"))):
+        return 3
     if any(w in nn for w in ("obujmica", "plafonski nosac", "nosac za", "tipl", "sraf", "makita", "einhell", "dewalt", "prskalica", "karcher", "metla", "akumulatorsk", "18v")) or ("bosch" in nn and not any(k in nn for k in ("usisivac", "ves masina", "masina za", "frizider", "mikser", "blender", "pegla", "fen"))):
         return 3
     if any(w in nn for w in ("obujmica", "plafonski nosac", "nosac za", "tipl", "sraf", "makita", "einhell", "dewalt")) or ("bosch" in nn and not any(k in nn for k in ("usisivac", "ves masina", "masina za", "frizider", "mikser", "blender", "pegla", "fen"))):
         return 3
-    if any(w in nn for w in ("busilica", "brusilica", "testera", "zivu ogradu", "kosilica", "pumpa za kisnicu", "trimmer", "trimer", "srafilica")):
+    if any(w in nn for w in ("busilica", "brusilica", "testera", "zivu ogradu", "kosilica", "pumpa za kisnicu", "trimer za travu", "motorni trimer", "srafilica")):
         return 3
     if any(w in nn for w in ("monitor", "laptop", "tastatura", "mis ", "graficka", "procesor", "maticna", "ssd ", "televizor", "smart tv")):
         return 2
