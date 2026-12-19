@@ -201,7 +201,7 @@ def proveri_let_uzivo(pojam):
     datum = m_dat.group(1) if m_dat else ""
     av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
     ddmm = (datum[8:10] + datum[5:7]) if datum else ""
-    d_url = f"https://aviasales.com{ddmm}{dest}1?marker=509346"
+    d_url = f"https://www.aviasales.com/search/BEG{ddmm}{dest}1?marker=509346"
     cena_eur, mesec_eur = 0, 0
     if av_tok:
         try:
