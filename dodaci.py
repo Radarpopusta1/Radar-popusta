@@ -297,7 +297,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
         for kod, ime in dests:
             if poslato >= 2:
                 break
-            u = f"https://travelpayouts.com{kod}&currency=eur&token={tok}"
+            u = f"https://api.travelpayouts.com/v1/prices/cheap?origin=BEG&destination={kod}&currency=eur&token={tok}"
             raw = skini_stranicu(u) or ""
             if not raw:
                 continue
@@ -311,7 +311,7 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
             if cena > 0 and dep and klj not in pp:
                 pp.append(klj)
                 ddmm = dep[8:10] + dep[5:7]
-                av_link = f"https://aviasales.com{ddmm}{kod}1?marker=509346"
+                av_link = f"https://www.aviasales.com/search/BEG{ddmm}{kod}1?marker=509346"
                 msg_p = f"✈️ <b>PUTOVANJE IZ BEOGRADA — {ime.upper()}</b>\n\n📅 Polazak: <b>{dep}</b>\n💰 <b>Avio karta već od: {cena} EUR</b>\n👉 <a href='{av_link}'>Proveri let i satnice (Aviasales)</a>\n🌐 <a href='https://tpo.lu'>Yesim eSIM internet za putovanje</a>\n#putovanja #beograd #aviokarte"
                 posalji_telegram(msg_p, soba_id=8, link=av_link)
                 poslato += 1
