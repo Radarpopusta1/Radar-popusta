@@ -72,3 +72,7 @@ def odredi_sobu(naziv, kat="", prod="", trenutna=0):
         if sim > best_sim:
             best_sim, best_s = sim, s
     return best_s if best_sim >= 0.04 else 0
+
+def koriguj_sobu(kat, naziv, trenutna_soba=0, prod=""):
+    nova = odredi_sobu(naziv, kat, prod, 0)
+    return int(nova) if int(nova) > 0 else int(trenutna_soba or 0)
