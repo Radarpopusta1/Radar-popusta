@@ -214,6 +214,23 @@ def _zabelezi_reviziju(bn, status, soba_id, tekst, razlog):
     except Exception:
         pass
 
+
+def _naucni_skor_artikla(naziv, radnja, cena, stara, soba_id, bn):
+    try:
+        pop = max(0.0, (1.0 - float(cena) / float(stara)) * 100.0) if float(stara) > float(cena) > 0 else 0.0
+        st = json.load(open("klikovni_stat.json", encoding="utf-8")) if os.path.exists("klikovni_stat.json") else {}
+        rad_k = (st.get("radnje") or {}).get(str(radnja), 0)
+        tot_k = max(1, int(st.get("ukupno", 1)))
+        bayes_ctr = (rad_k + 2.0) / (tot_k + 20.0)
+        ist_c = bn.get(f"_hist_{_klj_n_fn(naziv)}") or []
+        z_bonus = 1.25 if (len(ist_c) >= 3 and float(cena) <= min(ist_c)) else 1.0
+        return (pop * 0.7 + bayes_ctr * 100.0 * 0.3) * z_bonus
+    except Exception:
+        return 0.0
+
+def _klj_n_fn(s):
+    return re.sub(r"[^a-z0-9 ]", "", str(s or "").lower())[:40]
+
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     if tekst and soba_id:
         _txt_cist = re.sub(r"<[^>]+>", "", str(tekst))
@@ -1292,7 +1309,7 @@ try:
                     if _ok_danas < (_h_rez - 6) * 3:
                         _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
                         _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
-                        random.shuffle(_lista_ind)
+                        _lista_ind.sort(key=lambda x: _naucni_skor_artikla(x.get('n',''), x.get('p',''), x.get('c',0), x.get('s',0), 0, _bn), reverse=True); _top_pool = _lista_ind[:180]; random.shuffle(_top_pool); _lista_ind = _top_pool
                         _dop = 0
                         for _it in _lista_ind:
                             if _dop >= 2: break
