@@ -84,6 +84,14 @@ def upisi_zelju_github(gh_token, repo, uid, user, tr, budzet, min_cena, poslato)
         zelje = {}
     klj = f"{uid}_{tr}"
     zelje[klj] = {"uid": uid, "user": user, "tr": tr, "budzet": budzet, "min_cena": min_cena, "poslato": poslato[:20], "kreirano": int(time.time()), "krug": 0}
+    try:
+        z_lista = json.loads(urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/main/zelje.json?t={int(time.time())}", timeout=5).read().decode("utf-8"))
+        moje_z = [z for z in (z_lista if isinstance(z_lista, list) else []) if str(z.get("chat_id") or z.get("uid")) == str(uid)]
+        if str(uid) != str(admin_id) and len(moje_z) >= 5:
+            tg_poziv(token, "sendMessage", {"chat_id": uid, "text": "⚠️ Dostigao si maksimum od <b>5 aktivnih praćenja</b>. Obriši neko staro sa <b>/obrisi</b> pre dodavanja novog.", "parse_mode": "HTML"})
+            self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
+    except Exception:
+        pass
     body = {"message": f"Webhook: dodata zelja {tr}", "content": base64.b64encode(json.dumps(zelje, ensure_ascii=False, indent=2).encode("utf-8")).decode("utf-8")}
     if sha:
         body["sha"] = sha
