@@ -237,6 +237,22 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 if _klj_n in _nd:
                     _zabelezi_reviziju(_bn, "⛔", soba_id, tekst, "Duplikat u 7 dana")
                     return False
+                _otisak = re.sub(r"\b(40mm|42mm|44mm|45mm|46mm|bt|bluetooth|wifi|lte|black|white|silver|gray|grey|crni|beli|sivi|plavi|xl|xxl|l|m|s)\b", "", _klj_n)
+                _otisak = re.sub(r"\s+", " ", _otisak).strip()[:32]
+                _ot_k = f"_ot_{soba_id}_{_otisak}"
+                if _otisak and (_sad - int(_bn.get(_ot_k, 0))) < 21600:
+                    _zabelezi_reviziju(_bn, "⛔", soba_id, tekst, "Sličan model u 6h")
+                    return False
+                if _otisak:
+                    _bn[_ot_k] = _sad
+                _b_prva = (_klj_n.split()[0] if _klj_n.split() else "")
+                _br_k = f"_br_{soba_id}_{_b_prva}_{_sad // 14400}"
+                if len(_b_prva) > 2 and int(_bn.get(_br_k, 0)) >= 1:
+                    _zabelezi_reviziju(_bn, "⛔", soba_id, tekst, f"Limit brenda ({_b_prva}) 1/4h")
+                    return False
+                if len(_b_prva) > 2:
+                    _bn[_br_k] = int(_bn.get(_br_k, 0)) + 1
+
                 _rad_m = re.search(r"🏪\s*<b>([^<]+)</b>", str(tekst))
                 _rad_ime = (_rad_m.group(1).strip().lower() if _rad_m else "ostalo")
                 _rs_k = f"_rs_{soba_id}_{_rad_ime}_{_sad // 14400}"
@@ -250,7 +266,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _bn[_dan_s] = int(_bn.get(_dan_s, 0)) + 1
                 _zabelezi_reviziju(_bn, "✅", soba_id, tekst, "Objavljeno")
                 _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
-                if int(_bn.get(_sat_k, 0)) >= 3 and int(soba_id) not in (0, 5, 8):
+                if int(_bn.get(_sat_k, 0)) >= 2 and int(soba_id) not in (0, 5, 8):
                     _zabelezi_reviziju(_bn, "⛔", soba_id, tekst, "Satni limit sobe (3/h)")
                     return False
                 _bn[_sat_k] = int(_bn.get(_sat_k, 0)) + 1
