@@ -96,11 +96,11 @@
     "user": "Jovan",
     "tr": "AVIO:MIL:2027-01-11",
     "budzet": null,
-    "min_cena": 4797,
+    "min_cena": 0,
     "poslato": [
-      "https://www.aviasales.com/search/BEG1101MIL1?marker=509346https://aviasales.com{ddmm}{dest}1?marker=509346"
+      "https://www.aviasales.com/search/BEG1101MIL1?marker=509346"
     ],
-    "kreirano": 1797664849,
+    "kreirano": 1797665627,
     "krug": 0
   }
 }
