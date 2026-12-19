@@ -283,25 +283,42 @@ def proveri_kataloge(posalji_telegram, skini_stranicu):
             if any(m in lnk.lower() for m in mk) and lnk not in pk and "<img" in mt:
                 nz=re.sub(r'<[^>]+>'," ",mt).strip()[:90]; pk.append(lnk)
                 posalji_telegram(f"NOVI KATALOG AKCIJA U MARKETU! - {nz} - {lnk}",soba_id=5,link=lnk)
-                pk = pk[-150:]
+                pk = pk[-25:]
         json.dump(pk,open("poslati_katalozi.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
     except Exception: pass
 
 def proveri_putovanja(posalji_telegram, skini_stranicu):
     try:
-        pp=json.load(open("poslata_putovanja.json",encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
-        for a in ['travelland.rs', 'argus.rs', 'filiptravel.rs', 'kontiki.rs', 'odeonworldtravel.rs', 'bigblue.rs', 'ponte.rs', 'sabra.rs', 'vivatravel.rs', 'fibula.rs', 'barcinotours.rs', 'planatours.rs', 'euroturs.rs', 'supernovatravel.rs', 'olympic.rs']:
-            h=brzi_skidac("https://www."+a+"/last-minute",skini_stranicu) or ""
-            for hr,tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]>(.?)',h,re.S):
-                cs=re.sub(r'<[^>]+>'," ",tx).strip()
-                m=re.search(r'(\\d{2,3})\s*(EUR|eur|€)',cs)
-                if m and len(cs)>15 and (45 <= int(m.group(1)) <= 590):
-                    pl=hr if hr.startswith("http") else "https://www."+a+("/" if not hr.startswith("/") else "")+hr
-                    if pl not in pp:
-                        pp.append(pl); posalji_telegram(f"LAST MINUTE PUTOVANJE ({a}) - {cs[:110]} - Cena od: {m.group(1)} EUR - {pl}",soba_id=8,link=pl)
-                        pp = pp[-150:]
-        json.dump(pp,open("poslata_putovanja.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
-    except Exception: pass
+        pp = json.load(open("poslata_putovanja.json", encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
+        agencije = ["travelland.rs", "argus.rs", "filiptravel.rs", "kontiki.rs", "odeonworldtravel.rs", "bigblue.rs", "ponte.rs", "sabratravel.rs", "vivatravel.rs", "fibula.rs", "barcinotours.rs", "planatours.rs", "euroturs.rs", "supernovatravel.rs", "olympic.rs"]
+        random.shuffle(agencije)
+        poslato_krug = 0
+        for a in agencije:
+            if poslato_krug >= 2:
+                break
+            for putanja in ("/last-minute", ""):
+                h = brzi_skidac("https://www." + a + putanja, skini_stranicu) or ""
+                if not h:
+                    continue
+                for hr, tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+                    cs = re.sub(r"<[^>]+>", " ", tx)
+                    cs = re.sub(r"\s+", " ", cs).strip()
+                    m = re.search(r"(\d{2,3})\s*(?:EUR|eur|€)", cs)
+                    if m and 15 <= len(cs) <= 130 and 49 <= int(m.group(1)) <= 690:
+                        pl = hr if hr.startswith("http") else "https://www." + a + ("" if hr.startswith("/") else "/") + hr
+                        klj_p = f"{pl}|{m.group(1)}"
+                        if klj_p not in pp:
+                            pp.append(klj_p)
+                            msg_p = f"🌴 <b>LAST MINUTE PONUDA ({a.upper()})</b>\n\n📍 {cs[:110]}\n💰 <b>Cena već od: {m.group(1)} EUR</b>\n👉 <a href='{pl}'>Pogledaj ponudu agencije</a>\n#putovanja #lastminute #odmor"
+                            posalji_telegram(msg_p, soba_id=8, link=pl)
+                            poslato_krug += 1
+                            break
+                if poslato_krug >= 2:
+                    break
+        pp = pp[-120:]
+        json.dump(pp, open("poslata_putovanja.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 def nadji_sliku_uni(link, skini_stranicu):
     try:
