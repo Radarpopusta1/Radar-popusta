@@ -124,3 +124,15 @@ if __name__ == "__main__":
     print("Kofer alat ->", koriguj_sobu("Shoppster", "Bosch Sistem kofera XL-Boxx", 9, "👗"))
     print("Nike haljina ->", koriguj_sobu("Sport Vision", "Nike Sportswear haljina", 2, "👟"))
     print("Nike patike ->", koriguj_sobu("Sport Vision", "Nike Air Max patike", 2, "👟"))
+
+def odredi_sobu(naziv, kat="", prod="", trenutna=0):
+    nn = _norm(f"{naziv} {kat}")
+    if any(w in nn for w in ("busilica", "brusilica", "testera", "zivu ogradu", "kosilica", "pumpa za kisnicu", "trimmer", "trimer", "srafilica")):
+        return 3
+    if any(w in nn for w in ("monitor", "laptop", "tastatura", "mis ", "graficka", "procesor", "maticna", "ssd ", "televizor", "smart tv")):
+        return 2
+    if any(w in nn for w in ("auto guma", "zimske gume", "letnje gume", "all season", "pneumatik", "auto akumulator", "akumulator 12v", "motorno ulje", "brisaci")):
+        return 4
+    if "akumulator" in nn and not any(a in nn for a in ("auto", "12v", "varta", "bosch s4", "bosch s5", "exide", "topla")):
+        return 3
+    return _stari_odredi_sobu(naziv, kat, prod, trenutna)

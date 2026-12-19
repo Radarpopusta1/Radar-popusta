@@ -235,7 +235,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _dan_s = f"_dan_{soba_id}_{time.strftime('%Y-%m-%d')}"
                 _bn[_dan_s] = int(_bn.get(_dan_s, 0)) + 1
                 _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
-                if int(_bn.get(_sat_k, 0)) >= 2 and int(soba_id) not in (0, 5, 8):
+                if int(_bn.get(_sat_k, 0)) >= 3 and int(soba_id) not in (0, 5, 8):
                     return False
                 _bn[_sat_k] = int(_bn.get(_sat_k, 0)) + 1
                 _nd[_klj_n] = _sad

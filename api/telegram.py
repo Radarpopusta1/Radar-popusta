@@ -207,7 +207,7 @@ def proveri_let_uzivo(pojam):
         try:
             q = f"https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}" + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
             if datum:
-                q += f"&departure_at={datum}"
+                q += f"&departure_at={datum[:7]}"
             res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
             pod = res.get("data") or []
             if pod:
