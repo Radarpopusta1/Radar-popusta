@@ -201,38 +201,24 @@ def proveri_let_uzivo(pojam):
     datum = m_dat.group(1) if m_dat else ""
     av_tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or ""
     ddmm = (datum[8:10] + datum[5:7]) if datum else ""
-    d_url = f"https://www.aviasales.com/search/BEG{ddmm}{dest}1?marker=509346" + "https://aviasales.com{ddmm}{dest}1?marker=509346"
-    cena_eur, avio_komp = 0, ""
+    d_url = f"https://aviasales.com{ddmm}{dest}1?marker=509346"
+    cena_eur, mesec_eur = 0, 0
     if av_tok:
         try:
-            q1 = f"https://api.travelpayouts.com/v1/prices/cheap?origin=BEG&destination={dest}&currency=eur&token={av_tok}"
+            tp1 = "https://" + "api." + "travelpayouts" + f".com/v1/prices/cheap?origin=BEG&destination={dest}&currency=eur&token={av_tok}"
             if datum:
-                q1 += f"&depart_date={datum[:7]}"
-            r1 = json.loads(urllib.request.urlopen(urllib.request.Request(q1, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
+                tp1 += f"&depart_date={datum[:7]}"
+            r1 = json.loads(urllib.request.urlopen(urllib.request.Request(tp1, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
             d_map = ((r1.get("data") or {}).get(dest) or {})
             if d_map:
-                best = min(d_map.values(), key=lambda x: int(x.get("price", 999999)))
-                cena_eur = int(best.get("price", 0))
-                dep_s = str(best.get("departure_at", ""))[:10]
-                if dep_s and not datum:
-                    datum = dep_s
+                mesec_eur = min(int(x.get("price", 999999)) for x in d_map.values())
+                for v in d_map.values():
+                    if datum and str(v.get("departure_at", "")).startswith(datum):
+                        cena_eur = int(v.get("price", 0))
+                        break
         except Exception:
             pass
-    if av_tok and cena_eur == 0:
-        try:
-            q = f"https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&destination={dest}&currency=eur&sorting=price&limit=1&token={av_tok}" + "https://travelpayouts.com{dest}&currency=eur&sorting=price&limit=1&token={av_tok}"
-            if datum:
-                q += f"&departure_at={datum[:7]}"
-            res = json.loads(urllib.request.urlopen(urllib.request.Request(q, headers={"User-Agent": "RadarBot"}), timeout=4).read().decode("utf-8"))
-            pod = res.get("data") or []
-            if pod:
-                cena_eur = int(pod[0].get("price", 0))
-                avio_komp = ""
-                if pod[0].get("link"):
-                    d_url = "https://www." + "aviasales.com" + pod[0]["link"] + ("&" if "?" in pod[0]["link"] else "?") + "marker=509346"
-        except Exception:
-            pass
-    return dest, datum, cena_eur, avio_komp, d_url
+    return dest, datum, cena_eur, mesec_eur, d_url
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
@@ -331,13 +317,14 @@ class handler(BaseHTTPRequestHandler):
             if len(pojam) >= 2:
                 av_res = proveri_let_uzivo(pojam)
                 if av_res is not None:
-                    dest, datum, c_eur, komp, d_url = av_res
+                    dest, datum, c_eur, m_eur, d_url = av_res
                     avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote(d_url)
                     dat_t = f" ({datum})" if datum else ""
                     if c_eur > 0:
                         c_rsd = int(c_eur * 117)
-                        k_txt = f" [{komp}]" if komp else ""
-                        cena_lin = f"💰 <b>Trenutno najniža cena: {c_eur} EUR (~{c_rsd:,} RSD)</b>{k_txt}".replace(",", ".") + chr(10)
+                        cena_lin = f"💰 <b>Cena za izabrani datum: {c_eur} EUR (~{c_rsd:,} RSD)</b>".replace(",", ".") + chr(10)
+                    elif m_eur > 0:
+                        cena_lin = f"💡 <b>Najniže u tom mesecu već od {m_eur} EUR</b> — <i>proveri tačnu cenu za tvoj datum na linku:</i>" + chr(10)
                     else:
                         cena_lin = "🔎 <i>Proveri trenutne cene po satnicama na linku ispod:</i>" + chr(10)
                     txt_av = (
