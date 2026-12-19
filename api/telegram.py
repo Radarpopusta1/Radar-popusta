@@ -324,6 +324,8 @@ class handler(BaseHTTPRequestHandler):
                         c_rsd = int(c_eur * 117)
                         cena_lin = f"💰 <b>Cena za izabrani datum: {c_eur} EUR (~{c_rsd:,} RSD)</b>".replace(",", ".") + chr(10)
 
+                    elif m_eur > 0:
+                        cena_lin = f"💡 <b>Najniže u tom mesecu već od {m_eur} EUR</b> — <i>proveri tačnu cenu za tvoj datum na linku:</i>" + chr(10)
                     else:
                         cena_lin = "🔎 <i>Proveri trenutne cene po satnicama na linku ispod:</i>" + chr(10)
                     txt_av = (
