@@ -286,8 +286,8 @@ class handler(BaseHTTPRequestHandler):
                 dani_s = "\n".join([f"• {k}: <b>{v}</b>" for k, v in sorted(st.get("po_danu", {}).items(), reverse=True)[:7]]) or "• Nema podataka"
                 txt_st = f"📊 <b>STATISTIKA KLIKOVA (Radar Popusta)</b>\n\n🖱️ <b>Ukupno klikova ka radnjama:</b> {uk}\n\n🏪 <b>Po prodavnicama:</b>\n{radnje_s}\n\n📅 <b>Poslednjih 7 dana:</b>\n{dani_s}"
                 try:
-                    pc = json.loads(urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/main/prodavnice_cene.json?t={int(time.time())}", timeout=5).read().decode("utf-8"))
-                    bn = pc.get("_blok_naslovi") or {}
+                    pc = json.loads(urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/main/stanje_sistema.json?t={int(time.time())}", timeout=5).read().decode("utf-8"))
+                    bn = pc
                     danas = time.strftime("%Y-%m-%d")
                     sobe_n = {"0":"General","1":"Patike/Sport","2":"Tehnika","3":"Kuća/Alat","4":"Auto","5":"Supermarketi","6":"Deca/Bebe","7":"Igračke","8":"Putovanja","9":"Odeća/Moda","10":"Kozmetika","11":"Knjige"}
                     sob_l = [f"• <b>{sobe_n.get(k.split('_')[2], k.split('_')[2])}:</b> {v} objava" for k, v in sorted(bn.items()) if k.startswith("_dan_") and k.endswith(danas)]

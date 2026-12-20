@@ -289,7 +289,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _bn[_sat_k] = int(_bn.get(_sat_k, 0)) + 1
                 _nd[_klj_n] = _sad
                 _bn["_naslovi_7d"] = _nd
-                _jn.dump(_bn, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                _jn.dump(_bn, open("stanje_sistema.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         except Exception:
             pass
     _orig_u = str(link or "")
@@ -317,7 +317,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 if _bz_r.get(_sat_klj, 0) >= 1:
                     return False
                 _bz_r[_sat_klj] = 1
-                _js_h.dump(_bz_r, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                _js_h.dump(_bz_r, open("stanje_sistema.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     except Exception:
         pass
     try:
