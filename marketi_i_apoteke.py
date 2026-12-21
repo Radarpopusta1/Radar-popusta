@@ -1,3 +1,4 @@
+import barkod_prevodilac
 import os, signal
 if hasattr(signal, "SIGALRM"):
     signal.signal(signal.SIGALRM, lambda *a: os._exit(0))
@@ -97,6 +98,8 @@ def pokreni():
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
+                    if not barkod_prevodilac.je_validan_naziv_za_objavu(naziv):
+                        continue
                     if pop < (10 if soba == 5 else 15) or pop > 82:
                         continue
                 else:
