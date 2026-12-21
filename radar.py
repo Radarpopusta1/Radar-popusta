@@ -236,7 +236,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         _txt_cist = re.sub(r"<[^>]+>", "", str(tekst))
         _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n]+)", _txt_cist)
         _nas_t = _m_nas.group(1).strip() if _m_nas else str(tekst)[:120]
-        _nova_s, _ = soba_klasifikator.koriguj_sobu("", _nas_t, int(soba_id), "")
+        _nova_s, _ = soba_klasifikator.koriguj_sobu("", _nas_t, int(soba_id), str(tekst)[:80])
         if _nova_s != int(soba_id):
             soba_id = _nova_s
             _tag_map = {2: "#sport", 4: "#bebe", 5: "#hrana", 6: "#tehnika", 7: "#igracke", 8: "#putovanja", 9: "#moda", 250: "#dom", 271: "#auto", 274: "#apoteka"}
@@ -1161,7 +1161,7 @@ def pokreni_radar():
                         if _nov < 1500: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
                     elif any(w in _rad.lower() for w in ("benu", "srbotrade", "pansport", "proteini", "ogistra", "apotek")):
-                        _soba, _iko = 274, chr(0x1f48a)
+                        _soba = soba_klasifikator.odredi_sobu(_naz, _kat, "gymbeam", 750); _iko = "👕" if _soba in (2, 9) else "💊"
                         if _nov < 700: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/274/703"
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")):
@@ -1170,7 +1170,7 @@ def pokreni_radar():
                     elif "Apoteka" in _rad:
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
-                        _soba, _iko = 274, "💊"  
+                        _soba = soba_klasifikator.odredi_sobu(_naz, _kat, "gymbeam", 750); _iko = "👕" if _soba in (2, 9) else "💊"  
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]:
                         _soba, _iko = 250, "🏠"
                         if _nov < 1200: continue
@@ -1210,7 +1210,7 @@ def pokreni_radar():
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
                     if "eponuda.com" in link.lower() or len(link.rstrip("/").split("/")) <= 3:
                         continue
-                    _soba, _iko = soba_klasifikator.koriguj_sobu(_rad, _naz, _soba, _iko)
+                    _soba, _iko = soba_klasifikator.koriguj_sobu(_rad, _naz, _soba, _rad)
                     if "_soba_override" in locals():
                         _soba = _soba_override
                         _msg = _msg.replace("👟", "👗")

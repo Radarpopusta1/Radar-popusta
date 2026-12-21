@@ -103,7 +103,7 @@ def odredi_sobu(naziv, kat="", prod="", trenutna=0):
         return 250
     if any(w in nn for w in ("patik", "trenerk", "bicikl", "tegov", "fitnes", "skij", "roler")) or any(k in pr for k in ("buzz", "sportvision", "planeta", "djaksport", "intersport")):
         return 2
-    if any(w in nn for w in ("haljin", "farmerk", "kaput", "jakn", "kupac", "kosulj", "suknj", "dzemper", "tasn", "torb", "cipel", "cizm", "sandal", "majic", "pantalone")) and "gymbeam" not in pr:
+    if any(w in nn for w in ("kombinezon", "helank", "sorc", "majic", "duks", "trenerk", "grudnjak", "carap", "haljin", "farmerk", "kaput", "jakn", "kupac", "kosulj", "suknj", "dzemper", "tasn", "torb", "cipel", "cizm", "sandal", "majic", "pantalone")) and "gymbeam" not in pr:
         return 9
     if "gymbeam" in pr and any(w in nn for w in ("helank", "majic", "sorts", "duks", "trenerk", "grudnjak", "carap")):
         return 9
