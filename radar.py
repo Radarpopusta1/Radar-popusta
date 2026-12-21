@@ -1032,6 +1032,7 @@ def pokreni_radar():
           popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
+            ikona, soba_id, prag = "🏷️", 6, 20
             if radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
               ikonica, soba_id, prag = "🧴", 3, 10
             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]:
