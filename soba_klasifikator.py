@@ -44,6 +44,40 @@ def _tfidf_vec(cnt):
 
 _SOBA_VECS = {s: _tfidf_vec(cnt) for s, cnt in _DOC_TOKENS.items()}
 
+
+POZNATI_BRENDOVI = {
+    "bosch", "makita", "dewalt", "black+decker", "black & decker", "einhell", "villager", "iskra", "womax", "metabo", "hikoki", "karcher", "knipex", "wera", "stanley", "ferm", "parkside", "fieldmann", "gardena", "husqvarna", "stihl",
+    "nike", "adidas", "puma", "asics", "reebok", "new balance", "converse", "vans", "skechers", "under armour", "salomon", "columbia", "the north face", "jack wolfskin", "kappa", "lotto", "umbro", "hummel", "champion", "fila", "joma", "mizuno",
+    "samsung", "apple", "iphone", "ipad", "macbook", "sony", "lg", "xiaomi", "huawei", "honor", "lenovo", "hp", "dell", "asus", "acer", "msi", "philips", "tefal", "rowenta", "braun", "dyson", "gorenje", "beko", "whirlpool", "electrolux", "candy", "hisense", "vox", "tesla", "jbl", "logitech", "razer", "hyperx", "tp-link", "garmin", "canon", "nikon",
+    "dior", "chanel", "versace", "armani", "hugo boss", "calvin klein", "paco rabanne", "carolina herrera", "ysl", "yves saint laurent", "lancome", "guerlain", "bvlgari", "tom ford", "burberry", "givenchy", "kenzo", "dolce", "nivea", "loreal", "l'oreal", "garnier", "vichy", "la roche", "eucerin", "bioderma", "cerave", "maybelline", "max factor",
+    "gymbeam", "optimum nutrition", "myprotein", "biotech", "scitec", "doppelherz", "solgar", "natural wealth", "jamieson", "terranova",
+    "chicco", "pampers", "avent", "tommee tippee", "cybex", "maxi-cosi", "kinderkraft", "peg perego", "lego", "mattel", "barbie", "hot wheels", "fisher-price", "playmobil", "ravensburger",
+    "zara", "mango", "reserved", "mohito", "cropp", "sinsay", "guess", "tommy hilfiger", "lacoste", "levis", "levi's", "diesel", "replay", "superdry", "timberland", "geox", "ecco", "clarks", "pandora", "swarovski", "casio", "fossil", "seiko", "tissot",
+    "michelin", "continental", "goodyear", "dunlop", "bridgestone", "pirelli", "hankook", "nokian", "sava", "tigar", "fulda", "barum", "varta", "exide", "osram", "castrol", "mobil", "motul", "liquimoly", "liqui moly"
+}
+
+def proveri_kvalitet_brenda(naziv, cena_akcija, cena_stara, soba_id):
+    try:
+        c = float(cena_akcija or 0)
+        s = float(cena_stara or 0)
+        sid = int(soba_id or 0)
+    except Exception:
+        return True, "OK"
+    if sid in (5, 8, 271):
+        return True, "Dozvoljeno bez brenda"
+    nn = str(naziv or "").lower()
+    ima_brend = any(b in nn for b in POZNATI_BRENDOVI)
+    if ima_brend:
+        return True, "Poznat brend"
+    pop = ((s - c) / s) * 100.0 if s > c > 0 else 0.0
+    if sid == 274:
+        return (c >= 1500 and pop >= 20.0), "Auto no-name min 1500 RSD"
+    if sid == 250:
+        return (c >= 4500 and pop >= 25.0), "Kuca no-name min 4500 RSD"
+    if c >= 8000 and pop >= 30.0:
+        return True, "Skuplji specijalizovani artikal >= 8000 RSD"
+    return False, f"BLOK NO-NAME (soba {sid}, cena {int(c)} RSD)"
+
 def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=None, soba_id=0):
     sid = int(soba_id or 0)
     if sid in (8, 274):
