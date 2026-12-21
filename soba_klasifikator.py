@@ -53,11 +53,14 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
     ep = float(cena_eponuda or 0)
     if c <= 0:
         return False, "Neispravna cena"
+    nivo = "NIVO 2 (Affiliate akcija)"
     if ep > 0:
         if c > ep * 1.04:
-            return False, f"Skuplje od ePonude preko +4% ({int(c)} vs {int(ep)})"
-        if s <= c and c <= ep * 0.96:
-            return True, "Realno jeftinije od ePonude (>=4%)"
+            return False, f"NIVO 3 BLOK: Skuplje od MIN(ePonude) preko +4% ({int(c)} vs {int(ep)})"
+        if c <= ep * 1.02:
+            nivo = "NIVO 1 (Najniza cena u Srbiji <= MIN ePonude +2%)"
+        elif s <= c and c <= ep * 0.96:
+            nivo = "NIVO 1 (Realno jeftinije od ePonude >=4%)"
     if isinstance(bn, dict):
         klj = "_med30_" + re.sub(r"[^a-z0-9]", "", _norm(naziv))[:36]
         sad = time.time()
@@ -72,7 +75,7 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
                 return False, f"Nije realno jeftinije od 30d medijane ({int(c)} vs med {int(med30)})"
         ist.append({"ts": int(sad), "c": c})
         bn[klj] = ist[-30:]
-    return True, "OK"
+    return True, nivo
 
 def odredi_sobu(naziv, kat="", prod="", trenutna=0):
     nn = _norm(f"{naziv} {kat}")
