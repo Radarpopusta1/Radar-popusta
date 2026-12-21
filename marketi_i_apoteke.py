@@ -49,8 +49,8 @@ def pokreni():
     poslato = set(_pc.get("_xml_poslato", []))
     ukupno = 0
     stat = {"kandidati": 0, "ep_odbijeno": 0, "prag_odbijeno": 0, "limit_odbijeno": 0}
-    PRAGOVI = {6:(2000,20,6), 2:(2000,28,6), 9:(1500,28,6), 750:(800,25,6), 250:(1500,22,6), 4:(1000,20,6), 7:(800,25,6), 1188:(1500,20,6), 274:(600,20,6), 271:(1200,15,6), 5:(150,20,6), 8:(1500,15,6)}
-    PLAFONI = {2:18000, 750:15000, 9:16000, 274:12000, 271:18000, 4:32000, 7:20000, 250:48000, 1188:45000, 6:90000, 5:6000, 8:69000}
+    PRAGOVI = {5:(150,10,6), 6:(2000,20,6), 2:(2000,28,6), 9:(1500,28,6), 750:(800,25,6), 250:(1500,22,6), 4:(1000,20,6), 7:(800,25,6), 1188:(1500,20,6), 274:(600,20,6), 271:(1200,15,6), 5:(150,20,6), 8:(1500,15,6)}
+    PLAFONI = {5:15000, 2:18000, 750:15000, 9:16000, 274:12000, 271:18000, 4:32000, 7:20000, 250:48000, 1188:45000, 6:90000, 5:6000, 8:69000}
 
     for linija in open("feed_urlovi.txt", encoding="utf-8"):
         linija = linija.strip()
@@ -97,7 +97,7 @@ def pokreni():
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
-                    if pop < 15 or pop > 82:
+                    if pop < (10 if soba == 5 else 15) or pop > 82:
                         continue
                 else:
                     continue
@@ -114,7 +114,7 @@ def pokreni():
                     break
                 min_c, _, max_k = PRAGOVI.get(soba, (1200, 20, 6))
                 je_br = any(b in naslov.lower() for b in BRENDOVI)
-                min_p = ({2:30,6:15,1188:15,750:18,4:18,274:18,271:18,9:25,7:25,250:25}.get(soba,20) if je_br else {2:35,6:30,1188:30,750:32,4:32,274:32,271:32,9:35,7:35,250:35}.get(soba,30))
+                min_p = ({5:10, 2:30,6:15,1188:15,750:18,4:18,274:18,271:18,9:25,7:25,250:25}.get(soba,20) if je_br else {2:35,6:30,1188:30,750:32,4:32,274:32,271:32,9:35,7:35,250:35}.get(soba,30))
                 if nova < min_c or nova > PLAFONI.get(soba, 48000) or pop < min_p or po_sobi_kand.get(soba, 0) >= max_k:
                     continue
                 if not je_guma and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova):
