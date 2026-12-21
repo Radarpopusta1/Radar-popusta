@@ -231,7 +231,23 @@ def _naucni_skor_artikla(naziv, radnja, cena, stara, soba_id, bn):
 def _klj_n_fn(s):
     return re.sub(r"[^a-z0-9 ]", "", str(s or "").lower())[:40]
 
+_SATNI_BROJAC_SOBA = {}
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    _txt_low = str(tekst or "").lower()
+    _lnk_low = str(link or "").lower()
+    if any(g in _txt_low or g in _lnk_low for g in ("tirendo", "hankook", "dunlop", "bridgestone", "michelin", "continental", "pirelli", "goodyear", "zimske gume", "letnje gume")):
+        soba_id = 274
+        if "stara cena:" not in _txt_low and "eponud" not in _txt_low and "medijan" not in _txt_low and "ušteda:" not in _txt_low and "usteda:" not in _txt_low:
+            return None
+        _tk = f"gume_{int(__import__('time').time() // 3600)}"
+        if _SATNI_BROJAC_SOBA.get(_tk, 0) >= 1:
+            return None
+        _SATNI_BROJAC_SOBA[_tk] = 1
+    if soba_id:
+        _sk = f"{int(soba_id)}_{int(__import__('time').time() // 3600)}"
+        if _SATNI_BROJAC_SOBA.get(_sk, 0) >= 2:
+            return None
+        _SATNI_BROJAC_SOBA[_sk] = _SATNI_BROJAC_SOBA.get(_sk, 0) + 1
     if link and (any(x in link.lower() for x in ('mastercard.rs', 'najcesca-pitanja', 'uslovi-koriscenja', 'koliko-kosta-isporuka')) or '/#' in link):
         return None
     if tekst and soba_id:
