@@ -152,7 +152,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
     if s == 4:
         return (pop >= 25 and ust >= 1000) or (pop >= 20 and ust >= 4000)
     if s == 5:
-        return pop >= 25 or ust >= 150
+        return pop >= 15 or ust >= 100
     if s == 6:
         return (pop >= 28 and ust >= 2500) or (pop >= 20 and ust >= 6000)
     if s == 7:
@@ -169,7 +169,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
     return pop >= 30 and ust >= 1200
 
-DNEVNI_LIMIT_SOBA = {2: 5, 3: 3, 750: 3, 4: 3, 5: 6, 6: 4, 7: 3, 8: 3, 9: 3, 250: 3, 1188: 3, 271: 3, 274: 2}
+DNEVNI_LIMIT_SOBA = {2: 5, 3: 5, 750: 5, 4: 4, 5: 9, 6: 5, 7: 4, 8: 5, 9: 5, 250: 5, 271: 4, 1188: 6, 274: 4}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
@@ -283,6 +283,16 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _bn[_dan_s] = int(_bn.get(_dan_s, 0)) + 1
                 _zabelezi_reviziju(_bn, "✅", soba_id, tekst, "Objavljeno")
                 _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
+                if int(soba_id or 0) not in (8, 274):
+                    _m_c = re.search(r'(?:Nova cena|Akcija|Cena)[^0-9]*([0-9][0-9.]*)', str(tekst))
+                    _m_s = re.search(r'(?:Stara cena|<s>)[^0-9]*([0-9][0-9.]*)', str(tekst))
+                    if _m_c:
+                        _ca = float(_m_c.group(1).replace('.', ''))
+                        _cs = float(_m_s.group(1).replace('.', '')) if _m_s else 0.0
+                        _ok_p, _raz_p = soba_klasifikator.proveri_realni_popust(_klj_n, _ca, _cs, 0, _bn, soba_id)
+                        if not _ok_p:
+                            _zabelezi_reviziju(_bn, '⛔', soba_id, tekst, _raz_p)
+                            return False
                 if int(_bn.get(_sat_k, 0)) >= 2 and int(soba_id) not in (0, 5, 8):
                     _zabelezi_reviziju(_bn, "⛔", soba_id, tekst, "Satni limit sobe (3/h)")
                     return False
