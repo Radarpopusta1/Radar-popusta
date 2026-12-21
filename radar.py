@@ -1074,7 +1074,7 @@ def pokreni_radar():
             else:
               ikonica, soba_id, prag = "👟", 2, 30
 
-            soba_id = soba_klasifikator.odredi_sobu(_naz, _rad, _rad, _soba)
+            soba_id = soba_klasifikator.odredi_sobu(title, 'Shoppster', 'Shoppster', 6)
         if (soba_id == 8 and nova_cena > 0 and nova_cena <= 650) or (popust >= prag and _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
                 if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
                 if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
@@ -1160,7 +1160,7 @@ def pokreni_radar():
                         if _nov < 1500: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
                     elif any(w in _rad.lower() for w in ("benu", "srbotrade", "pansport", "proteini", "ogistra", "apotek")):
-                        _soba = soba_klasifikator.odredi_sobu(_naz, _kat, "gymbeam", 750); _iko = "👕" if _soba in (2, 9) else "💊"
+                        soba_id = soba_klasifikator.odredi_sobu(title, _rad, _rad, 6)
                         if _nov < 700: continue
                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/274/703"
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")):
@@ -1169,7 +1169,7 @@ def pokreni_radar():
                     elif "Apoteka" in _rad:
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
-                        _soba = soba_klasifikator.odredi_sobu(_naz, _kat, "gymbeam", 750); _iko = "👕" if _soba in (2, 9) else "💊"  
+                        soba_id = soba_klasifikator.odredi_sobu(title, _rad, _rad, soba_id)
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]:
                         _soba, _iko = 250, "🏠"
                         if _nov < 1200: continue
@@ -1331,7 +1331,7 @@ try:
                             if not _naz or not _lnk or _cn <= 0 or _cs <= _cn: continue
                             _pop = int(round((1 - _cn / _cs) * 100))
                             if _pop < 25: continue
-                            _sid = soba_klasifikator.odredi_sobu(_naz, _it.get("k",""), _rad, _cn)
+                            soba_id = soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6)
                             if int(_sid) == 0: continue
                             _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n💰 Akcija: <b>{int(_cn):,} RSD</b> (<s>{int(_cs):,} RSD</s>)\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
                             if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk): _dop += 1
