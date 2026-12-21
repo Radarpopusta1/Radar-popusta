@@ -232,6 +232,8 @@ def _klj_n_fn(s):
     return re.sub(r"[^a-z0-9 ]", "", str(s or "").lower())[:40]
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    if link and (any(x in link.lower() for x in ('mastercard.rs', 'najcesca-pitanja', 'uslovi-koriscenja', 'koliko-kosta-isporuka')) or '/#' in link):
+        return None
     if tekst and soba_id:
         _txt_cist = re.sub(r"<[^>]+>", "", str(tekst))
         _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n]+)", _txt_cist)
