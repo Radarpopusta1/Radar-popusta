@@ -982,6 +982,7 @@ def skeniraj_dekor_i_alate(baza):
     pass
 
 def pokreni_radar():
+  ikona, soba_id, prag = "🏷️", 6, 20
   baza_tg = {}
   if os.path.exists(BAZA_FAJL):
     with open(BAZA_FAJL, "r", encoding="utf-8") as f:
