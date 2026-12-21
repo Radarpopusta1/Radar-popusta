@@ -98,7 +98,7 @@ def pokreni():
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
-                    if not barkod_prevodilac.je_validan_naziv_za_objavu(naziv):
+                    if not barkod_prevodilac.je_validan_naziv_za_objavu(naslov):
                         continue
                     if pop < (10 if soba == 5 else 15) or pop > 82:
                         continue
