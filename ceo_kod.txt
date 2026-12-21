@@ -1,0 +1,2496 @@
+
+============================================================
+FAJL: radar.py (linija: 1187)
+============================================================
+   1: import sys
+   2: def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
+   3:     if nasa_cena < min_prag:
+   4:         return True, ""
+   5:     try:
+   6:         import urllib.request, urllib.parse, re
+   7:         reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naziv).split() if len(w) >= 2][:5]
+   8:         if len(reci) < 2:
+   9:             return True, ""
+  10:         q = urllib.parse.quote(" ".join(reci))
+  11:         req = urllib.request.Request(f"https://eponuda.com/pretraga?q={q}", headers={"User-Agent": "Mozilla/5.0"})
+  12:         html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
+  13:         cene = []
+  14:         for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
+  15:             val = float(m.replace(".", ""))
+  16:             if nasa_cena * 0.45 <= val <= nasa_cena * 2.2:
+  17:                 cene.append(val)
+  18:         if cene:
+  19:             najmanja = min(cene)
+  20:             if najmanja < nasa_cena * 0.96:
+  21:                 print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naziv[:45]}", flush=True)
+  22:                 return False, ""
+  23:             if nasa_cena <= najmanja:
+  24:                 return True, "<b>✅ PROVERENO NAJNIŽA CENA</b>\n"
+  25:     except Exception:
+  26:         pass
+  27:     return True, ""
+  28: 
+  29: import dodaci
+  30: from marketi_i_apoteke import BRENDOVI as _SR_BRENDOVI, SR_HITOVI as _SR_HITOVI
+  31: import gzip, json, os, re, time, urllib.parse, urllib.request
+  32: 
+  33: TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+  34: CHAT_ID = "-1005933881365"
+  35: BAZA_FAJL = "prodavnice_cene.json"
+  36: MIN_POPUST = 20
+  37: DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
+  38: 
+  39: SV_MREZA = [
+  40:     ("Buzz", "www.buzzsneakers.rs", "/patike"),
+  41:     ("Buzz", "www.buzzsneakers.rs", "/odeca"),
+  42:     ("Sport Vision", "www.sportvision.rs", "/patike"),
+  43:     ("Sport Vision", "www.sportvision.rs", "/odeca"),
+  44:     ("Extra Sports", "www.extrasports.com", "/SRB_rs/patike"),
+  45:     ("Extra Sports", "www.extrasports.com", "/SRB_rs/odeca"),
+  46:     ("Tike", "www.tike.rs", "/patike"),
+  47:     ("Run n More", "www.runnmore.com", "/patike"),
+  48: ]
+  49: 
+  50: PLANETA_KATEGORIJE = ["/muskarci/obuca/patike.html", "/zene/obuca/patike.html"]
+  51: DJAK_KATEGORIJE = ["/patike", "/odeca"]
+  52: NSPORT_KATEGORIJE = ["/patike", "/odeca"]
+  53: INTERSPORT_KATEGORIJE = ["/patike", "/odeca"]
+  54: BEOSPORT_KATEGORIJE = ["/muskarci/obuca/patike", "/zene/obuca/patike"]
+  55: DECATHLON_KATEGORIJE = ["/17034-muska-obuca", "/17035-zenska-obuca"]
+  56: JASMIN_KATEGORIJE = ["/parfemi.html", "/sminka.html"]
+  57: LILLY_KATEGORIJE = [
+  58:     "/parfemi-i-toaletne-vode",
+  59:     "/sminka",
+  60:     "/lepota-i-nega/nega-lica",
+  61:     "/lepota-i-nega/nega-tela",
+  62:     "/lepota-i-nega/nega-kose",
+  63:     "/domacinstvo/pranje-vesa",
+  64:     "/domacinstvo/ciscenje",
+  65:     "/decji-kutak",
+  66: ]
+  67: 
+  68: DM_UPITI = [
+  69:     "parfem",
+  70:     "krema",
+  71:     "sampon",
+  72:     "pampers",
+  73:     "deterdzent",
+  74:     "omeksivac",
+  75:     "dezodorans",
+  76:     "gel za tusiranje",
+  77:     "pasta za zube",
+  78: ]
+  79: OFFICESHOES_KATEGORIJE = ["/patike"]
+  80: SHOESTAR_KATEGORIJE = ["/patike"]
+  81: BEBE_SAJTOVI = [
+  82:     ("Dexy Co", "https://www.dexy.co.rs", "/oprema"),
+  83:     ("Dexy Co", "https://www.dexy.co.rs", "/odeca/uzrast-0-36-meseci"),
+  84:     ("Menda", "https://www.menda.rs", "/bebi-oprema"),
+  85:     ("Menda", "https://www.menda.rs", "/decija-moda/odeca-za-bebe"),
+  86:     ("Kids Land", "https://kidsland.rs", "/oprema-za-bebe.html"),
+  87: ]
+  88: CENOTEKA_KATEGORIJE = [
+  89:     "/proizvodi/kafa-i-caj/kafa",
+  90:     "/proizvodi/meso-i-mesne-preradjevine/sveze-meso",
+  91:     "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi",
+  92:     "/proizvodi/mlecni-proizvodi/mleko",
+  93:     "/proizvodi/mlecni-proizvodi/sirevi",
+  94:     "/proizvodi/slatkisi-i-grickalice/cokolade",
+  95:     "/proizvodi/osnovne-namirnice/ulje",
+  96: ]  
+  97: IGRACKE_SAJTOVI = [
+  98:     ("Dexy Co Igračke", "https://www.dexy.co.rs", "/igracke"),
+  99:     ("Dexy Co Igračke", "https://www.dexy.co.rs", "/lego"),
+ 100:     ("Oddo Igračke", "https://oddoigracke.rs", "/igracke"),
+ 101: ]
+ 102: def nadji_sliku(link):
+ 103:     s_uni = dodaci.nadji_sliku_uni(link, skini_stranicu)
+ 104:     if s_uni: return s_uni
+ 105:     s_pw = dodaci.nadji_sliku_pw(link)
+ 106:     if s_pw: return s_pw
+ 107:     try:
+ 108:         html = skini_stranicu(link)
+ 109:         if not html:
+ 110:             return ""
+ 111:         obrasci = [
+ 112:             r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']',
+ 113:             r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']',
+ 114:             r'"image"\s*:\s*\\[?\s*"(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"',
+ 115:             r'<img[^>]+(?:data-src|src)=["\'](https?://[^"\']+\.(?:jpg|jpeg|png|webp)[^"\']*)["\']'
+ 116:         ]
+ 117:         for obr in obrasci:
+ 118:             for m in re.finditer(obr, html, re.I):
+ 119:                 slika = m.group(1).strip()
+ 120:                 if any(x in slika.lower() for x in ["logo", "icon", "sprite", "banner", "svg", "1x1", "pixel", "noimage", "no-image"]):
+ 121:                     continue
+ 122:                 if slika.startswith("//"):
+ 123:                     slika = "https:" + slika
+ 124:                 elif slika.startswith("/"):
+ 125:                     delovi = urllib.parse.urlsplit(link)
+ 126:                     slika = f"{delovi.scheme}://{delovi.netloc}{slika}"
+ 127:                 if slika.startswith("http"):
+ 128:                     return slika
+ 129:     except Exception:
+ 130:         pass
+ 131:     return ""
+ 132: 
+ 133: def _proveri_naucni_prag(soba, naslov, stara, nova):
+ 134:     if not stara or stara <= nova or nova <= 0:
+ 135:         return False
+ 136:     pop = ((stara - nova) / stara) * 100.0
+ 137:     ust = stara - nova
+ 138:     if pop > 82:
+ 139:         return False
+ 140:     s = int(soba) if str(soba).isdigit() else 0
+ 141:     if s == 2:
+ 142:         return (pop >= 30 and ust >= 2000) or (pop >= 25 and ust >= 4500)
+ 143:     if s in (3, 750):
+ 144:         return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+ 145:     if s == 4:
+ 146:         return (pop >= 25 and ust >= 1000) or (pop >= 20 and ust >= 4000)
+ 147:     if s == 5:
+ 148:         return pop >= 25 or ust >= 150
+ 149:     if s == 6:
+ 150:         return (pop >= 28 and ust >= 2500) or (pop >= 20 and ust >= 6000)
+ 151:     if s == 7:
+ 152:         return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+ 153:     if s == 9:
+ 154:         return (pop >= 30 and ust >= 1200) or (pop >= 25 and ust >= 4000)
+ 155:     if s == 250:
+ 156:         return (pop >= 30 and ust >= 1500) or (pop >= 22 and ust >= 5000)
+ 157:     if s == 271:
+ 158:         return (pop >= 25 and ust >= 1200) or (pop >= 18 and ust >= 2500)
+ 159:     if s == 274:
+ 160:         return (pop >= 25 and ust >= 600) or (pop >= 20 and ust >= 2000)
+ 161:     if s == 1188:
+ 162:         return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
+ 163:     return pop >= 30 and ust >= 1200
+ 164: 
+ 165: DNEVNI_LIMIT_SOBA = {2: 5, 3: 3, 750: 3, 4: 3, 5: 6, 6: 4, 7: 3, 8: 3, 9: 3, 250: 3, 1188: 3, 271: 3, 274: 2}
+ 166: 
+ 167: def _proveri_istoriju_i_limit(tekst, soba_id, link):
+ 168:     import os as _os, json as _js, time as _tm_r, datetime as _dt
+ 169:     _fajl = "prodavnice_cene.json"
+ 170:     try:
+ 171:         _b = _js.load(open(_fajl, encoding="utf-8")) if _os.path.exists(_fajl) else {}
+ 172:     except Exception:
+ 173:         _b = {}
+ 174:     _dan = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=1))).strftime("%Y-%m-%d")
+ 175:     _lim_klj = f"_dnevno_soba_{_dan}"
+ 176:     _lim_na_klj = f"_dnevno_neaff_{_dan}"
+ 177:     _lim_mapa = _b.get(_lim_klj, {})
+ 178:     _lim_na_mapa = _b.get(_lim_na_klj, {})
+ 179:     _s_klj = str(soba_id or "0")
+ 180:     _max_s = DNEVNI_LIMIT_SOBA.get(int(soba_id) if str(soba_id).isdigit() else 0, 3)
+ 181:     _l_low = str(link or "").lower()
+ 182:     _is_aff = any(a in _l_low for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "tpo.lu", "yesim", "dognet"))
+ 183:     _max_neaff = _max_s if str(soba_id) == "5" else max(1, int(round(_max_s * 0.30)))
+ 184:     _prekoracen = (_lim_mapa.get(_s_klj, 0) >= _max_s) or (not _is_aff and str(soba_id) != "5" and _lim_na_mapa.get(_s_klj, 0) >= _max_neaff)
+ 185:     if _prekoracen:
+ 186:         try:
+ 187:             _sad_r = _tm_r.time()
+ 188:             _rez = [x for x in _b.get("_rezerva_ponuda_48h", []) if _sad_r - x.get("ts", 0) <= 86400]
+ 189:             if link and not any(x.get("link") == link for x in _rez):
+ 190:                 _rez.append({"tekst": str(tekst), "soba_id": soba_id, "link": link, "ts": _sad_r, "is_aff": _is_aff})
+ 191:                 _b["_rezerva_ponuda_48h"] = _rez[-500:]
+ 192:                 _js.dump(_b, open(_fajl, "w", encoding="utf-8"), ensure_ascii=False)
+ 193:         except Exception:
+ 194:             pass
+ 195:         return False
+ 196:     return True
+ 197: 
+ 198: def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+ 199:     try:
+ 200:         _is_aff_r = any(a in (str(link) + " " + str(tekst)).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "dognet", "tpo.lu"))
+ 201:         if not _is_aff_r and str(soba_id) not in ("0", "5", "8", "242"):
+ 202:             _m_rad = re.search(r"(?:\(|\|\s*)([A-Za-zČĆŽŠĐčćžšđ0-9 ._-]{3,25})(?:\)|\n)", str(tekst).splitlines()[0])
+ 203:             if _m_rad:
+ 204:                 _r_ime = _m_rad.group(1).strip().lower()
+ 205:                 import datetime as _dt_r
+ 206:                 _sat_klj = f"_sat_radnja_{_dt_r.datetime.now().strftime('%Y%m%d%H')}_{soba_id}_{_r_ime}"
+ 207:                 _bz_r = _js_h.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+ 208:                 if _bz_r.get(_sat_klj, 0) >= 1:
+ 209:                     return False
+ 210:                 _bz_r[_sat_klj] = 1
+ 211:                 _js_h.dump(_bz_r, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 212:     except Exception:
+ 213:         pass
+ 214:     try:
+ 215:         _sid_i = int(soba_id) if str(soba_id).isdigit() else 0
+ 216:         if _sid_i not in (0, 5, 8) and "Stara cena:" in str(tekst) and "Nova cena:" in str(tekst):
+ 217:             _m_st2 = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
+ 218:             _m_nv2 = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
+ 219:             _m_nz2 = re.search(r"📦\s*([^\n]+)", str(tekst))
+ 220:             if _m_st2 and _m_nv2:
+ 221:                 def _pn2(v):
+ 222:                     v = v.strip()
+ 223:                     if "," in v and "." in v: return float(v.replace(".", "").replace(",", "."))
+ 224:                     if "." in v and len(v.split(".")[-1]) == 3: return float(v.replace(".", ""))
+ 225:                     return float(v.replace(",", "."))
+ 226:                 _vst2, _vnv2 = _pn2(_m_st2.group(1)), _pn2(_m_nv2.group(1))
+ 227:                 _realna_st = _vst2
+ 228:                 if link and os.path.exists("prodavnice_cene.json"):
+ 229:                     _bz2 = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+ 230:                     _rec2 = _bz2.get(link)
+ 231:                     if isinstance(_rec2, dict):
+ 232:                         _ist_c = float(_rec2.get("stara_cena") or _rec2.get("cena") or 0)
+ 233:                         if _vnv2 < _ist_c < _realna_st:
+ 234:                             _realna_st = _ist_c
+ 235:                 if _m_nz2 and ((_vst2 - _vnv2) / _vst2) >= 0.45:
+ 236:                     _ok_ep2, _ep_min2 = proveri_eponuda_cenu(_m_nz2.group(1), _vnv2)
+ 237:                     if not _ok_ep2:
+ 238:                         return False
+ 239:                     if _ep_min2 and _vnv2 < _ep_min2 < _realna_st:
+ 240:                         _realna_st = float(_ep_min2)
+ 241:                 if _realna_st < _vst2:
+ 242:                     if not _proveri_naucni_prag(_sid_i, _m_nz2.group(1) if _m_nz2 else "", _realna_st, _vnv2):
+ 243:                         return False
+ 244:                     _npop2 = int(round(((_realna_st - _vnv2) / _realna_st) * 100))
+ 245:                     _nust2 = int(round(_realna_st - _vnv2))
+ 246:                     _fmt_st2 = f"{int(round(_realna_st)):,}".replace(",", ".")
+ 247:                     _fmt_ust2 = f"{_nust2:,}".replace(",", ".")
+ 248:                     tekst = re.sub(r"Stara cena:\s*<s>[^<]+</s>", f"Stara cena: <s>{_fmt_st2} RSD</s>", str(tekst), count=1)
+ 249:                     tekst = re.sub(r"Ušteda:\s*<b>[^<]+</b>", f"Ušteda: <b>{_fmt_ust2} RSD</b>", str(tekst), count=1)
+ 250:                     tekst = re.sub(r"-\d+(?:[.,]\d+)?%", f"-{_npop2}%", str(tekst), count=1)
+ 251:     except Exception:
+ 252:         pass
+ 253: 
+ 254:     try:
+ 255:         _m_st = re.search(r"Stara cena:\s*(?:<s>)?([0-9.,]+)", str(tekst))
+ 256:         _m_nv = re.search(r"Nova cena:\s*(?:<b>)?([0-9.,]+)", str(tekst))
+ 257:         if _m_st and _m_nv:
+ 258:             def _p_num(v):
+ 259:                 v = v.strip()
+ 260:                 if "," in v and "." in v:
+ 261:                     return float(v.replace(".", "").replace(",", "."))
+ 262:                 if "." in v and len(v.split(".")[-1]) == 3:
+ 263:                     return float(v.replace(".", ""))
+ 264:                 return float(v.replace(",", "."))
+ 265:             _v_st, _v_nv = _p_num(_m_st.group(1)), _p_num(_m_nv.group(1))
+ 266:             if _v_st >= 10000 and _v_st > _v_nv:
+ 267:                 _ust_100 = f"{int(round(_v_st - _v_nv)):,}".replace(",", ".")
+ 268:                 tekst = re.sub(
+ 269:                     r"(?:PAD CENE|AKCIJA|POPUST)\s*\(([^)]+)\)\s*(-?\d+(?:[.,]\d+)?%)",
+ 270:                     rf"UŠTEDA {_ust_100} RSD (\1) \2",
+ 271:                     str(tekst),
+ 272:                     count=1
+ 273:                 )
+ 274:     except Exception:
+ 275:         pass
+ 276:     _txt_al = (str(tekst) + " " + str(link)).lower()
+ 277:     _rec_alat = (
+ 278:         "bušilic", "busilic", "бушилиц", "brusilic", "брусилиц", "tester", "тестер",
+ 279:         "trimer", "тример", "kosačic", "kosacic", "косачиц", "kosilic", "косилиц",
+ 280:         "šrafilic", "srafilic", "шрафилиц", "odvijač", "odvijac", "одвијач",
+ 281:         "kompresor", "компресор", "varenje", "варење", "zavariv", "заварив",
+ 282:         "agregat", "агрегат", "pumpa za vodu", "пумпа за воду", "hidropak", "хидропак",
+ 283:         "perač pod pritiskom", "perac pod pritiskom", "перач под притиском",
+ 284:         "ubodna", "убодна", "cirkular", "циркулар", "glodalic", "глодалиц",
+ 285:         "čekić", "cekic", "чекић", "ključev", "kljucev", "кључев", "gedor", "гедор",
+ 286:         "klešt", "klest", "клешт", "merdevin", "мердевин", "baštensk", "bastensk", "баштенск",
+ 287:         "prskalic", "прскалиц", "motokultivator", "мотокултиватор", "cepač", "cepac", "цепач",
+ 288:         "duvač lišća", "duvac lisca", "дувач лишћа", "živa ograda", "ziva ograda", "жива ограда",
+ 289:         "aku ", "аку ", "set alata", "сет алата", "kofer sa alatom", "кофер са алатом",
+ 290:         "makita", "макита", "dewalt", "деволт", "milwaukee", "милвоки", "einhell", "ајнхел",
+ 291:         "metabo", "метабо", "hilti", "хилти", "black+decker", "black & decker", "black&decker",
+ 292:         "stanley", "стенли", "skil", "скил", "ryobi", "риоби", "worx", "parkside", "парксајд",
+ 293:         "scheppach", "шепах", "fieldmann", "филдман", "iskra", "искра", "ingco", "ингко",
+ 294:         "womax", "вомакс", "graphite", "yato", "dremel", "дремел", "karcher", "kärcher", "керхер",
+ 295:         "lavor", "лавор", "stihl", "штил", "husqvarna", "хускварна", "villager", "вилиџер",
+ 296:         "al-ko", "gardena", "гардена", "fiskars", "фискарс", "oleo-mac", "unior", "униор",
+ 297:         "knipex", "книпекс", "wera", "wiha", "beta", "facom", "proxxon", "tactix", "hogert",
+ 298:         "kraft&dele", "kzubr", "bavaria", "stayer", "perles", "fein", "festool", "фестул",
+ 299:         "hikoki", "хикоки", "rotary", "rothenberger", "ridgid", "telwin", "hugong", "varstroj",
+ 300:         "варстрој", "okov", "оков", "woby", "воби", "uradi sam", "уради сам"
+ 301:     )
+ 302:     _nije_bela_tehnika = not any(b in _txt_al for b in ("veš mašin", "ves masin", "frižider", "frizider", "sudomašin", "sudomasin", "usisivač", "usisivac", "mikser", "blender", "pegla", "fen za kosu"))
+ 303:     if soba_id in (250, 4, 5, 3) and _nije_bela_tehnika and (any(k in _txt_al for k in _rec_alat) or ("bosch" in _txt_al and soba_id in (250, 5))):
+ 304:         soba_id = 1188
+ 305:     import re as _re_h, json as _js_h
+ 306:     _ok_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
+ 307:     _oz_il = _ak_il = None; _nv_il = _st_il = 0
+ 308:     _b_il = _js_h.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+ 309:     import datetime as _dt_h
+ 310:     _lk_il = f"_dnevno_soba_{_dt_h.datetime.now(_dt_h.timezone(_dt_h.timedelta(hours=1))).strftime('%Y-%m-%d')}"
+ 311:     _sk_il = str(soba_id or "0")
+ 312: 
+ 313:     if not _ok_il:
+ 314:         return
+ 315:     if _oz_il and _oz_il.strip() not in str(tekst):
+ 316:         tekst = _oz_il + str(tekst)
+ 317:     _lim_m = _b_il.get(_lk_il, {})
+ 318:     _lim_m[_sk_il] = _lim_m.get(_sk_il, 0) + 1
+ 319:     _b_il[_lk_il] = _lim_m
+ 320:     if _ak_il and _nv_il > 0:
+ 321:         _ist_m = _b_il.get("_istorija_objava", {})
+ 322:         _ist_m[_ak_il] = {"cena": _nv_il, "stara": _st_il, "redovna": False}
+ 323:         if len(_ist_m) > 5000:
+ 324:             for _k_del in list(_ist_m.keys())[:-5000]:
+ 325:                 del _ist_m[_k_del]
+ 326:         _b_il["_istorija_objava"] = _ist_m
+ 327:     try:
+ 328:         _js_h.dump(_b_il, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+ 329:     except Exception:
+ 330:         pass
+ 331:     _m_h = _re_h.search(r"(-?\d{2})%", str(tekst))
+ 332:     if _m_h:
+ 333:         _p_h = abs(int(_m_h.group(1)))
+ 334:         _ht = "#popust50" if _p_h >= 50 else ("#popust40" if _p_h >= 40 else ("#popust30" if _p_h >= 30 else ("#popust20" if _p_h >= 20 else "")))
+ 335:         if _ht and _ht not in tekst:
+ 336:             tekst = tekst.rstrip() + "\n" + _ht
+ 337:     if "Ušteda:" not in str(tekst) and "Nova cena:" in str(tekst):
+ 338:         _ms = _re_h.search(r"Stara cena:[^0-9]*([0-9.,]+)", str(tekst))
+ 339:         _mn = _re_h.search(r"Nova cena:[^0-9]*([0-9.,]+)", str(tekst))
+ 340:         if _ms and _mn:
+ 341:             _s1, _n1 = _ms.group(1), _mn.group(1)
+ 342:             _vs = float(_s1.replace(",", "")) if ("." in _s1 and "," in _s1) else float(_s1.replace(".", "").replace(",", "."))
+ 343:             _vn = float(_n1.replace(",", "")) if ("." in _n1 and "," in _n1) else float(_n1.replace(".", "").replace(",", "."))
+ 344:             if _vs > _vn:
+ 345:                 _u_str = f"{(_vs - _vn):,.0f}".replace(",", ".")
+ 346:                 tekst = chr(10).join((ln + chr(10) + f"💰 Ušteda: <b>{_u_str} RSD</b>") if "Nova cena:" in ln else ln for ln in str(tekst).split(chr(10)))
+ 347:     import datetime
+ 348:     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
+ 349:     if _sat_sr >= 23 or _sat_sr < 7:
+ 350:         print("TIHI NOCNI REZIM (23:00-07:00h): preskacem slanje u Telegram da ne budim korisnike.", flush=True)
+ 351:         return
+ 352:     import time; time.sleep(3.5)
+ 353:     domen = "api.telegram.org"
+ 354:     slika = slika or (nadji_sliku(link) if link else "")
+ 355:     if slika:
+ 356:         try:
+ 357:             req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})
+ 358:             img_bytes = urllib.request.urlopen(req_img, timeout=12).read()
+ 359:             if len(img_bytes) > 1500:
+ 360:                 bnd = "----RadarBoundary7MA4YWxkTrZu0gW"
+ 361:                 crlf = bytes([13, 10])
+ 362:                 delovi = []
+ 363:                 polja = {"chat_id": str(CHAT_ID), "caption": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst), "link_preview_options": json.dumps({"url": "https://yesim.app", "prefer_large_media": True} if soba_id == 8 else ({"url": re.match(r"https?://[^/]+", link).group(0), "prefer_large_media": True} if (link and "jasmin.rs" in link.lower()) else {"prefer_large_media": True}))}
+ 364:                 if soba_id:
+ 365:                     polja["message_thread_id"] = str(soba_id)
+ 366:                 for k, v in polja.items():
+ 367:                     delovi.append(("--" + bnd).encode("utf-8") + crlf + ("Content-Disposition: form-data; name="" + k + """).encode("utf-8") + crlf + crlf + v.encode("utf-8") + crlf)
+ 368:                 delovi.append((b"--" + bnd.encode() + crlf + b"Content-Disposition: form-data; name=photo; filename=slika.jpg" + crlf + b"Content-Type: image/jpeg" + crlf + crlf + img_bytes + crlf + b"--" + bnd.encode() + b"--" + crlf))
+ 369:                 body = b"".join(delovi)
+ 370:                 url = "https://" + domen + "/bot" + TOKEN + "/sendPhoto"
+ 371:                 zahtev = urllib.request.Request(url, data=body, headers={"Content-Type": "multipart/form-data; boundary=" + bnd})
+ 372:                 with urllib.request.urlopen(zahtev, timeout=20) as odgovor:
+ 373:                     _res_tg = json.loads(odgovor.read().decode("utf-8"))
+ 374:                     try:
+ 375:                         import cistac_7dana as _c7
+ 376:                         _c7.zabelezi_poruku(_res_tg, soba_id)
+ 377:                     except Exception:
+ 378:                         pass
+ 379:                     return _res_tg
+ 380:         except Exception:
+ 381:             pass
+ 382:     url = "https://" + domen + "/bot" + TOKEN + "/sendMessage"
+ 383:     parametri = {"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": ("t.me/radarpopusta" in tekst)}
+ 384:     if soba_id:
+ 385:         parametri["message_thread_id"] = soba_id
+ 386:     podaci = urllib.parse.urlencode(parametri).encode("utf-8")
+ 387:     zahtev = urllib.request.Request(url, data=podaci)
+ 388:     try:
+ 389:         with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+ 390:             _res_tg = json.loads(odgovor.read().decode("utf-8"))
+ 391:             try:
+ 392:                 import cistac_7dana as _c7
+ 393:                 _c7.zabelezi_poruku(_res_tg, soba_id)
+ 394:             except Exception:
+ 395:                 pass
+ 396:             return _res_tg
+ 397:     except Exception as e:
+ 398:         print("Greska pri slanju na Telegram:", e)
+ 399: 
+ 400: def skini_stranicu(url):
+ 401:     zaglavlje = {
+ 402:         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+ 403:         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+ 404:         "Accept-Language": "sr-RS,sr;q=0.9,en-US;q=0.8,en;q=0.7",
+ 405:         "Accept-Encoding": "gzip",
+ 406:         "Referer": "https://google.rs",
+ 407:     }
+ 408:     kandidati = [url]
+ 409:     if "://" in url and "://www." not in url:
+ 410:         kandidati.append(url.replace("://", "://www.", 1))
+ 411: 
+ 412:     for meta_url in kandidati:
+ 413:         try:
+ 414:             zahtev = urllib.request.Request(meta_url, headers=zaglavlje)
+ 415:             with urllib.request.urlopen(zahtev, timeout=15) as odgovor:
+ 416:                 podaci = odgovor.read()
+ 417:                 if odgovor.info().get("Content-Encoding") == "gzip":
+ 418:                     podaci = gzip.decompress(podaci)
+ 419:                 html = podaci.decode("utf-8", errors="ignore")
+ 420:                 if len(html) > 2500 and ("RSD" in html or "din" in html or "€" in html or "price" in html):
+ 421:                     return html
+ 422:         except Exception:
+ 423:             pass
+ 424: 
+ 425:     # Rezervni citac za sajtove koji traze JavaScript (ePonuda, Cenoteka, IKEA, JYSK...)
+ 426:     try:
+ 427:         jina_url = f"https://jina.ai{url}"
+ 428:         zahtev_jina = urllib.request.Request(jina_url, headers={"User-Agent": "Mozilla/5.0"})
+ 429:         with urllib.request.urlopen(zahtev_jina, timeout=20) as odgovor:
+ 430:             return odgovor.read().decode("utf-8", errors="ignore")
+ 431:     except Exception:
+ 432:         return ""
+ 433: 
+ 434: def ocisti_cenu(tekst):
+ 435:   cisto = re.sub(r"[^\d,\.]", "", tekst)
+ 436:   if "," in cisto and "." in cisto:
+ 437:     cisto = cisto.replace(".", "").replace(",", ".")
+ 438:   elif "." in cisto and len(cisto.split(".")[-1]) == 3:
+ 439:     cisto = cisto.replace(".", "")
+ 440:   elif "," in cisto:
+ 441:     cisto = cisto.replace(",", ".")
+ 442:   return float(cisto)
+ 443: 
+ 444: 
+ 445: def skeniraj_sv_mrezu(baza):
+ 446:   for ime_radnje, domen, kategorija in SV_MREZA:
+ 447:     print(f"Skeniram {ime_radnje} ({kategorija})...")
+ 448:     for strana in range(1, 4):
+ 449:       url = "https://" + domen + kategorija + (
+ 450:           "" if strana == 1 else "/page-" + str(strana - 1)
+ 451:       )
+ 452:       try:
+ 453:         html = skini_stranicu(url)
+ 454:       except Exception:
+ 455:         break
+ 456:       kartice = html.split('class="item-data')
+ 457:       novih = 0
+ 458:       for kartica in kartice[1:]:
+ 459:         link_m = re.search(r'<a[^>]+href="([^"]+)"[^>]+title="([^"]+)"', kartica)
+ 460:         cena_m = re.search(
+ 461:             r'class="current-price[^"]*".*?<span class="value">([\d\.,]+)</span>',
+ 462:             kartica,
+ 463:             re.S,
+ 464:         )
+ 465:         if link_m and cena_m:
+ 466:           link = link_m.group(1).strip()
+ 467:           if not link.startswith("http"):
+ 468:             link = "https://" + domen + link
+ 469:           try:
+ 470:             cena = ocisti_cenu(cena_m.group(1))
+ 471:             if link not in baza:
+ 472:               baza[link] = {
+ 473:                   "radnja": ime_radnje,
+ 474:                   "naziv": link_m.group(2).strip(),
+ 475:                   "cena": cena,
+ 476:                   "tag": "#sport",
+ 477:               }
+ 478:               novih += 1
+ 479:           except Exception:
+ 480:             pass
+ 481:       if novih == 0:
+ 482:         break
+ 483:       time.sleep(0.6)
+ 484: 
+ 485: 
+ 486: def skeniraj_magento(ime_radnje, domen, kategorije, baza):
+ 487:   for kat in kategorije:
+ 488:     print(f"Skeniram {ime_radnje} ({kat})...")
+ 489:     for strana in range(1, 4):
+ 490:       url = "https://" + domen + kat + "?p=" + str(strana)
+ 491:       try:
+ 492:         html = skini_stranicu(url)
+ 493:       except Exception:
+ 494:         break
+ 495:       stavke = re.findall(
+ 496:           r'class="product-item-link"[^>]+href="([^"]+)"[^>]*>([^<]+)</a>.*?data-price-amount="([\d\.]+)"',
+ 497:           html,
+ 498:           re.S,
+ 499:       )
+ 500:       novih = 0
+ 501:       for link, naziv, cena_str in stavke:
+ 502:         link = link.strip()
+ 503:         if link not in baza:
+ 504:           baza[link] = {
+ 505:               "radnja": ime_radnje,
+ 506:               "naziv": naziv.strip(),
+ 507:               "cena": float(cena_str),
+ 508:               "tag": "#sport",
+ 509:           }
+ 510:           novih += 1
+ 511:       if novih == 0:
+ 512:         break
+ 513:       time.sleep(0.6)
+ 514:               
+ 515:       time.sleep(0.6)
+ 516: def skeniraj_djak_nsport(baza):
+ 517:   radnje = [
+ 518:       ("Đak Sport", "://djaksport.com", DJAK_KATEGORIJE, r"([\d\.]+,\d{2})\s*RSD"),
+ 519:       ("N Sport", "www.n-sport.net", NSPORT_KATEGORIJE, r"([\d\.]+)\s*RSD"),
+ 520:   ]
+ 521:   for ime_radnje, domen, kategorije, cena_regex in radnje:
+ 522:     for kat in kategorije:
+ 523:       print(f"Skeniram {ime_radnje} ({kat})...")
+ 524:       for strana in range(1, 4):
+ 525:         url = "https://" + domen + kat + "?page=" + str(strana)
+ 526:         try:
+ 527:           html = skini_stranicu(url)
+ 528:         except Exception:
+ 529:           break
+ 530:         obrazac = (
+ 531:             r'<a[^>]+href="(https://'
+ 532:             + re.escape(domen)
+ 533:             + r'/[^"]+)"[^>]*title="([^"]+)"[^>]*>.*?'
+ 534:             + cena_regex
+ 535:         )
+ 536:         stavke = re.findall(obrazac, html, re.S)
+ 537:         novih = 0
+ 538:         for link, naziv, cena_str in stavke:
+ 539:           try:
+ 540:             cena = ocisti_cenu(cena_str)
+ 541:             if link not in baza:
+ 542:               baza[link] = {
+ 543:                   "radnja": ime_radnje,
+ 544:                   "naziv": naziv.strip(),
+ 545:                   "cena": cena,
+ 546:                   "tag": "#sport",
+ 547:               }
+ 548:               novih += 1
+ 549:           except Exception:
+ 550:             pass
+ 551:         if novih == 0:
+ 552:           break
+ 553:         time.sleep(0.6)
+ 554: 
+ 555: 
+ 556: def skeniraj_decathlon(baza):
+ 557:   domen = "www.decathlon.rs"
+ 558:   for kat in DECATHLON_KATEGORIJE:
+ 559:     print(f"Skeniram Decathlon ({kat})...")
+ 560:     try:
+ 561:       html = skini_stranicu("https://" + domen + kat)
+ 562:     except Exception:
+ 563:       break
+ 564:     stavke = re.findall(
+ 565:         r'"name":"([^"]+)","offers":\{"@type":"Offer","price":"([\d\.]+)"[^}]*"url":"(https://www\.decathlon\.rs/[^"]+)"',
+ 566:         html,
+ 567:     )
+ 568:     for naziv, cena_str, link in stavke:
+ 569:       if link not in baza:
+ 570:         baza[link] = {
+ 571:             "radnja": "Decathlon",
+ 572:             "naziv": naziv.strip(),
+ 573:             "cena": float(cena_str),
+ 574:             "tag": "#sport",
+ 575:         }
+ 576:     time.sleep(0.6)
+ 577: 
+ 578: 
+ 579: def skeniraj_jasmin(baza):
+ 580:   domen = "www.jasmin.rs"
+ 581:   for kat in JASMIN_KATEGORIJE:
+ 582:     print(f"Skeniram Jasmin ({kat})...")
+ 583:     for strana in range(1, 4):
+ 584:       url = "https://" + domen + kat + "?p=" + str(strana)
+ 585:       try:
+ 586:         html = skini_stranicu(url)
+ 587:       except Exception:
+ 588:         break
+ 589:       stavke = re.findall(
+ 590:           r'\{"item_name":"([^"]+)","item_id":"([^"]+)","currency":"RSD","item_category":"[^"]*","price":([\d\.]+)',
+ 591:           html,
+ 592:       )
+ 593:       novih = 0
+ 594:       for naziv, item_id, cena_str in stavke:
+ 595:         cist_naziv = naziv.encode("utf-8").decode(
+ 596:             "unicode_escape", errors="ignore"
+ 597:         )
+ 598:         kljuc = "https://" + domen + "/catalogsearch/result/?q=" + item_id
+ 599:         if kljuc not in baza:
+ 600:           baza[kljuc] = {
+ 601:               "radnja": "Jasmin",
+ 602:               "naziv": cist_naziv,
+ 603:               "cena": float(cena_str),
+ 604:               "tag": "#parfemi",
+ 605:           }
+ 606:           novih += 1
+ 607:       if novih == 0:
+ 608:         break
+ 609:       time.sleep(0.6)
+ 610: def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=False):
+ 611:     for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html, re.S | re.I):
+ 612:         try:
+ 613:             pod = json.loads(m.group(1).strip())
+ 614:             stavke = pod if isinstance(pod, list) else [pod]
+ 615:             for st in stavke:
+ 616:                 if isinstance(st, dict) and st.get("@type") == "Product":
+ 617:                     naziv = str(st.get("name", "")).strip()
+ 618:                     ponuda = st.get("offers", {})
+ 619:                     if isinstance(ponuda, list) and ponuda:
+ 620:                         ponuda = ponuda[0]
+ 621:                     cena_raw = ponuda.get("price") if isinstance(ponuda, dict) else None
+ 622:                     link_raw = ponuda.get("url") if isinstance(ponuda, dict) else st.get("url", "")
+ 623:                     if naziv and cena_raw and link_raw:
+ 624:                         cena = float(str(cena_raw).replace(",", "."))
+ 625:                         if cena > 100:
+ 626:                             baza[str(link_raw)] = {"radnja": radnja, "naziv": naziv[:120], "cena": cena, "tag": tag}
+ 627:         except Exception:
+ 628:             pass
+ 629: 
+ 630:     if not html:
+ 631:         return
+ 632: 
+ 633:     # 1. Cita JSON-LD i meta/data-price atribute (IKEA, Gigatron, BC Group, CT Shop, ePonuda)
+ 634:     json_stavke = re.findall(
+ 635:         r'"name"\s*:\s*"([^"]{5,120})".{0,500}?"price"\s*:\s*"?(\d+(?:\.\d+)?)"?',
+ 636:         html,
+ 637:         re.S,
+ 638:     )
+ 639:     for naziv_raw, cena_str in json_stavke:
+ 640:         try:
+ 641:             naziv = naziv_raw.encode("utf-8").decode("unicode_escape", errors="ignore").strip()
+ 642:             cena = float(cena_str)
+ 643:             if cena < 50 or len(naziv) < 5:
+ 644:                 continue
+ 645:             kljuc = f"{domen}/#{radnja}-{naziv[:40]}"
+ 646:             if kljuc not in baza:
+ 647:                 baza[kljuc] = {
+ 648:                     "radnja": radnja,
+ 649:                     "naziv": naziv,
+ 650:                     "cena": cena,
+ 651:                     "valuta": "EUR" if je_putovanje and cena < 2000 else "RSD",
+ 652:                     "tag": tag,
+ 653:                 }
+ 654:         except Exception:
+ 655:             pass
+ 656: 
+ 657:     # 2. Cita kartice proizvoda (i HTML <a> i Markdown [Naziv](link) iz r.jina.ai)
+ 658:     blokovi = re.findall(
+ 659:         r'<a[^>]+href=[\'"]([^\'"]+)[\'"][^>]*>(.*?)</a>(.*?)(?=<a[^>]+href|$)',
+ 660:         html,
+ 661:         re.S,
+ 662:     )
+ 663:     for href, unutra_html, posle_html in blokovi:
+ 664:         if any(x in href.lower() for x in ["javascript:", "mailto:", "tel:", "#", "facebook", "instagram", "youtube", "login", "korpa", "cart"]):
+ 665:             continue
+ 666:         naziv = re.sub(r"<[^>]+>", " ", unutra_html).strip()
+ 667:         naziv = re.sub(r"\s+", " ", naziv)
+ 668:         naziv_cist = re.sub(r"\d[\d\s.,]{1,12}\s*(?:RSD|din\.?|€|EUR).*", "", naziv, flags=re.I).strip()
+ 669:         if len(naziv_cist) < 5 or len(naziv_cist) > 130:
+ 670:             continue
+ 671: 
+ 672:         tekst_za_cenu = unutra_html + " " + posle_html[:600]
+ 673:         if je_putovanje:
+ 674:             cene_eur = re.findall(r"(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|EUR|evra)", tekst_za_cenu, re.I)
+ 675:             cene_rsd = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", tekst_za_cenu, re.I)
+ 676:             if cene_eur:
+ 677:                 cena_val = float(cene_eur[-1].replace(",", "."))
+ 678:                 valuta = "EUR"
+ 679:             elif cene_rsd:
+ 680:                 cena_val = ocisti_cenu(cene_rsd[-1].replace(" ", ""))
+ 681:                 valuta = "RSD"
+ 682:             else:
+ 683:                 continue
+ 684:             if cena_val <= 15:
+ 685:                 continue
+ 686:         else:
+ 687:             cene = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", tekst_za_cenu, re.I)
+ 688:             if not cene:
+ 689:                 continue
+ 690:             cena_val = ocisti_cenu(cene[-1].replace(" ", ""))
+ 691:             valuta = "RSD"
+ 692:             if cena_val < 50:
+ 693:                 continue
+ 694: 
+ 695:         link = href if href.startswith("http") else domen.rstrip("/") + "/" + href.lstrip("/")
+ 696:         if link not in baza:
+ 697:             baza[link] = {
+ 698:                 "radnja": radnja,
+ 699:                 "naziv": naziv_cist,
+ 700:                 "cena": cena_val,
+ 701:                 "valuta": valuta,
+ 702:                 "tag": tag,
+ 703:             }
+ 704: 
+ 705:     # 3. Cita Markdown [Naziv](link) koji vraca r.jina.ai
+ 706:     md_stavke = re.findall(r"\[([^\]]{5,120})\]\((https?://[^\s\)]+)\)(.{0,350})", html, re.S)
+ 707:     for naziv_raw, link, posle_md in md_stavke:
+ 708:         if any(x in link.lower() for x in ["facebook", "instagram", "youtube", "login", "korpa", "cart", "mailto:", "tel:"]):
+ 709:             continue
+ 710:         naziv_cist = re.sub(r"\s+", " ", naziv_raw).strip()
+ 711:         cene = re.findall(r"(\d[\d\s.]{2,10}(?:,\d{2})?)\s*(?:RSD|din\.?)", posle_md, re.I)
+ 712:         if not cene or link in baza:
+ 713:             continue
+ 714:         cena_val = ocisti_cenu(cene[-1].replace(" ", ""))
+ 715:         if cena_val >= 50:
+ 716:             baza[link] = {
+ 717:                 "radnja": radnja,
+ 718:                 "naziv": naziv_cist,
+ 719:                 "cena": cena_val,
+ 720:                 "valuta": "RSD",
+ 721:                 "tag": tag,
+ 722:             }
+ 723: DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
+ 724: 
+ 725: def skeniraj_dm(baza):
+ 726:     for kat in DM_KATEGORIJE:
+ 727:         print(f"Skeniram dm ({kat})...")
+ 728:         try:
+ 729:             url = f"https://dm.rs{kat}"
+ 730:             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+ 731:             with urllib.request.urlopen(req, timeout=15) as r:
+ 732:                 podaci = json.loads(r.read().decode("utf-8"))
+ 733:             for p in podaci.get("products", []):
+ 734:                 naziv = f"{p.get('brandName', '')} {p.get('title', '')}".strip()
+ 735:                 cena_obj = p.get("price", {})
+ 736:                 cena = float(cena_obj.get("price", {}).get("value", 0))
+ 737:                 rel_url = p.get("relativeUrl", "")
+ 738:                 if naziv and cena > 50 and rel_url:
+ 739:                     link = f"https://dm.rs{rel_url}"
+ 740:                     baza[link] = {
+ 741:                         "radnja": "dm drogerie",
+ 742:                         "naziv": naziv,
+ 743:                         "cena": cena,
+ 744:                         "valuta": "RSD",
+ 745:                         "tag": "#parfemi",
+ 746:                     }
+ 747:         except Exception:
+ 748:             pass
+ 749:         time.sleep(0.4)
+ 750:             
+ 751: 
+ 752: PLAYWRIGHT_SAJTOVI = [
+ 753:     ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
+ 754:     ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
+ 755:     ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
+ 756:     ("Sinsay", "https://sinsay.com", "/rs/sr/kuca", "#kuca"),
+ 757:     ("Pepco", "https://pepco.rs", "/proizvodi/zene/", "#moda"),
+ 758:     ("Pepco", "https://pepco.rs", "/proizvodi/deca/", "#bebe"),
+ 759:     ("Pepco", "https://pepco.rs", "/proizvodi/kuca/", "#kuca"),
+ 760:     ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
+ 761:     ("Jysk", "https://jysk.rs", "/akcija", "#kuca"),
+ 762:     ("Djaksport", "https://djaksport.com", "/praznicni-popusti?erp_gender=ds_muskarci", "#patike #sport"),
+ 763:     ("Unitech", "https://www.unitech.rs", "/lista/proizvodi-na-akciji", "#parfemi"),
+ 764:     ("Alexandar Cosmetics", "https://alexandar-cosmetics.com", "/index.php/akcija", "#kozmetika"),
+ 765:     ("Sportvision", "https://www.sportvision.rs", "/proizvodi/outlet-ponuda", "#patike #sport"),
+ 766:     ("Petspot", "https://petspot.rs", "/proizvodi_na_akciji", "#akcija"),
+ 767:     ("Matis", "https://matis.rs", "/outlet/", "#kuca"),
+ 768:     ("Stefantekstil", "https://www.stefantekstil.rs", "/kategorija/akcija", "#akcija"),
+ 769:     ("Ikea", "https://www.ikea.com", "/rs/sr/offers/", "#kuca #namestaj"),
+ 770:     ("Knjizare Vulkan", "https://www.knjizare-vulkan.rs", "/akcije", "#akcija"),
+ 771:     ("Atom", "https://www.atom.rs", "/akcije", "#tehnika"),
+ 772:     ("Apotekasrbotrade", "https://www.apotekasrbotrade.rs", "/promocija", "#apoteke #suplementi"),
+ 773:     ("Fabuspot", "https://fabuspot.rs", "/fabuspot/fabu-box/winter-2026-proizvod-2695/?promotion=wczge44dd3d3", "#kozmetika"),
+ 774:     ("Buzzsneakers", "https://www.buzzsneakers.rs", "/proizvodi/buzz-running-offer-men/", "#patike #sport"),
+ 775:     ("Benu", "https://www.benu.rs", "/benu-plus-akcije", "#apoteke #suplementi"),
+ 776:     ("Ekupi", "https://www.ekupi.rs", "/rs/Philips-akcija", "#tehnika"),
+ 777:     ("Ogistra Nutrition Shop", "https://www.ogistra-nutrition-shop.com", "/108-super-akcije", "#apoteke #suplementi"),
+ 778: ]
+ 779: 
+ 780: 
+ 781: def skeniraj_sa_chromeom(baza):
+ 782:     try:
+ 783:         if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
+ 784:         from playwright.sync_api import sync_playwright
+ 785:         with sync_playwright() as p:
+ 786:             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+ 787:             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+ 788:             for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in PLAYWRIGHT_SAJTOVI]:
+ 789:                 print(f"Chrome skenira {radnja} ({kat})...")
+ 790:                 try:
+ 791:                     page.goto(f"{domen}{kat}", timeout=25000, wait_until="domcontentloaded")
+ 792:                     page.wait_for_timeout(2500)
+ 793:                     page.evaluate("window.scrollTo(0, document.body.scrollHeight/2);")
+ 794:                     page.wait_for_timeout(1500)
+ 795:                     izvuci_artikle_univerzalno(page.content(), domen, radnja, tag, baza)
+ 796:                 except Exception:
+ 797:                     pass
+ 798:             browser.close()
+ 799:     except Exception as e:
+ 800:         print(f"Chrome greska: {e}")
+ 801: 
+ 802: def skeniraj_bebe(baza):
+ 803:     skeniraj_sa_chromeom(baza)
+ 804: 
+ 805: def skeniraj_cenoteku(baza):
+ 806:     try:
+ 807:         if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
+ 808:         from playwright.sync_api import sync_playwright
+ 809:         with sync_playwright() as p:
+ 810:             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+ 811:             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+ 812:             kategorije = ["/kategorija/kafa", "/kategorija/detergenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje"]
+ 813:             for kat in kategorije:
+ 814:                 print(f"Chrome skenira Cenoteka ({kat})...")
+ 815:                 try:
+ 816:                     page.goto(f"https://cenoteka.rs{kat}", timeout=25000, wait_until="domcontentloaded")
+ 817:                     page.wait_for_timeout(2500)
+ 818:                     izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
+ 819:                 except Exception:
+ 820:                     pass
+ 821:             browser.close()
+ 822:     except Exception as e:
+ 823:         print(f"Cenoteka Chrome info: {e}")
+ 824: 
+ 825: def skeniraj_tehniku(baza):
+ 826:     pass
+ 827: 
+ 828: 
+ 829: def skeniraj_igracke(baza):
+ 830:     pass
+ 831: 
+ 832: 
+ 833: def skeniraj_modu(baza):
+ 834:     pass
+ 835: 
+ 836: 
+ 837: def skeniraj_putovanja(baza):
+ 838:     pass
+ 839: 
+ 840: 
+ 841: def skeniraj_dekor_i_alate(baza):
+ 842:     pass
+ 843: 
+ 844: def pokreni_radar():
+ 845:   baza_tg = {}
+ 846:   if os.path.exists(BAZA_FAJL):
+ 847:     with open(BAZA_FAJL, "r", encoding="utf-8") as f:
+ 848:       txt_f = f.read().strip(); baza_tg = json.JSONDecoder().raw_decode(txt_f)[0] if txt_f else {}
+ 849: 
+ 850:   novi_podaci = {}
+ 851:   skeniraj_sv_mrezu(novi_podaci)
+ 852:   skeniraj_magento(
+ 853:       "Planeta Sport", "planetasport.rs", PLANETA_KATEGORIJE, novi_podaci
+ 854:     )
+ 855:   skeniraj_magento(
+ 856:       "Intersport", "www.intersport.rs", INTERSPORT_KATEGORIJE, novi_podaci
+ 857:     )
+ 858:   skeniraj_magento(
+ 859:       "Beosport", "www.beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
+ 860:     )
+ 861:   skeniraj_magento(
+ 862:       "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
+ 863:     )
+ 864:   skeniraj_magento(
+ 865:       "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
+ 866:     ) 
+ 867:   skeniraj_djak_nsport(novi_podaci)
+ 868:   skeniraj_decathlon(novi_podaci)
+ 869:   skeniraj_jasmin(novi_podaci)
+ 870:   skeniraj_dm(novi_podaci)
+ 871:   skeniraj_bebe(novi_podaci)
+ 872:   skeniraj_cenoteku(novi_podaci)
+ 873:   skeniraj_tehniku(novi_podaci)
+ 874:   skeniraj_igracke(novi_podaci)
+ 875:   skeniraj_modu(novi_podaci)
+ 876:   skeniraj_putovanja(novi_podaci)
+ 877:   skeniraj_dekor_i_alate(novi_podaci)
+ 878:   if not novi_podaci:
+ 879:     print("Nisam uspeo da ucitam proizvode.")
+ 880:     return
+ 881: 
+ 882:   broj_snizenja = 0
+ 883:   for link, info in novi_podaci.items():
+ 884:         radnja = info["radnja"]
+ 885:         naziv = info["naziv"]
+ 886:         nova_cena = info["cena"]
+ 887:         valuta = info.get("valuta", "RSD")
+ 888:         tag = info.get("tag", "#popust")
+ 889:       
+ 890:         if link in baza_tg:
+ 891:           stara_cena = baza_tg[link]["cena"]
+ 892:           popust = 0
+ 893:           if nova_cena < stara_cena:
+ 894:             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
+ 895:             if radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
+ 896:               ikonica, soba_id, prag = "🧴", 3, 10
+ 897:             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]:
+ 898:               ikonica, soba_id, prag = "🍼", 4, 10
+ 899:             elif radnja in [
+ 900:                 "Market (Cenoteka)",
+ 901:                 "JYSK",
+ 902:                 "Emmezeta",
+ 903:                 "Forma Ideale",
+ 904:                 "IKEA Srbija",
+ 905:                 "Lesnina XXXL",
+ 906:             ]:
+ 907:               ikonica, soba_id, prag = "🏠", 250, 10
+ 908:             elif radnja in [
+ 909:                 "Tehnika (ePonuda)",
+ 910:                 "BC Group",
+ 911:                 "CT Shop",
+ 912:                 "Monitor",
+ 913:                 "Exceed",
+ 914:                 "Jakov Sistem",
+ 915:                 "VIP House",
+ 916:                 "Dr Techno",
+ 917:                 "Woby Haus",
+ 918:                 "Okov",
+ 919:                 "Uradi Sam",
+ 920:                 "Crafter",
+ 921:             ]:
+ 922:               ikonica, soba_id, prag = "💻", 6, 20
+ 923:             elif radnja in [
+ 924:                 "Pertini",
+ 925:                 "Dexy Co Igračke",
+ 926:                 "Kocka Kockica",
+ 927:                 "Lavirint",
+ 928:                 "Oddo Igračke",
+ 929:             ]:
+ 930:               ikonica, soba_id, prag = "🧸", 7, 25
+ 931:             elif radnja in [
+ 932:                 "KonTiki",
+ 933:                 "Filip Travel",
+ 934:                 "Big Blue",
+ 935:                 "Travelland",
+ 936:                 "Argus Tours",
+ 937:                 "Avio karte (LowCost)",
+ 938:                 "Avio karte (Avio.rs)",
+ 939:             ]:
+ 940:               ikonica, soba_id, prag = "✈️", 8, 15
+ 941:             elif radnja in [
+ 942:                 "Fashion & Friends",
+ 943:                 "Remiks",
+ 944:                 "XYZ Fashion",
+ 945:                 "Movem (Levi's/Hugo)",
+ 946:                 "Tom Tailor",
+ 947:                 "Legend",
+ 948:                 "P.S. Fashion",
+ 949:                 "Bata",
+ 950:                 "Obuća Metro",
+ 951:                 "Obuća Africa",
+ 952:             ]:
+ 953:               ikonica, soba_id, prag = "👗", 9, 30
+ 954:             else:
+ 955:               ikonica, soba_id, prag = "👟", 2, 30
+ 956: 
+ 957:             if popust >= prag and (soba_id == 8 or _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
+ 958:                 if soba_id == 2 and globals().setdefault("_patike_krug", 0) >= 1: continue
+ 959:                 if soba_id == 2: globals()["_patike_krug"] = globals().get("_patike_krug", 0) + 1
+ 960:                 broj_snizenja += 1
+ 961:                 poruka = (
+ 962:                 f"🔥 <b>PAD CENE ({radnja}) -{popust}%</b>\n\n"
+ 963:                 f"{ikonica} <b>{naziv}</b>\n"
+ 964:                 f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
+ 965:                 f"✅ Nova cena: <b>{nova_cena:,.2f} {valuta}</b>\n"
+ 966:                 f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
+ 967:                 f"{tag}"
+ 968:             )
+ 969:                 posalji_telegram(poruka, soba_id, link=link)
+ 970: 
+ 971:         baza_tg[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
+ 972:   for link, info in novi_podaci.items():
+ 973:         if link not in baza_tg:
+ 974:             baza_tg[link] = info
+ 975:         if "_r_poslato" not in locals():
+ 976:             _r_poslato = set(baza_tg.get("_radar_poslato", []))
+ 977:             _r_po_radnji = {}
+ 978:             _r_ukupno = 0
+ 979:         if link not in _r_poslato and _r_ukupno < 6:
+ 980:             _rad = info.get("radnja", "")
+ 981:             _naz = info.get("naziv", "")
+ 982:             _nov = info.get("cena", 0)
+ 983:             _str = info.get("stara_cena", 0)
+ 984:             _val = info.get("valuta", "RSD")
+ 985:             _tag = info.get("tag", "#akcija")
+ 986:             if _r_po_radnji.get(_rad, 0) < 1 and _nov >= (450 if ("Market" in _rad or "Maxi" in _rad or "Idea" in _rad or "Apoteka" in _rad) else 650):
+ 987:                 if "_soba2_patike" not in locals(): _soba2_patike = 0; _soba2_premijum = 0
+ 988:                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
+ 989:                     _nl_sp = _naz.lower()
+ 990:                     if any(x in _nl_sp for x in ("carap", "čarap", "ves", "veš", "kacket", "kačket", "lopta", "rukavic", "kapa")):
+ 991:                         continue
+ 992:                     _je_patika = any(x in _nl_sp for x in ("patik", "cipel", "cizm", "čizm"))
+ 993:                     _pop_tmp = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
+ 994:                     _je_premijum_zima = _pop_tmp >= 25 and any(x in _nl_sp for x in ("jakn", "prsluk", "ski", "skij", "pancer", "kacig", "trenerk", "duks"))
+ 995:                     if _je_patika:
+ 996:                         if _soba2_patike >= 2: continue
+ 997:                     elif _je_premijum_zima and _soba2_premijum < 1:
+ 998:                         pass
+ 999:                     else:
+1000:                         _soba_override = 9
+1001:                         if _nov < 1000: continue
+1002:                         _vip_moda = ("tommy", "hilfiger", "calvin", "klein", "guess", "armani", "boss", "lacoste", "levis", "levi's", "ralph", "polo", "diesel", "replay", "liu jo", "pinko", "karl", "lagerfeld", "desigual", "superdry", "jack", "jones", "vero moda", "only", "geox", "timberland", "ugg", "steve madden", "tom tailor", "legend", "bonatti", "lisca", "movem", "sinsay")
+1003:                         if any(a in _rad.lower() for a in ("shoppster", "dognet")) and not any(b in _naz.lower() for b in _vip_moda): continue
+1004:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/9/699"
+1005:                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
+1006:                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
+1007:                         continue
+1008:                 _pop = round(((_str - _nov) / _str) * 100, 1) if _str and _str > _nov else 0
+1009:                 if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) and _str > _nov:
+1010:                     _soba, _iko = 2, "👟"
+1011:                     if _rad in ["Jasmin", "Lilly Drogerie", "dm", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
+1012:                         _soba, _iko = 3, chr(0x1f484)
+1013:                         if _rad in ["dm", "Jasmin", "Lilly Drogerie", "Alexandar Cosmetics", "Fabuspot", "Metropoliten"]:
+1014:                             import datetime as _dt_p
+1015:                             _bg_p = _dt_p.datetime.now(_dt_p.timezone(_dt_p.timedelta(hours=1)))
+1016:                             _klj_p = "_p15_" + _rad + "_" + _bg_p.strftime('%Y-%m-%d')
+1017:                             if _bg_p.hour not in (14, 15) or baza.get(_klj_p, 0) >= 1: continue
+1018:                             _np = _naz.lower()
+1019:                             if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _np.split()[:2]) for ka, va in baza.items()): continue
+1020:                             baza[_klj_p] = 1
+1021:                             _rad = _rad + " | Podeli sobu: " + "https://t.me/radarpopusta/750"
+1022:                     elif _rad in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]: _soba, _iko = 4, "👶"
+1023:                     elif any(w in (_rad + " " + _naz).lower() for w in ("kolica za bebe", "dečija kolica", "decija kolica", "auto sediste", "auto sedište", "krevetac", "hranilic", "dubak", "nosiljka za bebe", "pampers", "pelene", "mustela", "abcdem", "abcdrem", "cybex", "chicco", "maxi-cosi", "peg perego", "kinderkraft", "britax", "aksa")):
+1024:                         _soba, _iko = 4, chr(0x1f476)
+1025:                         _je_pelene = any(w in _naz.lower() for w in ("pampers", "pelene", "mustela", "abcdem", "abcdrem", "maramice", "krema za bebe"))
+1026:                         if _nov < (1200 if _je_pelene else 2500): continue
+1027:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/4/201"
+1028:                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
+1029:                     elif any(w in (_rad + " " + _naz).lower() for w in ("lego", "igračk", "igrack", "lutk", "društvena igra", "drustvena igra", "plišani", "plisani", "trotinet", "barbie", "hot wheels", "paw patrol", "playmobil", "dexy", "pertini")):
+1030:                         _soba, _iko = 7, chr(0x1f9f8)
+1031:                         if _nov < 1000: continue
+1032:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/7/208"
+1033:                     elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
+1034:                         _soba, _iko = 271, chr(0x1f697)
+1035:                         if _nov < 1500: continue
+1036:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
+1037:                     elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
+1038:                         _soba, _iko = 271, chr(0x1f697)
+1039:                         if _nov < 1500: continue
+1040:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
+1041:                     elif any(w in _rad.lower() for w in ("benu", "srbotrade", "pansport", "proteini", "ogistra", "apotek")):
+1042:                         _soba, _iko = 274, chr(0x1f48a)
+1043:                         if _nov < 700: continue
+1044:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/274/703"
+1045:                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")):
+1046:                         _soba, _iko = 5, "🛒"
+1047:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/5/745"
+1048:                     elif "Apoteka" in _rad:
+1049:                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
+1050:                             continue
+1051:                         _soba, _iko = 274, "💊"  
+1052:                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]:
+1053:                         _soba, _iko = 250, "🏠"
+1054:                         if _nov < 1200: continue
+1055:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/250/912"
+1056:                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
+1057:                         _soba, _iko = 6, chr(0x1f4bb)
+1058:                     if _nov < 1500: continue
+1059:                     _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/913"
+1060:                     _je_aff = "Avio karte" in _rad
+1061:                     if not _je_aff:
+1062:                         import datetime as _dt_g
+1063:                         _bg_g = _dt_g.datetime.now(_dt_g.timezone(_dt_g.timedelta(hours=1)))
+1064:                         _dan_g = _bg_g.strftime('%Y-%m-%d')
+1065:                         if not (6 <= _bg_g.hour <= 21): continue
+1066:                         if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
+1067:                         if _soba == 8 and any(w in _naz.lower() for w in ("jakna", "haljina", "farmerke", "dukserica", "patike", "cipele", "cizme", "čizme", "majica", "trenerka")): _soba, _iko = 9, "👗"
+1068:                         if any(w in _naz.lower() for w in ("skije", "pancerice", "ski jakna", "ski pantalone", "ski oprema")): _soba, _iko = 2, "👟"
+1069:                         if any(w in _naz.lower() for w in ("letnje gume", "zimske gume", "all season", "sve sezone")): _soba, _iko = 271, "🚗"
+1070:                         if baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) >= (6 if _soba == 250 else 4): continue
+1071:                         _ng = _naz.lower()
+1072:                         if any(isinstance(va, (int, float)) and va > 0 and _nov >= va * 0.90 and all(w in ka.lower() for w in _ng.split()[:2]) for ka, va in baza.items()): continue
+1073:                         baza["_na_rad_" + _rad + "_" + _dan_g] = 1
+1074:                         baza["_na_soba_" + str(_soba) + "_" + _dan_g] = baza.get("_na_soba_" + str(_soba) + "_" + _dan_g, 0) + 1
+1075:                     if _soba == 8:
+1076:                         _prag_put = 105 if "Avio karte" in _rad else 590
+1077:                         _cena_eur = _nov / 117.0 if _nov > 1500 else _nov
+1078:                         if _cena_eur > _prag_put or len(_naz.strip()) < 6: continue
+1079:                         _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
+1080:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
+1081:                     if not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
+1082:                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else ""
+1083:                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
+1084:                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
+1085:                     _ok_ep, _znacka = proveri_eponuda_cenu(_naz, _nov)
+1086:                     if not _ok_ep: continue
+1087:                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
+1088:                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
+1089:                     if any(x in link.lower() for x in ("eponuda.com", "shoppster.rs", "gymbeam.rs", "autogume.rs", "tirendo.rs")) or len(link.rstrip("/").split("/")) <= 3:
+1090:                         continue
+1091:                     if "_soba_override" in locals():
+1092:                         _soba = _soba_override
+1093:                         _msg = _msg.replace("👟", "👗")
+1094:                         del _soba_override
+1095:                     if _soba == 2:
+1096:                         if _nov < 2200: continue
+1097:                         _nl2 = _naz.lower()
+1098:                         _vip_sport = ("nike", "adidas", "puma", "new balance", "asics", "salomon", "under armour", "reebok", "converse", "vans", "skechers", "hoka", "mizuno", "columbia", "north face", "wolfskin", "champion", "fila", "kappa", "helly hansen", "napapijri", "merrell", "icepeak", "beosport", "gymbeam", "patike", "trenerk", "jakn", "ski", "bicikl")
+1099:                         if any(a in _rad.lower() for a in ("shoppster", "dognet")) and not any(b in _nl2 for b in _vip_sport): continue
+1100:                         _kat2 = "#patike" if any(w in _nl2 for w in ("patike", "sneaker", "air max", "pegasus", "samba", "gazelle", "ultraboost")) else ("#ski" if any(w in _nl2 for w in ("ski", "skij", "panceric", "snowboard", "brile")) else ("#bicikli" if any(w in _nl2 for w in ("bicikl", "e-bike", "ciklo", "totalbike")) else ("#jakne" if any(w in _nl2 for w in ("jakn", "prsluk", "parka", "softshell")) else ("#trenerke" if any(w in _nl2 for w in ("trenerk", "duks", "helank", "komplet")) else "#sport"))))
+1101:                         import datetime as _dt2
+1102:                         _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
+1103:                         if _kat2 == "#ski" and not (3000 <= _nov <= 75000): continue
+1104:                         if _kat2 == "#bicikli" and not (2500 <= _nov <= 110000): continue
+1105:                         if _pop < 30: continue
+1106:                         if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
+1107:                         if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
+1108:                         _lim2 = 2 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)
+1109:                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
+1110:                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
+1111:                         _naz = _kat2 + " | " + _naz
+1112:                         _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/2/677"
+1113:                     elif _soba == 2:
+1114:                         if any(x in _naz.lower() for x in ("patik", "cipel", "cizm", "čizm")): _soba2_patike += 1
+1115:                         else: _soba2_premijum += 1
+1116:                     posalji_telegram(_msg, _soba, link=link)
+1117:                     _r_poslato.add(link)
+1118:                     _r_po_radnji[_rad] = _r_po_radnji.get(_rad, 0) + 1
+1119:                     _r_ukupno += 1
+1120:                     baza_tg["_radar_poslato"] = list(_r_poslato)[-1500:]
+1121:   with open(BAZA_FAJL, "w", encoding="utf-8") as f:
+1122:           json.dump(baza_tg, f, ensure_ascii=False, indent=2)
+1123: 
+1124:           pass
+1125:           dodaci.pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, {}); pass; dodaci.proveri_kataloge(posalji_telegram, skini_stranicu); dodaci.proveri_putovanja(posalji_telegram, skini_stranicu)
+1126:           
+1127: 
+1128: def dopuni_iz_rezerve_48h():
+1129:     import os as _os, json as _js, time as _tm, datetime as _dt
+1130:     _fajl = "prodavnice_cene.json"
+1131:     if not _os.path.exists(_fajl):
+1132:         return
+1133:     try:
+1134:         _b = _js.load(open(_fajl, encoding="utf-8"))
+1135:     except Exception:
+1136:         return
+1137:     _sad = _tm.time()
+1138:     _sveze = [x for x in _b.get("_rezerva_ponuda_48h", []) if _sad - x.get("ts", 0) <= 86400]
+1139:     _sveze.sort(key=lambda x: (0 if x.get("is_aff") else 1, -x.get("ts", 0)))
+1140:     _dan = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=1))).strftime("%Y-%m-%d")
+1141:     _lim_mapa = _b.get(f"_dnevno_soba_{_dan}", {})
+1142:     _dop_po_sobi = {}
+1143:     _preostale = []
+1144:     for _item in _sveze:
+1145:         _sid = _item.get("soba_id")
+1146:         _sk = str(_sid or "0")
+1147:         _max_s = DNEVNI_LIMIT_SOBA.get(int(_sid) if str(_sid).isdigit() else 0, 3)
+1148:         if _lim_mapa.get(_sk, 0) < _max_s and _dop_po_sobi.get(_sk, 0) < 2:
+1149:             posalji_telegram(_item["tekst"], soba_id=_sid, link=_item.get("link"))
+1150:             _lim_mapa[_sk] = _lim_mapa.get(_sk, 0) + 1
+1151:             _dop_po_sobi[_sk] = _dop_po_sobi.get(_sk, 0) + 1
+1152:         else:
+1153:             _preostale.append(_item)
+1154:     try:
+1155:         _b2 = _js.load(open(_fajl, encoding="utf-8"))
+1156:         _b2["_rezerva_ponuda_48h"] = _preostale[-500:]
+1157:         _js.dump(_b2, open(_fajl, "w", encoding="utf-8"), ensure_ascii=False)
+1158:     except Exception:
+1159:         pass
+1160: 
+1161: if __name__ == "__main__":
+1162:     pokreni_radar()
+1163:     dopuni_iz_rezerve_48h()
+1164: 
+1165: 
+1166: try:
+1167:     if os.path.exists("prodavnice_cene.json"):
+1168:         _bt = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+1169:         _rez_t = _bt.get("_rezerva_ponuda_48h", [])
+1170:         import datetime as _dt_t
+1171:         _dan_t = _dt_t.datetime.now(_dt_t.timezone(_dt_t.timedelta(hours=1))).strftime("%Y-%m-%d")
+1172:         _dn_t = _bt.get(f"_dnevno_soba_{_dan_t}", {})
+1173:         if _rez_t:
+1174:             _novo_rez = []
+1175:             _posl_t = 0
+1176:             for _it in _rez_t:
+1177:                 _s_it = str(_it.get("soba", "0"))
+1178:                 if _posl_t < 6 and _dn_t.get(_s_it, 0) < 2:
+1179:                     if posalji_telegram(_it.get("tekst", ""), soba_id=int(_s_it), link=_it.get("link"), slika=_it.get("slika")):
+1180:                         _posl_t += 1
+1181:                         _dn_t[_s_it] = _dn_t.get(_s_it, 0) + 1
+1182:                         continue
+1183:                 _novo_rez.append(_it)
+1184:             _bt["_rezerva_ponuda_48h"] = _novo_rez[-120:]
+1185:             json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+1186: except Exception:
+1187:     pass
+
+============================================================
+FAJL: marketi_i_apoteke.py (linija: 272)
+============================================================
+   1: import os
+   2: TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+   3: CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", os.environ.get("CHAT_ID", ""))
+   4: BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","tommy hilfiger","calvin klein","guess","lacoste","levis","diesel","replay","armani","boss","timberland","geox","superdry","karl lagerfeld","michael kors","furla","fossil","casio","tissot","sonax","turtle wax","liqui moly","motul","castrol","varta","exide","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
+   5: SR_HITOVI = ('patike', 'trenerka', 'busilica', 'bušilica', 'brusilica', 'srafilica', 'šrafilica', 'testera', 'kompresor', 'set alata', 'gedore', 'aku busilica', 'aku bušilica', 'udarna busilica', 'udarna bušilica', 'hilti', 'cirkular', 'ubodna testera', 'motorna testera', 'aparat za varenje', 'inverter', 'perac pod pritiskom', 'perač pod pritiskom', 'hidropak', 'pumpa za vodu', 'agregat', 'kosilica', 'kosačica', 'trimer', 'duvac lisca', 'duvač lišća', 'prskalica', 'merdevine', 'laserski nivelir', 'glodalica', 'blanja', 'polirka', 'cekic', 'čekić', 'kljuc', 'ključ', 'klesta', 'klešta', 'srafciger', 'šrafciger', 'baterija 18v', 'kofer za alat', 'kolica', 'auto sedi', 'krevetac', 'hranilica', 'pelene', 'trotinet', 'lego', 'tricikl', 'guralica', 'monitor za bebe', 'sterilizator', 'pumpica za izmlazanje', 'televizor', 'smart tv', 'air fryer', 'friteza', 'usisiva', 'aparat za kafu', 'espresso', 'pametni sat', 'smartwatch', 'slusalic', 'slušalic', 'laptop', 'playstation', 'ps5', 'monitor', 'tastatura', 'projektor', 'soundbar', 'zvucnik', 'zvučnik', 'pegla', 'parna stanica', 'masina za ves', 'mašina za veš', 'masina za sudove', 'frizider', 'frižider', 'klima', 'grejalica', 'konvektor', 'radijator', 'preciscivac vazduha', 'prečišćivač vazduha', 'mikrotalasna', 'blender', 'mikser', 'parfem', 'eau de parfum', 'whey', 'protein', 'kreatin', 'kolagen', 'omega', 'magnezijum', 'tlakomer', 'inhalator', 'elektricna cetkica', 'garnitura', 'krevet', 'dusek', 'dušek', 'ormar', 'komoda', 'fotelja', 'trpezarij', 'tepih', 'posteljina', 'zimske gume', 'letnje gume', 'all season', 'sve sezone', 'skije', 'pancerice', 'ski jakna', 'ski pantalone', 'ski oprema', 'sobni bicikl', 'traka za trcanje', 'tegovi', 'bucice', 'bućice', 'kofer', 'zimska jakna', 'perjana jakna', 'ranac', 'torba', 'akumulator', 'motorno ulje', 'auto kozmetika', 'patosnice', 'brisaci', 'punjac akumulatora', 'krovni kofer', 'lanci za sneg', 'kamera za auto', 'kaput', 'dukserica', 'farmerke', 'haljina', 'prsluk')
+   6: 
+   7: import random
+   8: 
+   9: def proveri_eponuda_cenu(naslov, nasa_cena, min_prag=2000):
+  10:     if nasa_cena < min_prag:
+  11:         return True, ""
+  12:     try:
+  13:         import urllib.request, urllib.parse, re
+  14:         reci = [w for w in re.sub(r"[^a-zA-Z0-9šđčćžŠĐČĆŽ\s-]", " ", naslov).split() if len(w) >= 2][:5]
+  15:         if len(reci) < 2:
+  16:             return True, ""
+  17:         q = urllib.parse.quote(" ".join(reci))
+  18:         req = urllib.request.Request(f"https://eponuda.com/pretraga?q={q}", headers={"User-Agent": "Mozilla/5.0"})
+  19:         html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
+  20:         cene = []
+  21:         for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
+  22:             val = float(m.replace(".", ""))
+  23:             if nasa_cena * 0.45 <= val <= nasa_cena * 2.2:
+  24:                 cene.append(val)
+  25:         if cene:
+  26:             najmanja = min(cene)
+  27:             if najmanja < nasa_cena * 0.96:
+  28:                 print(f"BLOKIRANO (ePonuda ima jeftinije {najmanja:.0f} vs {nasa_cena:.0f}): {naslov[:45]}", flush=True)
+  29:                 return False, ""
+  30:             if nasa_cena <= najmanja:
+  31:                 return True, "<b>✅ PROVERENO NAJNIŽA CENA</b>\n"
+  32:     except Exception:
+  33:         pass
+  34:     return True, ""
+  35: 
+  36: import subprocess, gzip, json, os, re, html
+  37: 
+  38: exec(open("radar.py", encoding="utf-8").read().split("\ndef ")[0])
+  39: import urllib.request, urllib.parse
+  40: CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "@radarpopusta")
+  41: def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
+  42:     try:
+  43:         import radar as _rad_m
+  44:         _rad_m.posalji_telegram(tekst, soba_id=soba, link=link, slika=slika)
+  45:         return
+  46:     except Exception:
+  47:         pass
+  48:     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": tekst, "parse_mode": "HTML", "disable_web_page_preview": True, **({"message_thread_id": soba} if soba else {})}).encode()
+  49:     urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=15)
+  50: 
+  51: BAZA = "dognet_poslato.json"
+  52: _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+  53: poslato = set(_pc.get("_xml_poslato", []))
+  54: 
+  55: def odredi_sobu(naslov, kat="", def_soba=None):
+  56:     _nl = (naslov + " " + kat).lower()
+  57:     if any(w in _nl for w in ("bosch", "makita", "dewalt", "einhell", "metabo", "parkside", "i-boxx", "l-boxx", "gedore", "alata", "brusilic", "busilic", "bušilic", "srafilic", "šrafilic")):
+  58:         return 1188, "#alati" 
+  59:     t = (naslov + " " + kat).lower()
+  60:     if any(w in t for w in ["garnitura", "krevet", "dušek", "dusek", "ormar", "komoda", "fotelja", "trpezarij", "stolica", "tepih", "zavesa", "posteljina", "lampa", "luster", "bušilica", "busilica", "brusilica", "usisivač", "usisivac", "nameštaj", "namestaj", "kuhinj", "kupatil"]):
+  61:         return 250, "#kuca"
+  62:     return odredi_sobu_orig(naslov, kat, def_soba)
+  63: 
+  64: def odredi_sobu_orig(naslov, kat, def_soba):
+  65:     t = (naslov + " " + kat).lower()
+  66:     if any(w in t for w in ["patik", "trenerk", "dres", "nike", "adidas", "puma", "reebok", "sport"]): return 2, "#patike"
+  67:     if any(w in t for w in ["haljin", "jakn", "majic", "dzemper", "džemper", "duks", "farmer", "pantalone", "cipele", "torb", "sat ", "kosulj", "košulj", "odeca", "odeća", "prsluk", "kaput", "sako", "suknja", "komplet", "naočare", "naocare", "novčanik", "novcanik", "kaiš", "kais", "čizme", "cizme", "sandale"]): return 9, "#moda"
+  68:     if any(w in t for w in ["parfem", "krema", "serum", "sampon", "šampon", "smink", "šmink", "maskara", "kozmetik"]): return 3, "#parfemi"
+  69:     if any(w in t for w in ["protein", "kreatin", "vitamin", "omega", "magnezijum", "suplement", "apotek", "zdravlj"]): return 274, "#apoteke"
+  70:     if any(w in t for w in ["pelene", "kolica", "beb", "decij", "dečij", "igrack", "igračk", "lego"]): return 7, "#igracke" if any(k in t for k in ("igračk", "igrack", "lego", "lutka", "slagalic")) else 4, "#bebe"
+  71:     if any(w in t for w in ["televizor", "telefon", "laptop", "slusalic", "slušalic", "frizider", "frižider", "ves masin", "veš mašin", "usisivac", "usisivač", "klima", "espresso", "pegla", "mikser", "blender", "monitor"]): return 6, "#tehnika"
+  72:     if any(w in t for w in ["krevet", "ormar", "sto ", "stolic", "sofa", "dusek", "dušek", "posteljin", "tiganj", "busilic", "bušilic", "namestaj", "nameštaj"]): return 250, "#kuca"
+  73:     tags = {271:"#auto",9:"#moda",3:"#parfemi",274:"#apoteke",4:"#bebe",6:"#tehnika",2:"#patike",250:"#kuca"}
+  74:     return def_soba, tags.get(def_soba, "#akcija")
+  75: 
+  76: def parsiraj_cenu(s):
+  77:     if not s: return 0.0
+  78:     nums = re.findall(r"[0-9]+[.,]?[0-9]*", s.replace(" ", ""))
+  79:     if not nums: return 0.0
+  80:     v = nums[0]
+  81:     if "," in v and "." in v: v = v.replace(".", "").replace(",", ".")
+  82:     elif "," in v: v = v.replace(",", ".")
+  83:     try: return float(v)
+  84:     except: return 0.0
+  85: 
+  86: def izvuci_tag(blok, imena):
+  87:     for naslov in imena:
+  88:         m = re.search(rf"<(?:[a-zA-Z0-9_]+:)?{naslov}\b[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</(?:[a-zA-Z0-9_]+:)?{naslov}>", blok, re.I | re.S)
+  89:         if m and m.group(1).strip():
+  90:             return html.unescape(m.group(1).strip())
+  91:     return ""
+  92: 
+  93: def pokreni():
+  94:     ukupno = 0
+  95:     for linija in open("feed_urlovi.txt", encoding="utf-8"):
+  96:         linija = linija.strip()
+  97:         if not linija or "|" not in linija: continue
+  98:         radnja, url, def_soba = linija.split("|")
+  99:         def_soba = int(def_soba)
+ 100:         try:
+ 101:             tmp = "feed_trenutni.xml"
+ 102:             if os.path.exists(tmp): os.remove(tmp)
+ 103:             subprocess.run(["curl", "-s", "-L", "--max-time", "60", "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "-H", "Accept: application/xml,text/xml,*/*", "-o", tmp, url], check=True)
+ 104:             raw = open(tmp, "rb").read()
+ 105:             if raw[:2] == b"\x1f\x8b": raw = gzip.decompress(raw)
+ 106:             tekst = raw.decode("utf-8", errors="ignore")
+ 107:             blokovi = re.findall(r"<(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)\b[^>]*>.*?</(?:[a-zA-Z0-9_]+:)?(?:item|entry|SHOPITEM|product|offer)>", tekst, re.I | re.S)
+ 108:             print(radnja, "ucitano artikala:", len(blokovi))
+ 109:             kandidati = []; ukupno_radnja = 0
+ 110:             for b in blokovi:
+ 111:                 naslov = izvuci_tag(b, ["title", "productname", "name"])
+ 112:                 link = izvuci_tag(b, ["link", "url"])
+ 113:                 slika = izvuci_tag(b, ["image_link", "mainImage", "imgurl", "image"])
+ 114:                 kat = izvuci_tag(b, ["product_type", "fileUnder", "google_product_category", "categorytext"])
+ 115:                 reg = parsiraj_cenu(izvuci_tag(b, ["regularPrice", "regular_price", "old_price", "price_before_discount"]))
+ 116:                 pr = parsiraj_cenu(izvuci_tag(b, ["price"]))
+ 117:                 sale = parsiraj_cenu(izvuci_tag(b, ["sale_price", "clubPrice", "price_vat", "discount_price", "special_price"]))
+ 118:                 if reg > pr > 0: stara, nova = reg, pr
+ 119:                 elif pr > sale > 0: stara, nova = pr, sale
+ 120:                 else: stara, nova = 0, pr
+ 121:                 if naslov and link and stara == 0 and 4500 <= nova <= 12500 and any(dim in naslov.lower() for dim in ["r15", "r16", "r17", "r18"]) and any(br in naslov.lower() for br in ["michelin", "continental", "pirelli", "dunlop", "goodyear", "kleber", "hankook", "firestone", "uniroyal", "nokian", "semperit", "sava", "tigar", "barum", "fulda", "bridgestone"]):
+ 122:                     kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
+ 123:                     if kljuc not in poslato:
+ 124:                         kandidati.append((36, naslov[:90], 0, nova, link, slika, kat, kljuc))
+ 125:                 elif naslov and link and stara > nova > 100 and stara <= nova * 3.5:
+ 126:                     pop = round((1 - nova / stara) * 100)
+ 127:                     if (35 <= pop <= 80) or (20 <= pop <= 80 and stara >= 12000 and (stara - nova) >= 5000):
+ 128:                         kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
+ 129:                         if kljuc not in poslato:
+ 130:                             kandidati.append((pop, naslov[:90], stara, nova, link, slika, kat, kljuc))
+ 131:             kandidati.sort(reverse=True)
+ 132:             try:
+ 133:                 zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
+ 134:                 if zelje and isinstance(zelje, dict):
+ 135:                     z_promena = False
+ 136:                     for _zk, pod in zelje.items():
+ 137:                         if not isinstance(pod, dict): continue
+ 138:                         tr = pod.get("tr") or (_zk.split("_", 1)[-1] if "_" in _zk else _zk)
+ 139:                         reci = [w for w in tr.strip().lower().replace("/", " ").split() if len(w) >= 2]
+ 140:                         if not reci: continue
+ 141:                         vec_p = set(pod.get("poslato", []))
+ 142:                         ut = "@" + pod["user"] if pod.get("user") and not str(pod["user"]).startswith("@") else str(pod.get("user", "Kupac"))
+ 143:                         th = int(pod.get("thread", 242))
+ 144:                         for _pop, _naslov, _stara, _nova, _link, _slika, _soba, _kljuc in kandidati:
+ 145:                             _nl = _naslov.lower().replace("/", " ")
+ 146:                             if all(w in _nl for w in reci) and _link not in vec_p:
+ 147:                                 _ust_z = _stara - _nova
+ 148:                                 z_msg = f"🎯 <b>PRONAĐENO U BAZI ZA {ut}!</b> (traženo: <i>{tr}</i>)\n\n📦 <b>{_naslov}</b>\n❌ Stara cena: <s>{_stara:,.0f} RSD</s>\n✅ Akcijska cena: <b>{_nova:,.0f} RSD</b> (-{_pop:.0f}%)\n💰 Ušteda: <b>{_ust_z:,.0f} RSD</b>\n👉 <a href=\"{_link}\">POGLEDAJ ODMAH</a>"
+ 149:                                 posalji_tg(z_msg, th, slika=_slika, link=_link)
+ 150:                                 pod.setdefault("poslato", []).append(_link)
+ 151:                                 vec_p.add(_link)
+ 152:                                 z_promena = True
+ 153:                                 break
+ 154:                     if z_promena:
+ 155:                         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 156:             except Exception as e:
+ 157:                 print("Zelje XML greska:", e, flush=True)
+ 158:             PRAGOVI = {6:(2000,20,15), 2:(2000,28,15), 9:(1500,28,15), 3:(800,25,15), 750:(800,25,15), 250:(1500,22,15), 4:(1000,20,15), 7:(800,25,15), 1188:(1500,20,15), 274:(600,20,15), 271:(1200,15,15), 5:(150,20,15), 8:(1500,15,15)}
+ 159:             BRENDOVI = ("nike","air max","air force","jordan","adidas","ultraboost","samba","gazelle","new balance","skechers","puma","reebok","asics","salomon","under armour","converse","vans","hoka","bosch","makita","dewalt","einhell","black+decker","metabo","karcher","parkside","chicco","cybex","maxi cosi","peg perego","kinderkraft","inglesina","avent","pampers","lego","playmobil","hot wheels","barbie","samsung","lg ","sony","philips","xiaomi","apple","iphone","lenovo","hp ","asus","acer","jbl","playstation","ps5","nintendo","dyson","delonghi","tefal","rowenta","gorenje","beko","dior","chanel","versace","hugo boss","armani","calvin klein","paco rabanne","carolina herrera","ysl","lancome","tom ford","jean paul gaultier","la roche","bioderma","eucerin","cerave","vichy","uriage","avene","optimum","dymatize","scitec","biotech","michelin","continental","goodyear","bridgestone","pirelli","sonax","turtle wax","liqui moly","motul","castrol","varta","exide","dunlop","hankook","sava","tigar","samsonite","american tourister","tommy hilfiger","guess","levis","lacoste","diesel","replay","napapijri","the north face","columbia","jack wolfskin","helly hansen","superdry","gant","ralph lauren","timberland","pepe jeans","boss","emporio armani","liu jo","karl lagerfeld","zara","mango","reserved","sinsay","mohito","h&m","legend","mona")
+ 160:             SR_HITOVI = ('patike', 'trenerka', 'busilica', 'bušilica', 'brusilica', 'srafilica', 'šrafilica', 'testera', 'kompresor', 'set alata', 'gedore', 'aku busilica', 'aku bušilica', 'udarna busilica', 'udarna bušilica', 'hilti', 'cirkular', 'ubodna testera', 'motorna testera', 'aparat za varenje', 'inverter', 'perac pod pritiskom', 'perač pod pritiskom', 'hidropak', 'pumpa za vodu', 'agregat', 'kosilica', 'kosačica', 'trimer', 'duvac lisca', 'duvač lišća', 'prskalica', 'merdevine', 'laserski nivelir', 'glodalica', 'blanja', 'polirka', 'cekic', 'čekić', 'kljuc', 'ključ', 'klesta', 'klešta', 'srafciger', 'šrafciger', 'baterija 18v', 'kofer za alat', 'kolica', 'auto sedi', 'krevetac', 'hranilica', 'pelene', 'trotinet', 'lego', 'tricikl', 'guralica', 'monitor za bebe', 'sterilizator', 'pumpica za izmlazanje', 'televizor', 'smart tv', 'air fryer', 'friteza', 'usisiva', 'aparat za kafu', 'espresso', 'pametni sat', 'smartwatch', 'slusalic', 'slušalic', 'laptop', 'playstation', 'ps5', 'monitor', 'tastatura', 'projektor', 'soundbar', 'zvucnik', 'zvučnik', 'pegla', 'parna stanica', 'masina za ves', 'mašina za veš', 'masina za sudove', 'frizider', 'frižider', 'klima', 'grejalica', 'konvektor', 'radijator', 'preciscivac vazduha', 'prečišćivač vazduha', 'mikrotalasna', 'blender', 'mikser', 'parfem', 'eau de parfum', 'whey', 'protein', 'kreatin', 'kolagen', 'omega', 'magnezijum', 'tlakomer', 'inhalator', 'elektricna cetkica', 'garnitura', 'krevet', 'dusek', 'dušek', 'ormar', 'komoda', 'fotelja', 'trpezarij', 'tepih', 'posteljina', 'zimske gume', 'letnje gume', 'all season', 'sve sezone', 'skije', 'pancerice', 'ski jakna', 'ski pantalone', 'ski oprema', 'sobni bicikl', 'traka za trcanje', 'tegovi', 'bucice', 'bućice', 'kofer', 'zimska jakna', 'perjana jakna', 'ranac', 'torba', 'akumulator', 'motorno ulje', 'auto kozmetika', 'patosnice', 'brisaci', 'punjac akumulatora', 'krovni kofer', 'lanci za sneg', 'kamera za auto', 'kaput', 'dukserica', 'farmerke', 'haljina', 'prsluk')
+ 161:             def deal_score(x):
+ 162:                 pop, naslov, stara, nova, link, slika, soba, kljuc = x
+ 163:                 nl = naslov.lower()
+ 164:                 s = random.uniform(0, 12)
+ 165:                 if any(a in link.lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo")): s += 45
+ 166:                 if any(b in nl for b in BRENDOVI): s += 40
+ 167:                 if any(h in nl for h in SR_HITOVI): s += 35
+ 168:                 if 2500 <= nova <= 45000: s += 25
+ 169:                 elif nova > 45000: s += 15
+ 170:                 if soba in (274, 3, 4, 1188, 271, 6, 250, 2): s += 20
+ 171:                 elif soba == 9 and 'shoppster' in link.lower(): s += 35
+ 172:                 if (stara - nova) >= 3000: s += 15
+ 173:                 s += (100 + int(pop)) if (pop >= 45 or (stara - nova) >= 10000) else ((50 + int(pop)) if (pop >= 35 or (stara - nova) >= 5000) else int(pop))
+ 174:                 return s
+ 175:             kandidati.sort(key=deal_score, reverse=True)
+ 176:             _po_sobi = {}
+ 177:             _po_prod_sobi = set()
+ 178:             _po_prod_ukupno = {}
+ 179:             _izabrani = []
+ 180:             _izabrani_kljucevi = set()
+ 181:             for _prolaz in (1, 2):
+ 182:                 for _x in kandidati:
+ 183:                     _pop, _nova, _link, _soba, _kljuc = _x[0], _x[3], _x[4], odredi_sobu(_x[1], _x[6], def_soba)[0], _x[7]
+ 184:                     if _kljuc in _izabrani_kljucevi: continue
+ 185:                     if _soba in (9, 2) and _pop > 72: continue
+ 186:                     _dom = _link.split("/")[2].replace("www.", "") if "//" in _link else "shop"
+ 187:                     _is_aff = any(a in (_dom + " " + str(_x[1])).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet", "tpo.lu"))
+ 188:                     if _po_prod_ukupno.get(_dom, 0) >= (4 if _is_aff else 2): continue
+ 189:                     if (not _is_aff or _soba == 271) and (_soba, _dom) in _po_sobi: continue
+ 190:                     _min_c, _min_p, _max_k = PRAGOVI.get(_soba, (1500, 25, 2))
+ 191:                     if _nova >= _min_c and _pop >= _min_p and _po_sobi.get(_soba, 0) < _max_k:
+ 192:                         _izabrani.append(_x)
+ 193:                         _izabrani_kljucevi.add(_kljuc)
+ 194:                         _po_sobi[_soba] = _po_sobi.get(_soba, 0) + 1
+ 195:                         _po_prod_sobi.add((_soba, _dom))
+ 196:                         _po_prod_ukupno[_dom] = _po_prod_ukupno.get(_dom, 0) + 1
+ 197:             for pop, naslov, stara, nova, link, slika, kat, kljuc in _izabrani:
+ 198:                 soba, tag = odredi_sobu(naslov, kat, def_soba)
+ 199:                 _je_guma_r = False
+ 200:             if soba == 271 and any(r in naslov.lower() for r in ("r15", "r16", "r17", "r18")) and 4500 <= nova <= 16500:
+ 201:                 if soba in (8, 271):
+ 202:                     ok_ep, ep_min = True, 0
+ 203:                     _ok_g_ep = True
+ 204:                 else:
+ 205:                     _ok_g_ep, _ = proveri_eponuda_cenu(naslov, nova)
+ 206:                 _je_guma_r = _ok_g_ep
+ 207:                 if not _je_guma_r and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova): continue
+ 208:                 if soba in (2, 6, 9, 250, 1188):
+ 209:                     _ok_ep, _ = proveri_eponuda_cenu(naslov, nova)
+ 210:                     if not _ok_ep: continue
+ 211:                 cena_txt = f"❌ Stara cena: {stara:,.2f} RSD\n✅ Nova cena: <b>{nova:,.2f} RSD</b>" if stara > 0 else f"✅ Super cena: <b>{nova:,.2f} RSD</b>"
+ 212:                 naslov_pop = f"-{pop}%" if stara > 0 else "TOP CENA"
+ 213:                 msg = f"🔥 <b>{radnja.upper()} AKCIJA {naslov_pop}</b>\n\n📦 <b>{naslov}</b>\n{cena_txt}\n👉 <a href=\"{link}\">POGLEDAJ PONUDU</a>\n{tag}"
+ 214:                 import datetime as _dt
+ 215:                 _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
+ 216:                 if _h_sr >= 23 or _h_sr < 7:
+ 217:                     break
+ 218:                 if soba == 2:
+ 219:                     _sport_brend = any(b in naslov.lower() for b in ("nike", "adidas", "jordan", "new balance", "skechers", "salomon", "puma", "asics", "under armour", "reebok", "converse", "vans", "hoka"))
+ 220:                     if not (_sport_brend and pop >= 25 and any(k in naslov.lower() for k in ("patik", "jakn", "cipel", "cizm", "čizm", "trenerk", "duks"))): 
+ 221:                         continue
+ 222:                 if "_po_sobi_radnja" not in locals(): _po_sobi_radnja = {}
+ 223:                 _klj_sr = f"{soba}:{naslov}"
+ 224:                 _max_sr = 3 if any(a in (link + " " + radnja).lower() for a in ("shoppster", "gymbeam", "autogume", "tirendo", "dognet")) else 1
+ 225:                 if ukupno >= 25 or _po_sobi_radnja.get(_klj_sr, 0) >= _max_sr:
+ 226:                     break
+ 227:                 PLAFONI = {2:16000, 3:14500, 9:13000, 274:11000, 271:18000, 4:28000, 7:18000, 250:45000, 6:85000, 5:6000, 8:69000}
+ 228:                 if nova > PLAFONI.get(soba, 45000) or (stara > nova * 2.35):
+ 229:                     continue
+ 230:                 if any(w in naslov.lower() for w in ("brusilic", "busilic", "bušilic", "srafilic", "šrafilic", "testera", "kompresor")) and nova > 18000:
+ 231:                     continue
+ 232:                 _ok_ep, _znacka = (True, "") if soba in (8, 271) else proveri_eponuda_cenu(" ".join(__import__("re").sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov, nova)
+ 233:                 if not _ok_ep:
+ 234:                     continue
+ 235:                 _usteda = stara - nova
+ 236:                 if _znacka:
+ 237:                     msg = _znacka + msg
+ 238:                 if "Ušteda:" not in msg and _usteda > 0:
+ 239:                     msg = msg.replace("RSD</b>", f"RSD</b>\n💰 Ušteda: <b>{_usteda:,.0f} RSD</b>", 1)
+ 240:                 if not _rad_m.posalji_telegram(msg, soba_id=soba, link=link, slika=slika): continue
+ 241:                 poslato.add(kljuc)
+ 242:                 ukupno += 1; ukupno_radnja += 1; _po_sobi_radnja[_klj_sr] = _po_sobi_radnja.get(_klj_sr, 0) + 1
+ 243:         except Exception as e:
+ 244:             print(radnja, "info:", e)
+ 245:     _pc = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+ 246:     _pc["_xml_poslato"] = list(poslato)[-4000:]
+ 247:     json.dump(_pc, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+ 248:     print("DOGNET XML POSLATO:", ukupno)
+ 249: 
+ 250: if __name__ == "__main__":
+ 251:     pokreni()
+ 252: 
+ 253: try:
+ 254:     import drzavni_cenovnici
+ 255:     drzavni_cenovnici.pokreni_drzavne()
+ 256: except Exception as _ed:
+ 257:     print("Drzavni info:", _ed, flush=True)
+ 258: 
+ 259: 
+ 260: 
+ 261: 
+ 262: import telemetrija; telemetrija.generisi_izvestaj()
+ 263: 
+ 264: if __name__ == "__main__":
+ 265:     try:
+ 266:         import asyncio, grupa3_js
+ 267:         asyncio.run(grupa3_js.main())
+ 268:     except Exception as _eg3:
+ 269:         print("Grupa3 info:", _eg3, flush=True)
+ 270: 
+ 271: if __name__ == "__main__":
+ 272:     pokreni()
+
+============================================================
+FAJL: dodaci.py (linija: 473)
+============================================================
+   1: import re
+   2: def ocisti_cenu_pw(txt):
+   3:     t = re.sub(r"[^0-9.,]", "", str(txt)).strip()
+   4:     if not t: return 0.0
+   5:     if "," in t and "." in t:
+   6:         if t.rfind(",") > t.rfind("."): t = t.replace(".", "").replace(",", ".")
+   7:         else: t = t.replace(",", "")
+   8:     elif "," in t:
+   9:         delovi = t.split(",")
+  10:         if len(delovi[-1]) == 2: t = "".join(delovi[:-1]) + "." + delovi[-1]
+  11:         else: t = t.replace(",", "")
+  12:     elif "." in t:
+  13:         delovi = t.split(".")
+  14:         if len(delovi[-1]) == 3: t = t.replace(".", "")
+  15:     try: return float(t)
+  16:     except Exception: return 0.0
+  17: 
+  18: def izvuci_pw_artikle(pg, bazni_url, radnja, tag, baza):
+  19:     try:
+  20:         dom = "/".join(bazni_url.split("/")[:3])
+  21:         html = pg.content()
+  22:         for sc in re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", html, re.S):
+  23:             for m_u, m_p, m_n in re.findall(r"\"url\"\s*:\s*\"([^\"]+)\".*?\"price\"\s*:\s*\"?([0-9.,]+)\"?.*?\"name\"\s*:\s*\"([^\"]+)\"", sc, re.S):
+  24:                 c = ocisti_cenu_pw(m_p)
+  25:                 u_full = m_u if m_u.startswith("http") else (dom + ("" if m_u.startswith("/") else "/") + m_u)
+  26:                 if 50 <= c <= 2500000 and len(m_n) >= 4 and u_full not in baza:
+  27:                     baza[u_full] = {"naziv": m_n[:110], "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": ""}
+  28:         stavke = pg.evaluate("""() => {
+  29:             const out = [];
+  30:             const seen = new Set();
+  31:             document.querySelectorAll("article, li, [class*=product], [class*=item], [class*=card], [class*=artikal], a[href]").forEach(box => {
+  32:                 const a = box.tagName === "A" ? box : box.querySelector("a[href]");
+  33:                 if (!a || !a.href || seen.has(a.href)) return;
+  34:                 const txt = (box.innerText || "").replace(/\\s+/g, " ").trim();
+  35:                 if (txt.length < 10 || txt.length > 1500) return;
+  36:                 const pEl = box.querySelector("[itemprop=price], [data-price], [class*=price], [class*=cena]");
+  37:                 const pTxt = pEl ? (pEl.getAttribute("content") || pEl.getAttribute("data-price") || pEl.innerText || "") : "";
+  38:                 const m = (pTxt + " " + txt).match(/(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,6}(?:[.,]\d{2})?)/);
+  39:                 if (!m) return;
+  40:                 seen.add(a.href);
+  41:                 const hEl = box.querySelector("h1, h2, h3, h4, [class*=title], [class*=name]");
+  42:                 const naslov = (hEl ? hEl.innerText : txt).replace(/\\s+/g, " ").trim();
+  43:                 const img = box.querySelector("img");
+  44:                 const slika = img ? (img.src || img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || "") : "";
+  45:                 out.push({href: a.href, naslov: naslov, cena: m[1], img: slika});
+  46:             });
+  47:             return out;
+  48:         }""")
+  49:         for st in stavke:
+  50:             lnk = st.get("href", "").split("#")[0]
+  51:             if not lnk.startswith("http") or len(lnk) < len(dom) + 5: continue
+  52:             c = ocisti_cenu_pw(st.get("cena", ""))
+  53:             if not (50 <= c <= 2500000): continue
+  54:             naz = re.sub(r"\d[\d.,\s]*(?:RSD|din|DIN|дин|ДИН|,-).*", "", st.get("naslov", "")).strip()[:110]
+  55:             if len(naz) < 4: continue
+  56:             if lnk not in baza:
+  57:                 baza[lnk] = {"naziv": naz, "cena": c, "stara_cena": c, "radnja": radnja, "tag": tag, "slika": st.get("img", "")}
+  58:     except Exception:
+  59:         pass
+  60: 
+  61: def brzi_skidac(u, fn):
+  62:     h=fn(u) or ""
+  63:     if len(h)<500:
+  64:         try:
+  65:             req=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
+  66:             h=urllib.request.urlopen(req,timeout=12).read().decode("utf-8","ignore")
+  67:         except Exception: pass
+  68:     return h
+  69: 
+  70: import os, re, json, urllib.request
+  71: def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
+  72:     try:
+  73:         novi_podaci = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+  74:     except Exception:
+  75:         novi_podaci = {}
+  76:     try:
+  77:         import time as _tp, xml.etree.ElementTree as _ET
+  78:         import radar as _rad_d, marketi_i_apoteke as _ma_d
+  79:         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
+  80:         res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1", timeout=10).read().decode("utf-8"))
+  81:         lista_u = res.get("result", [])
+  82:         if lista_u:
+  83:             try:
+  84:                 urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+  85:             except Exception:
+  86:                 pass
+  87:         def _posalji_dm(uid, txt):
+  88:             try:
+  89:                 dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": "False"}).encode()
+  90:                 urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt, timeout=10)
+  91:                 return True
+  92:             except Exception:
+  93:                 return False
+  94: 
+  95:         for u in lista_u:
+  96:             msg = u.get("message") or {}
+  97:             tekst = str(msg.get("text", "")).strip()
+  98:             if not tekst:
+  99:                 continue
+ 100:             tid = msg.get("message_thread_id")
+ 101:             kor = msg.get("from", {})
+ 102:             uid = kor.get("id")
+ 103:             naziv_k = kor.get("username") or kor.get("first_name", "Kupac")
+ 104:             t_low = tekst.lower()
+ 105: 
+ 106:             # Komanda STOP u Sobi 242 ili privatno
+ 107:             if t_low == "stop" or t_low.startswith("stop ") or t_low.startswith("/stop"):
+ 108:                 meta = t_low.replace("/stop", "").replace("stop", "", 1).strip()
+ 109:                 obrisano = []
+ 110:                 for k_z in list(zelje.keys()):
+ 111:                     p_z = zelje[k_z]
+ 112:                     if (uid and p_z.get("uid") == uid) or (tid == 242 and p_z.get("thread") == 242 and (not meta or meta in p_z.get("tr", k_z).lower())):
+ 113:                         if not meta or meta in p_z.get("tr", k_z).lower():
+ 114:                             obrisano.append(p_z.get("tr", k_z))
+ 115:                             del zelje[k_z]
+ 116:                 if obrisano:
+ 117:                     odg = f"🛑 Pretraga za <b>{', '.join(obrisano)}</b> je zaustavljena."
+ 118:                     if tid == 242:
+ 119:                         posalji_telegram(odg, soba_id=242)
+ 120:                     elif uid:
+ 121:                         _posalji_dm(uid, odg)
+ 122:                 continue
+ 123: 
+ 124:             # Novi upit u Sobi 242 ili /prati u DM-u
+ 125:             if t_low.startswith("/start") and uid and not tid:
+ 126:                 _posalji_dm(uid, "👋 <b>Dobrodošao u Lični Radar Popusta!</b>\n\nNapiši šta želiš da pratimo za tebe:\n👉 <code>/prati nike patike</code>\n👉 <code>/prati air fryer</code>\n\n🛑 Kada pronađeš proizvod, napiši <b>stop</b> i pretraga se zaustavlja.")
+ 127:                 continue
+ 128:             if (t_low.startswith("/prati ") or t_low.startswith("prati ")) and uid:
+ 129:                 tr = tekst[7:].strip().lower() if t_low.startswith("/prati ") else tekst.strip().lower()
+ 130:                 if not tr or len(tr) < 2:
+ 131:                     continue
+ 132:                 if tid == 242 and not t_low.startswith("/prati "):
+ 133:                     klj_z = f"242_{uid or naziv_k}_{tr}"
+ 134:                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "thread": 242, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
+ 135:                     posalji_telegram(f"🔎 Tražim <b>{tr}</b> u svim prodavnicama i katalozima (70/30 ponude + provera najniže cene)...\n<i>Napiši <b>stop</b> kada pronađeš proizvod.</i>", soba_id=242)
+ 136:                 elif uid:
+ 137:                     klj_z = f"{uid}_{tr}"
+ 138:                     zelje[klj_z] = {"uid": uid, "user": naziv_k, "tr": tr, "poslato": [], "kreirano": int(_tp.time()), "krug": 0}
+ 139:                     if not _posalji_dm(uid, f"<b>Aktiviran privatni radar za:</b> <i>{tr}</i>\nPratimo najniže cene narednih 7 dana (napiši <b>stop</b> za prekid)."):
+ 140:                         posalji_telegram(f"@{naziv_k}, otvori bota privatno i klikni Start za privatne ponude za <b>{tr}</b>!", soba_id=tid)
+ 141: 
+ 142:         if not zelje:
+ 143:             json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 144:             return
+ 145: 
+ 146:         # Ucitavanje aktivnih upita
+ 147:         aktivni = []
+ 148:         for klj_z, pod in list(zelje.items()):
+ 149:             tr = pod.get("tr", klj_z.split("_")[-1]).lower()
+ 150:             if _tp.time() - pod.get("kreirano", _tp.time()) > 7 * 86400:
+ 151:                 del zelje[klj_z]
+ 152:                 continue
+ 153:             reci = [w for w in tr.replace("/", " ").split() if len(w) >= 2]
+ 154:             if reci:
+ 155:                 aktivni.append((klj_z, pod, tr, reci))
+ 156: 
+ 157:         if not aktivni:
+ 158:             json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 159:             return
+ 160: 
+ 161:         aff_imena = ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "yesim", "tpo.lu", "dognet")
+ 162:         kand_po_klj = {klj_z: [] for klj_z, _, _, _ in aktivni}
+ 163: 
+ 164:         # 1. Pretraga lokalne baze sajtova + drzavnih cenovnika (prodavnice_cene.json)
+ 165:         for link, info in novi_podaci.items():
+ 166:             if not isinstance(info, dict) or not str(link).startswith("http"):
+ 167:                 continue
+ 168:             naz = str(info.get("naziv", ""))
+ 169:             rad = str(info.get("radnja", ""))
+ 170:             nova = float(info.get("cena", 0) or 0)
+ 171:             stara = float(info.get("stara_cena", 0) or info.get("stara", 0) or 0)
+ 172:             if nova <= 0 or not naz:
+ 173:                 continue
+ 174:             nl = (naz + " " + rad).lower()
+ 175:             for klj_z, pod, tr, reci in aktivni:
+ 176:                 if link not in pod.get("poslato", []) and all(w in nl for w in reci):
+ 177:                     is_aff = any(a in (link + " " + rad).lower() for a in aff_imena)
+ 178:                     pop = int(round(((stara - nova) / stara) * 100)) if stara > nova else int(info.get("popust", 0) or 0)
+ 179:                     sc = _ma_d.deal_score(naz, stara if stara > nova else nova * 1.3, nova, link, 5 if "market" in rad.lower() else 6)
+ 180:                     kand_po_klj[klj_z].append((is_aff, sc, rad, naz, stara, nova, pop, link, "market" in rad.lower()))
+ 181: 
+ 182:         # 2. Pretraga svih Affiliate XML feedova (feed_urlovi.txt)
+ 183:         if os.path.exists("feed_urlovi.txt"):
+ 184:             for fl in open("feed_urlovi.txt", encoding="utf-8"):
+ 185:                 fl = fl.strip()
+ 186:                 if not fl or fl.startswith("#") or "|" not in fl:
+ 187:                     continue
+ 188:                 rad_xml, url_xml = fl.split("|", 1)
+ 189:                 try:
+ 190:                     raw_x = skini_stranicu(url_xml.strip())
+ 191:                     if not raw_x:
+ 192:                         continue
+ 193:                     root = _ET.fromstring(raw_x)
+ 194:                     for item in root.iter():
+ 195:                         if item.tag.endswith(("item", "SHOPITEM", "product")):
+ 196:                             naz_x = link_x = ""
+ 197:                             st_x = nv_x = 0.0
+ 198:                             for ch in item:
+ 199:                                 tg = ch.tag.split("}")[-1].lower()
+ 200:                                 tx = (ch.text or "").strip()
+ 201:                                 if tg in ("title", "productname", "product", "name") and not naz_x:
+ 202:                                     naz_x = tx
+ 203:                                 elif tg in ("link", "url") and tx.startswith("http") and not link_x:
+ 204:                                     link_x = tx
+ 205:                                 elif tg in ("price", "price_vat", "sale_price"):
+ 206:                                     v = float(re.sub(r"[^0-9.]", "", tx.replace(",", ".")) or 0)
+ 207:                                     if v > 0:
+ 208:                                         nv_x = v
+ 209:                                 elif tg in ("old_price", "regular_price", "price_before_discount"):
+ 210:                                     v = float(re.sub(r"[^0-9.]", "", tx.replace(",", ".")) or 0)
+ 211:                                     if v > 0:
+ 212:                                         st_x = v
+ 213:                             if naz_x and link_x and nv_x > 0:
+ 214:                                 nl_x = naz_x.lower()
+ 215:                                 for klj_z, pod, tr, reci in aktivni:
+ 216:                                     if link_x not in pod.get("poslato", []) and all(w in nl_x for w in reci):
+ 217:                                         pop_x = int(round(((st_x - nv_x) / st_x) * 100)) if st_x > nv_x else 0
+ 218:                                         sc_x = _ma_d.deal_score(naz_x, st_x if st_x > nv_x else nv_x * 1.3, nv_x, link_x, 6)
+ 219:                                         kand_po_klj[klj_z].append((True, sc_x, rad_xml.strip(), naz_x, st_x, nv_x, pop_x, link_x, False))
+ 220:                 except Exception:
+ 221:                     continue
+ 222: 
+ 223:         # 3. Filtriranje (naucni prag + tihi ePonuda <= +4% za ne-markete) i 70/30 slanje
+ 224:         for klj_z, pod, tr, reci in aktivni:
+ 225:             kand = kand_po_klj.get(klj_z, [])
+ 226:             if not kand:
+ 227:                 continue
+ 228:             kand.sort(key=lambda x: -x[1])
+ 229:             aff_valid, neaff_valid = [], []
+ 230:             for is_aff, sc, rad, naz, stara, nova, pop, link, je_market in kand[:25]:
+ 231:                 if len(aff_valid) >= 4 and len(neaff_valid) >= 2:
+ 232:                     break
+ 233:                 if not je_market:
+ 234:                     if stara > nova and not _rad_d._proveri_naucni_prag(6, naz, stara, nova):
+ 235:                         continue
+ 236:                     ok_ep, _ = _rad_d.proveri_eponuda_cenu(naz, nova)
+ 237:                     if not ok_ep:
+ 238:                         continue
+ 239:                 if is_aff and len(aff_valid) < 4:
+ 240:                     aff_valid.append((rad, naz, stara, nova, pop, link))
+ 241:                 elif not is_aff and len(neaff_valid) < 2:
+ 242:                     neaff_valid.append((rad, naz, stara, nova, pop, link))
+ 243: 
+ 244:             izabrani = (aff_valid[:3] + neaff_valid[:1]) if pod.get("thread") == 242 else (aff_valid[:2] + neaff_valid[:1])
+ 245:             for rad, naz, stara, nova, pop, link in izabrani:
+ 246:                 ust = int(round(stara - nova)) if stara > nova else 0
+ 247:                 if stara > nova:
+ 248:                     txt = (
+ 249:                         f"🔥 PAD CENE ({rad}) -{pop}%\n"
+ 250:                         f"📦 {naz[:95]}\n"
+ 251:                         f"❌ Stara cena: <s>{int(round(stara)):,} RSD</s>\n"
+ 252:                         f"✅ Nova cena: <b>{int(round(nova)):,} RSD</b>\n"
+ 253:                         f"💰 Ušteda: <b>{ust:,} RSD</b>\n"
+ 254:                         f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
+ 255:                     ).replace(",", ".")
+ 256:                 else:
+ 257:                     txt = (
+ 258:                         f"🏷️ AKCIJSKA CENA ({rad})\n"
+ 259:                         f"📦 {naz[:95]}\n"
+ 260:                         f"✅ Cena: <b>{int(round(nova)):,} RSD</b>\n"
+ 261:                         f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
+ 262:                     ).replace(",", ".")
+ 263:                 if pod.get("uid"):
+ 264:                     _posalji_dm(pod["uid"], txt)
+ 265:                 pod.setdefault("poslato", []).append(link)
+ 266:             pod["krug"] = pod.get("krug", 0) + 1
+ 267: 
+ 268:         json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 269:     except Exception as _e_d:
+ 270:         print(f"Dodaci info: {_e_d}")
+ 271: 
+ 272: def proveri_kataloge(posalji_telegram, skini_stranicu):
+ 273:     try:
+ 274:         pk=json.load(open("poslati_katalozi.json",encoding="utf-8")) if os.path.exists("poslati_katalozi.json") else []
+ 275:         h=brzi_skidac("https://katalozi.rs") or ""
+ 276:         mk=["lidl","maxi","idea","roda","dis","univerexport","gomex","aman","metro"]
+ 277:         for lnk,mt in re.findall(r'<a[^>]+href="(https://katalozi[.]rs/[^"]+)"[^>]>(.?)',h,re.S):
+ 278:             if any(m in lnk.lower() for m in mk) and lnk not in pk and "<img" in mt:
+ 279:                 nz=re.sub(r'<[^>]+>'," ",mt).strip()[:90]; pk.append(lnk)
+ 280:                 posalji_telegram(f"NOVI KATALOG AKCIJA U MARKETU! - {nz} - {lnk}",soba_id=5,link=lnk)
+ 281:                 pk = pk[-150:]
+ 282:         json.dump(pk,open("poslati_katalozi.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+ 283:     except Exception: pass
+ 284: 
+ 285: def proveri_putovanja(posalji_telegram, skini_stranicu):
+ 286:     try:
+ 287:         pp=json.load(open("poslata_putovanja.json",encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
+ 288:         for a in ['travelland.rs', 'argus.rs', 'filiptravel.rs', 'kontiki.rs', 'odeonworldtravel.rs', 'bigblue.rs', 'ponte.rs', 'sabra.rs', 'vivatravel.rs', 'fibula.rs', 'barcinotours.rs', 'planatours.rs', 'euroturs.rs', 'supernovatravel.rs', 'olympic.rs']:
+ 289:             h=brzi_skidac("https://www."+a+"/last-minute",skini_stranicu) or ""
+ 290:             for hr,tx in re.findall(r'<a[^>]+href="([^"]+)"[^>]>(.?)',h,re.S):
+ 291:                 cs=re.sub(r'<[^>]+>'," ",tx).strip()
+ 292:                 m=re.search(r'(\d{2,3})\s*(EUR|eur|€)',cs)
+ 293:                 if m and len(cs)>15 and (45 <= int(m.group(1)) <= 590):
+ 294:                     pl=hr if hr.startswith("http") else "https://www."+a+("/" if not hr.startswith("/") else "")+hr
+ 295:                     if pl not in pp:
+ 296:                         pp.append(pl); posalji_telegram(f"LAST MINUTE PUTOVANJE ({a}) - {cs[:110]} - Cena od: {m.group(1)} EUR - {pl}",soba_id=8,link=pl)
+ 297:                         pp = pp[-150:]
+ 298:         json.dump(pp,open("poslata_putovanja.json","w",encoding="utf-8"),ensure_ascii=False,indent=2)
+ 299:     except Exception: pass
+ 300: 
+ 301: def nadji_sliku_uni(link, skini_stranicu):
+ 302:     try:
+ 303:         h=brzi_skidac(link,skini_stranicu) or ""
+ 304:         d="/".join(link.split("/")[:3])
+ 305:         ps=[r'property="og:image"[^>]+content="([^"]+)"',r'content="([^"]+)"[^>]+property="og:image"',r'name="twitter:image"[^>]+content="([^"]+)"',r'"image"\s*:\s*"([^"]+)"',r'<img[^>]+(?:src|data-src|data-lazy|data-original)="([^"]+(?:[.]jpg|[.]jpeg|[.]png|[.]webp))"']
+ 306:         for p in ps:
+ 307:             m=re.search(p,h,re.I)
+ 308:             if m:
+ 309:                 u=m.group(1).replace(chr(47),"/").strip()
+ 310:                 if not any(x in u.lower() for x in ["logo","icon","banner"]):
+ 311:                     if u.startswith("//"): return "https:"+u
+ 312:                     if u.startswith("/"): return d+u
+ 313:                     if u.startswith("http"): return u
+ 314:     except Exception: pass
+ 315:     return ""
+ 316: 
+ 317: def nadji_cenu_uni(h):
+ 318:     for p in [r'"price"\s*:\s*"?(\d+[.,]?\d*)',r'price:amount"[^>]+content="([\d.,]+)"',r'itemprop="price"[^>]+content="([\d.,]+)"',r'data-price="([\d.,]+)"',r'(\d{1,3}(?:[.]\d{3})+)\s*(?:RSD|din|DIN|дин|ДИН|,-|€|EUR)']:
+ 319:         m=re.search(p,h,re.I)
+ 320:         if m:
+ 321:             try:
+ 322:                 v=float(m.group(1).replace(".","").replace(",","."))
+ 323:                 if 100<=v<=5000000: return v
+ 324:             except Exception: pass
+ 325:     return 0
+ 326: 
+ 327: def skeniraj_marketi_pw(baza, fn_izvuci):
+ 328:     try: baza.update(json.load(open("prodavnice_cene.json",encoding="utf-8")))
+ 329:     except Exception: pass
+ 330:     try: baza=json.load(open("prodavnice_cene.json",encoding="utf-8"))
+ 331:     except Exception: pass
+ 332:     try:
+ 333:         from playwright.sync_api import sync_playwright
+ 334:         kats=["/kategorija/kafa","/kategorija/deterdzenti-za-ves","/kategorija/pelene","/kategorija/mleko","/kategorija/ulje","/kategorija/cokolada","/kategorija/sokovi","/kategorija/pivo","/kategorija/sirevi","/kategorija/mesne-preradjevine","/kategorija/samponi","/kategorija/hrana-za-bebe"]
+ 335:         ("https://www.tehnomanija.rs/akcije", "Tehnomanija"),
+ 336:         ("https://gigatron.rs/akcije", "Gigatron"),
+ 337:         with sync_playwright() as p:
+ 338:             br=p.chromium.launch(headless=True)
+ 339:             pg=br.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+ 340:             for k in kats:
+ 341:                 try:
+ 342:                     pg.goto("https://cenoteka.rs"+k, timeout=25000, wait_until="domcontentloaded")
+ 343:                     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+ 344:                     pg.evaluate("window.scrollTo(0, document.body.scrollHeight)");
+ 345:                     for _s in range(3):
+ 346:                         pg.evaluate("window.scrollBy(0, 1200)")
+ 347:                         pg.wait_for_timeout(800)
+ 348:                     izvuci_pw_artikle(pg, "https://cenoteka.rs", "Cenoteka Marketi", "#hrana", baza)
+ 349:                     print("PW Cenoteka OK:", k)
+ 350:                 except Exception: pass
+ 351:             for url_m, ime_m in [("https://www.maxi.rs/akcije","Maxi Market"),("https://online.idea.rs/#!/offers","Idea Market"),("https://www.ctshop.rs/akcije","CT Shop"),("https://www.bcgroup-online.com/akcije","BC Group"),("https://www.eponuda.com/mobilni-telefoni-cene","ePonuda Tehnika"),("https://www.ikea.com/rs/sr/offers/","IKEA Kuca"),("https://jysk.rs/kampanja","JYSK Kuca"),("https://www.formaideale.rs/akcije/","Forma Ideale Kuca"),("https://www.emmezeta.rs/akcije.html","Emmezeta Kuca"),("https://www.wobyhaus.co.rs/akcija","Woby Haus Alati"),("https://uradi-sam.rs/akcija.html","Uradi Sam Alati"),("https://www.kemoimpex.com/akcije","Kemoimpex Auto"),("https://www.internet-prodaja-guma.com/akcija/","IPG Gume Auto"),("https://www.lavauto.rs/akcije","Lav Auto"),("https://www.beo-car.rs/akcija","Beo-Car Auto"),("https://www.autohub.rs/akcije","AutoHub Auto"),("https://www.kitcommerce.rs/akcije","Kit Commerce Auto"),("https://www.shoppster.rs/c/auto-i-moto-oprema/F02","Shoppster Auto"),("https://www.eponuda.com/auto-gume-cene","ePonuda Auto"),("https://katalozi.rs/akcijski-katalozi","Katalozi Market"),("https://www.akcijskikatalozi.rs/","Akcijski Katalozi Market"),("https://benu.rs/akcije","Benu Apoteka"),("https://www.drmax.rs/akcije.html","DrMax Apoteka"),("https://www.apotekasrbotrade.rs/srpski/akcije","Srbotrade Apoteka"),("https://www.apotekajankovic.rs/akcije","Jankovic Apoteka"),("https://www.eponuda.com/apoteka-cene","ePonuda Apoteka")]:
+ 352:                 try:
+ 353:                     pg.goto(url_m, timeout=25000, wait_until="domcontentloaded")
+ 354:                     for _s in range(3): pg.evaluate("window.scrollBy(0, 1200)"); pg.wait_for_timeout(800)
+ 355:                     izvuci_pw_artikle(pg, url_m, ime_m, ("#hrana" if "Market" in ime_m else ("#apoteka" if "Apoteka" in ime_m else ("#auto" if "Auto" in ime_m else ("#kuca" if ("Kuca" in ime_m or "Alati" in ime_m) else "#tehnika")))), baza)
+ 356:                     print("PW Market OK:", ime_m)
+ 357:                 except Exception: pass
+ 358:             import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg)
+ 359:             br.close()
+ 360:             pass
+ 361:             json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
+ 362:     except Exception as e: print("PW info:", e)
+ 363: 
+ 364: def nadji_sliku_pw(link):
+ 365:     try:
+ 366:         from playwright.sync_api import sync_playwright
+ 367:         with sync_playwright() as p:
+ 368:             br=p.chromium.launch(headless=True)
+ 369:             pg=br.new_page(user_agent="Mozilla/5.0")
+ 370:             pg.goto(link, timeout=18000, wait_until="domcontentloaded")
+ 371:             pg.wait_for_timeout(1200)
+ 372:             res=pg.evaluate("() => { const imgs = Array.from(document.querySelectorAll('img')).filter(i => i.src && i.src.startsWith('http') && i.naturalWidth >= 250 && !/logo|icon|banner|sprite/i.test(i.src)); imgs.sort((a,b) => (b.naturalWidth*b.naturalHeight)-(a.naturalWidth*a.naturalHeight)); return imgs[0] ? imgs[0].src : ''; }")
+ 373:             import skener_svih_cena; baza = skener_svih_cena.pokreni_sve_cene(baza, pg)
+ 374:             br.close()
+ 375:             pass
+ 376:             json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2); print("PW UPISANO U BAZU UKUPNO:", len(baza))
+ 377:             return res or ""
+ 378:     except Exception: return ""
+ 379: 
+ 380: 
+ 381: try:
+ 382:     import os as _os_tp, json as _js_tp
+ 383:     novi_podaci = _js_tp.load(open("prodavnice_cene.json", encoding="utf-8")) if _os_tp.path.exists("prodavnice_cene.json") else {}
+ 384:     import urllib.request as _u_tp, json as _j_tp, datetime as _dt_tp
+ 385:     _avio_k = {"W6":"Wizz Air","FR":"Ryanair","JU":"Air Serbia","LH":"Lufthansa","OS":"Austrian Airlines","TK":"Turkish Airlines","PC":"Pegasus","U2":"easyJet","A3":"Aegean Airlines","FZ":"flydubai"}
+ 386:     _gradovi = {"FMM": "Memingen (Nemačka)", "DTM": "Dortmund (Nemačka)", "HHN": "Frankfurt (Nemačka)", "CRL": "Brisel (Belgija)", "BVA": "Pariz (Francuska)", "LTN": "London (Velika Britanija)", "STN": "London (Velika Britanija)", "EIN": "Ajndhoven (Holandija)", "MLH": "Bazel (Švajcarska)", "NYO": "Stokholm (Švedska)", "MIL":"Milano","MXP":"Milano","BGY":"Milano (Bergamo)","ROM":"Rim","FCO":"Rim","BCN":"Barselona","MAD":"Madrid","VIE":"Bec","IST":"Istanbul","SAW":"Istanbul","ATH":"Atina","PAR":"Pariz","BVA":"Pariz","CDG":"Pariz","LCA":"Larnaka","LIS":"Lisabon","LON":"London","LTN":"London","BER":"Berlin","FRA":"Frankfurt","ZRH":"Cirih","AMS":"Amsterdam","BUD":"Budimpesta","TIV":"Tivat","TGD":"Podgorica","DXB":"Dubai","AUH":"Abu Dabi","MLA":"Malta","SKG":"Solun","CFU":"Krf","ZTH":"Zakintos"}
+ 387:     _req_tp = _u_tp.Request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=80&token=bf259ab521e9dd38daebbeda773263a0", headers={"User-Agent": "Mozilla/5.0"})
+ 388:     import random as _rnd_tp, re as _re_ag, sys as _sys_ag
+ 389:     _dan_str_tp = _dt_tp.datetime.now(_dt_tp.timezone(_dt_tp.timedelta(hours=1))).strftime('%Y-%m-%d')
+ 390:     _danas_ts = _dt_tp.datetime.now().timestamp()
+ 391:     _istorija_tp = _j_tp.load(open('poslata_putovanja.json', encoding='utf-8')) if _os_tp.path.exists('poslata_putovanja.json') else {}
+ 392:     if not isinstance(_istorija_tp, dict): _istorija_tp = {}
+ 393:     if _istorija_tp.get('_datum_avio') != _dan_str_tp: _istorija_tp.update({'_datum_avio': _dan_str_tp, '_brojac_avio': 0})
+ 394:     if _istorija_tp.get('_datum_ag') != _dan_str_tp: _istorija_tp.update({'_datum_ag': _dan_str_tp, '_brojac_ag': 0})
+ 395:     _raw_tp = _j_tp.loads(_u_tp.urlopen(_req_tp, timeout=15).read().decode("utf-8", "ignore")); _pod = _raw_tp.get("data", []) if isinstance(_raw_tp, dict) else (_raw_tp if isinstance(_raw_tp, list) else [])
+ 396:     _rnd_tp.shuffle(_pod)
+ 397:     _posl_tp = 0
+ 398:     for _f in _pod:
+ 399:         if _istorija_tp.get('_brojac_avio', 0) >= 2: break
+ 400:         _dst = _f.get("destination", "")
+ 401:         _cena = _f.get("price", 0)
+ 402:         _pol = (_f.get("departure_at", ""))[:10]
+ 403:         _avk = _f.get("airline", "")
+ 404:         _rel = _f.get("link", "")
+ 405:         if not _dst or not _cena or _cena > 220 or not _rel: continue
+ 406:         _klj = f"_tp_beg_{_dst}_{_pol}"
+ 407:         if _klj in novi_podaci: continue
+ 408:         _ime_g = _gradovi.get(_dst, _dst)
+ 409:         if _ime_g in ('Tivat', 'Podgorica') or (_danas_ts - _istorija_tp.get(f'grad_{_ime_g}', 0)) < 3 * 86400: continue
+ 410:         _istorija_tp[f'grad_{_ime_g}'] = _danas_ts
+ 411:         _istorija_tp['_brojac_avio'] = _istorija_tp.get('_brojac_avio', 0) + 1
+ 412:         novi_podaci[_klj] = _cena
+ 413:         _ime_g = _gradovi.get(_dst, _dst)
+ 414:         _aff = "https:" + chr(47)*2 + "www.aviasales.com" + _rel + ("&" if "?" in _rel else "?") + "marker=816691"
+ 415:         _msg = (
+ 416:             f"\u2708\ufe0f <b>AVIO OFFER IZ BEOGRADA</b>\n\n"
+ 417:             f"<b>Beograd (BEG) - {_ime_g} ({_dst})</b>\n"
+ 418:             f"Datum polaska: <b>{_pol}</b> | Avio-kompanija: <b>{_avio_k.get(_avk, _avk)}</b>\n"
+ 419:             f"\u2705 Cena karte: <b>{_cena} EUR</b>\n"
+ 420:             f"<a href='{_aff}'><b>Rezerviši ovu kartu (Aviasales)</b></a>\n"
+ 421:             f"<a href='https://tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
+ 422:             f"#aviokarte #beograd #putovanja"
+ 423:         )
+ 424:         from marketi_i_apoteke import posalji_tg
+ 425:         posalji_tg(_msg, 8)
+ 426:         _posl_tp += 1
+ 427:         if _posl_tp >= 1: break
+ 428:     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
+ 429:     _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+ 430:     if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
+ 431:         from playwright.sync_api import sync_playwright as _sp_ag
+ 432:         from marketi_i_apoteke import posalji_tg as _ptg_ag
+ 433:         _ag_liste = [('Viva Travel', 'https://vivatravel.rs'), ('Argus Tours', 'https://argus.rs'), ('Travelland', 'https://travelland.rs')]
+ 434:         _rnd_tp.shuffle(_ag_liste)
+ 435:         _posl_ag = 0
+ 436:         with _sp_ag() as _p_ag:
+ 437:             _br_ag = _p_ag.chromium.launch(headless=True)
+ 438:             _pg_ag = _br_ag.new_page(user_agent='Mozilla/5.0')
+ 439:             for _ag_ime, _ag_url in _ag_liste:
+ 440:                 if _posl_ag >= 1 or _istorija_tp.get('_brojac_ag', 0) >= 2: break
+ 441:                 try:
+ 442:                     _pg_ag.goto(_ag_url, timeout=20000, wait_until='domcontentloaded')
+ 443:                     _pg_ag.wait_for_timeout(3000)
+ 444:                     for _k in _pg_ag.evaluate("() => Array.from(document.querySelectorAll('a')).map(a => ({href: a.href, txt: (a.innerText || '').trim()})).filter(x => x.href.startsWith('http') && x.txt.length > 15 && x.txt.length < 300)"):
+ 445:                         _t, _h = ' '.join(_k['txt'].split()), _k['href']
+ 446:                         if any(b in _h.lower() for b in ('facebook', 'instagram', 'youtube', 'tel:', 'mailto:', '#')) or _h in _istorija_tp: continue
+ 447:                         _me = _re_ag.search(r'\b(\d{2,4})\s*(?:€|EUR)\b', _t, _re_ag.I)
+ 448:                         _mr = _re_ag.search(r'\b(\d{1,3}(?:[.,]\d{3})+)\s*(?:RSD|din)\b', _t, _re_ag.I)
+ 449:                         _cs = f'{int(_me.group(1))} EUR' if (_me and 45 <= int(_me.group(1)) <= 650) else (f"{int(_mr.group(1).replace('.','').replace(',','')):,} RSD".replace(',','.') if (_mr and 5000 <= int(_mr.group(1).replace('.','').replace(',','')) <= 76000) else '')
+ 450:                         _nas = _re_ag.sub(r'\b\d[\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
+ 451:                         if not _cs or len(_nas) < 8: continue
+ 452:                         _istorija_tp[_h], _istorija_tp['_brojac_ag'], _posl_ag = _danas_ts, _istorija_tp.get('_brojac_ag', 0) + 1, _posl_ag + 1
+ 453:                         _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://tpo.lu/tmdcCvxN'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
+ 454:                         break
+ 455:                 except Exception: pass
+ 456:             _br_ag.close()
+ 457:         print('Turisticke agencije poslato:', _posl_ag)
+ 458:     _js_tp.dump(_istorija_tp, open('poslata_putovanja.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+ 459: except Exception as _e_tp:
+ 460:     print("Aviasales API info:", _e_tp)
+ 461: 
+ 462:     try:
+ 463:         import datetime as _dt_r
+ 464:         _bg_r = _dt_r.datetime.now(_dt_r.timezone(_dt_r.timedelta(hours=1)))
+ 465:         _klj_r = "_vecerasnji_raport_" + _bg_r.strftime("%Y-%m-%d")
+ 466:         if _bg_r.hour == 20 and not novi_podaci.get(_klj_r):
+ 467:             _zelje_r = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
+ 468:             _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")} | ({int(os.environ["ADMIN_ID"])} if os.environ.get("ADMIN_ID") else set())
+ 469:             for _u in _uids:
+ 470:                 dt_r = urllib.parse.urlencode({"chat_id": _u, "text": f"👮‍♂️ <b>Dnevni raport Radara ({_bg_r.strftime('%d.%m.')}):</b>\n✅ Policajac-dijagnostičar: Svi fajlovi 100% čisti\n📦 Baza aktivnih ponuda: <b>{len(novi_podaci)}</b> artikala\n🚀 Svi skeneri i sobe rade redovno.", "parse_mode": "HTML"}).encode()
+ 471:                 urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt_r, timeout=10)
+ 472:             novi_podaci[_klj_r] = True
+ 473:     except Exception: pass
+
+============================================================
+FAJL: grupa3_js.py (linija: 231)
+============================================================
+   1: import sys
+   2: if "android" in sys.platform.lower():
+   3:     print("Grupa3 info: Android preskace Playwright", flush=True)
+   4:     sys.exit(0)
+   5: import asyncio, datetime, json, os, re, time, urllib.request
+   6: from playwright.async_api import async_playwright
+   7: 
+   8: PRODAVNICE_G3 = [
+   9:     ("Macola (Apple)", "https://macola.rs", 6),
+  10:     ("Konovo", "https://konovo.rs", 6),
+  11:     ("Gigatron", "https://gigatron.rs", 6),
+  12:     ("Planet Bike", "https://planetbike.rs", 2),
+  13:     ("Markoni Sport", "https://markonisport.rs", 2),
+  14:     ("Ring Sport", "https://ringsport.rs", 2),
+  15:     ("Okov", "https://okov.rs", 1188),
+  16:     ("Oaza Zdravlja", "https://oazazdravlja.rs", 274),
+  17:     ("KiddyJoy", "https://kiddyjoy.rs", 4),
+  18:     ("Bio Špajz", "https://biospajz.rs", 5),
+  19:     ("Watch.rs", "https://watch.rs", 9),
+  20:     ("Pet Centar", "https://pet-centar.rs", 3),
+  21:     ("Aksa", "https://aksa.rs", 4),
+  22:     ("Lavirint", "https://lavirint.rs", 7),
+  23:     ("Legend", "https://legend.rs", 9),
+  24:     ("Movem", "https://movem.rs", 9),
+  25:     ("Bomar", "https://bomar.rs", 9),
+  26:     ("Bosch Home", "https://bosch-home.rs", 6),
+  27:     ("Simpo", "https://simpo.rs", 250),
+  28:     ("Totalbike", "https://totalbike.rs", 2),
+  29: ]
+  30: 
+  31: TOP_BRENDOVI_SATOVA = (
+  32:     "casio", "g-shock", "fossil", "festina", "citizen", "seiko", "tissot",
+  33:     "tommy hilfiger", "boss", "armani", "guess", "diesel", "jacques lemans",
+  34:     "michael kors", "swatch", "timex", "police", "nautica", "jaguar", "candino"
+  35: )
+  36: 
+  37: SKI_RECI = ("skij", "ski ", "pancer", "snowboard", "snoubord", "sanke", "sanki", "kaciga za skij", "ski naoč", "ski naoc", "ski jakn", "ski pantalon", "štapovi za skij", "stapovi za skij", "скиј", "панцериц", "санке")
+  38: BICIKL_RECI = ("bicikl", "бицикл", "mtb", "e-bike", "ebike", "capriolo", "polar ", "scott ", "cube ", "merida ", "bianchi", "ktm bicikl", "dečiji bicikl", "deciji bicikl", "gradski bicikl", "drumski bicikl", "planinski bicikl")
+  39: PLAFONI = {2: 45000, 3: 14500, 9: 28000, 274: 11000, 271: 18000, 4: 45000, 7: 18000, 250: 45000, 1188: 55000, 6: 85000, 5: 60000, 8: 69000}
+  40: 
+  41: def ocisti_cenu(txt):
+  42:     m = re.findall(r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{4,6}(?:,\d{2})?)\s*(?:rsd|din)", txt, re.I)
+  43:     vals = []
+  44:     for x in m:
+  45:         v = float(x.replace(".", "").replace(",", "."))
+  46:         if 400 <= v <= 250000:
+  47:             vals.append(v)
+  48:     return sorted(set(vals))
+  49: 
+  50: def proveri_zelje_g3(pronadjeni_artikli):
+  51:     if not os.path.exists("zelje.json") or not pronadjeni_artikli:
+  52:         return
+  53:     tok = os.environ.get("TELEGRAM_TOKEN", "")
+  54:     if not tok:
+  55:         return
+  56:     try:
+  57:         zelje = json.load(open("zelje.json", encoding="utf-8"))
+  58:     except Exception:
+  59:         return
+  60:     promenjeno = False
+  61:     for klj_z, pod in list(zelje.items()):
+  62:         if not isinstance(pod, dict):
+  63:             continue
+  64:         uid = pod.get("uid")
+  65:         reci_tr = [w.lower() for w in str(pod.get("tr", "")).split() if len(w) >= 2]
+  66:         if not uid or not reci_tr:
+  67:             continue
+  68:         poslato_z = set(pod.get("poslato", []))
+  69:         for art in pronadjeni_artikli:
+  70:             link = art["link"]
+  71:             if link in poslato_z:
+  72:                 continue
+  73:             if all(w in (art["radnja"] + " " + art["naziv"]).lower() for w in reci_tr):
+  74:                 msg = f"<b>PRONADJENO ZA VAS!</b>\n{art['radnja']} - <b>{art['naziv']}</b>\nCena: <b>{int(art['cena']):,} RSD</b>\n{link}".replace(",", ".")
+  75:                 try:
+  76:                     data = json.dumps({"chat_id": uid, "text": msg, "parse_mode": "HTML"}).encode("utf-8")
+  77:                     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, headers={"Content-Type": "application/json"})
+  78:                     urllib.request.urlopen(req, timeout=10)
+  79:                     pod.setdefault("poslato", []).append(link)
+  80:                     promenjeno = True
+  81:                     break
+  82:                 except Exception:
+  83:                     pass
+  84:     if promenjeno:
+  85:         try:
+  86:             json.dump(zelje, open("zelje.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+  87:         except Exception:
+  88:             pass
+  89: 
+  90: async def skeniraj_radnju(_rad, sem, ctx, naziv_radnje, url, soba, poslato_set, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat):
+  91:     rezultati, svi_za_zelje = [], []
+  92:     je_sat = (naziv_radnje == "Watch.rs")
+  93:     if je_sat and sat_vec_poslat:
+  94:         return rezultati, svi_za_zelje
+  95:     async with sem:
+  96:         page = await ctx.new_page()
+  97:         try:
+  98:             await page.goto(url, wait_until="domcontentloaded", timeout=25000)
+  99:             await page.wait_for_timeout(3500)
+ 100:             limit_kartica = 100 if je_sat else (80 if soba == 2 else 45)
+ 101:             kartice = await page.evaluate(f"""() => {{
+ 102:                 const els = document.querySelectorAll('article, .product, .product-item, .product-card, .item, [class*="product"]');
+ 103:                 const out = [];
+ 104:                 for (const el of els) {{
+ 105:                     const txt = (el.innerText || '').trim();
+ 106:                     if (!/rsd|din/i.test(txt) || txt.length < 15 || txt.length > 500) continue;
+ 107:                     const a = el.querySelector('a[href]');
+ 108:                     const img = el.querySelector('img');
+ 109:                     const h = el.querySelector('h1, h2, h3, h4, .title, .name, [class*="name"], [class*="title"]');
+ 110:                     out.push({{
+ 111:                         naslov: (h ? h.innerText : (a ? a.innerText : '')).trim(),
+ 112:                         tekst: txt,
+ 113:                         link: a ? a.href : '',
+ 114:                         slika: img ? (img.src || img.getAttribute('data-src') || '') : ''
+ 115:                     }});
+ 116:                 }}
+ 117:                 return out.slice(0, {limit_kartica});
+ 118:             }}""")
+ 119:             kandidati_sat, kandidati_ski, kandidati_bicikl = [], [], []
+ 120:             for k in kartice:
+ 121:                 naslov = re.sub(r"\s+", " ", k["naslov"]).strip()
+ 122:                 if len(naslov) < 6 or naslov.lower().startswith("besplatna dostava") or not k["link"].startswith("http"):
+ 123:                     continue
+ 124:                 cene = ocisti_cenu(k["tekst"])
+ 125:                 if not cene:
+ 126:                     continue
+ 127:                 nova = cene[0]
+ 128:                 svi_za_zelje.append({"radnja": naziv_radnje, "naziv": naslov[:110], "cena": nova, "link": k["link"]})
+ 129:                 if len(cene) < 2:
+ 130:                     continue
+ 131:                 stara = cene[-1]
+ 132:                 if stara <= nova or nova > PLAFONI.get(soba, 45000):
+ 133:                     continue
+ 134:                 popust = round((1 - nova / stara) * 100)
+ 135:                 if not _rad._proveri_naucni_prag(soba, naslov, stara, nova):
+ 136:                     continue
+ 137:                 kljuc = f"g3|{naziv_radnje}|{naslov[:45].lower()}|{int(nova)}"
+ 138:                 if kljuc in poslato_set:
+ 139:                     continue
+ 140:                 nl = naslov.lower()
+ 141:                 je_ski = (soba == 2) and (any(w in nl for w in SKI_RECI) or naziv_radnje == "Markoni Sport")
+ 142:                 je_bicikl = (soba == 2) and any(w in nl for w in BICIKL_RECI)
+ 143:                 if je_sat and not any(b in nl for b in TOP_BRENDOVI_SATOVA):
+ 144:                     continue
+ 145:                 if sezonski_mod and je_ski and ski_vec_poslat:
+ 146:                     continue
+ 147:                 if sezonski_mod and je_bicikl and bicikl_vec_poslat:
+ 148:                     continue
+ 149:                 ok_ep, znacka = _rad.proveri_eponuda_cenu(naslov, nova)
+ 150:                 if not ok_ep:
+ 151:                     continue
+ 152:                 usteda = stara - nova
+ 153:                 if je_sat:
+ 154:                     naslov_tag = f"{znacka}⌚ <b>SAT DANA (-{popust}%) | {naziv_radnje}</b>\n"
+ 155:                 elif sezonski_mod and je_ski:
+ 156:                     naslov_tag = f"{znacka}🎿 <b>SKI PONUDA DANA (-{popust}%) | {naziv_radnje}</b>\n"
+ 157:                 elif sezonski_mod and je_bicikl:
+ 158:                     naslov_tag = f"{znacka}🚲 <b>BICIKL NEDELJE (-{popust}%) | {naziv_radnje}</b>\n"
+ 159:                 else:
+ 160:                     naslov_tag = f"{znacka}🔥 <b>-{popust}% | {naziv_radnje}</b>\n"
+ 161:                 msg = naslov_tag + f"📦 <b>{naslov[:110]}</b>\n❌ Stara cena: <s>{stara:,.0f} RSD</s>\n✅ Nova cena: <b>{nova:,.0f} RSD</b>\n💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n".replace(",", ".") + f"👉 <a href='{k['link']}'>Pogledaj ponudu</a>"
+ 162:                 if je_sat:
+ 163:                     kandidati_sat.append((popust, usteda, kljuc, soba, msg, k["link"], k["slika"], "sat"))
+ 164:                 elif sezonski_mod and je_ski:
+ 165:                     kandidati_ski.append((popust, usteda, kljuc, soba, msg, k["link"], k["slika"], "ski"))
+ 166:                 elif sezonski_mod and je_bicikl:
+ 167:                     kandidati_bicikl.append((popust, usteda, kljuc, soba, msg, k["link"], k["slika"], "bicikl"))
+ 168:                 else:
+ 169:                     rezultati.append((kljuc, soba, msg, k["link"], k["slika"], "normal"))
+ 170:                     if len(rezultati) >= 2:
+ 171:                         break
+ 172:             for lista_k in (kandidati_sat, kandidati_ski, kandidati_bicikl):
+ 173:                 if lista_k:
+ 174:                     lista_k.sort(key=lambda x: (x[0], x[1]), reverse=True)
+ 175:                     _, _, kljuc, soba, msg, link, slika, tip = lista_k[0]
+ 176:                     rezultati.append((kljuc, soba, msg, link, slika, tip))
+ 177:         except Exception as e:
+ 178:             print(f"[G3] {naziv_radnje} info: {str(e)[:60]}", flush=True)
+ 179:         finally:
+ 180:             await page.close()
+ 181:     return rezultati, svi_za_zelje
+ 182: 
+ 183: async def main():
+ 184:     import radar as _rad
+ 185:     sad = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
+ 186:     danas = sad.strftime("%Y-%m-%d")
+ 187:     nedelja_kljuc = f"{sad.isocalendar()[0]}-W{sad.isocalendar()[1]:02d}"
+ 188:     sezonski_mod = (danas < "2027-03-01")
+ 189:     baza = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+ 190:     poslato = set(baza.get("_grupa3_poslato", []))
+ 191:     sat_vec_poslat = (baza.get("_sat_poslato_datum") == danas)
+ 192:     ski_vec_poslat = (baza.get("_ski_poslato_datum") == danas)
+ 193:     bicikl_vec_poslat = (baza.get("_bicikl_poslato_nedelja") == nedelja_kljuc)
+ 194:     sem = asyncio.Semaphore(4)
+ 195:     prioritetni, ostali, svi_artikli_zelje = [], [], []
+ 196:     async with async_playwright() as p:
+ 197:         browser = await p.chromium.launch(headless=True)
+ 198:         ctx = await browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", locale="sr-RS")
+ 199:         odgovori = await asyncio.gather(*[skeniraj_radnju(_rad, sem, ctx, r, u, s, poslato, sat_vec_poslat, sezonski_mod, ski_vec_poslat, bicikl_vec_poslat) for r, u, s in PRODAVNICE_G3])
+ 200:         for r_lista, z_lista in odgovori:
+ 201:             svi_artikli_zelje.extend(z_lista)
+ 202:             for item in r_lista:
+ 203:                 (prioritetni if item[5] in ("sat", "ski", "bicikl") else ostali).append(item)
+ 204:         await browser.close()
+ 205:     proveri_zelje_g3(svi_artikli_zelje)
+ 206:     za_slanje, uzeti = [], set()
+ 207:     for item in prioritetni:
+ 208:         if item[5] not in uzeti:
+ 209:             za_slanje.append(item); uzeti.add(item[5])
+ 210:     za_slanje.extend(ostali[:max(0, 12 - len(za_slanje))])
+ 211:     poslato_broj = 0
+ 212:     for kljuc, soba, msg, link, slika, tip in za_slanje:
+ 213:         try:
+ 214:             _rad.posalji_telegram(msg, soba_id=soba, link=link, slika=slika or None)
+ 215:             poslato.add(kljuc); poslato_broj += 1
+ 216:             if tip == "sat": sat_vec_poslat = True
+ 217:             elif tip == "ski": ski_vec_poslat = True
+ 218:             elif tip == "bicikl": bicikl_vec_poslat = True
+ 219:             time.sleep(1.2)
+ 220:         except Exception as e:
+ 221:             print("[G3] Slanje info:", e, flush=True)
+ 222:     baza = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+ 223:     baza["_grupa3_poslato"] = list(poslato)[-4000:]
+ 224:     if sat_vec_poslat: baza["_sat_poslato_datum"] = danas
+ 225:     if ski_vec_poslat: baza["_ski_poslato_datum"] = danas
+ 226:     if bicikl_vec_poslat: baza["_bicikl_poslato_nedelja"] = nedelja_kljuc
+ 227:     json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+ 228:     print(f"[G3] Zavrseno! Pregledano za zelje: {len(svi_artikli_zelje)}, poslato: {poslato_broj}.", flush=True)
+ 229: 
+ 230: if __name__ == "__main__":
+ 231:     asyncio.run(main())
+
+============================================================
+FAJL: drzavni_cenovnici.py (linija: 244)
+============================================================
+   1: import csv, io, json, os, re, urllib.request
+   2: 
+   3: BARKOD_KES_FAJL = "barkod_kes.json"
+   4: BAZA_FAJL = "prodavnice_cene.json"
+   5: 
+   6: def ucitaj_json(f):
+   7:     if os.path.exists(f):
+   8:         try:
+   9:             return json.load(open(f, encoding="utf-8"))
+  10:         except Exception:
+  11:             pass
+  12:     return {}
+  13: 
+  14: def sacuvaj_json(f, data):
+  15:     json.dump(data, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+  16: 
+  17: def ocisti_srpski_naziv(txt):
+  18:     import re
+  19:     for pref in ("ABV-", "ABV ", "REC.BENCKISER", "RECKITT BENCKISER", "DELHAIZE DOO", "DELHAIZE", "D.O.O.", "DOO", "A.D.", "AD "):
+  20:         txt = re.sub(re.escape(pref), "", txt, flags=re.IGNORECASE)
+  21:     txt = re.sub(r"\bPCS\b", "kom", txt, flags=re.IGNORECASE)
+  22:     txt = re.sub(r"\bTABS\b", "tableta", txt, flags=re.IGNORECASE)
+  23:     txt = re.sub(r"\s+", " ", txt).strip(" -.,")
+  24:     return txt.title() if txt.isupper() else txt
+  25: 
+  26: def prevedi_barkod(barkod, naziv_csv, marka_csv, kes):
+  27:     barkod = re.sub(r"\D", "", str(barkod or ""))
+  28:     pun_csv = f"{marka_csv} {naziv_csv}".strip() if marka_csv and marka_csv.lower() not in naziv_csv.lower() else naziv_csv.strip()
+  29:     _gen_kat = ("mlečni i mešoviti", "mlecni i mesoviti", "konditori i cerealije", "voće i povrće", "voce i povrce", "nije definisana", "sveže meso", "bezalkoholna pića", "kutija", "paket", "displej", "display", "karton")
+  30:     if len(barkod) in (8, 12, 13, 14):
+  31:         if barkod in kes:
+  32:             return kes[barkod]
+  33:         try:
+  34:             url = f"https://openfoodfacts.org{barkod}.json"
+  35:             req = urllib.request.Request(url, headers={"User-Agent": "radarpopusta/1.0"})
+  36:             res = json.loads(urllib.request.urlopen(req, timeout=3).read().decode("utf-8", errors="ignore"))
+  37:             if res.get("status") == 1:
+  38:                 p = res.get("product", {})
+  39:                 ime = p.get("product_name_sr") or p.get("product_name") or ""
+  40:                 br = (p.get("brands") or "").split(",")[0].strip()
+  41:                 kolicina = p.get("quantity") or ""
+  42:                 spojeno = " ".join(x for x in [br, ime, kolicina] if x).strip()
+  43:                 if len(spojeno) >= 6:
+  44:                     kes[barkod] = spojeno
+  45:                     return ocisti_srpski_naziv(spojeno)
+  46:         except Exception:
+  47:             pass
+  48:     if len(pun_csv.split()) >= 2 and len(pun_csv) >= 10 and not any(g in pun_csv.lower() for g in _gen_kat) and not any(x in pun_csv.upper() for x in ("PR.", "MLEC.", "PROIZ.", "ART.", "PAK.", "NIJE DEFINISANA", "VOĆE I POVRĆE", "MEŠOVITI", "MLEČNI I MEŠOVITI", "PROIZVODI, JAJA", "BOMBON", "ŽVAK", "ZVAK", "LIZAL", "BANANIC", "KVASAC", "ZAČIN", "ZACIN", "SO ", "ŠEĆER", "SECER")):
+  49:         return ocisti_srpski_naziv(pun_csv)
+  50:     return ""
+  51: 
+  52: def povuci_drzavne_linkove(limit_lanaca=8):
+  53:     izvori = [
+  54:         ("Prima Nova / Zlatan Trag", "https://primanova.rs/cene-proizvoda-primanova-zlatantrag.csv"),
+  55:         ("Svetofor Market", "https://svetofor.rs/wp-content/uploads/prices/cene_proizvoda_Beltorg_DOO.csv"),
+  56:         ("Uradi Sam Hemija", "https://data.gov.rs/sr/datasets/r/881886b4-a9d3-495f-94b1-312c080fcde0"),
+  57:         ("dm drogerie markt", "https://data.gov.rs/sr/datasets/r/796d17e2-fa90-4e06-9b58-f25bf381c027"),
+  58:     ]
+  59:     return izvori[:limit_lanaca]
+  60: 
+  61: def pokreni_drzavne():
+  62:     import radar as _rad_dc
+  63:     posalji_telegram = lambda *a, **kw: _rad_dc.posalji_telegram(*a, **kw)
+  64:     proveri_eponuda_cenu = lambda *a, **kw: _rad_dc.proveri_eponuda_cenu(*a, **kw)
+  65:     baza = ucitaj_json(BAZA_FAJL)
+  66:     drz_cene = baza.setdefault("_drzavni_ean", {})
+  67:     drz_poslato = set(baza.setdefault("_drzavni_poslato", []))
+  68:     kes = ucitaj_json(BARKOD_KES_FAJL)
+  69: 
+  70:     izvori = povuci_drzavne_linkove(limit_lanaca=12)
+  71:     print(f"Pronadjeno drzavnih CSV cenovnika: {len(izvori)}", flush=True)
+  72: 
+  73:     kandidati = []
+  74:     dopuna_g1 = []
+  75:     for lanac, url in izvori:
+  76:         if lanac == "dm drogerie markt":
+  77:             try:
+  78:                 import csv as _csv_dm, io as _io_dm, urllib.request as _ur_dm
+  79:                 _req_dm = _ur_dm.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+  80:                 _raw_dm = _ur_dm.urlopen(_req_dm, timeout=25).read().decode("utf-8", errors="ignore")
+  81:                 _rdr_dm = _csv_dm.DictReader(_io_dm.StringIO(_raw_dm), delimiter=";")
+  82:                 _vidjeno_dm = set()
+  83:                 for _r_dm in _rdr_dm:
+  84:                     _bk = "".join(c for c in (_r_dm.get("Barkod proizvoda") or "") if c.isdigit())
+  85:                     if len(_bk) < 8 or _bk in _vidjeno_dm: continue
+  86:                     _vidjeno_dm.add(_bk)
+  87:                     try:
+  88:                         _red = float((_r_dm.get("Redovna cena") or "0").replace(",", "."))
+  89:                         _sniz = float((_r_dm.get("Snižena cena") or "0").replace(",", "."))
+  90:                     except Exception:
+  91:                         continue
+  92:                     if _sniz >= 150 and _red > _sniz * 1.12:
+  93:                         _pop = round((1 - _sniz / _red) * 100)
+  94:                         if _pop > 75: continue
+  95:                         _mrk = (_r_dm.get("Robna marka") or "").strip()
+  96:                         _nz = (_r_dm.get("Naziv proizvoda") or "").strip()
+  97:                         _pun = f"{_mrk} {_nz}".strip() if _mrk and _mrk.lower() not in _nz.lower() else _nz
+  98:                         _kat = (_r_dm.get("KATEGORIJA") or "").lower()
+  99:                         _sb = 274 if any(w in _kat for w in ("zdravlj", "suplement", "protein", "vitamin")) else 3
+ 100:                         _klj = f"dm drogerie markt:{_bk}"
+ 101:                         if _klj not in drz_poslato:
+ 102:                             kandidati.append((_pop, _pun, _red, _sniz, "dm drogerie markt", _bk, _sb, _klj))
+ 103:             except Exception as _e_dm:
+ 104:                 print("dm greska:", _e_dm)
+ 105:             continue
+ 106:         try:
+ 107:             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+ 108:             raw = urllib.request.urlopen(req, timeout=12).read(1_500_000).decode("utf-8-sig", errors="ignore")
+ 109:             sep = ";" if raw.count(";") > raw.count(",") else ","
+ 110:             reader = csv.DictReader(io.StringIO(raw), delimiter=sep)
+ 111:             brojac_reda = 0
+ 112:             for row in reader:
+ 113:                 brojac_reda += 1
+ 114:                 if brojac_reda > 1200:
+ 115:                     break
+ 116:                 kljucevi = {k.lower().strip(): (v or "").strip() for k, v in row.items() if k}
+ 117:                 barkod = next((v for k, v in kljucevi.items() if "barkod" in k or "ean" in k or "gtin" in k), "")
+ 118:                 naziv = next((v for k, v in kljucevi.items() if ("naziv" in k or "назив" in k) and "kategor" not in k and "категор" not in k and "mark" not in k and "марк" not in k), "")
+ 119:                 marka = next((v for k, v in kljucevi.items() if "marka" in k or "марка" in k or "brend" in k), "")
+ 120:                 if "nije definisana" in marka.lower(): marka = "" 
+ 121:                 kat = next((v for k, v in kljucevi.items() if "kategor" in k or "категор" in k), "")
+ 122:                 vrsta = next((v for k, v in kljucevi.items() if "vrsta" in k or "врста" in k), "")
+ 123:                 cena_s = next((v for k, v in kljucevi.items() if ("cena" in k or "цена" in k) and "jedin" not in k and "једин" not in k), "")
+ 124:                 if not barkod or not cena_s or len(set(re.sub(r"\D", "", barkod))) <= 2 or re.sub(r"\D", "", barkod).startswith("0000"):
+ 125:                     continue
+ 126:                 try:
+ 127:                     cena = float(re.sub(r"[^\d.,]", "", cena_s).replace(".", "").replace(",", "."))
+ 128:                 except Exception:
+ 129:                     continue
+ 130:                 if cena < 70 or cena > 1900:
+ 131:                     continue
+ 132: 
+ 133:                 kljuc_ean = f"{lanac}:{barkod}"
+ 134:                 stara = drz_cene.get(kljuc_ean, 0)
+ 135:                 if stara == 0:
+ 136:                     drz_cene[kljuc_ean] = cena
+ 137:                     continue
+ 138:                 if cena < stara * 0.85 and cena >= stara * 0.35:
+ 139:                     popust = round(((stara - cena) / stara) * 100)
+ 140:                     pun_naziv = prevedi_barkod(barkod, naziv, marka, kes)
+ 141:                     if not pun_naziv or kljuc_ean in drz_poslato:
+ 142:                         drz_cene[kljuc_ean] = cena
+ 143:                         continue
+ 144:                     soba = 274 if any(w in (kat + " " + lanac).lower() for w in ("apotek", "lek", "zdravl", "vitamin", "benu", "lilly", "drmax")) else 5
+ 145:                     kandidati.append((popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean))
+ 146:                 if len(dopuna_g1) < 50 and any(w in (naziv + " " + marka).lower() for w in ("kafa","nescafe","jacobs","grand","doncafe","lavazza","ariel","persil","lenor","silan","fairy","finish","somat","zewa","perfex","ulje","maslinov","prsut","pršut","kulen","pecenic","pečenic","kackavalj","kačkavalj","tunjevin","rio mare","milka","ferrero","raffaello","bajadera","plazma","nutella","pampers","violeta","aptamil","hipp","кафа","гранд","донцафе","ариел","персил","ленор","фејри","финиш","уље","пршут","кулен","качкаваљ","туњевин","милка","плазма","нутела","памперс","виолета","mleko","jogurt","maslac","pavlak","sir ","piletin","file ","testen","spaget","pirinac","pirinač","brasno","brašno","keks","sok ","млеко","јогурт","маслац","павлак","пилетин","тестен","пиринач","брашно","кекс")):
+ 147:                     _ime_g1 = ocisti_srpski_naziv(f"{marka} {naziv}".strip() if marka and marka.lower() not in naziv.lower() else naziv.strip())
+ 148:                     if len(_ime_g1) >= 6:
+ 149:                         dopuna_g1.append((0, _ime_g1, 0, cena, lanac, barkod, 5, kljuc_ean))
+ 150:                 drz_cene[kljuc_ean] = cena
+ 151:         except Exception as e:
+ 152:             print(f"Preskocen {lanac}: {e}", flush=True)
+ 153: 
+ 154:     NIV1 = ("kafa", "nescafe", "jacobs", "grand", "doncafe", "lavazza", "ariel", "persil", "lenor", "silan", "fairy", "finish", "somat", "zewa", "perfex", "ulje", "maslinov", "prsut", "pršut", "kulen", "pecenic", "pečenic", "kackavalj", "kačkavalj", "tunjevin", "rio mare", "milka", "ferrero", "raffaello", "bajadera", "plazma", "nutella", "pampers", "violeta", "aptamil", "hipp")
+ 155:     kandidati.sort(key=lambda x: (1 if any(w in x[1].lower() for w in NIV1) else 0, x[0]), reverse=True)
+ 156:     poslato = 0
+ 157:     import datetime as _dt_k
+ 158:     _bg_k = _dt_k.datetime.now(_dt_k.timezone(_dt_k.timedelta(hours=1)))
+ 159:     _je_katalog_termin = (_bg_k.weekday() in (0, 3) and 8 <= _bg_k.hour <= 10 and baza.get("_katalog_dan") != _bg_k.strftime("%Y-%m-%d"))
+ 160:     _dm_lista = [k for k in kandidati if k[4] == "dm drogerie markt"]
+ 161:     _ostali_lista = [k for k in kandidati if k[4] != "dm drogerie markt"]
+ 162:     _akc_plafoni = {"ulje": 155, "mleko": 115, "jogurt": 135, "maslac": 320, "pavlak": 95, "plazma": 165, "milka": 135, "nutella": 490, "tunjevin": 195, "rio mare": 450, "kafa": 310, "nescafe": 420, "grand": 310, "doncafe": 310, "jacobs": 450, "ariel": 1350, "persil": 1350, "lenor": 350, "silan": 350, "fairy": 240, "finish": 1250, "somat": 1250, "zewa": 450, "perfex": 360, "pampers": 1550, "violeta": 420, "prsut": 490, "kulen": 450, "kackavalj": 450, "piletin": 480, "brasno": 75, "pirinac": 160, "spaget": 110, "testen": 110}
+ 163:     if not _ostali_lista and dopuna_g1:
+ 164:         _jg1 = [d for d in dopuna_g1 if d[6] not in drz_poslato and any(k in d[1].lower() and d[3] <= p for k, p in _akc_plafoni.items())]
+ 165:         _jg1.sort(key=lambda x: x[3])
+ 166:         _ostali_lista = _jg1[:1]
+ 167:     _za_slanje = [] if _je_katalog_termin else _ostali_lista[:1]
+ 168:     if _bg_k.hour in (10, 11, 18, 19) and baza.get("_dm_slot") != f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}":
+ 169:         _dm_ok = []
+ 170:         for _dm_it in _dm_lista:
+ 171:             _n_dm = _dm_it[1].lower()
+ 172:             _ima_jeftinije_aff = any(
+ 173:                 v_aff > 0 and _dm_it[3] >= v_aff * 0.90 and all(w in k_aff.lower() for w in _n_dm.split()[:2])
+ 174:                 for k_aff, v_aff in baza.items() if isinstance(v_aff, (int, float))
+ 175:             )
+ 176:             if not _ima_jeftinije_aff:
+ 177:                 _dm_ok.append(_dm_it)
+ 178:             if len(_dm_ok) >= 2:
+ 179:                 break
+ 180:         if _dm_ok:
+ 181:             _za_slanje.extend(_dm_ok)
+ 182:             baza["_dm_slot"] = f"{_bg_k.strftime('%Y-%m-%d')}_{_bg_k.hour // 6}"
+ 183:     for popust, pun_naziv, stara, cena, lanac, barkod, soba, kljuc_ean in _za_slanje:
+ 184:         iko = "💊" if soba == 274 else "🛒"
+ 185:         tag = ("#dm #drogerija #kozmetika #akcija\nPodeli sobu: https://t.me/radarpopusta/750") if 'dm drogerie' in lanac else ("#apoteke #zdravlje" if soba == 274 else "#hrana #marketi #akcija")
+ 186:         if stara == 0: stara = cena
+ 187:         usteda = stara - cena
+ 188:         msg = (
+ 189:             f"🏛️ <b>ZVANIČNI CENOVNIK ({lanac}) -{popust}%</b>\n\n"
+ 190:             f"{chr(0x1f484) if 'dm drogerie' in lanac else chr(0x1f6d2)} <b>{pun_naziv}</b>\n"
+ 191:             f"❌ Prethodna cena: <s>{stara:,.0f} RSD</s>\n"
+ 192:             f"✅ Nova cena: <b>{cena:,.0f} RSD</b>\n"
+ 193:             f"💰 Ušteda: <b>{usteda:,.0f} RSD</b>\n"
+ 194:             f"🔢 Barkod (EAN): <code>{barkod}</code>\n"
+ 195:         + tag
+ 196:         )
+ 197:         _ok_d, _zn_d = proveri_eponuda_cenu(pun_naziv, cena, min_prag=1500)
+ 198:         if not _ok_d and stara > 0:
+ 199:             continue
+ 200:         if _zn_d:
+ 201:             msg = _zn_d + msg
+ 202:         _b_map = {"maxi": "maxi.png", "idea": "idea.png", "roda": "roda.png", "lidl": "lidl.png", "dis": "dis.png", "univer": "univerexport.png", "dm": "dm.png", "svetofor": "svetofor.png", "prima": "primanova.png"}
+ 203:         _b_slika = next((f"brend_baneri/{v}" for k, v in _b_map.items() if k in lanac.lower()), None)
+ 204:         posalji_telegram(msg, soba_id=soba, slika=_b_slika)
+ 205:         drz_poslato.add(kljuc_ean)
+ 206:         poslato += 1
+ 207: 
+ 208:     import datetime
+ 209:     _sad_bg = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1)))
+ 210:     _dan_kljuc = _sad_bg.strftime("%Y-%m-%d")
+ 211:     if _sad_bg.weekday() in (0, 3) and 8 <= _sad_bg.hour <= 10 and baza.get("_katalog_dan") != _dan_kljuc:
+ 212:         _naj_po_ean = {}
+ 213:         for item_k in kandidati:
+ 214:             pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _ = item_k
+ 215:             if sob_k != 5 or not any(w in naz_k.lower() for w in NIV1):
+ 216:                 continue
+ 217:             if bar_k not in _naj_po_ean or cn_k < _naj_po_ean[bar_k][3]:
+ 218:                 _naj_po_ean[bar_k] = item_k
+ 219:         if len(_naj_po_ean) < 7:
+ 220:             _pobednici = sorted(_naj_po_ean.values(), key=lambda x: (1 if x[0] > 0 else 0, x[0], -x[3]), reverse=True)
+ 221:         _stavke = []
+ 222:         for idx_k, (pop_k, naz_k, st_k, cn_k, lan_k, bar_k, sob_k, _) in enumerate(_pobednici[:7], 1):
+ 223:             if pop_k > 0 and st_k > cn_k:
+ 224:                 _stavke.append(f"{idx_k}️⃣ <b>{naz_k}</b> — <b>{lan_k}</b>\n   ✅ <b>{cn_k:,.0f} RSD</b> <s>{st_k:,.0f}</s> (-{pop_k}%, ušteda {(st_k-cn_k):,.0f} RSD)")
+ 225:             else:
+ 226:                 _stavke.append(f"{idx_k}️⃣ <b>{naz_k}</b> — <b>{lan_k}</b>\n   ✅ Najniža cena: <b>{cn_k:,.0f} RSD</b>")
+ 227:         if len(_stavke) >= 1:
+ 228:             _dan_naziv = "PONEDELJAK" if _sad_bg.weekday() == 0 else "ČETVRTAK"
+ 229:             _katalog_msg = (
+ 230:                 f"📰 <b>TOP 7 NAJJEFTINIJIH AKCIJA U MARKETIMA ({_dan_naziv})</b>\n"
+ 231:                 "<i>Najniže cene iz zvaničnih cenovnika:</i>\n👉 https://t.me/radarpopusta/5/745/745/726\n\n"
+ 232:                 + "\n\n".join(_stavke)
+ 233:                 
+ 234:             )
+ 235:             posalji_telegram(_katalog_msg, soba_id=5)
+ 236:             baza["_katalog_dan"] = _dan_kljuc
+ 237:             for _it_p in _pobednici[:7]: drz_poslato.add(_it_p[7])
+ 238:     baza["_drzavni_poslato"] = list(drz_poslato)[-2000:]
+ 239:     sacuvaj_json(BAZA_FAJL, baza)
+ 240:     sacuvaj_json(BARKOD_KES_FAJL, kes)
+ 241:     print(f"DRZAVNI CENOVNICI POSLATO: {poslato} (praceno barkodova: {len(drz_cene)})", flush=True)
+ 242: 
+ 243: if __name__ == "__main__":
+ 244:     pokreni_drzavne()
+
+============================================================
+FAJL: cistac_7dana.py (linija: 56)
+============================================================
+   1: import json, os, time, urllib.request
+   2: 
+   3: IZUZETE_SOBE = {1, "1"}  # General / Prati / Trazi ostaju netaknute
+   4: 
+   5: def zabelezi_poruku(odg_json, soba_id=None):
+   6:     try:
+   7:         if not isinstance(odg_json, dict) or not odg_json.get("ok"):
+   8:             return
+   9:         if soba_id in IZUZETE_SOBE:
+  10:             return
+  11:         mid = odg_json.get("result", {}).get("message_id")
+  12:         if not mid:
+  13:             return
+  14:         baza = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+  15:         lista = baza.get("_poruke_7dana", [])
+  16:         lista.append({"mid": int(mid), "ts": int(time.time()), "soba": soba_id})
+  17:         baza["_poruke_7dana"] = lista[-8000:]
+  18:         json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+  19:     except Exception:
+  20:         pass
+  21: 
+  22: def ocisti_starije_od_7_dana(token, chat_id):
+  23:     if not token or not chat_id or not os.path.exists("prodavnice_cene.json"):
+  24:         return
+  25:     try:
+  26:         baza = json.load(open("prodavnice_cene.json", encoding="utf-8"))
+  27:         lista = baza.get("_poruke_7dana", [])
+  28:         if not lista:
+  29:             return
+  30:         sad = int(time.time())
+  31:         granica = 7 * 86400  # 7 dana (168 sati)
+  32:         ostaju = []
+  33:         obrisano = 0
+  34:         for item in lista:
+  35:             ts = int(item.get("ts", sad))
+  36:             mid = item.get("mid")
+  37:             if not mid:
+  38:                 continue
+  39:             if sad - ts >= granica:
+  40:                 try:
+  41:                     url = f"https://api.telegram.org/bot{token}/deleteMessage"
+  42:                     data = urllib.parse.urlencode({"chat_id": chat_id, "message_id": mid}).encode("utf-8")
+  43:                     req = urllib.request.Request(url, data=data)
+  44:                     urllib.request.urlopen(req, timeout=8)
+  45:                     obrisano += 1
+  46:                     time.sleep(0.15)
+  47:                 except Exception:
+  48:                     pass
+  49:             else:
+  50:                 ostaju.append(item)
+  51:         baza["_poruke_7dana"] = ostaju
+  52:         json.dump(baza, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
+  53:         if obrisano:
+  54:             print(f"[CISTAC 7 DANA] Uklonjeno {obrisano} isteklih ponuda starijih od 7 dana.", flush=True)
+  55:     except Exception as e:
+  56:         print("[CISTAC 7 DANA] info:", e, flush=True)
+
+============================================================
+FAJL: feed_urlovi.txt (linija: 5)
+============================================================
+   1: GymBeam|https://feeds.mergado.com/gymbeam-pl-aff-dognet-shopping-feed-fa66e9c1c08403342bcf20e407cd4b95.xml|274
+   2: Shoppster|https://files.channable.com/P6oDcp3WFYLoJGdhmW_rxA==.xml|6
+   3: Autogume|https://upload.emina24.de/e8ee329d707b96d60dc14fdad5dd3903.xml|271
+   4: Autogume|https://upload.emina24.de/d448c96865e652259764de5a21455c02.xml|271
+   5: Tirendo|https://upload.emina24.de/b1032dde6923f6b39687d815ab1b5a24.xml|271

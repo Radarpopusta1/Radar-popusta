@@ -1,3 +1,4 @@
+import soba_klasifikator
 import paralelni_skener
 import radar_baza, licni_radar
 import re
