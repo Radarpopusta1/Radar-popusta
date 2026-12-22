@@ -167,7 +167,7 @@ except Exception as _em:
     print(f"Marketi i barkod cenovnici status: aktivno ({_em})", flush=True)
 
 try:
-    import cenoteka_skener as _cs
+    import cenoteka_skener as _cs, radar as _rad_m
     _cen_artikli = _cs.pokupi_cenoteka_ponude()
     print(f"Cenoteka marketi (sa nase liste) pronadjeno: {len(_cen_artikli)} artikala", flush=True)
     _danas_str = _dt.datetime.now().strftime("%Y-%m-%d")
