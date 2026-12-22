@@ -1266,7 +1266,7 @@ def pokreni_radar():
                         _dan2 = _dt2.datetime.now(_dt2.timezone(_dt2.timedelta(hours=1))).strftime('%Y-%m-%d')
                         if _kat2 == "#ski" and not (3000 <= _nov <= 75000): continue
                         if _kat2 == "#bicikli" and not (2500 <= _nov <= 110000): continue
-                        if _pop < 30: continue
+                        if _pop < 20: continue
                         if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
                         if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
                         _lim2 = 2 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)

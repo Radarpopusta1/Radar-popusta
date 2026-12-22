@@ -112,6 +112,19 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
     return True, nivo
 
 def odredi_sobu(naziv, kat="", prod="", trenutna=0):
+    if any(g in t for g in ("guma ", "gume ", "pneumatik", "70r", "65r", "60r", "55r", "50r", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r22", "r24", "continental", "michelin", "bridgestone", "goodyear", "dunlop", "pirelli", "hankook", "tigar", "sava ", "fulda", "nokian", "lassa", "ratkapn", "brisac", "brisač", "akumulator", "motorno ulje", "gorivo", "auto oprema", "auto delovi")):
+        return 274
+    if any(s in t for s in ("nike", "adidas", "new balance", "ellesse", "north face", "under armour", "columbia", "puma", "asics", "salomon", "reebok", "converse", "skechers", "hoodie", "duks", "jakna", "trenerk", "patik", "vomero", "pegasus", "trail", "kopačk", "kopack", "sportska obuća", "sportska odeća")):
+        return 2
+    if any(e in t for e in ("samsung", "galaxy", "iphone", "apple", "ipad", "tablet", "honor", "xiaomi", "lenovo", "šporet", "sporet", "gorenje", "beko", "bosch", "alfa plam", "frižider", "frizider", "veš mašin", "ves masin", "sudomašin", "sudomasin", "televizor", "smart tv", "laptop", "monitor", "telefon", "bela tehnika", "mali kućni aparati")):
+        return 6
+    if any(k in t for k in ("lavazza", "nespresso", "dolce gusto", "a modo mio", "kafa ", "kafe ", "espresso", "ronnefeldt", "caj ", "čaj ", "maslinovo ulje", "med ", "cokolada", "čokolada", "gusto", "hrana i piće")):
+        return 5
+    if any(z in t for z in ("kapsul", "kalijum", "magnezijum", "vitamin", "multicomplex", "omega", "cink", "selen", "probiotik", "gymbeam", "apoteka", "protein", "kreatin", "bivits", "suplement", "zdravlje")):
+        return 750
+    if any(l in t for l in ("garnier", "nivea", "loreal", "l'oreal", "vichy", "eucerin", "bioderma", "la roche", "krema ", "serum ", "hidratantn", "parfem", "parfum", "toaletna voda", "sampon", "šampon", "collistar", "nega ", "kozmetika")):
+        return 9
+
     nn = _norm(f"{naziv} {kat}")
     pr = _norm(prod)
 

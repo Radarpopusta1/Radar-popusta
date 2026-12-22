@@ -1,3 +1,4 @@
+import soba_klasifikator as _sk_ma
 import barkod_prevodilac
 import os, signal
 if hasattr(signal, "SIGALRM"):
