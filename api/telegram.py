@@ -1,3 +1,13 @@
+
+def _sveze_iz_indeksa(podaci):
+    import datetime as _dt
+    _granica = (_dt.date.today() - _dt.timedelta(days=3)).isoformat()
+    if isinstance(podaci, dict):
+        return {k: v for k, v in podaci.items() if not isinstance(v, dict) or str(v.get("d", _granica)) >= _granica}
+    if isinstance(podaci, list):
+        return [v for v in podaci if not isinstance(v, dict) or str(v.get("d", _granica)) >= _granica]
+    return podaci
+
 from http.server import BaseHTTPRequestHandler
 import base64, json, os, re, time, urllib.parse, urllib.request
 
@@ -105,7 +115,7 @@ def pretrazi_sve(pojam, budzet):
     try:
         putanja = os.path.join(os.path.dirname(__file__), "..", "radar_indeks.json")
         with open(putanja, encoding="utf-8") as f:
-            stavke = json.load(f)
+            stavke = _sveze_iz_indeksa(json.load(f)
     except Exception:
         return [], 0
     n_pojam = norm(pojam)
