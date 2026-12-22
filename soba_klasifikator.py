@@ -112,6 +112,7 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
     return True, nivo
 
 def odredi_sobu(naziv, kat="", prod="", trenutna=0):
+    t = ' '.join(str(x) for x in locals().values() if isinstance(x, str)).lower()
     if any(g in t for g in ("guma ", "gume ", "pneumatik", "70r", "65r", "60r", "55r", "50r", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r22", "r24", "continental", "michelin", "bridgestone", "goodyear", "dunlop", "pirelli", "hankook", "tigar", "sava ", "fulda", "nokian", "lassa", "ratkapn", "brisac", "brisač", "akumulator", "motorno ulje", "gorivo", "auto oprema", "auto delovi")):
         return 274
     if any(s in t for s in ("nike", "adidas", "new balance", "ellesse", "north face", "under armour", "columbia", "puma", "asics", "salomon", "reebok", "converse", "skechers", "hoodie", "duks", "jakna", "trenerk", "patik", "vomero", "pegasus", "trail", "kopačk", "kopack", "sportska obuća", "sportska odeća")):
