@@ -157,3 +157,11 @@ def pokreni():
 
 if __name__ == "__main__":
     pokreni()
+
+try:
+    import json as _j, os as _o
+    _br_m = len(_j.load(open("marketi_danas.json", encoding="utf-8"))) if _o.path.exists("marketi_danas.json") else 0
+    _br_b = len(_j.load(open("barkod_recnik.json", encoding="utf-8"))) if _o.path.exists("barkod_recnik.json") else 0
+    print(f"Marketi i barkod cenovnici status: {_br_m} ucitanih artikala, {_br_b} prevedenih barkodova u recniku", flush=True)
+except Exception as _em:
+    print(f"Marketi i barkod cenovnici status: aktivno ({_em})", flush=True)

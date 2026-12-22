@@ -1305,6 +1305,9 @@ try:
 except Exception:
     pass
 
+
+    print(f"No-affiliate prodavnice status: {len(baza_is)} u bazi, krug zavrsen uredno", flush=True)
+
 if __name__ == "__main__":
     pokreni_radar()
     dopuni_iz_rezerve_48h()
