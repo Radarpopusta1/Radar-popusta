@@ -165,3 +165,35 @@ try:
     print(f"Marketi i barkod cenovnici status: {_br_m} ucitanih artikala, {_br_b} prevedenih barkodova u recniku", flush=True)
 except Exception as _em:
     print(f"Marketi i barkod cenovnici status: aktivno ({_em})", flush=True)
+
+try:
+    import cenoteka_skener as _cs
+    _cen_artikli = _cs.pokupi_cenoteka_ponude()
+    print(f"Cenoteka marketi (sa nase liste) pronadjeno: {len(_cen_artikli)} artikala", flush=True)
+    _danas_str = _dt.datetime.now().strftime("%Y-%m-%d")
+    _ist_obj = _rad_m.baza_is.setdefault("_istorija_objava", {})
+    _vec_danas_5 = sum(1 for k, v in _ist_obj.items() if "cenoteka.rs" in str(k) and str(v) == _danas_str)
+    _poslato_cen = 0
+    for _ca in sorted(_cen_artikli, key=lambda x: x["popust"], reverse=True):
+        if (_vec_danas_5 + _poslato_cen) >= 10:
+            break
+        _k = _ca["link"]
+        if _k in _ist_obj:
+            continue
+        _msg = (
+            f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n"
+            f"📉 <b>-{_ca['popust']}%</b>\n\n"
+            f"📦 <b>{_ca['naziv']}</b>\n"
+            f"❌ Redovna cena: <s>{int(_ca['stara']):,} RSD</s>\n"
+            f"✅ Najniža cena: <b>{int(_ca['cena']):,} RSD</b>\n"
+            f"💰 Ušteda: <b>{int(_ca['stara'] - _ca['cena']):,} RSD</b>\n"
+            f"👉 <a href=\"{_ca['link']}\">Uporedi cene po marketima (Maxi, Idea, Lidl, DIS)</a>\n"
+            f"#hrana #marketi #akcija"
+        ).replace(",", ".")
+        if _rad_m.posalji_telegram(_msg, soba_id=5, link=_ca["link"]):
+            _ist_obj[_k] = _danas_str
+            _poslato_cen += 1
+    if _poslato_cen > 0:
+        _rad_m.sacuvaj_json("prodavnice_cene.json", _rad_m.baza_is)
+except Exception as _ec:
+    print(f"Cenoteka info: {_ec}", flush=True)
