@@ -309,11 +309,11 @@ def proveri_putovanja(posalji_telegram, skini_stranicu):
             cena = int(best.get("price", 0))
             dep = str(best.get("departure_at", ""))[:10]
             klj = f"{kod}|{dep}|{cena}"
-            if cena > 0 and dep and klj not in pp:
+            if 0 < cena <= 80 and dep and klj not in pp:
                 pp.append(klj)
                 ddmm = dep[8:10] + dep[5:7]
                 av_link = f"https://www.aviasales.com/search/BEG{ddmm}{kod}1?marker=509346"
-                msg_p = f"✈️ <b>PUTOVANJE IZ BEOGRADA — {ime.upper()}</b>\n\n📅 Polazak: <b>{dep}</b>\n💰 <b>Avio karta već od: {cena} EUR</b>\n👉 <a href='{av_link}'>Proveri let i satnice (Aviasales)</a>\n🌐 <a href='https://tpo.lu'>Yesim eSIM internet za putovanje</a>\n#putovanja #beograd #aviokarte"
+                msg_p = f"✈️ <b>JEFTIN LET IZ BEOGRADA — {ime.upper()}</b>\n\n📅 Polazak: <b>{dep}</b>\n💰 <b>Avio karta već od: {cena} EUR</b>\n👉 <a href='{av_link}'>Proveri let i satnice (Aviasales)</a>\n🌐 <a href='https://tpo.lu'>Yesim eSIM internet za putovanje</a>\n#putovanja #beograd #aviokarte"
                 posalji_telegram(msg_p, soba_id=8, link=av_link)
                 poslato += 1
         pp = pp[-120:]
