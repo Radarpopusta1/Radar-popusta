@@ -1,3 +1,18 @@
+def _cir_u_lat(s):
+    m = {"а":"a","б":"b","в":"v","г":"g","д":"d","ђ":"dj","е":"e","ж":"z","з":"z","и":"i","ј":"j","к":"k","л":"l","љ":"lj","м":"m","н":"n","њ":"nj","о":"o","п":"p","р":"r","с":"s","т":"t","ћ":"c","у":"u","ф":"f","х":"h","ц":"c","ч":"c","џ":"dz","ш":"s",
+         "А":"A","Б":"B","В":"V","Г":"G","Д":"D","Ђ":"Dj","Е":"E","Ж":"Z","З":"Z","И":"I","Ј":"J","К":"K","Л":"L","Љ":"Lj","М":"M","Н":"N","Њ":"Nj","О":"O","П":"P","Р":"R","С":"S","Т":"T","Ћ":"C","У":"U","Ф":"F","Х":"H","Ц":"C","Ч":"C","Џ":"Dz","Ш":"S",
+         "č":"c","ć":"c","š":"s","ž":"z","đ":"dj","Č":"C","Ć":"C","Š":"S","Ž":"Z","Đ":"Dj"}
+    lat = "".join(m.get(ch, ch) for ch in str(s or ""))
+    brend_mapa = {
+        "najk": "nike", "najki": "nike", "ajfon": "iphone", "saomi": "xiaomi", "saomija": "xiaomi",
+        "bos": "bosch", "filips": "philips", "neskafe": "nescafe", "donkafe": "doncafe",
+        "dzek": "jack", "dzins": "jeans", "konvers": "converse", "ribok": "reebok", "skechers": "skechers",
+        "huavej": "huawei", "epol": "apple", "epl": "apple", "disel": "diesel", "geks": "geox",
+        "ciko": "chicco", "pampers": "pampers", "hajneken": "heineken", "karlsberg": "carlsberg"
+    }
+    reci = [brend_mapa.get(r.lower(), r) for r in lat.split(" ")]
+    return " ".join(reci)
+
 def _sveze_iz_indeksa(podaci):
     import datetime as _dt
     _granica = (_dt.date.today() - _dt.timedelta(days=3)).isoformat()
