@@ -92,7 +92,7 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
         if c > ep * 1.04:
             return False, f"NIVO 3 BLOK: Skuplje od MIN(ePonude) preko +4% ({int(c)} vs {int(ep)})"
         if c <= ep * 1.02:
-            nivo = "NIVO 1 (Najniza cena u Srbiji <= MIN ePonude +2%)"
+            nivo = "NIVO 1 (Top ponuda • Ispod tržišnog proseka <= MIN ePonude +2%)"
         elif s <= c and c <= ep * 0.96:
             nivo = "NIVO 1 (Realno jeftinije od ePonude >=4%)"
     if isinstance(bn, dict):

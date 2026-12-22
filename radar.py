@@ -308,8 +308,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                         _ca = float(_m_c.group(1).replace('.', ''))
                         _cs = float(_m_s.group(1).replace('.', '')) if _m_s else 0.0
                         _ok_p, _raz_p = soba_klasifikator.proveri_realni_popust(_klj_n, _ca, _cs, float(locals().get("_ep_min", 0) or 0), _bn, soba_id)
-                        if "NIVO 1" in _raz_p and "NAJNIŽA CENA U SRBIJI" not in tekst:
-                            tekst = "🏆 NAJNIŽA CENA U SRBIJI\n" + tekst
+                        if "NIVO 1" in _raz_p and "TOP PONUDA • ISPOD TRŽIŠNOG PROSEKA" not in tekst:
+                            tekst = "🏆 TOP PONUDA • ISPOD TRŽIŠNOG PROSEKA\n" + tekst
                         if not _ok_p:
                             _zabelezi_reviziju(_bn, '⛔', soba_id, tekst, _raz_p)
                             return False
