@@ -953,7 +953,7 @@ def skeniraj_cenoteku(baza):
             for kat in kategorije:
                 print(f"Chrome skenira Cenoteka ({kat})...")
                 try:
-                    page.goto(f"https://cenoteka.rs{kat}", timeout=8000, wait_until="domcontentloaded")
+                    page.goto(f"https://cenoteka.rs{kat}", timeout=20000, wait_until="networkidle")
                     page.wait_for_timeout(2500)
                     izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
                     _html_cen = page.content()
@@ -979,7 +979,7 @@ def skeniraj_cenoteku(baza):
                                 _msg = f"{_naslov_b}\n\n📦 <b>{_naz[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(_mn):,} RSD</b>\n👉 <a href=\"{_hr}\">Uporedi sve markete (Maxi, Idea, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
                                 if posalji_telegram(_msg, soba_id=5, link=_hr):
                                     _ist[_hr] = _danas; _v5 += 1
-                    except Exception: pass
+                    except Exception as _ec: print(f"Cenoteka greska ({kat}): {_ec}", flush=True)
                 except Exception:
                     pass
             browser.close()
