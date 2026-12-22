@@ -949,7 +949,7 @@ def skeniraj_cenoteku(baza):
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            kategorije = ["/kategorija/kafa", "/kategorija/detergenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje"]
+            kategorije = ["/kategorija/kafa", "/kategorija/detergenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje", "/kategorija/pivo", "/kategorija/suhomesnato"]
             for kat in kategorije:
                 print(f"Chrome skenira Cenoteka ({kat})...")
                 try:
@@ -959,7 +959,7 @@ def skeniraj_cenoteku(baza):
                     _html_cen = page.content()
                     try:
                         from bs4 import BeautifulSoup as _BSC
-                        _sp = ("kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno","mleko","jogurt","sir","maslac","jaja","meso","piletina","cokolada","milka","plazma","med","sok","voda","pivo","ariel","persil","merix","lenor","prasak","kapsule","omeksivac","deterdzent","finish","fairy","toalet papir","pelene","pampers","violeta","sampon","pasta za zube")
+                        _sp = ("kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno","mleko","jogurt","sir","maslac","jaja","meso","piletina","cokolada","milka","plazma","med","sok","voda","pivo","zajecarsko","jelen","lav","niksicko","apatinsko","valjevsko","jagodinsko","merak","lowenbrau","heineken","carlsberg","tuborg","staropramen","bavaria","nektar","budweiser","corona","stella artois","amstel","becks","beck's","pilsner","kozel","hoegaarden","leffe","erdinger","paulaner","moretti","kronenbourg","blanc","somersby","dogma","kabinet","salto","prsuta","kulen","cajna","pecenica","vrat","slanina","panceta","sunka","stisnjena","mortadela","parizer","salama","kobasica","virsle","pasteta","zlatiborac","carnex","yuhor","neoplanta","matijevic","topola","pik","gavrilovic","podravka","poli","perutnina","cekin","wudy","aia","agrimes","kotlenik","kosmajska","sremac","ariel","persil","merix","lenor","prasak","kapsule","omeksivac","deterdzent","finish","fairy","toalet papir","pelene","pampers","violeta","sampon","pasta za zube")
                         _danas = datetime.date.today().isoformat()
                         _ist = baza.setdefault("_istorija_objava", {})
                         _v5 = sum(1 for k, v in _ist.items() if "cenoteka.rs" in str(k) and str(v) == _danas)
