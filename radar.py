@@ -1376,7 +1376,7 @@ try:
                             if not _naz or not _lnk or _cn <= 0 or _cs <= _cn: continue
                             _pop = int(round((1 - _cn / _cs) * 100))
                             if _pop < 25: continue
-                            soba_id = soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6)
+                            _sid = soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6)
                             if int(_sid) == 0: continue
                             _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n💰 Akcija: <b>{int(_cn):,} RSD</b> (<s>{int(_cs):,} RSD</s>)\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
                             if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk): _dop += 1
