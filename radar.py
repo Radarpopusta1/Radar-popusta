@@ -146,30 +146,30 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return False
     s = int(soba) if str(soba).isdigit() else 0
     if s == 2:
-        return (pop >= 30 and ust >= 2000) or (pop >= 25 and ust >= 4500)
+        return (pop >= 20 and ust >= 2000) or (pop >= 25 and ust >= 4500)
     if s in (3, 750):
-        return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+        return (pop >= 20 and ust >= 800) or (pop >= 25 and ust >= 2500)
     if s == 4:
         return (pop >= 25 and ust >= 1000) or (pop >= 20 and ust >= 4000)
     if s == 5:
         return pop >= 15 or ust >= 100
     if s == 6:
-        return (pop >= 28 and ust >= 2500) or (pop >= 20 and ust >= 6000)
+        return (pop >= 20 and ust >= 2500) or (pop >= 20 and ust >= 6000)
     if s == 7:
-        return (pop >= 30 and ust >= 800) or (pop >= 25 and ust >= 2500)
+        return (pop >= 20 and ust >= 800) or (pop >= 25 and ust >= 2500)
     if s == 9:
-        return (pop >= 30 and ust >= 1200) or (pop >= 25 and ust >= 4000)
+        return (pop >= 20 and ust >= 1200) or (pop >= 25 and ust >= 4000)
     if s == 250:
-        return (pop >= 30 and ust >= 1500) or (pop >= 22 and ust >= 5000)
+        return (pop >= 20 and ust >= 1500) or (pop >= 22 and ust >= 5000)
     if s == 271:
         return (pop >= 25 and ust >= 1200) or (pop >= 18 and ust >= 2500)
     if s == 274:
         return (pop >= 25 and ust >= 600) or (pop >= 20 and ust >= 2000)
     if s == 1188:
-        return (pop >= 28 and ust >= 1500) or (pop >= 20 and ust >= 4500)
-    return pop >= 30 and ust >= 1200
+        return (pop >= 20 and ust >= 1500) or (pop >= 20 and ust >= 4500)
+    return pop >= 20 and ust >= 1200
 
-DNEVNI_LIMIT_SOBA = {2: 5, 3: 5, 750: 5, 4: 4, 5: 9, 6: 5, 7: 4, 8: 5, 9: 5, 250: 5, 271: 4, 1188: 6, 274: 4}
+DNEVNI_LIMIT_SOBA = {2: 10, 3: 5, 750: 5, 4: 5, 5: 10, 6: 10, 7: 5, 8: 4, 9: 6, 10: 5, 11: 5, 12: 5, 250: 5, 271: 5, 274: 6}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
@@ -187,7 +187,7 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     _max_s = DNEVNI_LIMIT_SOBA.get(int(soba_id) if str(soba_id).isdigit() else 0, 3)
     _l_low = str(link or "").lower()
     _is_aff = any(a in _l_low for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "tpo.lu", "yesim", "dognet"))
-    _max_neaff = _max_s if str(soba_id) in ("5", "8") else max(1, int(round(_max_s * 0.30)))
+    _max_neaff = _max_s if str(soba_id) in ("5", "8") else max(1, int(round(_max_s * 0.60)))
     _prekoracen = (_lim_mapa.get(_s_klj, 0) >= _max_s) or (not _is_aff and str(soba_id) not in ("5", "8") and _lim_na_mapa.get(_s_klj, 0) >= _max_neaff)
     if _prekoracen:
         try:
