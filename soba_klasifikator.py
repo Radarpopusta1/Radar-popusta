@@ -113,9 +113,9 @@ def proveri_realni_popust(naziv, cena_akcija, cena_stara, cena_eponuda=0, bn=Non
 
 def odredi_sobu(naziv, kat="", prod="", trenutna=0):
     t = ' '.join(str(x) for x in locals().values() if isinstance(x, str)).lower()
-    if any(g in t for g in ("guma ", "gume ", "pneumatik", "70r", "65r", "60r", "55r", "50r", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r22", "r24", "continental", "michelin", "bridgestone", "goodyear", "dunlop", "pirelli", "hankook", "tigar", "sava ", "fulda", "nokian", "lassa", "ratkapn", "brisac", "brisač", "akumulator", "motorno ulje", "gorivo", "auto oprema", "auto delovi")):
+    if any(g in t for g in ("guma ", "gume ", "pneumatik", "/70r", "/65r", "/60r", "/55r", "/50r", " 70r", " 65r", " 60r", " 55r", " 50r", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r22", "r24", "continental", "michelin", "bridgestone", "goodyear", "dunlop", "pirelli", "hankook", "tigar", "sava ", "fulda", "nokian", "lassa", "ratkapn", "brisac", "brisač", "akumulator", "motorno ulje", "gorivo", "auto oprema", "auto delovi")):
         return 274
-    if any(s in t for s in ("nike", "adidas", "new balance", "ellesse", "north face", "under armour", "columbia", "puma", "asics", "salomon", "reebok", "converse", "skechers", "hoodie", "duks", "jakna", "trenerk", "patik", "vomero", "pegasus", "trail", "kopačk", "kopack", "sportska obuća", "sportska odeća")):
+    if any(s in t for s in ("nike", "adidas", "new balance", "ellesse", "north face", "under armour", "columbia", "puma", "asics", "salomon", "reebok", "converse", "skechers", "hoodie", "duks", "jakna", "trenerk", "patik", "vomero", "nike pegasus", "pegasus ", "trail", "kopačk", "kopack", "sportska obuća", "sportska odeća")):
         return 2
     if any(e in t for e in ("samsung", "galaxy", "iphone", "apple", "ipad", "tablet", "honor", "xiaomi", "lenovo", "šporet", "sporet", "gorenje", "beko", "bosch", "alfa plam", "frižider", "frizider", "veš mašin", "ves masin", "sudomašin", "sudomasin", "televizor", "smart tv", "laptop", "monitor", "telefon", "bela tehnika", "mali kućni aparati")):
         return 6
