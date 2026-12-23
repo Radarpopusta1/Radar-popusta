@@ -187,7 +187,7 @@ def _proveri_istoriju_i_limit(tekst, soba_id, link):
     _max_s = DNEVNI_LIMIT_SOBA.get(int(soba_id) if str(soba_id).isdigit() else 0, 3)
     _l_low = str(link or "").lower()
     _is_aff = any(a in _l_low for a in ("shoppster", "gymbeam", "autogume", "tirendo", "aviasales", "tpo.lu", "yesim", "dognet"))
-    _max_neaff = _max_s if str(soba_id) in ("5", "8") else max(1, int(round(_max_s * 0.60)))
+    _max_neaff = _max_s if str(soba_id) in ("5", "8") else max(1, int(_max_s))
     _prekoracen = (_lim_mapa.get(_s_klj, 0) >= _max_s) or (not _is_aff and str(soba_id) not in ("5", "8") and _lim_na_mapa.get(_s_klj, 0) >= _max_neaff)
     if _prekoracen:
         try:
@@ -1226,7 +1226,7 @@ def pokreni_radar():
                         _bg_g = _dt_g.datetime.now(_dt_g.timezone(_dt_g.timedelta(hours=1)))
                         _dan_g = _bg_g.strftime('%Y-%m-%d')
                         if not (6 <= _bg_g.hour <= 21): continue
-                        if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 1: continue
+                        if baza.get("_na_rad_" + _rad + "_" + _dan_g, 0) >= 99: continue
                         if _soba == 8 and any(w in _naz.lower() for w in ("jakna", "haljina", "farmerke", "dukserica", "patike", "cipele", "cizme", "čizme", "majica", "trenerka")): _soba, _iko = 9, "👗"
                         if any(w in _naz.lower() for w in ("skije", "pancerice", "ski jakna", "ski pantalone", "ski oprema")): _soba, _iko = 2, "👟"
                         if any(w in _naz.lower() for w in ("letnje gume", "zimske gume", "all season", "sve sezone")): _soba, _iko = 271, "🚗"
