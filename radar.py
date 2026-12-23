@@ -1246,7 +1246,7 @@ def pokreni_radar():
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
                     _msg = f"{_naslov_akc}\n\n{_iko} <b>{_naz}</b>\n{_linija_stara}✅ Cena: <b>{_nov:,.0f} {_val}</b>\n👉 <a href=\"{link}\">Pogledaj ponudu</a>\n{_tag}"
                     _ok_ep, _znacka = (True, "") if _soba == 8 else proveri_eponuda_cenu(_naz, _nov)
-                    if not _ok_ep: continue
+                    if not _ok_ep and not (_pop >= 22 and _nov >= 1200): continue
                     _ust_r = f"\n💰 Ušteda: <b>{(_str - _nov):,.0f} {_val}</b>" if (_str and _str > _nov and (_str - _nov) >= 500) else ""
                     _msg = _znacka + _msg.replace("</b>\n👉", f"</b>{_ust_r}\n👉", 1)
                     if "eponuda.com" in link.lower() or len(link.rstrip("/").split("/")) <= 3:
@@ -1269,7 +1269,7 @@ def pokreni_radar():
                         if _pop < 20: continue
                         if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
                         if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
-                        _lim2 = 2 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)
+                        _lim2 = 6 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
                         _naz = _kat2 + " | " + _naz
