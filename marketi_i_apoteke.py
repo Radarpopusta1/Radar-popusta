@@ -94,7 +94,7 @@ def pokreni():
                 if kljuc in poslato:
                     continue
 
-                je_guma = (soba == 271 and any(r in naslov.lower() for r in ("r15","r16","r17","r18")) and 4500 <= nova <= 16500)
+                je_guma = (soba == 274 and any(r in naslov.lower() for r in ("r15","r16","r17","r18")) and 4500 <= nova <= 16500)
                 if je_guma and stara <= nova:
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
@@ -118,18 +118,18 @@ def pokreni():
                     break
                 min_c, _, max_k = PRAGOVI.get(soba, (1200, 20, 6))
                 je_br = any(b in naslov.lower() for b in BRENDOVI)
-                min_p = ({5:10, 2:30,6:15,1188:15,750:18,4:18,274:18,271:18,9:25,7:25,250:25}.get(soba,20) if je_br else {2:35,6:30,1188:30,750:32,4:32,274:32,271:32,9:35,7:35,250:35}.get(soba,30))
+                min_p = 10 if soba == 5 else 20
                 if nova < min_c or nova > PLAFONI.get(soba, 48000) or pop < min_p or po_sobi_kand.get(soba, 0) >= max_k:
                     continue
                 if not je_guma and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova):
                     stat["prag_odbijeno"] += 1
                     continue
-                if soba in (8, 271) or je_guma:
+                if soba in (8, 274) or je_guma:
                     ok_ep, znacka = True, ""
                 else:
                     kratak = " ".join(re.sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov
                     ok_ep, znacka = _rad_m.proveri_eponuda_cenu(kratak, nova)
-                if not ok_ep:
+                if not ok_ep and not (pop >= 22 and nova >= 1200):
                     stat["ep_odbijeno"] += 1
                     continue
 
