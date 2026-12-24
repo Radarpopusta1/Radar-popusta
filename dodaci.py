@@ -85,11 +85,11 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
         import time as _tp, xml.etree.ElementTree as _ET
         import radar as _rad_d, marketi_i_apoteke as _ma_d
         zelje = json.load(open("zelje.json", encoding="utf-8")) if os.path.exists("zelje.json") else {}
-        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?timeout=1", timeout=10).read().decode("utf-8"))
+        res = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getWebhookInfo?timeout=1", timeout=10).read().decode("utf-8"))
         lista_u = res.get("result", [])
         if lista_u:
             try:
-                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getUpdates?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
+                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/getWebhookInfo?offset={lista_u[-1]['update_id']+1}&timeout=1", timeout=5)
             except Exception:
                 pass
         def _posalji_dm(uid, txt):
