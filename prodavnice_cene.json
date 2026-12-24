@@ -17747,7 +17747,7 @@
   "https://www.buzzsneakers.rs/patike/403282-new-balance-patike-1000": {
     "radnja": "Buzz",
     "naziv": "NEW BALANCE Patike 1000",
-    "cena": 19999.0,
+    "cena": 13999.3,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -19883,7 +19883,7 @@
   "https://www.jasmin.rs/catalogsearch/result/?q=0330000000081": {
     "radnja": "Jasmin",
     "naziv": "La Vie Di Milano Porta Nuova Edp",
-    "cena": 26090.0,
+    "cena": 19567.5,
     "valuta": "RSD",
     "tag": "#parfemi"
   },
@@ -29119,7 +29119,7 @@
   "https://www.stefantekstil.rs/proizvod/novogodisnji-stolnjak-zvoncici": {
     "radnja": "Stefantekstil",
     "naziv": "Novogodišnji stolnjak Zvončići",
-    "cena": 1000.0,
+    "cena": 848.0,
     "valuta": "RSD",
     "tag": "#akcija"
   },
@@ -29891,7 +29891,7 @@
   "https://www.buzzsneakers.rs/dukserica/374661-sprayground-dukserica-city-skyline": {
     "radnja": "Buzz",
     "naziv": "SPRAYGROUND Dukserica City Skyline",
-    "cena": 13999.0,
+    "cena": 11199.19,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -32177,7 +32177,7 @@
   },
   "https://www.apotekasrbotrade.rs/srpski/proizvod/cerave-hidranatna-emulzija-za-ciscenje-za-normalnu-do-suvu-kozu-1000ml-srbotrade": {
     "radnja": "Apotekasrbotrade",
-    "naziv": "CeraVe Hidratantna emulzija za čišćenje za normalnu do suvu kožu 1000ml",
+    "naziv": "CeraVe Hidratantna emulzija za čišćenje za normalnu do suvu kožu 976ml",
     "cena": 2100.0,
     "valuta": "RSD",
     "tag": "#apoteke #suplementi"
@@ -32219,7 +32219,7 @@
   },
   "https://www.apotekasrbotrade.rs/srpski/proizvod/cerave-penusavi-gel-za-ciscenje-1000ml-srbotrade": {
     "radnja": "Apotekasrbotrade",
-    "naziv": "CeraVe Penušavi gel za čišćenje za normalnu do masnu kožu 1000ml",
+    "naziv": "CeraVe Penušavi gel za čišćenje za normalnu do masnu kožu 976ml",
     "cena": 2250.0,
     "valuta": "RSD",
     "tag": "#apoteke #suplementi"
@@ -32397,5 +32397,84 @@
     "7": 2,
     "250": 2
   },
-  "_general_top_dan": "2026-12-23"
+  "_general_top_dan": "2026-12-23",
+  "_tp_beg_BCN_2027-04-12": 32,
+  "https://www.sinsay.com/rs/sr/dvoredno-sako-403gy-99x": {
+    "radnja": "Sinsay",
+    "naziv": "-43% jeftinije za",
+    "cena": 1000.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://www.sinsay.com/rs/sr/carsav-sa-gumom-sa-dezenom-medenjaka-i-slatkisa-037ko-02x": {
+    "radnja": "Sinsay",
+    "naziv": "-32% jeftinije za",
+    "cena": 350.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/bauble-517cl-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-24% jeftinije za",
+    "cena": 400.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/carsav-sa-gumicom-720ge-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-38% jeftinije za",
+    "cena": 450.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/jastuk-sa-bozicnim-motivom-954gu-88x": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 300.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/komplet-bozicne-posteljine-sa-skandinavskim-dezenom-023kr-33x": {
+    "radnja": "Sinsay",
+    "naziv": "-15% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/decji-dekorativni-jastuk-sa-bozicnim-motivom-stitch-513ir-00x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/bozicna-led-lampa-u-obliku-zvezde-668hj-33x": {
+    "radnja": "Sinsay",
+    "naziv": "-40% jeftinije za",
+    "cena": 300.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/bozicni-nadstolnjak-sa-ivicom-od-zvezda-848ma-01x": {
+    "radnja": "Sinsay",
+    "naziv": "-27% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.atom.rs/?sid=\n\n42687": {
+    "radnja": "Atom",
+    "naziv": "opsirnije »»",
+    "cena": 182730.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "https://www.atom.rs/?sid=\n\n32720": {
+    "radnja": "Atom",
+    "naziv": "opsirnije »»",
+    "cena": 18970.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "_tp_beg_GOT_2027-04-17": 32
 }
