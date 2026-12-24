@@ -71,6 +71,6 @@ def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", url: str = "
 
     return 0
 
-def koriguj_sobu(naziv: str, soba_id: int = 0, tekst: str = "") -> int:
-    novi = odredi_sobu(naziv or tekst, "", "", tekst)
+def koriguj_sobu(radnja="", naziv="", soba_id=0, tekst="", *args) -> int:
+    novi = odredi_sobu(f"{naziv} {tekst}", "", radnja, tekst)
     return novi if novi else int(soba_id or 0)
