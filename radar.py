@@ -949,11 +949,11 @@ def skeniraj_cenoteku(baza):
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            kategorije = ["/kategorija/kafa", "/kategorija/detergenti-za-ves", "/kategorija/pelene", "/kategorija/mleko", "/kategorija/ulje", "/kategorija/pivo", "/kategorija/suhomesnato"]
+            kategorije = ["/proizvodi/kafa-i-caj/kafa", "/proizvodi/kucna-hemija/pranje-vesa/deterdzenti-za-ves", "/proizvodi/nega-dece/pelene", "/proizvodi/mlecni-proizvodi/mleko", "/proizvodi/osnovne-namirnice/ulje", "/proizvodi/pivo-i-vino/pivo", "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi", "/proizvodi/meso-i-mesne-preradjevine/sveze-meso", "/proizvodi/slatkisi-i-grickalice/cokolade"]
             for kat in kategorije:
                 print(f"Chrome skenira Cenoteka ({kat})...")
                 try:
-                    page.goto(f"https://cenoteka.rs{kat}", timeout=20000, wait_until="networkidle")
+                    page.goto(f"https://cenoteka.rs{kat}", timeout=25000, wait_until="domcontentloaded")
                     page.wait_for_timeout(2500)
                     izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
                     _html_cen = page.content()
