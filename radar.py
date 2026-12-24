@@ -1268,8 +1268,8 @@ def pokreni_radar():
                         if _kat2 == "#bicikli" and not (2500 <= _nov <= 110000): continue
                         if _pop < 20: continue
                         if _kat2 in ("#jakne", "#trenerke", "#sport") and _nov < 4500: continue
-                        if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 1: continue
-                        _lim2 = 6 if _kat2 == "#patike" else (2 if _kat2 in ("#jakne", "#trenerke", "#sport") else 1)
+                        if globals().setdefault(f"_krug_s2_{_kat2}", 0) >= 2: continue
+                        _lim2 = 6 if _kat2 == "#patike" else (4 if _kat2 in ("#jakne", "#trenerke", "#sport") else 2)
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
                         _naz = _kat2 + " | " + _naz

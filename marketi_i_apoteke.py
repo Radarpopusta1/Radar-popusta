@@ -1,9 +1,11 @@
 import soba_klasifikator as _sk_ma
 import barkod_prevodilac
 import os, signal
+import time as _time
+_START_TS = _time.monotonic()
 if hasattr(signal, "SIGALRM"):
-    signal.signal(signal.SIGALRM, lambda *a: os._exit(0))
-    signal.alarm(120)
+    signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(TimeoutError("XML timeout")))
+    signal.alarm(270)
 import gzip, html, json, os, random, re, subprocess, urllib.parse, urllib.request
 import datetime as _dt
 from pravila import BRENDOVI, SR_HITOVI, odredi_sobu, parsiraj_cenu
@@ -148,6 +150,13 @@ def pokreni():
                     ukupno += 1
                 else:
                     stat["limit_odbijeno"] += 1
+                    try:
+                        _rez_l = _pc.get("_rezerva_ponuda_48h", [])
+                        if not any(x.get("link") == link for x in _rez_l):
+                            _rez_l.append({"tekst": msg, "soba_id": soba, "link": link, "slika": slika or None, "ts": int(_dt.datetime.now().timestamp()), "is_aff": True})
+                            _pc["_rezerva_ponuda_48h"] = _rez_l[-120:]
+                    except Exception:
+                        pass
         except Exception as e:
             print(f"{radnja} info: {e}", flush=True)
 

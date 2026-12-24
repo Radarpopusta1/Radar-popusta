@@ -2,7 +2,7 @@ name: Radar Popusta 24/7
 
 on:
   schedule:
-    - cron: '23 5-21 * * *'
+    - cron: '17 6,9,12,15,18,21 * * *'
   workflow_dispatch:
 permissions:
   contents: write
