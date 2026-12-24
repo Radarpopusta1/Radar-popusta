@@ -963,7 +963,7 @@ def skeniraj_cenoteku(baza):
                         _danas = datetime.date.today().isoformat()
                         _ist = baza.setdefault("_istorija_objava", {})
                         _v5 = sum(1 for k, v in _ist.items() if "cenoteka.rs" in str(k) and str(v) == _danas)
-                        for _el in _BSC(_html_cen, "html.parser").select("a[href*='/artikal/'], a[href*='/proizvod/'], .product-item, .article-box"):
+                        for _el in _BSC(_html_cen, "html.parser").select("a[href*='/p/'], a[href*='/artikal/'], a[href*='/proizvod/'], [class*='product'], [class*='Product']"):
                             if _v5 >= 10: break
                             _blk = _el if _el.name != "a" else (_el.parent or _el)
                             _txt = re.sub(r"\s+", " ", _blk.get_text(" ", strip=True))
@@ -971,7 +971,7 @@ def skeniraj_cenoteku(baza):
                             _hr = (_at["href"] if _at else "")
                             if _hr and not _hr.startswith("http"): _hr = "https://cenoteka.rs" + _hr
                             if not _hr or _hr in _ist: continue
-                            _cene = sorted([float(c.replace(".","").replace(",",".")) for c in re.findall(r"(\d{2,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din)", _txt, re.I) if 150 <= float(c.replace(".","").replace(",",".")) <= 25000])
+                            _cene = sorted([float(c.replace(".","").replace(",",".")) for c in re.findall(r"(\d{2,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din|rsd)\b", _txt, re.I) if 150 <= float(c.replace(".","").replace(",",".")) <= 25000])
                             _naz = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", _txt, flags=re.I).strip(" -|•")
                             if _cene and len(_naz) >= 6 and any(w in _naz.lower() for w in _sp):
                                 _mn, _mx = _cene[0], _cene[-1]
