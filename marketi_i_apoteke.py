@@ -170,23 +170,7 @@ if __name__ == "__main__":
 
 try:
     import json as _j, os as _o
-    _md = _j.load(open("marketi_danas.json", encoding="utf-8")) if _o.path.exists("marketi_danas.json") else []
-    print(f"Marketi status: {len(_md)} ucitanih artikala hrane", flush=True)
-    _md_sort = sorted([x for x in _md if int(x.get("popust", 0)) >= 15 and int(x.get("cena", 0)) > 50], key=lambda x: int(x.get("popust", 0)), reverse=True)
-    _posl_hrana = 0
-    for _m in _md_sort:
-        if _posl_hrana >= 3:
-            break
-        _naz = str(_m.get("naziv", "")).strip()
-        if any(w in _naz.lower() for w in ("12x", "24x", "36x", "karton", "paket 10", "paket 12", "veleprodaj")):
-            continue
-        _c, _st, _lan, _lnk, _pop = int(_m.get("cena", 0)), int(_m.get("stara", 0)), str(_m.get("lanac", "Market")), str(_m.get("link", "")), int(_m.get("popust", 0))
-        if _st <= _c or not _lnk:
-            continue
-        _msg_h = f"🛒 <b>SNIŽENJE U MARKETU ({_lan}) -{_pop}%</b>\n\n📦 <b>{_naz[:90]}</b>\n❌ Stara cena: <s>{_st:,} RSD</s>\n✅ <b>Nova cena: {_c:,} RSD</b>\n💰 Ušteda: {_st - _c:,} RSD\n👉 <a href=\"{_lnk}\">Pogledaj ponudu</a>".replace(",", ".")
-        if _rad_m.posalji_telegram(_msg_h, soba_id=5, link=_lnk):
-            _posl_hrana += 1
-    if _posl_hrana:
-        print(f"HRANA MARKETI POSLATO U SOBU 5: {_posl_hrana}", flush=True)
+    _br_m = len(_j.load(open("marketi_danas.json", encoding="utf-8"))) if _o.path.exists("marketi_danas.json") else 0
+    print(f"Marketi CSV indeks status: {_br_m} ucitanih stavki", flush=True)
 except Exception as _em:
     print(f"Marketi i barkod cenovnici status: aktivno ({_em})", flush=True)
