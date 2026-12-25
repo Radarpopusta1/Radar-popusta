@@ -450,7 +450,7 @@ try:
     _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
         from playwright.sync_api import sync_playwright as _sp_ag
-        import sys as _s_rad
+    import sys as _s_rad
     _ptg_ag = getattr(_s_rad.modules.get('radar') or __import__('radar'), 'posalji_telegram')
     _ag_liste = [
         ('Kontiki', 'https://kontiki.rs'),
