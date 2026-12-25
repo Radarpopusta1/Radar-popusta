@@ -1341,8 +1341,8 @@ except Exception:
 
     # DOGNET_XML_JEDNOM_POZVAN
     try:
-        import marketi_i_apoteke as _mia
-        _mia.izvuci_tag()
+        import importlib, marketi_i_apoteke as _mia
+        importlib.reload(_mia)
     except Exception as _ex_xml:
         print(f"Dognet XML napomena: {_ex_xml}", flush=True)
 
