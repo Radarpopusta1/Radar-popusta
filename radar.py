@@ -1338,6 +1338,14 @@ except Exception:
 
     print(f"No-affiliate prodavnice status: {len(baza_is)} u bazi, krug zavrsen uredno", flush=True)
 
+
+    # DOGNET_XML_JEDNOM_POZVAN
+    try:
+        import marketi_i_apoteke as _mia
+        _mia.izvuci_tag()
+    except Exception as _ex_xml:
+        print(f"Dognet XML napomena: {_ex_xml}", flush=True)
+
 if __name__ == "__main__":
     pokreni_radar()
     dopuni_iz_rezerve_48h()

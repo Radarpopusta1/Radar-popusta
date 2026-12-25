@@ -453,31 +453,42 @@ try:
     if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
         from playwright.sync_api import sync_playwright as _sp_ag
         from marketi_i_apoteke import posalji_tg as _ptg_ag
-        _ag_liste = [('Viva Travel', 'https://vivatravel.rs'), ('Argus Tours', 'https://argus.rs'), ('Travelland', 'https://travelland.rs')]
-        _rnd_tp.shuffle(_ag_liste)
-        _posl_ag = 0
-        with _sp_ag() as _p_ag:
-            _br_ag = _p_ag.chromium.launch(headless=True)
-            _pg_ag = _br_ag.new_page(user_agent='Mozilla/5.0')
-            for _ag_ime, _ag_url in _ag_liste:
-                if _posl_ag >= 1 or _istorija_tp.get('_brojac_ag', 0) >= 2: break
-                try:
-                    _pg_ag.goto(_ag_url, timeout=20000, wait_until='domcontentloaded')
-                    _pg_ag.wait_for_timeout(3000)
-                    for _k in _pg_ag.evaluate("() => Array.from(document.querySelectorAll('a')).map(a => ({href: a.href, txt: (a.innerText || '').trim()})).filter(x => x.href.startsWith('http') && x.txt.length > 15 && x.txt.length < 300)"):
-                        _t, _h = ' '.join(_k['txt'].split()), _k['href']
-                        if any(b in _h.lower() for b in ('facebook', 'instagram', 'youtube', 'tel:', 'mailto:', '#')) or _h in _istorija_tp: continue
-                        _me = _re_ag.search(r'\b(\\d{2,4})\s*(?:€|EUR)\b', _t, _re_ag.I)
-                        _mr = _re_ag.search(r'\b(\\d{1,3}(?:[.,]\\d{3})+)\s*(?:RSD|din)\b', _t, _re_ag.I)
-                        _cs = f'{int(_me.group(1))} EUR' if (_me and 45 <= int(_me.group(1)) <= 650) else (f"{int(_mr.group(1).replace('.','').replace(',','')):,} RSD".replace(',','.') if (_mr and 5000 <= int(_mr.group(1).replace('.','').replace(',','')) <= 76000) else '')
-                        _nas = _re_ag.sub(r'\b\\d[\\d.,]*\s*(?:€|EUR|RSD|din).*$', '', _t, flags=_re_ag.I).strip(' -|•')
-                        if not _cs or len(_nas) < 8: continue
-                        _istorija_tp[_h], _istorija_tp['_brojac_ag'], _posl_ag = _danas_ts, _istorija_tp.get('_brojac_ag', 0) + 1, _posl_ag + 1
-                        _ptg_ag(f"🌴 <b>PUTOVANJA ({_ag_ime})</b>\n\n<b>{_nas[:110]}</b>\n💰 Cena od: <b>{_cs}</b>\n<a href='{_h}'><b>Pogledaj ponudu</b></a>\n📶 <a href='https://tpo.lu/tmdcCvxN'>Yesim eSIM internet</a>\n#putovanja #odmor", 8)
-                        break
-                except Exception: pass
-            _br_ag.close()
-        print('Turisticke agencije poslato:', _posl_ag)
+        from radar import posalji_telegram as _ptg_ag
+    _ag_liste = [
+        ('Viva Travel', 'https://vivatravel.rs'),
+        ('Argus Tours', 'https://argus.rs'),
+        ('Travelland', 'https://travelland.rs')
+    ]
+    _posl_ag = 0
+    for _ag_ime, _ag_url in _ag_liste:
+        if _posl_ag >= 2:
+            break
+        try:
+            _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0'})
+            _ht_a = urllib.request.urlopen(_rq_a, timeout=15).read().decode('utf-8', 'ignore')
+            for _a_el in BeautifulSoup(_ht_a, 'html.parser').select('a[href]'):
+                _t_a = re.sub(r'\s+', ' ', _a_el.get_text(' ', strip=True)).strip()
+                _h_a = str(_a_el.get('href', '')).strip()
+                if len(_t_a) < 18 or len(_t_a) > 130 or not _h_a or _h_a.startswith('#'):
+                    continue
+                _m_eur = re.search(r'(\d{2,4})\s*(?:€|EUR|eur)', _t_a)
+                if not _m_eur:
+                    continue
+                _c_eur = int(_m_eur.group(1))
+                if not (45 <= _c_eur <= 850):
+                    continue
+                if not _h_a.startswith('http'):
+                    _h_a = urllib.parse.urljoin(_ag_url, _h_a)
+                _naslov_ag = re.sub(r'\d{2,4}\s*(?:€|EUR|eur).*', '', _t_a).strip(' -–|•')
+                if len(_naslov_ag) < 8:
+                    continue
+                _por_ag = f"🏖️ <b>LAST MINUTE PONUDA ({_ag_ime})</b>\n\n📍 <b>{_naslov_ag}</b>\n💶 Cena aranžmana: <b>od {_c_eur} €</b>\n👉 <a href=\"{_h_a}\">Pogledaj ponudu agencije</a>"
+                if _ptg_ag(_por_ag, soba_id=8, link=_h_a):
+                    _posl_ag += 1
+                    break
+        except Exception as _e_ag_one:
+            print(f"Agencija {_ag_ime} napomena: {_e_ag_one}", flush=True)
+    print('Turisticke agencije poslato:', _posl_ag, flush=True)
     _js_tp.dump(_istorija_tp, open('poslata_putovanja.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 except Exception as _e_tp:
     print("Aviasales API info:", _e_tp)
