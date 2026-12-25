@@ -455,7 +455,7 @@ try:
     _ptg_ag = getattr(_s_rad.modules.get("__main__"), "posalji_telegram", None) or getattr(_s_rad.modules.get("radar"), "posalji_telegram", None)
     if not _ptg_ag:
         def _ptg_ag(msg, soba_id=8, link=""):
-            _tok = _os_ag.environ.get("TELEGRAM_BOT_TOKEN") or _os_ag.environ.get("BOT_TOKEN", "")
+            _tok = _os_ag.environ.get("TELEGRAM_TOKEN") or _os_ag.environ.get("TELEGRAM_BOT_TOKEN") or _os_ag.environ.get("BOT_TOKEN", "")
             _cid = _os_ag.environ.get("TELEGRAM_CHAT_ID") or _os_ag.environ.get("CHAT_ID") or "-1005933881365"
             if not _tok or not _cid: return False
             _pl = _js_ag.dumps({"chat_id": _cid, "message_thread_id": int(soba_id), "text": msg, "parse_mode": "HTML"}).encode("utf-8")
