@@ -1054,7 +1054,7 @@ def pokreni_radar():
         tag = info.get("tag", "#popust")
       
         if link in baza_tg:
-          stara_cena = baza_tg[link]["cena"]
+          stara_cena = baza_tg[link].get("cena", 0) if isinstance(baza_tg.get(link), dict) else 0
           popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
@@ -1064,8 +1064,7 @@ def pokreni_radar():
             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]:
               ikonica, soba_id, prag = "🍼", 4, 10
             elif radnja in [
-                "Market (Cenoteka)",
-                "JYSK",
+                                "JYSK",
                 "Emmezeta",
                 "Forma Ideale",
                 "IKEA Srbija",
