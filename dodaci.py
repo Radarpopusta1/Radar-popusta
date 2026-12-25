@@ -444,18 +444,16 @@ try:
             f"<a href='https://tpo.lu/tmdcCvxN'>Yesim eSIM internet bez rominga</a>\n"
             f"#aviokarte #beograd #putovanja"
         )
-        from marketi_i_apoteke import posalji_tg
-        posalji_tg(_msg, 8)
         _posl_tp += 1
         if _posl_tp >= 1: break
     print(f"Aviasales BEG API pronadjeno: {len(_pod)}, poslato: {_posl_tp}")
     _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
         from playwright.sync_api import sync_playwright as _sp_ag
-        from marketi_i_apoteke import posalji_tg as _ptg_ag
         from radar import posalji_telegram as _ptg_ag
     _ag_liste = [
-        ('Viva Travel', 'https://vivatravel.rs'),
+        ('Kontiki', 'https://kontiki.rs'),
+        ('Filip Travel', 'https://filiptravel.rs'),
         ('Argus Tours', 'https://argus.rs'),
         ('Travelland', 'https://travelland.rs')
     ]
@@ -466,9 +464,9 @@ try:
         try:
             _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0'})
             _ht_a = urllib.request.urlopen(_rq_a, timeout=15).read().decode('utf-8', 'ignore')
-            for _a_el in BeautifulSoup(_ht_a, 'html.parser').select('a[href]'):
-                _t_a = re.sub(r'\s+', ' ', _a_el.get_text(' ', strip=True)).strip()
-                _h_a = str(_a_el.get('href', '')).strip()
+            for _h_a, _raw_t in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', _ht_a, re.S | re.I):
+                _t_a = re.sub(r'<[^>]+>', ' ', _raw_t)
+                _t_a = re.sub(r'\s+', ' ', _t_a).strip()
                 if len(_t_a) < 18 or len(_t_a) > 130 or not _h_a or _h_a.startswith('#'):
                     continue
                 _m_eur = re.search(r'(\d{2,4})\s*(?:€|EUR|eur)', _t_a)
