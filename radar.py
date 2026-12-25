@@ -1047,9 +1047,11 @@ def pokreni_radar():
 
   broj_snizenja = 0
   for link, info in novi_podaci.items():
+        if not isinstance(info, dict) or not info.get("naziv") or not info.get("cena"):
+            continue
         radnja = info.get("radnja", "")
-        naziv = info["naziv"]
-        nova_cena = info["cena"]
+        naziv = info.get("naziv", "")
+        nova_cena = info.get("cena", 0)
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
       
@@ -1059,7 +1061,9 @@ def pokreni_radar():
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
             ikona, soba_id, prag = "🏷️", 6, 20
-            if radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
+            if radnja == "Market (Cenoteka)":
+                ikona, soba_id, prag = "🛒", 5, 15
+            elif radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
               ikonica, soba_id, prag = "🧴", 3, 10
             elif radnja in ["Aksa", "Dexy Co", "Menda", "Kids Land", "Junglebaby"]:
               ikonica, soba_id, prag = "🍼", 4, 10
@@ -1133,6 +1137,8 @@ def pokreni_radar():
 
         baza_tg[link] = {"radnja": radnja, "naziv": naziv, "cena": nova_cena, "valuta": valuta, "tag": tag}
   for link, info in novi_podaci.items():
+        if not isinstance(info, dict) or not info.get("naziv") or not info.get("cena"):
+            continue
         if link not in baza_tg:
             baza_tg[link] = info
         if "_r_poslato" not in locals():
