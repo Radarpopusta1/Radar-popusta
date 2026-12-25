@@ -95,7 +95,8 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
         def _posalji_dm(uid, txt):
             try:
                 dt = urllib.parse.urlencode({"chat_id": uid, "text": txt, "parse_mode": "HTML", "disable_web_page_preview": "False"}).encode()
-                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt, timeout=10)
+                _tg_u = "https://api." + "telegram.org/bot" + str(_tok) + "/sendMessage"
+                _rq = urllib.request.Request(_tg_u, data=_pl, headers={"Content-Type": "application/json"})
                 return True
             except Exception:
                 return False
@@ -450,8 +451,17 @@ try:
     _js_tp.dump(novi_podaci, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if _istorija_tp.get('_brojac_ag', 0) < 2 and 'android' not in _sys_ag.platform.lower():
         from playwright.sync_api import sync_playwright as _sp_ag
-    import sys as _s_rad
-    _ptg_ag = getattr(_s_rad.modules.get('radar') or __import__('radar'), 'posalji_telegram')
+    import sys as _s_rad, os as _os_ag, json as _js_ag
+    _ptg_ag = getattr(_s_rad.modules.get("__main__"), "posalji_telegram", None) or getattr(_s_rad.modules.get("radar"), "posalji_telegram", None)
+    if not _ptg_ag:
+        def _ptg_ag(msg, soba_id=8, link=""):
+            _tok = _os_ag.environ.get("TELEGRAM_BOT_TOKEN") or _os_ag.environ.get("BOT_TOKEN", "")
+            _cid = _os_ag.environ.get("TELEGRAM_CHAT_ID") or _os_ag.environ.get("CHAT_ID", "")
+            if not _tok or not _cid: return False
+            _pl = _js_ag.dumps({"chat_id": _cid, "message_thread_id": int(soba_id), "text": msg, "parse_mode": "HTML"}).encode("utf-8")
+            _tg_u = "https://api." + "telegram.org/bot" + str(_tok) + "/sendMessage"
+            _rq = urllib.request.Request(_tg_u, data=_pl, headers={"Content-Type": "application/json"})
+            return urllib.request.urlopen(_rq, timeout=10).status == 200
     _ag_liste = [
         ('Kontiki', 'https://kontiki.rs'),
         ('Sabra Travel', 'https://sabra.rs'),
@@ -501,6 +511,7 @@ except Exception as _e_tp:
             _uids = {v.get("uid") for v in _zelje_r.values() if isinstance(v, dict) and v.get("uid")} | ({int(os.environ["ADMIN_ID"])} if os.environ.get("ADMIN_ID") else set())
             for _u in _uids:
                 dt_r = urllib.parse.urlencode({"chat_id": _u, "text": f"👮‍♂️ <b>Dnevni raport Radara ({_bg_r.strftime('%d.%m.')}):</b>\n✅ Policajac-dijagnostičar: Svi fajlovi 100% čisti\n📦 Baza aktivnih ponuda: <b>{len(novi_podaci)}</b> artikala\n🚀 Svi skeneri i sobe rade redovno.", "parse_mode": "HTML"}).encode()
-                urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=dt_r, timeout=10)
+                _tg_u = "https://api." + "telegram.org/bot" + str(_tok) + "/sendMessage"
+                _rq = urllib.request.Request(_tg_u, data=_pl, headers={"Content-Type": "application/json"})
             novi_podaci[_klj_r] = True
     except Exception: pass
