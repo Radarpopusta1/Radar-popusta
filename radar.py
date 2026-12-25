@@ -1399,3 +1399,10 @@ try:
             json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 except Exception:
     pass
+
+# DOGNET_XML_KRAJ_RADARA
+try:
+    import importlib, marketi_i_apoteke as _mia_kraj
+    importlib.reload(_mia_kraj)
+except Exception as _ex_mia_kraj:
+    print(f"Dognet XML napomena: {_ex_mia_kraj}", flush=True)
