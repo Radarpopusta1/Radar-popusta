@@ -1103,6 +1103,14 @@ def skeniraj_cenoteku(baza):
                             _cene = sorted([float(c.replace(".","").replace(",",".")) for c in re.findall(r"(\d{2,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din|rsd)\b", _txt, re.I) if 150 <= float(c.replace(".","").replace(",",".")) <= 25000])
                             _naz = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", _txt, flags=re.I).strip(" -|•")
                         if _cene and len(_naz) >= 6 and any(w in _naz.lower() for w in _sp):
+                            baza[_hr] = {
+                                "radnja": "Cenoteka Marketi",
+                                "naziv": _naz[:120],
+                                "cena": float(_cene[0]),
+                                "stara_cena": float(_cene[-1]) if _cene[-1] > _cene[0] else float(_cene[0]),
+                                "valuta": "RSD",
+                                "tag": "#hrana",
+                            }
                             _rec_30c = baza.get(_hr) if isinstance(baza.get(_hr), dict) else {}
                             _ist_30c = [float(x) for x in (_rec_30c.get("cene") or _rec_30c.get("istorija") or []) if x]
                             _med_30c = sorted(_ist_30c)[len(_ist_30c)//2] if _ist_30c else 0
