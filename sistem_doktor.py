@@ -1,3 +1,36 @@
+import ast, builtins, os, sys
+
+def proveri_nedefinisana_imena(fajl):
+    with open(fajl, "r", encoding="utf-8") as f:
+        tree = ast.parse(f.read(), filename=fajl)
+    definisano = set(dir(builtins)) | {"__name__", "__file__", "__doc__", "__package__"}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            definisano.add(node.name)
+            if hasattr(node, "args"):
+                for a in node.args.args + node.args.kwonlyargs:
+                    definisano.add(a.arg)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                definisano.add(alias.asname or alias.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                definisano.add(alias.asname or alias.name)
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Param)):
+            definisano.add(node.id)
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            definisano.add(node.name)
+        elif isinstance(node, ast.comprehension):
+            for t in ast.walk(node.target):
+                if isinstance(t, ast.Name):
+                    definisano.add(t.id)
+    greske = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            if node.id not in definisano:
+                greske.append(f"Linija {node.lineno}: nedefinisano ime '{node.id}'")
+    return greske
+
 import ast, os, json, re, glob
 
 FAJLOVI = ["radar.py", "soba_klasifikator.py", "dodaci.py", "api/telegram.py", "monte_carlo_test.py"]
