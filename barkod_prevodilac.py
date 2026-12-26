@@ -43,10 +43,13 @@ def _pretrazi_eponuda_ean(cist_ean):
         url = f"https:{s}{s}eponuda.com{s}uporedicene?ep={cist_ean}"
         r = _c_ean.get(url, impersonate="chrome", timeout=6)
         if r.status_code == 200 and len(r.text) > 5000:
-            for m in re.finditer(r'''<a[^>]+href=['"][^'"]*cene[^'"]*['"][^>]*>(.*?)</a>''', r.text, re.S | re.I):
-                t = re.sub(r"<[^>]+>", " ", m.group(1))
+            for m in re.finditer(r'''<a[^>]+href=['"]([^'"]+)['"][^>]*>(.*?)</a>''', r.text, re.S | re.I):
+                hr_ep = m.group(1).lower()
+                if hr_ep.endswith("-cene") or hr_ep.endswith("-cene/") or "/kategorij" in hr_ep:
+                    continue
+                t = re.sub(r"<[^>]+>", " ", m.group(2))
                 t = re.sub(r"\s+", " ", t).strip()
-                if len(t) >= 8 and je_validan_naziv_za_objavu(t):
+                if len(t) >= 8 and len(t.split()) >= 2 and re.search(r"\d", t) and je_validan_naziv_za_objavu(t):
                     return t[:120]
     except Exception:
         pass
@@ -102,3 +105,22 @@ def je_validan_naziv_za_objavu(naziv):
     if re.match(r"^(artikal|proizvod|barkod|ean)\s*\d+$", nl):
         return False
     return True
+
+
+def dopuni_recnik_iz_baze(baza_dict):
+    rec = ucitaj_recnik()
+    dodato = 0
+    for k, v in (baza_dict or {}).items():
+        if not isinstance(v, dict):
+            continue
+        naz = re.sub(r"\s+", " ", str(v.get("naziv") or "")).strip()
+        ean = re.sub(r"\D", "", str(v.get("ean") or v.get("barkod") or ""))
+        if not (8 <= len(ean) <= 14):
+            m13 = re.search(r"\b(\d{13})\b", f"{k} {naz}")
+            ean = m13.group(1) if m13 else ""
+        if 8 <= len(ean) <= 14 and ean not in rec and je_validan_naziv_za_objavu(naz):
+            rec[ean] = naz[:120]
+            dodato += 1
+    if dodato > 0:
+        sacuvaj_recnik(rec)
+    return dodato
