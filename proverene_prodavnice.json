@@ -208,5 +208,23 @@
     "domen": "https://www.kemoimpex.com",
     "putanja": "/akcija/zimske-gume-na-akciji",
     "tag": "#dom"
+  },
+  {
+    "radnja": "Office Shoes",
+    "domen": "https://www.officeshoes.rs",
+    "putanja": "/sale",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Gama Alati",
+    "domen": "https://www.gama-alati.rs",
+    "putanja": "/proizvodi/akcije/",
+    "tag": "#alati"
+  },
+  {
+    "radnja": "Remiks",
+    "domen": "https://remiks.com",
+    "putanja": "/ponuda/sale/zene/",
+    "tag": "#moda"
   }
 ]

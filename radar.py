@@ -900,6 +900,38 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
             }
     except Exception:
         pass
+
+    # 5. UNIVERZALNI_KARTICA_CENA (Office Shoes, Gama Alati, Remiks i sl.)
+    try:
+        from bs4 import BeautifulSoup as _BS_k
+        _soup_k = _BS_k(html, "html.parser")
+        for _card in _soup_k.select("[class*='product-item'], [class*='product-card'], [class*='product_item'], li.product, .product-box, .item-box, article"):
+            _a = _card.select_one("a[href]")
+            if not _a:
+                continue
+            _href_k = (_a.get("href") or "").strip()
+            if len(_href_k) < 8 or _href_k.startswith("#") or any(x in _href_k.lower() for x in ("javascript:", "/akcij", "/kategorij", "/sale", "wishlist")):
+                continue
+            _full_k = _href_k if _href_k.startswith("http") else domen.rstrip("/") + "/" + _href_k.lstrip("/")
+            if _full_k in baza:
+                continue
+            _cene_k = re.findall(r'(\d{1,3}(?:\.\d{3})+)(?:,\d{2})?\s*(?:RSD|din)', _card.get_text(" ", strip=True), re.I)
+            _vals_k = [float(x.replace(".", "")) for x in _cene_k if 250 <= float(x.replace(".", "")) <= 900000]
+            if not _vals_k:
+                continue
+            _naz_k = (_a.get("title") or _a.get_text(" ", strip=True) or "").strip()
+            if len(_naz_k) < 6 or "besplatna dostava" in _naz_k.lower():
+                _naz_k = re.sub(r'-\d{5,}$', '', _full_k.rstrip("/").split("/")[-1]).replace("-", " ").strip().title()
+            if len(_naz_k) >= 6:
+                baza[_full_k] = {
+                    "radnja": radnja,
+                    "naziv": _naz_k[:140],
+                    "cena": min(_vals_k),
+                    "valuta": "RSD",
+                    "tag": tag,
+                }
+    except Exception:
+        pass
 DM_KATEGORIJE = ["010000", "020000", "030000", "040000", "050000"]
 
 def skeniraj_dm(baza):
