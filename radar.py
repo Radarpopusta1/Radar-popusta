@@ -896,6 +896,8 @@ def skeniraj_dm(baza):
             
 
 PLAYWRIGHT_SAJTOVI = [
+    ("Gigatron", "https://gigatron.rs", "/akcije", "#tehnika"),
+    ("Tehnomanija", "https://www.tehnomanija.rs", "/akcije", "#tehnika"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/zene", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/muskarci", "#moda"),
     ("Sinsay", "https://sinsay.com", "/rs/sr/deca", "#bebe"),
