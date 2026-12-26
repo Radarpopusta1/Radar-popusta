@@ -291,6 +291,7 @@ def proveri_kataloge(posalji_telegram, skini_stranicu):
     except Exception: pass
 
 def proveri_putovanja(posalji_telegram, skini_stranicu):
+    return
     try:
         pp = json.load(open("poslata_putovanja.json", encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
         tok = ""  # Aviasales iskljucen po odluci vlasnika
