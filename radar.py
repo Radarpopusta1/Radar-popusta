@@ -1011,7 +1011,7 @@ def skeniraj_sa_chromeom(baza):
             import json as _jp_rot
             if os.path.exists("proverene_prodavnice.json"):
                 _pp_list = _jp_rot.load(open("proverene_prodavnice.json", encoding="utf-8"))
-                _smena = (datetime.now().hour // 8) % 3
+                _smena = (datetime.datetime.now().hour // 8) % 3
                 _deo = [x for idx_p, x in enumerate(_pp_list) if idx_p % 3 == _smena]
                 _vec_k = {(x[1].replace("www.", ""), x[2].rstrip("/")) for x in _svi_pw_i_json}
                 for _p_it in _deo:
@@ -1102,7 +1102,7 @@ def skeniraj_cenoteku(baza):
     )
     danas = datetime.date.today().isoformat()
     ist = baza.setdefault("_istorija_objava", {})
-    limit_dnevno = 12 if datetime.now().weekday() in (4, 5) else 6
+    limit_dnevno = 12 if datetime.datetime.now().weekday() in (4, 5) else 6
     objavljeno_danas = sum(1 for k, v in ist.items() if "cenoteka.rs" in str(k) and str(v) == danas)
 
     try:
