@@ -466,6 +466,7 @@ try:
     _pl_set_ag = set(json.load(open(_pl_path_ag, encoding="utf-8"))) if os.path.exists(_pl_path_ag) else set()
     _ag_liste = [
         ('Kontiki', 'https://kontiki.rs'),
+        ('Sabra Travel', 'https://sabra.rs'),
         ('Argus Tours', 'https://argus.rs'),
         ('Travelland', 'https://travelland.rs')
     ]
@@ -475,8 +476,12 @@ try:
         if _posl_ag >= 2:
             break
         try:
-            _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Accept-Language': 'sr-RS,sr;q=0.9'})
-            _ht_a = urllib.request.urlopen(_rq_a, timeout=15).read().decode('utf-8', 'ignore')
+            try:
+                from curl_cffi import requests as _c_req_ag
+                _ht_a = _c_req_ag.get(_ag_url, impersonate="chrome", timeout=15).text
+            except Exception:
+                _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Accept-Language': 'sr-RS,sr;q=0.9'})
+                _ht_a = urllib.request.urlopen(_rq_a, timeout=15).read().decode('utf-8', 'ignore')
             for _h_a, _raw_t in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', _ht_a, re.S | re.I):
                 _t_a = re.sub(r'<[^>]+>', ' ', _raw_t)
                 _t_a = re.sub(r'\s+', ' ', _t_a).strip()

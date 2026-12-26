@@ -86,3 +86,24 @@ def proveri_realni_popust(kljuc="", cena_akcija=0.0, cena_stara=0.0, ep_min=0.0,
     if ep > 0 and ca < ep * 0.85:
         return True, "NIVO 1: TOP PONUDA • ISPOD TRŽIŠNOG PROSEKA"
     return True, "NIVO 2: Tržišno verifikovano"
+
+
+# TOKEN_SET_MOTOR
+_POSLATI_TOKENI = []
+
+def tokenizuj_naziv(naziv: str) -> set:
+    stop = {"za", "sa", "od", "na", "u", "i", "ili", "po", "kom", "set", "akcija", "snizenje", "novo", "rsd", "eur"}
+    reci = re.findall(r"[a-zA-Z0-9čćžšđČĆŽŠĐ]{2,}", str(naziv).lower())
+    return {r for r in reci if r not in stop and not r.isdigit()}
+
+def je_token_duplikat(naziv: str, prag: float = 0.78) -> bool:
+    t1 = tokenizuj_naziv(naziv)
+    if len(t1) < 3:
+        return False
+    for t2 in _POSLATI_TOKENI[-400:]:
+        presek = len(t1 & t2)
+        manji = min(len(t1), len(t2))
+        if manji >= 3 and (presek / manji) >= prag:
+            return True
+    _POSLATI_TOKENI.append(t1)
+    return False
