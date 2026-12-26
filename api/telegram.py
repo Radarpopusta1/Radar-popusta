@@ -35,7 +35,10 @@ SINONIMI = {
     "frizider": ["frizider", "kombinovani"],
     "masina": ["masina", "ves masina", "pranje"],
     "kafa": ["espresso", "nescafe", "jacobs", "grand"],
-    "pelene": ["pampers", "violeta"],
+    "pelene": ["pelene", "pampers", "violeta", "babylove", "lumpi", "evy baby", "bambo"],
+    "pampers": ["pelene", "pampers", "violeta", "babylove", "lumpi", "evy baby", "bambo"],
+    "fairy": ["fairy", "deterdzent za sudove", "jar", "finish", "somat", "mer"],
+    "deterdzent": ["deterdzent", "ariel", "persil", "tide", "merix", "faks", "duel", "lenor"],
 }
 
 AFFILIATE_DOMENI = (
@@ -259,7 +262,8 @@ def _je_market_proizvod(naziv, radnja):
         "fabuspot", "alexandar", "sephora", "jasmin", "unitech", "ogistra",
         "pansport", "proteini", "autogume", "kemoimpex", "beoguma", "lavauto",
         "gama-alati", "okov", "woby", "knjizare", "vulkan", "delfi", "laguna",
-        "office-shoes", "buzz", "sportvision", "planeta", "remiks", "sinsay", "tom-tailor"
+        "office-shoes", "buzz", "sportvision", "planeta", "remiks", "sinsay", "tom-tailor",
+        "apoteka", "benu", "drmax", "lilly", "jankovic", "laurus", "ekupi", "ценовници", "cenovnici"
     )
     if any(r in txt for r in zabranjene_radnje):
         return False
@@ -275,7 +279,9 @@ def _je_market_proizvod(naziv, radnja):
         "motorno", "menjacko", "hidraulicno", "kociono", "5w30", "5w40", "10w40",
         "15w40", "0w20", "0w30", "antifriz", "tecnost za stakla", "brisa",
         "kapsule za kafu", "aparat za kafu", "mlin za kafu", "solja za", "dzezva",
-        "maska za telefon", "futrola", "punjac", "kabl ", "slusalice", "patike", "jakna", "majica"
+        "maska za telefon", "futrola", "punjac", "kabl ", "slusalice", "patike", "jakna", "majica",
+        "riblje ulje", "omega-3", "omega 3", "exomega", "a-derma", "kapsule omega", "vitamin",
+        "hleb i peciva", "smrznuti proizvodi", "kucna hemija"
     )
     if any(z in txt for z in zabranjene_reci):
         return False
