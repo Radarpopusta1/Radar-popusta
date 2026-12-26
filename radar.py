@@ -1092,16 +1092,17 @@ def skeniraj_cenoteku(baza):
                             if not _hr or _hr in _ist or _hr.rstrip("/").count("/") < 5: continue
                             _cene = sorted([float(c.replace(".","").replace(",",".")) for c in re.findall(r"(\d{2,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din|rsd)\b", _txt, re.I) if 150 <= float(c.replace(".","").replace(",",".")) <= 25000])
                             _naz = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", _txt, flags=re.I).strip(" -|•")
+                        if _cene and len(_naz) >= 6 and any(w in _naz.lower() for w in _sp):
                             _rec_30c = baza.get(_hr) if isinstance(baza.get(_hr), dict) else {}
-                        _ist_30c = [float(x) for x in (_rec_30c.get("cene") or _rec_30c.get("istorija") or []) if x]
-                        _med_30c = sorted(_ist_30c)[len(_ist_30c)//2] if _ist_30c else 0
-                        _ref_max = max(_cene[-1], _med_30c)
-                        if _cene and len(_naz) >= 6 and any(w in _naz.lower() for w in _sp) and _ref_max >= _cene[0] * 1.15:
-                                _mn, _mx = _cene[0], _ref_max
-                                _naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((_mx-_mn)/_mx)*100)}% u odnosu na druge lance</b>" if _mx > _mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
-                                _msg = f"{_naslov_b}\n\n📦 <b>{_naz[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(_mn):,} RSD</b>\n👉 <a href=\"{_hr}\">Uporedi sve markete (Maxi, Idea, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
-                                if posalji_telegram(_msg, soba_id=5, link=_hr):
-                                    _ist[_hr] = _danas; _v5 += 1
+                            _ist_30c = [float(x) for x in (_rec_30c.get("cene") or _rec_30c.get("istorija") or []) if x]
+                            _med_30c = sorted(_ist_30c)[len(_ist_30c)//2] if _ist_30c else 0
+                            _ref_max = max(_cene[-1], _med_30c)
+                            if _ref_max >= _cene[0] * 1.15:
+                                        _mn, _mx = _cene[0], _ref_max
+                                        _naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((_mx-_mn)/_mx)*100)}% u odnosu na druge lance</b>" if _mx > _mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
+                                        _msg = f"{_naslov_b}\n\n📦 <b>{_naz[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(_mn):,} RSD</b>\n👉 <a href=\"{_hr}\">Uporedi sve markete (Maxi, Idea, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
+                                        if posalji_telegram(_msg, soba_id=5, link=_hr):
+                                            _ist[_hr] = _danas; _v5 += 1
                     except Exception as _ec: print(f"Cenoteka greska ({kat}): {_ec}", flush=True)
                 except Exception:
                     pass
