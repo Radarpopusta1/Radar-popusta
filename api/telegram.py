@@ -253,6 +253,45 @@ def proveri_let_uzivo(pojam):
     return dest, datum, cena_eur, mesec_eur, d_url
 
 
+def _je_market_proizvod(naziv, radnja):
+    txt = f" {norm(naziv)} {norm(radnja)} "
+    zabranjene_radnje = (
+        "fabuspot", "alexandar", "sephora", "jasmin", "unitech", "ogistra",
+        "pansport", "proteini", "autogume", "kemoimpex", "beoguma", "lavauto",
+        "gama-alati", "okov", "woby", "knjizare", "vulkan", "delfi", "laguna",
+        "office-shoes", "buzz", "sportvision", "planeta", "remiks", "sinsay", "tom-tailor"
+    )
+    if any(r in txt for r in zabranjene_radnje):
+        return False
+
+    zabranjene_reci = (
+        "za lice", "za usne", "za kosu", "za telo", "za ruke", "za stopala",
+        "za nokte", "za brijanje", "posle brijanja", "za suncanje", "za depilaciju",
+        "ciscenje lica", "skidanje sminke", "micelarna", "tonik za", "serum ",
+        "krema ", "krem ", "losion", "piling", "maskara", "puder", "karmin",
+        "sjaj za", "rumenilo", "senka za", "lak za", "parfem", "toaletna voda",
+        "eau de", "edp ", "edt ", "dezodorans", "antiperspirant", "sampon",
+        "regenerator", "balzam za", "gel za tusiranje", "kupka ", "sapun za ruke",
+        "motorno", "menjacko", "hidraulicno", "kociono", "5w30", "5w40", "10w40",
+        "15w40", "0w20", "0w30", "antifriz", "tecnost za stakla", "brisa",
+        "kapsule za kafu", "aparat za kafu", "mlin za kafu", "solja za", "dzezva",
+        "maska za telefon", "futrola", "punjac", "kabl ", "slusalice", "patike", "jakna", "majica"
+    )
+    if any(z in txt for z in zabranjene_reci):
+        return False
+    return True
+
+def _cist_naziv_marketa(radnja, naziv=""):
+    r = str(radnja or "Market").strip()
+    rl = r.lower()
+    if "eponuda" in rl:
+        nl = norm(naziv)
+        for lanac in ("maxi", "idea", "roda", "lidl", "dis", "univerexport", "gomex", "aman", "vero", "metro"):
+            if f" {lanac} " in f" {nl} ":
+                return lanac.capitalize() if lanac != "dis" else "DIS"
+        return "Marketi (reper)"
+    return r
+
 def izracunaj_korpu(tekst_korpe):
     raw = re.sub(r"^/?(?:korpa|spisak)\s*[:\-]?\s*", "", str(tekst_korpe or "").strip(), flags=re.I).strip()
     stavke_upiti = [s.strip() for s in re.split(r"[,;\n]+", raw) if len(s.strip()) >= 2][:15]
@@ -270,10 +309,19 @@ def izracunaj_korpu(tekst_korpe):
     ukupno_redovna = 0
 
     for upit in stavke_upiti:
-        sve, _ = pretrazi_sve(upit, None)
+        sve_raw, _ = pretrazi_sve(upit, None)
+        sve = []
+        for p in sve_raw:
+            if not _je_market_proizvod(p.get("n", ""), p.get("p", "")):
+                continue
+            p_kop = dict(p)
+            p_kop["p"] = _cist_naziv_marketa(p.get("p", ""), p.get("n", ""))
+            sve.append(p_kop)
+
         if not sve:
             rezultati_stavki.append((upit, None))
             continue
+
         naj = min(sve, key=lambda x: x["c"])
         pop = int(naj.get("d", 0))
         redovna = int(round(naj["c"] / (1 - pop / 100.0))) if 5 <= pop <= 80 else naj["c"]
@@ -283,7 +331,7 @@ def izracunaj_korpu(tekst_korpe):
 
         min_u_radnji = {}
         for p in sve:
-            r_ime = str(p.get("p") or "Market").strip()
+            r_ime = p["p"]
             if r_ime not in min_u_radnji or p["c"] < min_u_radnji[r_ime]:
                 min_u_radnji[r_ime] = p["c"]
         for r_ime, c_val in min_u_radnji.items():
@@ -291,7 +339,7 @@ def izracunaj_korpu(tekst_korpe):
 
     pronadjeno_br = sum(1 for _, r in rezultati_stavki if r is not None)
     if pronadjeno_br == 0:
-        return "🛒 <b>KORPA RADAR</b>\n\nTrenutno nema zabeleženih akcija za ove stavke. Probaj kraće nazive (npr. <code>korpa kafa, mleko, ulje, fairy</code>)."
+        return "🛒 <b>KORPA RADAR</b>\n\nTrenutno nema zabeleženih market akcija za ove stavke. Probaj kraće nazive (npr. <code>korpa kafa, mleko, ulje, fairy</code>)."
 
     rang_radnji = [(len(m), sum(m.values()), r) for r, m in po_radnji.items()]
     rang_radnji.sort(key=lambda x: (-x[0], x[1]))
