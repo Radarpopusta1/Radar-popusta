@@ -1,0 +1,212 @@
+[
+  {
+    "radnja": "Ananas Hrana",
+    "domen": "https://ananas.rs",
+    "putanja": "/kategorije/hrana-i-pice",
+    "tag": "#hrana"
+  },
+  {
+    "radnja": "Gigatron Akcije",
+    "domen": "https://gigatron.rs",
+    "putanja": "/akcije",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Atom Akcije",
+    "domen": "https://www.atom.rs",
+    "putanja": "/akcije",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Jakov Sistem",
+    "domen": "https://jakovsistem.com",
+    "putanja": "/akcije",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Bazzar Tehnika",
+    "domen": "https://bazzar.rs",
+    "putanja": "/c/tehnika",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Coolshop",
+    "domen": "https://www.coolshop.rs",
+    "putanja": "/akcije",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Benu Akcije",
+    "domen": "https://www.benu.rs",
+    "putanja": "/benu-plus-akcije",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Srbotrade Promocija",
+    "domen": "https://www.apotekasrbotrade.rs",
+    "putanja": "/promocija",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Apoteka Online",
+    "domen": "https://www.apotekaonline.rs",
+    "putanja": "/akcije",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Jankovic Apoteka",
+    "domen": "https://www.apotekajankovic.rs",
+    "putanja": "/akcije",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Dr Max Akcije",
+    "domen": "https://www.drmax.rs",
+    "putanja": "/akcije",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Metro Obuca",
+    "domen": "https://www.obucametro.rs",
+    "putanja": "/akcije",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Bazzar Moda",
+    "domen": "https://bazzar.rs",
+    "putanja": "/c/moda",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Oddo Igracke",
+    "domen": "https://oddoigracke.rs",
+    "putanja": "/igracke",
+    "tag": "#igracke"
+  },
+  {
+    "radnja": "Dormeo Akcije",
+    "domen": "https://www.dormeo.rs",
+    "putanja": "/akcija",
+    "tag": "#dom"
+  },
+  {
+    "radnja": "Stefan Tekstil",
+    "domen": "https://www.stefantekstil.rs",
+    "putanja": "/kategorija/akcija",
+    "tag": "#dom"
+  },
+  {
+    "radnja": "Okov Akcije",
+    "domen": "https://www.okov.rs",
+    "putanja": "/sr/akcije",
+    "tag": "#dom"
+  },
+  {
+    "radnja": "Lav Auto Akcije",
+    "domen": "https://lavauto.rs",
+    "putanja": "/akcije",
+    "tag": "#auto"
+  },
+  {
+    "radnja": "ePlaneta",
+    "domen": "https://eplaneta.rs",
+    "putanja": "/brend_akcija.html",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Game Centar",
+    "domen": "https://www.gamecentar.rs",
+    "putanja": "/novogodisnja-akcija",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Games RS",
+    "domen": "https://www.games.rs",
+    "putanja": "/games-novogodisnje-akcije",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "ComputerLand",
+    "domen": "https://www.computerland.rs",
+    "putanja": "/search/?search=wb&promo=3873",
+    "tag": "#tehnika"
+  },
+  {
+    "radnja": "Planeta Sport",
+    "domen": "https://planetasport.rs",
+    "putanja": "/muskarci.html?akcija=9",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "N Sport",
+    "domen": "https://www.n-sport.net",
+    "putanja": "/promos/novo.html",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Intersport",
+    "domen": "https://www.intersport.rs",
+    "putanja": "/promos/novo.html",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Lisca",
+    "domen": "https://www.lisca.rs",
+    "putanja": "/outlet.html",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Dexy Co",
+    "domen": "https://www.dexy.co.rs",
+    "putanja": "/igracke?sale=yes",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Menda",
+    "domen": "https://www.menda.rs",
+    "putanja": "/na-akciji",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Kockarium",
+    "domen": "https://www.kockarium.rs",
+    "putanja": "/lego-kocke-akcija/",
+    "tag": "#apoteka"
+  },
+  {
+    "radnja": "Vitapur",
+    "domen": "https://www.vitapur.rs",
+    "putanja": "/outlet",
+    "tag": "#dom"
+  },
+  {
+    "radnja": "Crafter",
+    "domen": "https://www.crafter.rs",
+    "putanja": "/akcije",
+    "tag": "#dom"
+  },
+  {
+    "radnja": "Fashion & Friends",
+    "domen": "https://www.fashionandfriends.com",
+    "putanja": "/rs/rasprodaja/sale-rs/",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Extra Sports",
+    "domen": "https://www.extrasports.com",
+    "putanja": "/SRB_rs/proizvodi/icepeak-promo",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Run n More",
+    "domen": "https://www.runnmore.com",
+    "putanja": "/proizvodi/sezonsko-snizenje",
+    "tag": "#patike"
+  },
+  {
+    "radnja": "Kemoimpex",
+    "domen": "https://www.kemoimpex.com",
+    "putanja": "/akcija/zimske-gume-na-akciji",
+    "tag": "#dom"
+  }
+]

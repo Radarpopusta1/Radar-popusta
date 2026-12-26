@@ -964,15 +964,42 @@ def skeniraj_sa_chromeom(baza):
     _preostali_pw = []
     try:
         from curl_cffi import requests as _c_chr
-        for _item in PLAYWRIGHT_SAJTOVI:
+        _svi_pw_i_json = list(PLAYWRIGHT_SAJTOVI)
+        try:
+            import json as _jp_rot
+            if os.path.exists("proverene_prodavnice.json"):
+                _pp_list = _jp_rot.load(open("proverene_prodavnice.json", encoding="utf-8"))
+                _smena = (datetime.now().hour // 8) % 3
+                _deo = [x for idx_p, x in enumerate(_pp_list) if idx_p % 3 == _smena]
+                _vec_k = {(x[1].replace("www.", ""), x[2].rstrip("/")) for x in _svi_pw_i_json}
+                for _p_it in _deo:
+                    _k_it = (_p_it["domen"].replace("www.", ""), _p_it["putanja"].rstrip("/"))
+                    if _k_it not in _vec_k:
+                        _vec_k.add(_k_it)
+                        _svi_pw_i_json.append((_p_it["radnja"], _p_it["domen"], _p_it["putanja"], _p_it.get("tag", "#akcija")))
+        except Exception:
+            pass
+        for _item in _svi_pw_i_json:
             radnja, domen, kat, tag = (_item[0], _item[1], _item[2], _item[3] if len(_item) > 3 else "#akcija")
             try:
-                _res_c = _c_chr.get(f"{domen}{kat}", impersonate="chrome", timeout=10)
-                if _res_c.status_code == 200 and len(_res_c.text) > 15000 and ("RSD" in _res_c.text or "din" in _res_c.text.lower() or "price" in _res_c.text.lower()):
-                    print(f"curl_cffi (0.5s) skenira {radnja} ({kat})...", flush=True)
-                    izvuci_artikle_univerzalno(_res_c.text, domen, radnja, tag, baza)
-                else:
-                    _preostali_pw.append(_item)
+                for _pg in range(1, 5):
+                    _sep_q = "&" if "?" in kat else "?"
+                    _url_pg = f"{domen}{kat}" if _pg == 1 else f"{domen}{kat}{_sep_q}page={_pg}"
+                    _res_c = _c_chr.get(_url_pg, impersonate="chrome", timeout=10)
+                    if _res_c.status_code == 200 and len(_res_c.text) > 15000 and ("RSD" in _res_c.text or "din" in _res_c.text.lower() or "price" in _res_c.text.lower()):
+                        _pre_str = len(baza)
+                        izvuci_artikle_univerzalno(_res_c.text, domen, radnja, tag, baza)
+                        _novih_na_str = len(baza) - _pre_str
+                        if _pg == 1:
+                            print(f"curl_cffi skenira {radnja} ({kat}) -> str.1: +{_novih_na_str} art.", flush=True)
+                        elif _novih_na_str == 0:
+                            break
+                        else:
+                            print(f"  + {radnja} str.{_pg}: +{_novih_na_str} art.", flush=True)
+                    else:
+                        if _pg == 1:
+                            _preostali_pw.append(_item)
+                        break
             except Exception:
                 _preostali_pw.append(_item)
     except Exception:
