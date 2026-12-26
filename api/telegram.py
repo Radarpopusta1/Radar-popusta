@@ -252,6 +252,81 @@ def proveri_let_uzivo(pojam):
             pass
     return dest, datum, cena_eur, mesec_eur, d_url
 
+
+def izracunaj_korpu(tekst_korpe):
+    raw = re.sub(r"^/?(?:korpa|spisak)\s*[:\-]?\s*", "", str(tekst_korpe or "").strip(), flags=re.I).strip()
+    stavke_upiti = [s.strip() for s in re.split(r"[,;\n]+", raw) if len(s.strip()) >= 2][:15]
+    if not stavke_upiti:
+        return (
+            "🛒 <b>KORPA RADAR — KALKULATOR UŠTEDE</b>\n\n"
+            "Napiši spisak namirnica odvojen zarezom, npr.:\n"
+            "<code>korpa kafa 200g, mleko 1l, ulje, pampers, deterdzent</code>\n\n"
+            "⚡ Za 1 sekundu dobijaš gde je najjeftinije da odeš u kupovinu!"
+        )
+
+    po_radnji = {}
+    rezultati_stavki = []
+    ukupno_komb = 0
+    ukupno_redovna = 0
+
+    for upit in stavke_upiti:
+        sve, _ = pretrazi_sve(upit, None)
+        if not sve:
+            rezultati_stavki.append((upit, None))
+            continue
+        naj = min(sve, key=lambda x: x["c"])
+        pop = int(naj.get("d", 0))
+        redovna = int(round(naj["c"] / (1 - pop / 100.0))) if 5 <= pop <= 80 else naj["c"]
+        ukupno_komb += naj["c"]
+        ukupno_redovna += redovna
+        rezultati_stavki.append((upit, naj))
+
+        min_u_radnji = {}
+        for p in sve:
+            r_ime = str(p.get("p") or "Market").strip()
+            if r_ime not in min_u_radnji or p["c"] < min_u_radnji[r_ime]:
+                min_u_radnji[r_ime] = p["c"]
+        for r_ime, c_val in min_u_radnji.items():
+            po_radnji.setdefault(r_ime, {})[upit] = c_val
+
+    pronadjeno_br = sum(1 for _, r in rezultati_stavki if r is not None)
+    if pronadjeno_br == 0:
+        return "🛒 <b>KORPA RADAR</b>\n\nTrenutno nema zabeleženih akcija za ove stavke. Probaj kraće nazive (npr. <code>korpa kafa, mleko, ulje, fairy</code>)."
+
+    rang_radnji = [(len(m), sum(m.values()), r) for r, m in po_radnji.items()]
+    rang_radnji.sort(key=lambda x: (-x[0], x[1]))
+
+    lin = [f"🛒 <b>KORPA RADAR — PRORAČUN UŠTEDE ({pronadjeno_br}/{len(stavke_upiti)} stavki)</b>\n"]
+    if rang_radnji:
+        pokr, zbir_1, top_r = rang_radnji[0]
+        zbir_fmt = f"{zbir_1:,}".replace(",", ".")
+        lin.append(f"🏆 <b>Najpovoljnije u jednoj radnji:</b> <b>{top_r}</b> — <b>{zbir_fmt} RSD</b> <i>({pokr}/{pronadjeno_br} stavki)</i>")
+
+    komb_fmt = f"{ukupno_komb:,}".replace(",", ".")
+    usteda = max(0, ukupno_redovna - ukupno_komb)
+    usteda_fmt = f"{usteda:,}".replace(",", ".")
+    lin.append(f"💡 <b>Kombinovani minimum (po najnižoj ceni):</b> <b>{komb_fmt} RSD</b>")
+    if usteda >= 50:
+        lin.append(f"📉 <b>Ukupna ušteda u odnosu na redovne cene:</b> <b>-{usteda_fmt} RSD</b>")
+
+    lin.append("\n📋 <b>Spisak za kupovinu (najniže cene danas):</b>")
+    for idx, (upit, naj) in enumerate(rezultati_stavki, 1):
+        if naj is None:
+            lin.append(f"{idx}. ⚪ <i>{upit}</i> — nema trenutne akcije")
+        else:
+            c_f = f"{naj['c']:,}".replace(",", ".")
+            pt = f" <b>(-{naj['d']}%)</b>" if int(naj.get("d", 0)) >= 5 else ""
+            lin.append(f"{idx}. ✅ <b>{naj['n'][:46]}</b> — <b>{c_f} RSD</b>{pt} • <i>{naj['p']}</i>")
+
+    if len(rang_radnji) > 1:
+        lin.append("\n📊 <b>Poređenje po prodavnicama:</b>")
+        for pokr, zbir_r, r_ime in rang_radnji[:4]:
+            zf = f"{zbir_r:,}".replace(",", ".")
+            lin.append(f"• <b>{r_ime}:</b> {zf} RSD <i>({pokr}/{pronadjeno_br} stavki)</i>")
+
+    lin.append("\n⚡ <i>Spremno za polazak u prodavnicu — bez online linkova.</i>")
+    return "\n".join(lin)
+
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
         token = os.environ.get("BOT_TOKEN") or os.environ.get("TOKEN") or ""
@@ -341,13 +416,18 @@ class handler(BaseHTTPRequestHandler):
                 "• <code>/prati nike patike</code>\n"
                 "• <code>/prati televizor do 40000</code>\n"
                 "• <code>/prati kafa</code>\n"
+                    "• <code>korpa kafa, mleko, ulje, fairy</code> <i>(Korpa Radar)</i>\n"
                 "• <code>stop</code> (za prekid praćenja)"
             )
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": pozdrav, "parse_mode": "HTML"})
+        elif (t_low in ("/korpa", "korpa") or t_low.startswith(("/korpa ", "korpa ", "/spisak ", "spisak "))) and ctype == "private":
+            odg_korpa = izracunaj_korpu(txt)
+            tg_poziv(token, "sendMessage", {"chat_id": uid, "text": odg_korpa, "parse_mode": "HTML", "disable_web_page_preview": True})
+            self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
         elif t_low.startswith(("/prati ", "/trazi ")) or (t_low.startswith(("prati ", "trazi ")) and ctype == "private"):
             pojam, budzet = parsiraj(txt)
             if len(pojam) >= 2:
-                av_res = proveri_let_uzivo(pojam)
+                av_res = None  # Aviasales iskljucen po odluci vlasnika
                 if av_res is not None:
                     dest, datum, c_eur, m_eur, d_url = av_res
                     avia_u = "https://radar-popusta." + "vercel.app/api/go?s=Aviasales&u=" + urllib.parse.quote(d_url)
