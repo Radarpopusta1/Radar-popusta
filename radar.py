@@ -1113,17 +1113,15 @@ def pokreni_radar():
         nova_cena = info.get("cena", 0)
         valuta = info.get("valuta", "RSD")
         tag = info.get("tag", "#popust")
-      
-        if link in baza_tg:
-          _st_rec = baza_tg.get(link) if isinstance(baza_tg.get(link), dict) else {}
-          _ist_c = [float(x) for x in (_st_rec.get("cene") or _st_rec.get("istorija") or []) if x]
-          _med_30 = sorted(_ist_c)[len(_ist_c)//2] if _ist_c else 0
-          stara_cena = max(float(_st_rec.get("cena", 0) or 0), float(_st_rec.get("stara_cena", 0) or 0), float(info.get("stara_cena", 0) or 0), _med_30)
-          popust = 0
-          if nova_cena < stara_cena:
+        _st_rec = baza_tg.get(link) if isinstance(baza_tg.get(link), dict) else {}
+        _ist_c = [float(x) for x in (_st_rec.get("cene") or _st_rec.get("istorija") or []) if x]
+        _med_30 = sorted(_ist_c)[len(_ist_c)//2] if _ist_c else 0
+        stara_cena = max(float(_st_rec.get("cena", 0) or 0), float(_st_rec.get("stara_cena", 0) or 0), float(info.get("stara_cena", 0) or 0), _med_30)
+        popust = 0
+        if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
             ikona, soba_id, prag = "🏷️", 6, 20
-            if radnja == "Market (Cenoteka)":
+            if radnja == "Market (Cenoteka)" or "eponuda market" in radnja.lower():
                 ikona, soba_id, prag = "🛒", 5, 15
             elif radnja in ["Jasmin", "Lilly Drogerie", "dm", "Fabuspot", "Metropoliten"]:
               ikonica, soba_id, prag = "🧴", 3, 10
