@@ -1072,62 +1072,105 @@ def skeniraj_bebe(baza):
     skeniraj_sa_chromeom(baza)
 
 def skeniraj_cenoteku(baza):
+    if not PLAYWRIGHT_DOSTUPAN:
+        return
+    kategorije = [
+        "/proizvodi/kafa-i-caj/kafa",
+        "/proizvodi/kucna-hemija/pranje-vesa/deterdzenti-za-ves",
+        "/proizvodi/nega-dece/pelene",
+        "/proizvodi/mlecni-proizvodi/mleko",
+        "/proizvodi/osnovne-namirnice/ulje",
+        "/proizvodi/pivo-i-vino/pivo",
+        "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi",
+        "/proizvodi/meso-i-mesne-preradjevine/sveze-meso",
+        "/proizvodi/slatkisi-i-grickalice/cokolade",
+    ]
+    spisak_reci = (
+        "kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno",
+        "mleko","jogurt","sir","maslac","jaja","meso","piletina","cokolada","milka","plazma","med",
+        "sok","voda","pivo","zajecarsko","jelen","lav","niksicko","apatinsko","valjevsko","jagodinsko",
+        "merak","lowenbrau","heineken","carlsberg","tuborg","staropramen","bavaria","nektar","budweiser",
+        "corona","stella artois","amstel","becks","beck's","pilsner","kozel","hoegaarden","leffe",
+        "erdinger","paulaner","moretti","kronenbourg","blanc","somersby","dogma","kabinet","salto",
+        "prsuta","kulen","cajna","pecenica","vrat","slanina","panceta","sunka","stisnjena","mortadela",
+        "parizer","salama","kobasica","virsle","pasteta","zlatiborac","carnex","yuhor","neoplanta",
+        "matijevic","topola","pik","gavrilovic","podravka","poli","perutnina","cekin","wudy","aia",
+        "agrimes","kotlenik","kosmajska","sremac","ariel","persil","merix","lenor","prasak","kapsule",
+        "omeksivac","deterdzent","finish","fairy","toalet papir","pelene","pampers","violeta","sampon","pasta za zube"
+    )
+    danas = datetime.date.today().isoformat()
+    ist = baza.setdefault("_istorija_objava", {})
+    limit_dnevno = 12 if datetime.now().weekday() in (4, 5) else 6
+    objavljeno_danas = sum(1 for k, v in ist.items() if "cenoteka.rs" in str(k) and str(v) == danas)
+
     try:
-        if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
-        from playwright.sync_api import sync_playwright
+        from bs4 import BeautifulSoup
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-            page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            kategorije = ["/proizvodi/kafa-i-caj/kafa", "/proizvodi/kucna-hemija/pranje-vesa/deterdzenti-za-ves", "/proizvodi/nega-dece/pelene", "/proizvodi/mlecni-proizvodi/mleko", "/proizvodi/osnovne-namirnice/ulje", "/proizvodi/pivo-i-vino/pivo", "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi", "/proizvodi/meso-i-mesne-preradjevine/sveze-meso", "/proizvodi/slatkisi-i-grickalice/cokolade"]
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36")
+            page = context.new_page()
             for kat in kategorije:
-                print(f"Chrome skenira Cenoteka ({kat})...")
                 try:
-                    page.goto(f"https://cenoteka.rs{kat}", timeout=25000, wait_until="domcontentloaded")
-                    page.wait_for_timeout(2500)
-                    izvuci_artikle_univerzalno(page.content(), "https://cenoteka.rs", "Cenoteka", "#marketi", baza)
-                    _html_cen = page.content()
-                    try:
-                        from bs4 import BeautifulSoup as _BSC
-                        _sp = ("kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno","mleko","jogurt","sir","maslac","jaja","meso","piletina","cokolada","milka","plazma","med","sok","voda","pivo","zajecarsko","jelen","lav","niksicko","apatinsko","valjevsko","jagodinsko","merak","lowenbrau","heineken","carlsberg","tuborg","staropramen","bavaria","nektar","budweiser","corona","stella artois","amstel","becks","beck's","pilsner","kozel","hoegaarden","leffe","erdinger","paulaner","moretti","kronenbourg","blanc","somersby","dogma","kabinet","salto","prsuta","kulen","cajna","pecenica","vrat","slanina","panceta","sunka","stisnjena","mortadela","parizer","salama","kobasica","virsle","pasteta","zlatiborac","carnex","yuhor","neoplanta","matijevic","topola","pik","gavrilovic","podravka","poli","perutnina","cekin","wudy","aia","agrimes","kotlenik","kosmajska","sremac","ariel","persil","merix","lenor","prasak","kapsule","omeksivac","deterdzent","finish","fairy","toalet papir","pelene","pampers","violeta","sampon","pasta za zube")
-                        _danas = datetime.date.today().isoformat()
-                        _ist = baza.setdefault("_istorija_objava", {})
-                        _v5 = sum(1 for k, v in _ist.items() if "cenoteka.rs" in str(k) and str(v) == _danas)
-                        for _el in _BSC(_html_cen, "html.parser").select("a[href*='/proizvodi/'], a[href*='/p/'], [class*='product'], [class*='Product']"):
-                            _cene = []
-                            if _v5 >= (12 if datetime.now().weekday() in (4, 5) else 6): break
-                            _blk = _el if _el.name != "a" else (_el.parent or _el)
-                            _txt = re.sub(r"\s+", " ", _blk.get_text(" ", strip=True))
-                            _at = _blk.find("a", href=True) if _blk.name != "a" else _el
-                            _hr = (_at["href"] if _at else "")
-                            if _hr and not _hr.startswith("http"): _hr = "https://cenoteka.rs" + _hr
-                            if not _hr or _hr in _ist or _hr.rstrip("/").count("/") < 5: continue
-                            _cene = sorted([float(c.replace(".","").replace(",",".")) for c in re.findall(r"(\d{2,3}(?:\.\d{3})*(?:,\d{2})?)\s*(?:RSD|din|rsd)\b", _txt, re.I) if 150 <= float(c.replace(".","").replace(",",".")) <= 25000])
-                            _naz = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", _txt, flags=re.I).strip(" -|•")
-                        if _cene and len(_naz) >= 6 and any(w in _naz.lower() for w in _sp):
-                            baza[_hr] = {
-                                "radnja": "Cenoteka Marketi",
-                                "naziv": _naz[:120],
-                                "cena": float(_cene[0]),
-                                "stara_cena": float(_cene[-1]) if _cene[-1] > _cene[0] else float(_cene[0]),
-                                "valuta": "RSD",
-                                "tag": "#hrana",
-                            }
-                            _rec_30c = baza.get(_hr) if isinstance(baza.get(_hr), dict) else {}
-                            _ist_30c = [float(x) for x in (_rec_30c.get("cene") or _rec_30c.get("istorija") or []) if x]
-                            _med_30c = sorted(_ist_30c)[len(_ist_30c)//2] if _ist_30c else 0
-                            _ref_max = max(_cene[-1], _med_30c)
-                            if _ref_max >= _cene[0] * 1.15:
-                                        _mn, _mx = _cene[0], _ref_max
-                                        _naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((_mx-_mn)/_mx)*100)}% u odnosu na druge lance</b>" if _mx > _mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
-                                        _msg = f"{_naslov_b}\n\n📦 <b>{_naz[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(_mn):,} RSD</b>\n👉 <a href=\"{_hr}\">Uporedi sve markete (Maxi, Idea, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
-                                        if posalji_telegram(_msg, soba_id=5, link=_hr):
-                                            _ist[_hr] = _danas; _v5 += 1
-                    except Exception as _ec: print(f"Cenoteka greska ({kat}): {_ec}", flush=True)
-                except Exception:
-                    pass
+                    url_kat = "https://cenoteka.rs" + kat
+                    print(f"Chrome skenira Cenoteka ({kat})...", flush=True)
+                    page.goto(url_kat, timeout=25000, wait_until="domcontentloaded")
+                    page.wait_for_timeout(2000)
+                    html_cen = page.content()
+                    izvuci_artikle_univerzalno(html_cen, "https://cenoteka.rs", "Cenoteka", "#hrana", baza)
+
+                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/proizvodi/'], a[href*='/p/'], [class*='product'], [class*='Product']"):
+                        blk = el if el.name != "a" else (el.parent or el)
+                        txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
+                        at = blk.find("a", href=True) if blk.name != "a" else el
+                        hr = (at["href"] if at else "")
+                        if hr and not hr.startswith("http"):
+                            hr = "https://cenoteka.rs" + hr
+                        if not hr or hr.rstrip("/").count("/") < 5:
+                            continue
+
+                        lista_cena = []
+                        for sirovo in re.findall(r"\d{2,3}(?:\.\d{3})*(?:,\d{2})?\s*(?:RSD|din|rsd)\b", txt, re.I):
+                            try:
+                                val = float(re.sub(r"[^0-9,]", "", sirovo).replace(",", "."))
+                                if 150 <= val <= 25000:
+                                    lista_cena.append(val)
+                            except Exception:
+                                pass
+                        lista_cena.sort()
+
+                        naziv_art = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", txt, flags=re.I).strip(" -|•")
+                        if not lista_cena or len(naziv_art) < 6 or not any(w in naziv_art.lower() for w in spisak_reci):
+                            continue
+
+                        baza[hr] = {
+                            "radnja": "Cenoteka Marketi",
+                            "naziv": naziv_art[:120],
+                            "cena": float(lista_cena[0]),
+                            "stara_cena": float(lista_cena[-1]) if lista_cena[-1] > lista_cena[0] else float(lista_cena[0]),
+                            "valuta": "RSD",
+                            "tag": "#hrana",
+                        }
+
+                        if hr in ist or objavljeno_danas >= limit_dnevno:
+                            continue
+
+                        rec_30 = baza.get(hr) if isinstance(baza.get(hr), dict) else {}
+                        ist_30 = [float(x) for x in (rec_30.get("cene") or rec_30.get("istorija") or []) if x]
+                        med_30 = sorted(ist_30)[len(ist_30)//2] if ist_30 else 0
+                        ref_max = max(lista_cena[-1], med_30)
+
+                        if ref_max >= lista_cena[0] * 1.15 and (ref_max - lista_cena[0]) >= 120:
+                            mn, mx = lista_cena[0], ref_max
+                            naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((mx-mn)/mx)*100)}% u odnosu na druge lance</b>" if mx > mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
+                            msg = f"{naslov_b}\n\n📦 <b>{naziv_art[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(mn):,} RSD</b>\n👉 <a href=\"{hr}\">Uporedi sve markete (Maxi, Idea, Roda, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
+                            if posalji_telegram(msg, soba_id=5, link=hr):
+                                ist[hr] = danas
+                                objavljeno_danas += 1
+                except Exception as ec:
+                    print(f"Cenoteka greska ({kat}): {ec}", flush=True)
             browser.close()
-    except Exception as e:
-        print(f"Cenoteka Chrome info: {e}")
+    except Exception as e_main:
+        print(f"Cenoteka browser greska: {e_main}", flush=True)
 
 def skeniraj_tehniku(baza):
     pass
