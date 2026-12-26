@@ -1147,20 +1147,6 @@ def pokreni_radar():
 
   novi_podaci = {}
   skeniraj_sv_mrezu(novi_podaci)
-  skeniraj_magento(
-      "Planeta Sport", "planetasport.rs", PLANETA_KATEGORIJE, novi_podaci
-    )
-  skeniraj_magento(
-      "Intersport", "www.intersport.rs", INTERSPORT_KATEGORIJE, novi_podaci
-    )
-  skeniraj_magento(
-      "Beosport", "www.beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
-    )
-  skeniraj_magento(
-    )
-  skeniraj_magento(
-      "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
-    ) 
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
