@@ -901,6 +901,16 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
     except Exception:
         pass
 
+    for _k_cl in list(baza.keys()):
+        _v_cl = baza.get(_k_cl)
+        if isinstance(_v_cl, dict):
+            _n_cl = str(_v_cl.get("naziv", "")).strip()
+            _nl_cl = _n_cl.lower()
+            if (len(_n_cl) < 10 or len(_n_cl.split()) < 2
+                or any(bad_n in _nl_cl for bad_n in ("besplatna isporuka", "opsirnije", "opširnije", "proizvodi do"))
+                or any(b_seg in _k_cl.lower() for b_seg in ("/brend/", "/brand/", "/kategorija/", "/lista/", "/najcesca-pitanja", "/search/"))):
+                del baza[_k_cl]
+
     # 5. UNIVERZALNI_KARTICA_CENA (Office Shoes, Gama Alati, Remiks i sl.)
     try:
         from bs4 import BeautifulSoup as _BS_k
@@ -910,7 +920,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
             if not _a:
                 continue
             _href_k = (_a.get("href") or "").strip()
-            if len(_href_k) < 8 or _href_k.startswith("#") or any(x in _href_k.lower() for x in ("javascript:", "/akcij", "/kategorij", "/sale", "wishlist")):
+            if len(_href_k) < 8 or _href_k.startswith("#") or any(x in _href_k.lower() for x in ("javascript:", "/akcij", "/kategorij", "/brend", "/brand/", "/lista/", "/najcesca-pitanja", "/search/", "/sale", "wishlist")):
                 continue
             _full_k = _href_k if _href_k.startswith("http") else domen.rstrip("/") + "/" + _href_k.lstrip("/")
             if _full_k in baza:
@@ -922,7 +932,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
             _naz_k = (_a.get("title") or _a.get_text(" ", strip=True) or "").strip()
             if len(_naz_k) < 6 or "besplatna dostava" in _naz_k.lower():
                 _naz_k = re.sub(r'-\d{5,}$', '', _full_k.rstrip("/").split("/")[-1]).replace("-", " ").strip().title()
-            if len(_naz_k) >= 6:
+            if len(_naz_k) >= 10 and len(_naz_k.split()) >= 2 and not any(bad_n in _naz_k.lower() for bad_n in ("besplatna isporuka", "opsirnije", "opširnije", "proizvodi do")):
                 baza[_full_k] = {
                     "radnja": radnja,
                     "naziv": _naz_k[:140],
@@ -974,7 +984,6 @@ PLAYWRIGHT_SAJTOVI = [
     ("Tom Tailor", "https://tom-tailor.rs", "/zene", "#moda"),
     ("Jysk", "https://jysk.rs", "/akcija", "#kuca"),
     ("Djaksport", "https://djaksport.com", "/praznicni-popusti?erp_gender=ds_muskarci", "#patike #sport"),
-    ("Unitech", "https://www.unitech.rs", "/lista/proizvodi-na-akciji", "#parfemi"),
     ("Alexandar Cosmetics", "https://alexandar-cosmetics.com", "/index.php/akcija", "#kozmetika"),
     ("Sportvision", "https://www.sportvision.rs", "/proizvodi/outlet-ponuda", "#patike #sport"),
     ("Petspot", "https://petspot.rs", "/proizvodi_na_akciji", "#akcija"),
@@ -1148,7 +1157,6 @@ def pokreni_radar():
       "Beosport", "www.beosport.com", BEOSPORT_KATEGORIJE, novi_podaci
     )
   skeniraj_magento(
-      "Office Shoes", "www.officeshoes.rs", OFFICESHOES_KATEGORIJE, novi_podaci
     )
   skeniraj_magento(
       "ShoeStar", "www.shoestar.rs", SHOESTAR_KATEGORIJE, novi_podaci
