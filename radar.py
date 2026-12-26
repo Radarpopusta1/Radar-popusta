@@ -1072,7 +1072,9 @@ def skeniraj_bebe(baza):
     skeniraj_sa_chromeom(baza)
 
 def skeniraj_cenoteku(baza):
-    if not PLAYWRIGHT_DOSTUPAN:
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
         return
     kategorije = [
         "/proizvodi/kafa-i-caj/kafa",
