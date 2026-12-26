@@ -16,8 +16,13 @@ def proveri_eponuda_cenu(naziv, nasa_cena, min_prag=2000):
         if len(reci) < 2:
             return True, ""
         q = urllib.parse.quote(" ".join(reci))
-        req = urllib.request.Request(f"https://eponuda.com/pretraga?q={q}", headers={"User-Agent": "Mozilla/5.0"})
-        html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
+        _ep_u = "https:" + "//eponuda." + "com/pretraga?q=" + str(q)
+        try:
+            from curl_cffi import requests as _c_ep
+            html = _c_ep.get(_ep_u, impersonate="chrome", timeout=6).text
+        except Exception:
+            req = urllib.request.Request(_ep_u, headers={"User-Agent": "Mozilla/5.0"})
+            html = urllib.request.urlopen(req, timeout=4).read().decode("utf-8", errors="ignore")
         cene = []
         for m in re.findall(r"(\d{1,3}(?:\.\d{3})+)\s*(?:rsd|din)", html, re.I):
             val = float(m.replace(".", ""))
@@ -920,13 +925,31 @@ PLAYWRIGHT_SAJTOVI = [
 
 
 def skeniraj_sa_chromeom(baza):
+    _preostali_pw = []
+    try:
+        from curl_cffi import requests as _c_chr
+        for _item in PLAYWRIGHT_SAJTOVI:
+            radnja, domen, kat, tag = (_item[0], _item[1], _item[2], _item[3] if len(_item) > 3 else "#akcija")
+            try:
+                _res_c = _c_chr.get(f"{domen}{kat}", impersonate="chrome", timeout=10)
+                if _res_c.status_code == 200 and len(_res_c.text) > 15000 and ("RSD" in _res_c.text or "din" in _res_c.text.lower() or "price" in _res_c.text.lower()):
+                    print(f"curl_cffi (0.5s) skenira {radnja} ({kat})...", flush=True)
+                    izvuci_artikle_univerzalno(_res_c.text, domen, radnja, tag, baza)
+                else:
+                    _preostali_pw.append(_item)
+            except Exception:
+                _preostali_pw.append(_item)
+    except Exception:
+        _preostali_pw = list(PLAYWRIGHT_SAJTOVI)
+    if not _preostali_pw:
+        return
     try:
         if sys.platform == 'android': raise RuntimeError('Android preskace Chrome')
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
             page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in PLAYWRIGHT_SAJTOVI]:
+            for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in _preostali_pw]:
                 print(f"Chrome skenira {radnja} ({kat})...")
                 try:
                     page.goto(f"{domen}{kat}", timeout=8000, wait_until="domcontentloaded")

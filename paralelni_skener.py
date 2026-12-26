@@ -49,8 +49,12 @@ def skini_i_parsiraj_radnju(radnja):
     url = radnja.get("url", "")
     rezultati = []
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        raw = urllib.request.urlopen(req, timeout=12).read()
+        try:
+            from curl_cffi import requests as _c_ps
+            raw = _c_ps.get(url, impersonate="chrome", timeout=12).content
+        except Exception:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            raw = urllib.request.urlopen(req, timeout=12).read()
         for _, elem in ET.iterparse(io.BytesIO(raw), events=("end",)):
             tag = elem.tag.split("}")[-1].lower()
             if tag in ("item", "product", "offer", "entry"):
