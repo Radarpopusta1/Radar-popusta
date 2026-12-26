@@ -292,7 +292,7 @@ def proveri_kataloge(posalji_telegram, skini_stranicu):
 def proveri_putovanja(posalji_telegram, skini_stranicu):
     try:
         pp = json.load(open("poslata_putovanja.json", encoding="utf-8")) if os.path.exists("poslata_putovanja.json") else []
-        tok = os.environ.get("AVIASALES_TOKEN") or os.environ.get("TRAVELPAYOUTS_TOKEN") or "bf259ab521e9dd38daebbeda773263a0"
+        tok = ""  # Aviasales iskljucen po odluci vlasnika
         dests = [("ROM", "Rim (Italija)"), ("BCN", "Barselona (Španija)"), ("IST", "Istanbul (Turska)"), ("ATH", "Atina (Grčka)"), ("LCA", "Larnaka (Kipar)"), ("PAR", "Pariz (Francuska)"), ("VIE", "Beč (Austrija)"), ("BUD", "Budimpešta (Mađarska)"), ("DXB", "Dubai (UAE)"), ("MLA", "Malta")]
         random.shuffle(dests)
         poslato = 0
@@ -408,7 +408,7 @@ try:
     import urllib.request as _u_tp, json as _j_tp, datetime as _dt_tp
     _avio_k = {"W6":"Wizz Air","FR":"Ryanair","JU":"Air Serbia","LH":"Lufthansa","OS":"Austrian Airlines","TK":"Turkish Airlines","PC":"Pegasus","U2":"easyJet","A3":"Aegean Airlines","FZ":"flydubai"}
     _gradovi = {"FMM": "Memingen (Nemačka)", "DTM": "Dortmund (Nemačka)", "HHN": "Frankfurt (Nemačka)", "CRL": "Brisel (Belgija)", "BVA": "Pariz (Francuska)", "LTN": "London (Velika Britanija)", "STN": "London (Velika Britanija)", "EIN": "Ajndhoven (Holandija)", "MLH": "Bazel (Švajcarska)", "NYO": "Stokholm (Švedska)", "MIL":"Milano","MXP":"Milano","BGY":"Milano (Bergamo)","ROM":"Rim","FCO":"Rim","BCN":"Barselona","MAD":"Madrid","VIE":"Bec","IST":"Istanbul","SAW":"Istanbul","ATH":"Atina","PAR":"Pariz","BVA":"Pariz","CDG":"Pariz","LCA":"Larnaka","LIS":"Lisabon","LON":"London","LTN":"London","BER":"Berlin","FRA":"Frankfurt","ZRH":"Cirih","AMS":"Amsterdam","BUD":"Budimpesta","TIV":"Tivat","TGD":"Podgorica","DXB":"Dubai","AUH":"Abu Dabi","MLA":"Malta","SKG":"Solun","CFU":"Krf","ZTH":"Zakintos"}
-    _req_tp = _u_tp.Request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=80&token=bf259ab521e9dd38daebbeda773263a0", headers={"User-Agent": "Mozilla/5.0"})
+    _req_tp = _u_tp.Request("https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=BEG&currency=eur&sorting=price&direct=false&limit=80&token=ISKLJUCENO", headers={"User-Agent": "Mozilla/5.0"})
     import random as _rnd_tp, re as _re_ag, sys as _sys_ag
     _dan_str_tp = _dt_tp.datetime.now(_dt_tp.timezone(_dt_tp.timedelta(hours=1))).strftime('%Y-%m-%d')
     _danas_ts = _dt_tp.datetime.now().timestamp()
@@ -464,7 +464,7 @@ try:
             return urllib.request.urlopen(_rq, timeout=10).status == 200
     _pl_path_ag = "poslati_linkovi.json"
     _pl_set_ag = set(json.load(open(_pl_path_ag, encoding="utf-8"))) if os.path.exists(_pl_path_ag) else set()
-    _ag_liste = [
+    _ag_liste = [] if _os_ag.environ.get("GITHUB_ACTIONS") != "true" else [
         ('Kontiki', 'https://kontiki.rs'),
         ('Sabra Travel', 'https://sabra.rs'),
         ('Argus Tours', 'https://argus.rs'),
