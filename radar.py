@@ -870,7 +870,7 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
 
     # 4. UNIVERZALNI_ITEMPROP_PRICE (Gigatron i sve schema.org radnje)
     try:
-        for _m_ip in re.finditer(r'itemprop=["\']price["\'][^>]*>\s*([\d\.\s]+(?:,\d{1,2})?)', html, re.I):
+        for _m_ip in re.finditer(r'''itemprop=['"]price['"][^>]*>\s*([\d\.\s]+(?:,\d{1,2})?)''', html, re.I):
             _raw_p = (_m_ip.group(1) or "").strip()
             _c_clean = re.sub(r'[^\d,]', '', _raw_p).split(',')[0]
             if not _c_clean.isdigit():
@@ -878,8 +878,8 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
             _nova_c = float(_c_clean)
             if not (300 <= _nova_c <= 900000):
                 continue
-            _win = html[max(0, _m_ip.start() - 1400):_m_ip.start()]
-            _links = re.findall(r'href=["\'](/[^"\'#]+|https?://[^"\'#]+)["\']', _win, re.I)
+            _win = html[max(0, _m_ip.start() - 5000):_m_ip.start()]
+            _links = re.findall(r'''href=['"](/[^'"#]+|https?://[^'"#]+)['"]''', _win, re.I)
             _valid = [h for h in _links if len(h) > 8 and not any(x in h.lower() for x in ('/akcije', '/kategorija', '.css', '.js', '.png', '.jpg', '.svg'))]
             if not _valid:
                 continue
