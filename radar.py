@@ -1092,7 +1092,8 @@ def skeniraj_cenoteku(baza):
                         _ist = baza.setdefault("_istorija_objava", {})
                         _v5 = sum(1 for k, v in _ist.items() if "cenoteka.rs" in str(k) and str(v) == _danas)
                         for _el in _BSC(_html_cen, "html.parser").select("a[href*='/proizvodi/'], a[href*='/p/'], [class*='product'], [class*='Product']"):
-                            if _v5 >= 10: break
+                            _cene = []
+                            if _v5 >= (12 if datetime.now().weekday() in (4, 5) else 6): break
                             _blk = _el if _el.name != "a" else (_el.parent or _el)
                             _txt = re.sub(r"\s+", " ", _blk.get_text(" ", strip=True))
                             _at = _blk.find("a", href=True) if _blk.name != "a" else _el
