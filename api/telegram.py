@@ -328,7 +328,7 @@ def izracunaj_korpu(tekst_korpe):
             rezultati_stavki.append((upit, None))
             continue
 
-        naj = min(sve, key=lambda x: x["c"])
+        naj = min(sve, key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
         pop = int(naj.get("d", 0))
         redovna = int(round(naj["c"] / (1 - pop / 100.0))) if 5 <= pop <= 80 else naj["c"]
         ukupno_komb += naj["c"]
@@ -370,7 +370,9 @@ def izracunaj_korpu(tekst_korpe):
         else:
             c_f = f"{naj['c']:,}".replace(",", ".")
             pt = f" <b>(-{naj['d']}%)</b>" if int(naj.get("d", 0)) >= 5 else ""
-            lin.append(f"{idx}. ✅ <b>{naj['n'][:46]}</b> — <b>{c_f} RSD</b>{pt} • <i>{naj['p']}</i>")
+            _jc = _jed_cena(naj["n"], naj["c"])
+            _jc_txt = f" <i>({_jc[2]})</i>" if _jc else ""
+            lin.append(f"{idx}. ✅ <b>{naj['n'][:44]}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <i>{naj['p']}</i>")
 
     if len(rang_radnji) > 1:
         lin.append("\n📊 <b>Poređenje po prodavnicama:</b>")

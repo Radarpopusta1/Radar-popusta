@@ -1,3 +1,4 @@
+import naucni_motor
 import datetime
 import os, signal
 if hasattr(signal, "SIGALRM"):
