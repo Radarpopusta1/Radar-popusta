@@ -870,28 +870,25 @@ def izvuci_artikle_univerzalno(html, domen, radnja, tag, baza, je_putovanje=Fals
 
     # 4. UNIVERZALNI_ITEMPROP_PRICE (Gigatron i sve schema.org radnje)
     try:
-        for _m_ip in re.finditer(r'itemprop=["\']price["\'](?:[^>]*content=["\']([\d\.,]+)["\']|[^>]*>\s*([\d\.\s]+(?:,\d{1,2})?))', html, re.I):
-            _raw_p = (_m_ip.group(1) or _m_ip.group(2) or "").strip()
+        for _m_ip in re.finditer(r'itemprop=["\']price["\'][^>]*>\s*([\d\.\s]+(?:,\d{1,2})?)', html, re.I):
+            _raw_p = (_m_ip.group(1) or "").strip()
             _c_clean = re.sub(r'[^\d,]', '', _raw_p).split(',')[0]
             if not _c_clean.isdigit():
                 continue
             _nova_c = float(_c_clean)
             if not (300 <= _nova_c <= 900000):
                 continue
-            _win = html[max(0, _m_ip.start() - 1200):min(len(html), _m_ip.end() + 300)]
-            _links = re.findall(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', _win, re.S | re.I)
-            _valid = [(h, t) for h, t in _links if len(h) > 6 and not any(x in h.lower() for x in ('javascript:', 'mailto:', 'tel:', '/akcije', '/kategorija'))]
+            _win = html[max(0, _m_ip.start() - 1400):_m_ip.start()]
+            _links = re.findall(r'href=["\'](/[^"\'#]+|https?://[^"\'#]+)["\']', _win, re.I)
+            _valid = [h for h in _links if len(h) > 8 and not any(x in h.lower() for x in ('/akcije', '/kategorija', '.css', '.js', '.png', '.jpg', '.svg'))]
             if not _valid:
                 continue
-            _href_ip, _raw_naz = _valid[-1]
+            _href_ip = _valid[-1]
             _full_ip = _href_ip if _href_ip.startswith("http") else domen.rstrip("/") + "/" + _href_ip.lstrip("/")
             if _full_ip in baza:
                 continue
-            _naz_ip = re.sub(r'<[^>]+>', ' ', _raw_naz)
-            _naz_ip = re.sub(r'\s+', ' ', _naz_ip).strip()
-            if len(_naz_ip) < 6:
-                _slug = _full_ip.rstrip('/').split('/')[-1]
-                _naz_ip = re.sub(r'-\d{6,}$', '', _slug).replace('-', ' ').strip().title()
+            _slug = _full_ip.rstrip('/').split('/')[-1]
+            _naz_ip = re.sub(r'-\d{6,}$', '', _slug).replace('-', ' ').strip().title()
             if len(_naz_ip) < 6:
                 continue
             baza[_full_ip] = {

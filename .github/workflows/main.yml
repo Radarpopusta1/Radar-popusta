@@ -17,7 +17,7 @@ jobs:
           python-version: '3.11'
       - name: Instaliraj Playwright Chrome
         run: |
-          pip install playwright selenium beautifulsoup4 requests curl_cffi
+          pip install playwright selenium beautifulsoup4 requests curl_cffi price-parser
           playwright install chromium
           sudo apt-get update && sudo apt-get install -y chromium-browser chromium-chromedriver
       - name: Pokreni radar

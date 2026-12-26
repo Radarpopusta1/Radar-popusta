@@ -107,3 +107,23 @@ def je_token_duplikat(naziv: str, prag: float = 0.78) -> bool:
             return True
     _POSLATI_TOKENI.append(t1)
     return False
+
+
+# PRICE_PARSER_POMOCNIK
+def parsiraj_cenu_pametno(tekst: str):
+    s = str(tekst or "").strip()
+    if not s:
+        return 0.0, ""
+    try:
+        from price_parser import Price
+        p = Price.fromstring(s)
+        if p.amount_float and p.amount_float > 0:
+            return float(p.amount_float), str(p.currency or "").upper()
+    except Exception:
+        pass
+    val = "EUR" if ("€" in s or "eur" in s.lower()) else "RSD"
+    m = re.search(r"(\d[\d\.\s]*)(?:,\d{1,2})?", s)
+    if not m:
+        return 0.0, val
+    cist = re.sub(r"[\.\s]", "", m.group(1))
+    return (float(cist) if cist.isdigit() else 0.0), val
