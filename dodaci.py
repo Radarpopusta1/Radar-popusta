@@ -462,18 +462,20 @@ try:
             _tg_u = "https://api." + "telegram.org/bot" + str(_tok) + "/sendMessage"
             _rq = urllib.request.Request(_tg_u, data=_pl, headers={"Content-Type": "application/json"})
             return urllib.request.urlopen(_rq, timeout=10).status == 200
+    _pl_path_ag = "poslati_linkovi.json"
+    _pl_set_ag = set(json.load(open(_pl_path_ag, encoding="utf-8"))) if os.path.exists(_pl_path_ag) else set()
     _ag_liste = [
         ('Kontiki', 'https://kontiki.rs'),
-        ('Sabra Travel', 'https://sabra.rs'),
         ('Argus Tours', 'https://argus.rs'),
         ('Travelland', 'https://travelland.rs')
     ]
     _posl_ag = 0
+    _pl_promenjen = False
     for _ag_ime, _ag_url in _ag_liste:
         if _posl_ag >= 2:
             break
         try:
-            _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0'})
+            _rq_a = urllib.request.Request(_ag_url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', 'Accept-Language': 'sr-RS,sr;q=0.9'})
             _ht_a = urllib.request.urlopen(_rq_a, timeout=15).read().decode('utf-8', 'ignore')
             for _h_a, _raw_t in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', _ht_a, re.S | re.I):
                 _t_a = re.sub(r'<[^>]+>', ' ', _raw_t)
@@ -484,19 +486,28 @@ try:
                 if not _m_eur:
                     continue
                 _c_eur = int(_m_eur.group(1))
-                if not (45 <= _c_eur <= 850):
+                if not (45 <= _c_eur <= 450):
                     continue
                 if not _h_a.startswith('http'):
                     _h_a = urllib.parse.urljoin(_ag_url, _h_a)
+                _h_low = _h_a.lower()
+                if any(bad_p in _h_low for bad_p in ('/hoteli', '/destinacije', '/pretraga', '/kategorija', '/gradovi')):
+                    continue
+                if _h_a in _pl_set_ag:
+                    continue
                 _naslov_ag = re.sub(r'\d{2,4}\s*(?:€|EUR|eur).*', '', _t_a).strip(' -–|•')
                 if len(_naslov_ag) < 8:
                     continue
                 _por_ag = f"🏖️ <b>LAST MINUTE PONUDA ({_ag_ime})</b>\n\n📍 <b>{_naslov_ag}</b>\n💶 Cena aranžmana: <b>od {_c_eur} €</b>\n👉 <a href=\"{_h_a}\">Pogledaj ponudu agencije</a>"
                 if _ptg_ag(_por_ag, soba_id=8, link=_h_a):
+                    _pl_set_ag.add(_h_a)
+                    _pl_promenjen = True
                     _posl_ag += 1
                     break
         except Exception as _e_ag_one:
             print(f"Agencija {_ag_ime} napomena: {_e_ag_one}", flush=True)
+    if _pl_promenjen:
+        json.dump(list(_pl_set_ag)[-6000:], open(_pl_path_ag, "w", encoding="utf-8"), ensure_ascii=False)
     print('Turisticke agencije poslato:', _posl_ag, flush=True)
     _js_tp.dump(_istorija_tp, open('poslata_putovanja.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 except Exception as _e_tp:

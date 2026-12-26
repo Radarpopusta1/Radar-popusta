@@ -1056,7 +1056,10 @@ def pokreni_radar():
         tag = info.get("tag", "#popust")
       
         if link in baza_tg:
-          stara_cena = baza_tg[link].get("cena", 0) if isinstance(baza_tg.get(link), dict) else 0
+          _st_rec = baza_tg.get(link) if isinstance(baza_tg.get(link), dict) else {}
+          _ist_c = [float(x) for x in (_st_rec.get("cene") or _st_rec.get("istorija") or []) if x]
+          _med_30 = sorted(_ist_c)[len(_ist_c)//2] if _ist_c else 0
+          stara_cena = max(float(_st_rec.get("cena", 0) or 0), float(_st_rec.get("stara_cena", 0) or 0), float(info.get("stara_cena", 0) or 0), _med_30)
           popust = 0
           if nova_cena < stara_cena:
             popust = round(((stara_cena - nova_cena) / stara_cena) * 100, 1)
@@ -1131,7 +1134,6 @@ def pokreni_radar():
                 f"❌ Stara cena: {stara_cena:,.2f} {valuta}\n"
                 f"✅ Nova cena: <b>{nova_cena:,.2f} {valuta}</b>\n"
                 f'👉 <a href="{link}">Pogledaj ponudu</a>\n'
-                f"{tag}"
             )
                 posalji_telegram(poruka, soba_id, link=link)
 
