@@ -1228,6 +1228,36 @@ def skeniraj_cenoteku(baza):
                 except Exception as ec:
                     print(f"Cenoteka greska ({kat}): {ec}", flush=True)
             browser.close()
+        try:
+            from radar_baza import init_db, norm_tekst
+            import time as _t_cen
+            conn_c = init_db()
+            cur_c = conn_c.cursor()
+            sada_c = int(_t_cen.time())
+            upisano_c = 0
+            for k_c, v_c in baza.items():
+                if isinstance(v_c, dict) and "cenoteka.rs" in str(k_c):
+                    naz_c = str(v_c.get("naziv", "")).strip()
+                    c1 = int(float(v_c.get("cena", 0)))
+                    c2 = int(float(v_c.get("stara_cena", c1)))
+                    if naz_c and c1 > 30:
+                        pop_c = round((1 - c1 / c2) * 100) if c2 > c1 else 0
+                        cur_c.execute(
+                            """INSERT INTO proizvodi (kljuc, naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link, azurirano)
+                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                               ON CONFLICT(kljuc) DO UPDATE SET cena=excluded.cena, stara_cena=excluded.stara_cena, popust=excluded.popust, azurirano=excluded.azurirano""",
+                            (str(k_c)[:240], naz_c[:120], norm_tekst(naz_c), "Market (Cenoteka)", c1, c2, pop_c, str(k_c), sada_c)
+                        )
+                        upisano_c += 1
+            conn_c.commit()
+            cur_c.execute("SELECT naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link FROM proizvodi ORDER BY popust DESC, cena ASC")
+            redovi_c = [{"n": r[0], "nn": r[1], "p": r[2], "c": r[3], "s": r[4], "d": r[5], "l": r[6]} for r in cur_c.fetchall()]
+            conn_c.close()
+            with open("radar_indeks.json", "w", encoding="utf-8") as f_ind:
+                json.dump(redovi_c, f_ind, ensure_ascii=False)
+            print(f"[CENOTEKA BAZA] Direktno upisano u radar.db i radar_indeks.json: {upisano_c} artikala!", flush=True)
+        except Exception as e_db_c:
+            print(f"Cenoteka DB upis info: {e_db_c}", flush=True)
     except Exception as e_main:
         print(f"Cenoteka browser greska: {e_main}", flush=True)
 
