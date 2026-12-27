@@ -1073,67 +1073,26 @@ def skeniraj_bebe(baza):
 
 def skeniraj_cenoteku(baza):
     try:
-        from playwright.sync_api import sync_playwright
+        from curl_cffi import requests as c_req
+        from bs4 import BeautifulSoup
+        from radar_baza import init_db, norm_tekst
     except Exception:
         return
+
     kategorije = [
-        "/kafa/",
-        "/praskasti-deterdzenti-za-ves/",
-        "/tecni-deterdzenti-za-ves/",
-        "/omeksivac-za-ves/",
-        "/deterdzent-za-posude/",
-        "/pelene/",
-        "/mleko/",
-        "/ulje/",
-        "/pivo/",
-        "/vino/",
-        "/pecenica-prsuta-slanina/",
-        "/sveze-meso/",
-        "/salama/",
-        "/cokolade/",
-        "/keks-vafl-biskvit/",
-        "/cokoladice-i-stanglice/",
-        "/brasno/",
-        "/secer/",
-        "/sirce/",
-        "/jaja/",
-        "/jogurt/",
-        "/sirevi/",
-        "/sirni-namazi/",
-        "/kiselo-mleko/",
-        "/voce/",
-        "/povrce/",
-        "/smrznuto-povrce/",
-        "/smrznuto-voce/",
-        "/smrznuta-riba-i-meso/",
-        "/sokovi/",
-        "/gazirani-sokovi/",
-        "/voda/",
-        "/papirna-konfekcija/",
-        "/gelovi-za-tusiranje/",
-        "/decija-hrana/",
-        "/mleko-za-bebe/",
-        "/suva-hrana-za-pse/",
-        "/suva-hrana-za-macke/",
-        "/zestoka-alkoholna-pica/",
-        "/sajder/",
-        "/alkoholno-sirce/",
-        "/pivo-u-staklenoj-ambalazi/",
-        "/pivo-u-limenkama/",
-        "/pivo-u-pet-ambalazi/",
-        "/crno-pivo/",
-        "/pivo-u-buretu/",
-        "/brendi/",
-        "/dzin/",
-        "/likeri/",
-        "/rum/",
-        "/tekila/",
-        "/viski/",
-        "/belo-vino/",
-        "/crno-vino/",
-        "/roze-vino/",
-        "/serum-za-lice/",
-        "/ulja-i-serumi-za-kosu/",
+        "/kafa/", "/praskasti-deterdzenti-za-ves/", "/tecni-deterdzenti-za-ves/",
+        "/omeksivac-za-ves/", "/deterdzent-za-posude/", "/pelene/",
+        "/mleko/", "/ulje/", "/pivo/", "/vino/",
+        "/pecenica-prsuta-slanina/", "/sveze-meso/", "/salama/",
+        "/cokolade/", "/keks-vafl-biskvit/", "/cokoladice-i-stanglice/",
+        "/brasno/", "/secer/", "/sirce/",
+        "/jaja/", "/jogurt/", "/sirevi/", "/sirni-namazi/", "/kiselo-mleko/",
+        "/voce/", "/povrce/", "/smrznuto-povrce/", "/smrznuto-voce/", "/smrznuta-riba-i-meso/",
+        "/sokovi/", "/gazirani-sokovi/", "/voda/",
+        "/papirna-konfekcija/", "/gelovi-za-tusiranje/",
+        "/decija-hrana/", "/mleko-za-bebe/",
+        "/suva-hrana-za-pse/", "/suva-hrana-za-macke/",
+        "/viski/", "/rakija/", "/votka/", "/dzin/", "/brendi-i-konjak/", "/likeri/", "/sajder/"
     ]
     spisak_reci = (
         "kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno",
@@ -1153,113 +1112,97 @@ def skeniraj_cenoteku(baza):
     limit_dnevno = 12 if datetime.datetime.now().weekday() in (4, 5) else 6
     objavljeno_danas = sum(1 for k, v in ist.items() if "cenoteka.rs" in str(k) and str(v) == danas)
 
-    try:
-        from bs4 import BeautifulSoup
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            context = browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36")
-            page = context.new_page()
-            _smena_c = (datetime.datetime.now().hour // 8) % 3
-            for kat in kategorije[_smena_c::3] + kategorije[:6]:
-                try:
-                    url_kat = "https://cenoteka.rs" + kat
-                    print(f"Chrome skenira Cenoteka ({kat})...", flush=True)
-                    page.goto(url_kat, timeout=25000, wait_until="domcontentloaded")
-                    page.wait_for_timeout(2000)
-                    html_cen = page.content()
-                    izvuci_artikle_univerzalno(html_cen, "https://cenoteka.rs", "Cenoteka", "#hrana", baza)
+    _smena_c = (datetime.datetime.now().hour // 8) % 3
+    izabrane = kategorije[_smena_c::3] + kategorije[:6]
+    prikupljeno = []
 
-                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/p/']"):
-                        blk = el.find_parent("article")
-                        if not blk:
-                            continue
-                        txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
-                        hr = el.get("href", "")
-                        if hr and not hr.startswith("http"):
-                            hr = "https://cenoteka.rs" + hr
-                        if not hr or "/p/" not in hr or hr.rstrip("/").count("/") < 4:
-                            continue
-
-                        lista_cena = []
-                        for sirovo in re.findall(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b", txt):
-                            try:
-                                val = float(re.sub(r"[^0-9,]", "", sirovo).replace(",", "."))
-                                if 35 <= val <= 25000:
-                                    lista_cena.append(val)
-                            except Exception:
-                                pass
-                        lista_cena.sort()
-
-                        naziv_art = (el.get("title") or "").strip()
-                        if len(naziv_art) < 5:
-                            _img_el = blk.find("img", alt=True)
-                            naziv_art = (_img_el["alt"] if _img_el else "").strip()
-                        if len(naziv_art) < 5:
-                            naziv_art = re.sub(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b.*", "", txt).strip(" -|•")
-                        naziv_art = re.sub(r"^(?:A-Ž\s*)?(?:-?\s*\d+\s*%\s*)?(?:Uporedi cene\s*)?", "", naziv_art, flags=re.I).strip()
-                        if not lista_cena or len(naziv_art) < 5:
-                            continue
-
-                        baza[hr] = {
-                            "radnja": "Market (Cenoteka)",
-                            "prodavnica": "Market (Cenoteka)",
-                            "naziv": naziv_art[:120],
-                            "cena": float(lista_cena[0]),
-                            "stara_cena": float(lista_cena[-1]) if lista_cena[-1] > lista_cena[0] else float(lista_cena[0]),
-                            "valuta": "RSD",
-                            "tag": "#hrana",
-                        }
-
-                        if hr in ist or objavljeno_danas >= limit_dnevno:
-                            continue
-
-                        rec_30 = baza.get(hr) if isinstance(baza.get(hr), dict) else {}
-                        ist_30 = [float(x) for x in (rec_30.get("cene") or rec_30.get("istorija") or []) if x]
-                        med_30 = sorted(ist_30)[len(ist_30)//2] if ist_30 else 0
-                        ref_max = max(lista_cena[-1], med_30)
-
-                        if lista_cena[0] >= 150 and any(w in naziv_art.lower() for w in spisak_reci) and not any(x in kat for x in ("brasno", "secer", "sirce", "jaja", "voda", "voce", "povrce")) and ref_max >= lista_cena[0] * 1.15 and (ref_max - lista_cena[0]) >= 150:
-                            mn, mx = lista_cena[0], ref_max
-                            naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((mx-mn)/mx)*100)}% u odnosu na druge lance</b>" if mx > mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
-                            msg = f"{naslov_b}\n\n📦 <b>{naziv_art[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(mn):,} RSD</b>\n👉 <a href=\"{hr}\">Uporedi sve markete (Maxi, Idea, Roda, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
-                            if posalji_telegram(msg, soba_id=5, link=hr):
-                                ist[hr] = danas
-                                objavljeno_danas += 1
-                except Exception as ec:
-                    print(f"Cenoteka greska ({kat}): {ec}", flush=True)
-            browser.close()
+    for kat in izabrane:
         try:
-            from radar_baza import init_db, norm_tekst
-            import time as _t_cen
-            conn_c = init_db()
-            cur_c = conn_c.cursor()
-            sada_c = int(_t_cen.time())
-            upisano_c = 0
-            for k_c, v_c in baza.items():
-                if isinstance(v_c, dict) and "cenoteka.rs" in str(k_c):
-                    naz_c = str(v_c.get("naziv", "")).strip()
-                    c1 = int(float(v_c.get("cena", 0)))
-                    c2 = int(float(v_c.get("stara_cena", c1)))
-                    if naz_c and c1 > 30:
-                        pop_c = round((1 - c1 / c2) * 100) if c2 > c1 else 0
-                        cur_c.execute(
-                            """INSERT INTO proizvodi (kljuc, naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link, azurirano)
-                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                               ON CONFLICT(kljuc) DO UPDATE SET cena=excluded.cena, stara_cena=excluded.stara_cena, popust=excluded.popust, azurirano=excluded.azurirano""",
-                            (str(k_c)[:240], naz_c[:120], norm_tekst(naz_c), "Market (Cenoteka)", c1, c2, pop_c, str(k_c), sada_c)
-                        )
-                        upisano_c += 1
-            conn_c.commit()
-            cur_c.execute("SELECT naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link FROM proizvodi ORDER BY popust DESC, cena ASC")
-            redovi_c = [{"n": r[0], "nn": r[1], "p": r[2], "c": r[3], "s": r[4], "d": r[5], "l": r[6]} for r in cur_c.fetchall()]
-            conn_c.close()
-            with open("radar_indeks.json", "w", encoding="utf-8") as f_ind:
-                json.dump(redovi_c, f_ind, ensure_ascii=False)
-            print(f"[CENOTEKA BAZA] Direktno upisano u radar.db i radar_indeks.json: {upisano_c} artikala!", flush=True)
-        except Exception as e_db_c:
-            print(f"Cenoteka DB upis info: {e_db_c}", flush=True)
-    except Exception as e_main:
-        print(f"Cenoteka browser greska: {e_main}", flush=True)
+            url_kat = "https://cenoteka.rs" + kat
+            resp = c_req.get(url_kat, impersonate="chrome", timeout=12)
+            if resp.status_code != 200:
+                continue
+            soup = BeautifulSoup(resp.text, "html.parser")
+            vidjeni_kat = set()
+            for el in soup.select("a[href*='/p/']"):
+                blk = el.find_parent("article")
+                if not blk:
+                    continue
+                hr = el.get("href", "")
+                if hr and not hr.startswith("http"):
+                    hr = "https://cenoteka.rs" + hr
+                if not hr or hr in vidjeni_kat:
+                    continue
+                vidjeni_kat.add(hr)
+
+                txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
+                lista_cena = []
+                for sirovo in re.findall(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b", txt):
+                    try:
+                        val = float(sirovo.replace(".", "").replace(",", "."))
+                        if 35 <= val <= 25000:
+                            lista_cena.append(val)
+                    except Exception:
+                        pass
+                lista_cena.sort()
+
+                naziv_art = (el.get("title") or "").strip()
+                if len(naziv_art) < 5:
+                    _img_el = blk.find("img", alt=True)
+                    naziv_art = (_img_el["alt"] if _img_el else "").strip()
+                if len(naziv_art) < 5:
+                    naziv_art = re.sub(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b.*", "", txt).strip(" -|•")
+                naziv_art = re.sub(r"^(?:A-Ž\s*)?(?:-?\s*\d+\s*%\s*)?(?:Uporedi cene\s*)?", "", naziv_art, flags=re.I).strip()
+
+                if not lista_cena or len(naziv_art) < 5:
+                    continue
+
+                c_min = int(round(lista_cena[0]))
+                c_max = int(round(lista_cena[-1])) if lista_cena[-1] > lista_cena[0] else c_min
+                prikupljeno.append((hr, naziv_art[:120], c_min, c_max, kat))
+
+                if hr in ist or objavljeno_danas >= limit_dnevno:
+                    continue
+
+                rec_30 = baza.get(hr) if isinstance(baza.get(hr), dict) else {}
+                ist_30 = [float(x) for x in (rec_30.get("cene") or rec_30.get("istorija") or []) if x]
+                med_30 = sorted(ist_30)[len(ist_30)//2] if ist_30 else 0
+                ref_max = max(lista_cena[-1], med_30)
+
+                if (lista_cena[0] >= 150 and any(w in naziv_art.lower() for w in spisak_reci)
+                    and not any(x in kat for x in ("brasno", "secer", "sirce", "jaja", "voda", "voce", "povrce"))
+                    and ref_max >= lista_cena[0] * 1.15 and (ref_max - lista_cena[0]) >= 150):
+                    mn, mx = lista_cena[0], ref_max
+                    naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((mx-mn)/mx)*100)}% u odnosu na druge lance</b>"
+                    msg = f"{naslov_b}\n\n📦 <b>{naziv_art[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(mn):,} RSD</b>\n👉 <a href=\"{hr}\">Uporedi sve markete (Maxi, Idea, Roda, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
+                    if posalji_telegram(msg, soba_id=5, link=hr):
+                        ist[hr] = danas
+                        objavljeno_danas += 1
+        except Exception as ec:
+            print(f"Cenoteka greska ({kat}): {ec}", flush=True)
+
+    try:
+        import time as _t_cen
+        conn_c = init_db()
+        cur_c = conn_c.cursor()
+        sada_c = int(_t_cen.time())
+        for hr, naz_c, c1, c2, _ in prikupljeno:
+            pop_c = round((1 - c1 / c2) * 100) if c2 > c1 else 0
+            cur_c.execute(
+                """INSERT INTO proizvodi (kljuc, naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link, azurirano)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(kljuc) DO UPDATE SET cena=excluded.cena, stara_cena=excluded.stara_cena, popust=excluded.popust, azurirano=excluded.azurirano""",
+                (hr[:240], naz_c, norm_tekst(naz_c), "Market (Cenoteka)", c1, c2, pop_c, hr, sada_c)
+            )
+        conn_c.commit()
+        cur_c.execute("SELECT naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link FROM proizvodi ORDER BY popust DESC, cena ASC")
+        redovi_c = [{"n": r[0], "nn": r[1], "p": r[2], "c": r[3], "s": r[4], "d": r[5], "l": r[6]} for r in cur_c.fetchall()]
+        conn_c.close()
+        with open("radar_indeks.json", "w", encoding="utf-8") as f_ind:
+            json.dump(redovi_c, f_ind, ensure_ascii=False)
+        print(f"[CENOTEKA BAZA] Direktno upisano u radar.db i radar_indeks.json: {len(prikupljeno)} artikala!", flush=True)
+    except Exception as e_db_c:
+        print(f"Cenoteka DB upis info: {e_db_c}", flush=True)
 
 def skeniraj_tehniku(baza):
     pass
