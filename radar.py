@@ -1170,7 +1170,9 @@ def skeniraj_cenoteku(baza):
                     izvuci_artikle_univerzalno(html_cen, "https://cenoteka.rs", "Cenoteka", "#hrana", baza)
 
                     for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/p/']"):
-                        blk = el.parent.parent if (el.parent and el.parent.parent) else (el.parent or el)
+                        blk = el.find_parent("article")
+                        if not blk:
+                            continue
                         txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
                         hr = el.get("href", "")
                         if hr and not hr.startswith("http"):
