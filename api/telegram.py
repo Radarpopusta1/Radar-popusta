@@ -379,7 +379,8 @@ def izracunaj_korpu(tekst_korpe):
         rezultati_stavki.append((upit, naj))
 
         c_min = naj["c"]
-        c_max = max(x["c"] for x in sve)
+        slicni = [x["c"] for x in sve if c_min <= x["c"] <= int(c_min * 2.2)]
+        c_max = max(slicni) if slicni else c_min
         if c_max <= c_min and naj["d"] > 0:
             c_max = int(round(c_min / (1 - naj["d"] / 100.0)))
         ukupno_naj += c_min
@@ -387,6 +388,8 @@ def izracunaj_korpu(tekst_korpe):
 
         naj_po_r = {}
         for x in sve:
+            if x["c"] < int(c_min * 0.75):
+                continue
             r_ime = x["p"]
             if r_ime not in naj_po_r or x["c"] < naj_po_r[r_ime]["c"]:
                 naj_po_r[r_ime] = x
