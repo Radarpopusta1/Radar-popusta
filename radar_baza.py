@@ -45,8 +45,8 @@ def osvezi_bazu():
                     naziv = str(info.get("naziv") or info.get("title") or "").strip()
                     cena = int(float(info.get("cena") or info.get("price") or 0))
                     stara = int(float(info.get("stara") or info.get("old_price") or cena))
-                    prod = str(info.get("prodavnica") or info.get("store") or "Web Shop").strip()
-                    if naziv and cena > 50:
+                    prod = str(info.get("prodavnica") or info.get("radnja") or info.get("store") or "Web Shop").strip()
+                    if naziv and cena > 30:
                         pop = round((1 - cena / stara) * 100) if stara > cena else 0
                         c.execute("""INSERT INTO proizvodi (kljuc, naziv, naziv_norm, prodavnica, cena, stara_cena, popust, link, azurirano)
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

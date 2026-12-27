@@ -1201,7 +1201,8 @@ def skeniraj_cenoteku(baza):
                             continue
 
                         baza[hr] = {
-                            "radnja": "Cenoteka Marketi",
+                            "radnja": "Market (Cenoteka)",
+                            "prodavnica": "Market (Cenoteka)",
                             "naziv": naziv_art[:120],
                             "cena": float(lista_cena[0]),
                             "stara_cena": float(lista_cena[-1]) if lista_cena[-1] > lista_cena[0] else float(lista_cena[0]),
