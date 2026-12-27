@@ -84,7 +84,8 @@ def preuzmi_sve_markete():
                 continue
 
             kolone = {k.lower().strip(): k for k in reader.fieldnames if k}
-            k_naziv = next((v for k, v in kolone.items() if any(w in k for w in ("naziv", "artikal", "proizvod", "name", "opis"))), None)
+            k_naziv = next((v for k, v in kolone.items() if ("naziv proizvoda" in k or "naziv artikla" in k or "artikal" in k or k == "naziv" or k == "proizvod") and "kategorij" not in k and "trgovc" not in k), None)
+            k_brend = next((v for k, v in kolone.items() if "robna marka" in k or "brend" in k or "proizvodjac" in k), None)
             k_cena = next((v for k, v in kolone.items() if any(w in k for w in ("maloprodajna", "redovna", "cena", "price")) and "akcij" not in k and "jedinic" not in k), None)
             k_akcija = next((v for k, v in kolone.items() if "akcij" in k or "sniz" in k or "promo" in k), None)
             if not k_naziv or not k_cena:
@@ -105,7 +106,7 @@ def preuzmi_sve_markete():
                 if kljuc not in katalog or c_final < katalog[kljuc]["c"]:
                     katalog[kljuc] = {"n": naz[:95], "c": c_final, "s": c_stara, "p": lanac}
                     br_lanca += 1
-                    if br_lanca >= 2500:
+                    if br_lanca >= 15000:
                         break
             if br_lanca > 0:
                 obradjeni_lanci.add(lanac)
@@ -122,6 +123,7 @@ def preuzmi_sve_markete():
 if __name__ == "__main__":
     ukupno = preuzmi_sve_markete()
     if ukupno > 100:
+        subprocess.run(['git', 'pull', '--rebase', '-X', 'theirs', 'origin', 'main'], check=False)
         subprocess.run(["git", "add", "marketi_katalog.json", "osvezi_markete.py"], check=False)
         subprocess.run(["git", "commit", "-m", f"Osvezen zvanicni katalog marketa ({ukupno} proizvoda sa data.gov.rs)"], check=False)
         subprocess.run(["git", "push", "origin", "main"], check=False)
