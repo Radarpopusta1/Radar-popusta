@@ -298,89 +298,127 @@ def _cist_naziv_marketa(radnja, naziv=""):
         return "Marketi (reper)"
     return r
 
+_MARKETI_KATALOG_CACHE = None
+
+def _ucitaj_katalog_marketa():
+    global _MARKETI_KATALOG_CACHE
+    if _MARKETI_KATALOG_CACHE is not None:
+        return _MARKETI_KATALOG_CACHE
+    try:
+        if os.path.exists("marketi_katalog.json"):
+            with open("marketi_katalog.json", "r", encoding="utf-8") as f:
+                _MARKETI_KATALOG_CACHE = json.load(f)
+                return _MARKETI_KATALOG_CACHE
+        s = chr(47)
+        url_mk = f"https:{s}{s}https://githubusercontent.com{s}Radarpopusta1{s}Radar-popusta{s}main{s}marketi_katalog.json"
+        req = urllib.request.Request(url_mk, headers={"User-Agent": "RadarPopustaBot/1.0"})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            _MARKETI_KATALOG_CACHE = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            return _MARKETI_KATALOG_CACHE
+    except Exception:
+        _MARKETI_KATALOG_CACHE = []
+    return _MARKETI_KATALOG_CACHE
+
+def _pretrazi_katalog_marketa(upit):
+    podaci = _ucitaj_katalog_marketa()
+    if not podaci:
+        return []
+    reci = [w for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
+    if not reci:
+        return []
+    rez = []
+    for it in podaci:
+        naz = it.get("n", "")
+        rad = it.get("p", "")
+        c = int(it.get("c", 0))
+        st = int(it.get("s", c))
+        if c < 35 or not _je_market_proizvod(naz, rad):
+            continue
+        nn = norm(naz)
+        if all(w in nn for w in reci):
+            pop = int(round((1 - c / st) * 100)) if st > c else 0
+            rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
+    return rez[:60]
+
 def izracunaj_korpu(tekst_korpe):
-    raw = re.sub(r"^/?(?:korpa|spisak)\s*[:\-]?\s*", "", str(tekst_korpe or "").strip(), flags=re.I).strip()
-    stavke_upiti = [s.strip() for s in re.split(r"[,;\n]+", raw) if len(s.strip()) >= 2][:15]
-    if not stavke_upiti:
+    stavke = [s.strip() for s in re.split(r"[,\n;]+", str(tekst_korpe or "")) if len(s.strip()) >= 2]
+    if not stavke:
         return (
-            "🛒 <b>KORPA RADAR — KALKULATOR UŠTEDE</b>\n\n"
-            "Napiši spisak namirnica odvojen zarezom, npr.:\n"
-            "<code>korpa kafa 200g, mleko 1l, ulje, pampers, deterdzent</code>\n\n"
-            "⚡ Za 1 sekundu dobijaš gde je najjeftinije da odeš u kupovinu!"
+            "🛒 <b>KORPA RADAR — Pametni spisak za kupovinu</b>\n\n"
+            "Pošalji spisak namirnica odvojen zarezom ili novim redom, npr.:\n"
+            "<code>korpa kafa, mleko, ulje, pampers, deterdzent, jaja, hleb, jabuke</code>\n\n"
+            "<i>Poredim zvanične cene svih trgovinskih lanaca (Maxi, Idea, Roda, Lidl, DIS, Univerexport, Gomex, Aman, Super Vero, Metro) i računam jediničnu cenu (RSD/kg, RSD/l, RSD/kom).</i>"
         )
 
-    po_radnji = {}
     rezultati_stavki = []
-    ukupno_komb = 0
-    ukupno_redovna = 0
+    ukupno_naj = 0
+    ukupno_ref = 0
+    po_radnji_ukupno = {}
+    po_radnji_pokriveno = {}
 
-    for upit in stavke_upiti:
-        sve_raw, _ = pretrazi_sve(upit, None)
-        sve = []
-        for p in sve_raw:
-            if not _je_market_proizvod(p.get("n", ""), p.get("p", "")):
-                continue
-            p_kop = dict(p)
-            p_kop["p"] = _cist_naziv_marketa(p.get("p", ""), p.get("n", ""))
-            sve.append(p_kop)
-
+    for upit in stavke[:12]:
+        sve = _pretrazi_katalog_marketa(upit)
+        if not sve:
+            sve = [
+                x for x in pretrazi_sve(upit, limit=40)
+                if _je_market_proizvod(x["n"], x["p"]) and x["p"].lower() not in ("web shop", "market (cenoteka)", "(vise marketa)")
+            ]
         if not sve:
             rezultati_stavki.append((upit, None))
             continue
 
-        naj = min(sve, key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
-        pop = int(naj.get("d", 0))
-        redovna = int(round(naj["c"] / (1 - pop / 100.0))) if 5 <= pop <= 80 else naj["c"]
-        ukupno_komb += naj["c"]
-        ukupno_redovna += redovna
+        sve.sort(key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
+        naj = sve[0]
         rezultati_stavki.append((upit, naj))
 
-        min_u_radnji = {}
-        for p in sve:
-            r_ime = p["p"]
-            if r_ime not in min_u_radnji or p["c"] < min_u_radnji[r_ime]:
-                min_u_radnji[r_ime] = p["c"]
-        for r_ime, c_val in min_u_radnji.items():
-            po_radnji.setdefault(r_ime, {})[upit] = c_val
+        c_min = naj["c"]
+        c_max = max(x["c"] for x in sve)
+        if c_max <= c_min and naj["d"] > 0:
+            c_max = int(round(c_min / (1 - naj["d"] / 100.0)))
+        ukupno_naj += c_min
+        ukupno_ref += max(c_max, c_min)
 
-    pronadjeno_br = sum(1 for _, r in rezultati_stavki if r is not None)
-    if pronadjeno_br == 0:
-        return "🛒 <b>KORPA RADAR</b>\n\nTrenutno nema zabeleženih market akcija za ove stavke. Probaj kraće nazive (npr. <code>korpa kafa, mleko, ulje, fairy</code>)."
+        naj_po_r = {}
+        for x in sve:
+            r_ime = x["p"]
+            if r_ime not in naj_po_r or x["c"] < naj_po_r[r_ime]["c"]:
+                naj_po_r[r_ime] = x
+        for r_ime, x in naj_po_r.items():
+            po_radnji_ukupno[r_ime] = po_radnji_ukupno.get(r_ime, 0) + x["c"]
+            po_radnji_pokriveno[r_ime] = po_radnji_pokriveno.get(r_ime, 0) + 1
 
-    rang_radnji = [(len(m), sum(m.values()), r) for r, m in po_radnji.items()]
-    rang_radnji.sort(key=lambda x: (-x[0], x[1]))
-
-    lin = [f"🛒 <b>KORPA RADAR — PRORAČUN UŠTEDE ({pronadjeno_br}/{len(stavke_upiti)} stavki)</b>\n"]
-    if rang_radnji:
-        pokr, zbir_1, top_r = rang_radnji[0]
-        zbir_fmt = f"{zbir_1:,}".replace(",", ".")
-        lin.append(f"🏆 <b>Najpovoljnije u jednoj radnji:</b> <b>{top_r}</b> — <b>{zbir_fmt} RSD</b> <i>({pokr}/{pronadjeno_br} stavki)</i>")
-
-    komb_fmt = f"{ukupno_komb:,}".replace(",", ".")
-    usteda = max(0, ukupno_redovna - ukupno_komb)
-    usteda_fmt = f"{usteda:,}".replace(",", ".")
-    lin.append(f"💡 <b>Kombinovani minimum (po najnižoj ceni):</b> <b>{komb_fmt} RSD</b>")
-    if usteda >= 50:
-        lin.append(f"📉 <b>Ukupna ušteda u odnosu na redovne cene:</b> <b>-{usteda_fmt} RSD</b>")
-
-    lin.append("\n📋 <b>Spisak za kupovinu (najniže cene danas):</b>")
+    lin = ["🛒 <b>KORPA RADAR — Plan kupovine</b>\n"]
+    pronadjeno = 0
     for idx, (upit, naj) in enumerate(rezultati_stavki, 1):
-        if naj is None:
-            lin.append(f"{idx}. ⚪ <i>{upit}</i> — nema trenutne akcije")
+        if not naj:
+            lin.append(f"{idx}. ❌ <b>{upit}</b> — <i>trenutno nema u dnevnom cenovniku</i>")
         else:
+            pronadjeno += 1
             c_f = f"{naj['c']:,}".replace(",", ".")
-            pt = f" <b>(-{naj['d']}%)</b>" if int(naj.get("d", 0)) >= 5 else ""
+            pt = f" <b>(-{naj['d']}%)</b>" if naj["d"] > 0 else ""
             _jc = _jed_cena(naj["n"], naj["c"])
             _jc_txt = f" <i>({_jc[2]})</i>" if _jc else ""
-            lin.append(f"{idx}. ✅ <b>{naj['n'][:44]}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <i>{naj['p']}</i>")
+            lin.append(f"{idx}. ✅ <b>{naj['n'][:42]}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <b>{naj['p']}</b>")
 
-    if len(rang_radnji) > 1:
-        lin.append("\n📊 <b>Poređenje po prodavnicama:</b>")
-        for pokr, zbir_r, r_ime in rang_radnji[:4]:
-            zf = f"{zbir_r:,}".replace(",", ".")
-            lin.append(f"• <b>{r_ime}:</b> {zf} RSD <i>({pokr}/{pronadjeno_br} stavki)</i>")
+    if pronadjeno == 0:
+        lin.append("\n💡 <i>Probaj kraći naziv namirnice ili dodaj na praćenje sa</i> <code>/prati naziv</code><i>.</i>")
+        return "\n".join(lin)
 
-    lin.append("\n⚡ <i>Spremno za polazak u prodavnicu — bez online linkova.</i>")
+    usteda = max(0, ukupno_ref - ukupno_naj)
+    u_naj_f = f"{ukupno_naj:,}".replace(",", ".")
+    ust_f = f"{usteda:,}".replace(",", ".")
+    lin.append(f"\n💰 <b>Plan A (Najniže po stavkama): {u_naj_f} RSD</b>")
+    if usteda >= 50:
+        lin.append(f"📉 <b>Ušteda u odnosu na najskuplji lanac: {ust_f} RSD</b>")
+
+    if po_radnji_pokriveno:
+        top_r = max(po_radnji_pokriveno.keys(), key=lambda r: (po_radnji_pokriveno[r], -po_radnji_ukupno[r]))
+        br_pok = po_radnji_pokriveno[top_r]
+        if br_pok >= 2:
+            zbir_r_f = f"{po_radnji_ukupno[top_r]:,}".replace(",", ".")
+            lin.append(f"🏪 <b>Plan B (Sve na jednom mestu — {top_r}): {br_pok}/{pronadjeno} stavki za {zbir_r_f} RSD</b>")
+
+    lin.append("\n📝 <i>Zvanični dnevni cenovnici trgovinskih lanaca Srbije.</i>")
     return "\n".join(lin)
 
 class handler(BaseHTTPRequestHandler):
