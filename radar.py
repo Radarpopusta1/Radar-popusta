@@ -1169,18 +1169,17 @@ def skeniraj_cenoteku(baza):
                     html_cen = page.content()
                     izvuci_artikle_univerzalno(html_cen, "https://cenoteka.rs", "Cenoteka", "#hrana", baza)
 
-                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/proizvod/'], a[href*='/proizvodi/'], a[href*='/p/'], a[href*='-cene'], [class*='product'], [class*='Product']"):
-                        blk = el if el.name != "a" else (el.parent or el)
+                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/p/']"):
+                        blk = el.parent.parent if (el.parent and el.parent.parent) else (el.parent or el)
                         txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
-                        at = blk.find("a", href=True) if blk.name != "a" else el
-                        hr = (at["href"] if at else "")
+                        hr = el.get("href", "")
                         if hr and not hr.startswith("http"):
                             hr = "https://cenoteka.rs" + hr
-                        if not hr or hr.rstrip("/").count("/") < 3:
+                        if not hr or "/p/" not in hr or hr.rstrip("/").count("/") < 4:
                             continue
 
                         lista_cena = []
-                        for sirovo in re.findall(r"\d{2,3}(?:\.\d{3})*(?:,\d{2})?\s*(?:RSD|din|rsd)\b", txt, re.I):
+                        for sirovo in re.findall(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b", txt):
                             try:
                                 val = float(re.sub(r"[^0-9,]", "", sirovo).replace(",", "."))
                                 if 35 <= val <= 25000:
@@ -1189,7 +1188,13 @@ def skeniraj_cenoteku(baza):
                                 pass
                         lista_cena.sort()
 
-                        naziv_art = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", txt, flags=re.I).strip(" -|•")
+                        naziv_art = (el.get("title") or "").strip()
+                        if len(naziv_art) < 5:
+                            _img_el = blk.find("img", alt=True)
+                            naziv_art = (_img_el["alt"] if _img_el else "").strip()
+                        if len(naziv_art) < 5:
+                            naziv_art = re.sub(r"\b\d{1,3}(?:\.\d{3})*,\d{2}\b.*", "", txt).strip(" -|•")
+                        naziv_art = re.sub(r"^(?:A-Ž\s*)?(?:-?\s*\d+\s*%\s*)?(?:Uporedi cene\s*)?", "", naziv_art, flags=re.I).strip()
                         if not lista_cena or len(naziv_art) < 5:
                             continue
 
