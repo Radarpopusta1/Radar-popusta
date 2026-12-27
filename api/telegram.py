@@ -360,7 +360,7 @@ def izracunaj_korpu(tekst_korpe):
         sve = _pretrazi_katalog_marketa(upit)
         if not sve:
             sve = [
-                x for x in pretrazi_sve(upit, limit=40)
+                x for x in pretrazi_sve(upit)[:40]
                 if _je_market_proizvod(x["n"], x["p"]) and x["p"].lower() not in ("web shop", "market (cenoteka)", "(vise marketa)")
             ]
         if not sve:
