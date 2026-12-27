@@ -1077,15 +1077,63 @@ def skeniraj_cenoteku(baza):
     except Exception:
         return
     kategorije = [
-        "/proizvodi/kafa-i-caj/kafa",
-        "/proizvodi/kucna-hemija/pranje-vesa/deterdzenti-za-ves",
-        "/proizvodi/nega-dece/pelene",
-        "/proizvodi/mlecni-proizvodi/mleko",
-        "/proizvodi/osnovne-namirnice/ulje",
-        "/proizvodi/pivo-i-vino/pivo",
-        "/proizvodi/meso-i-mesne-preradjevine/trajni-suhomesnati-proizvodi",
-        "/proizvodi/meso-i-mesne-preradjevine/sveze-meso",
-        "/proizvodi/slatkisi-i-grickalice/cokolade",
+        "/kafa/",
+        "/praskasti-deterdzenti-za-ves/",
+        "/tecni-deterdzenti-za-ves/",
+        "/omeksivac-za-ves/",
+        "/deterdzent-za-posude/",
+        "/pelene/",
+        "/mleko/",
+        "/ulje/",
+        "/pivo/",
+        "/vino/",
+        "/pecenica-prsuta-slanina/",
+        "/sveze-meso/",
+        "/salama/",
+        "/cokolade/",
+        "/keks-vafl-biskvit/",
+        "/cokoladice-i-stanglice/",
+        "/brasno/",
+        "/secer/",
+        "/sirce/",
+        "/jaja/",
+        "/jogurt/",
+        "/sirevi/",
+        "/sirni-namazi/",
+        "/kiselo-mleko/",
+        "/voce/",
+        "/povrce/",
+        "/smrznuto-povrce/",
+        "/smrznuto-voce/",
+        "/smrznuta-riba-i-meso/",
+        "/sokovi/",
+        "/gazirani-sokovi/",
+        "/voda/",
+        "/papirna-konfekcija/",
+        "/gelovi-za-tusiranje/",
+        "/decija-hrana/",
+        "/mleko-za-bebe/",
+        "/suva-hrana-za-pse/",
+        "/suva-hrana-za-macke/",
+        "/zestoka-alkoholna-pica/",
+        "/sajder/",
+        "/alkoholno-sirce/",
+        "/pivo-u-staklenoj-ambalazi/",
+        "/pivo-u-limenkama/",
+        "/pivo-u-pet-ambalazi/",
+        "/crno-pivo/",
+        "/pivo-u-buretu/",
+        "/brendi/",
+        "/dzin/",
+        "/likeri/",
+        "/rum/",
+        "/tekila/",
+        "/viski/",
+        "/belo-vino/",
+        "/crno-vino/",
+        "/roze-vino/",
+        "/serum-za-lice/",
+        "/ulja-i-serumi-za-kosu/",
     ]
     spisak_reci = (
         "kafa","grand","doncafe","jacobs","nescafe","ulje","dijamant","iskon","vital","secer","brasno",
@@ -1111,7 +1159,8 @@ def skeniraj_cenoteku(baza):
             browser = p.chromium.launch(headless=True)
             context = browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36")
             page = context.new_page()
-            for kat in kategorije:
+            _smena_c = (datetime.datetime.now().hour // 8) % 3
+            for kat in kategorije[_smena_c::3] + kategorije[:6]:
                 try:
                     url_kat = "https://cenoteka.rs" + kat
                     print(f"Chrome skenira Cenoteka ({kat})...", flush=True)
@@ -1120,28 +1169,28 @@ def skeniraj_cenoteku(baza):
                     html_cen = page.content()
                     izvuci_artikle_univerzalno(html_cen, "https://cenoteka.rs", "Cenoteka", "#hrana", baza)
 
-                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/proizvodi/'], a[href*='/p/'], [class*='product'], [class*='Product']"):
+                    for el in BeautifulSoup(html_cen, "html.parser").select("a[href*='/proizvod/'], a[href*='/proizvodi/'], a[href*='/p/'], a[href*='-cene'], [class*='product'], [class*='Product']"):
                         blk = el if el.name != "a" else (el.parent or el)
                         txt = re.sub(r"\s+", " ", blk.get_text(" ", strip=True))
                         at = blk.find("a", href=True) if blk.name != "a" else el
                         hr = (at["href"] if at else "")
                         if hr and not hr.startswith("http"):
                             hr = "https://cenoteka.rs" + hr
-                        if not hr or hr.rstrip("/").count("/") < 5:
+                        if not hr or hr.rstrip("/").count("/") < 3:
                             continue
 
                         lista_cena = []
                         for sirovo in re.findall(r"\d{2,3}(?:\.\d{3})*(?:,\d{2})?\s*(?:RSD|din|rsd)\b", txt, re.I):
                             try:
                                 val = float(re.sub(r"[^0-9,]", "", sirovo).replace(",", "."))
-                                if 150 <= val <= 25000:
+                                if 35 <= val <= 25000:
                                     lista_cena.append(val)
                             except Exception:
                                 pass
                         lista_cena.sort()
 
                         naziv_art = re.sub(r"\d+(?:\.\d+)?(?:,\d+)?\s*(?:RSD|din).*", "", txt, flags=re.I).strip(" -|•")
-                        if not lista_cena or len(naziv_art) < 6 or not any(w in naziv_art.lower() for w in spisak_reci):
+                        if not lista_cena or len(naziv_art) < 5:
                             continue
 
                         baza[hr] = {
@@ -1161,7 +1210,7 @@ def skeniraj_cenoteku(baza):
                         med_30 = sorted(ist_30)[len(ist_30)//2] if ist_30 else 0
                         ref_max = max(lista_cena[-1], med_30)
 
-                        if ref_max >= lista_cena[0] * 1.15 and (ref_max - lista_cena[0]) >= 120:
+                        if lista_cena[0] >= 150 and any(w in naziv_art.lower() for w in spisak_reci) and not any(x in kat for x in ("brasno", "secer", "sirce", "jaja", "voda", "voce", "povrce")) and ref_max >= lista_cena[0] * 1.15 and (ref_max - lista_cena[0]) >= 150:
                             mn, mx = lista_cena[0], ref_max
                             naslov_b = f"🛒 <b>NAJNIŽE U MARKETIMA (Cenoteka)</b>\n📉 <b>-{round(((mx-mn)/mx)*100)}% u odnosu na druge lance</b>" if mx > mn * 1.05 else "🛒 <b>DANAS NAJJEFTINIJE U MARKETIMA (Cenoteka)</b>"
                             msg = f"{naslov_b}\n\n📦 <b>{naziv_art[:90]}</b>\n✅ Najniža cena u lancima: <b>{int(mn):,} RSD</b>\n👉 <a href=\"{hr}\">Uporedi sve markete (Maxi, Idea, Roda, Lidl, DIS)</a>\n#hrana #marketi".replace(",", ".")
