@@ -27,24 +27,24 @@ def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevan
     txt = f" {naziv} {kategorija} {radnja} ".lower()
 
     if any(w in txt for w in ("aviasales", "avio karte", "avio-karte", "letovi", "let iz beograda", "aranzman", "aranžman", "letovanje", "zimovanje", "hotel ", "putovanje", "kofer")):
-        return 8
+        return 2
 
     if any(w in txt for w in ("auto guma", "guma za", "zimske gume", "letnje gume", "all season", "pneumatik", "felne", "ratkapne", "akumulator", "motorno ulje", "antifriz", "brisaci", "brisači", "auto kozmetika", "patosnice")):
-        return 274
+        return 6
 
     if any(w in txt for w in ("glodalica", "burgija", "testera", "busilica", "bušilica", "brusilica", "srafilica", "šrafilica", "aku ", "ubodna", "cekic busilica", "čekić bušilica", "kompresor", "aparat za varenje", "lemilica", "gedore", "kljuc ", "ključ ", "odvijac", "odvijač", "metar ", "libela", "makita", "einhell", "dewalt", "parkside", "villager", "wurth", "woby", "trimer", "kosilica", "motorna testera", "crevo za zalivanje", "bastenski", "baštenski", "cetka za ciscenje podova", "četka za čišćenje podova")):
-        return 1188
+        return 6
 
     if any(w in txt for w in ("eau de parfum", "eau de toilette", "edp", "edt", "parfem", "toaletna voda", "parfemska voda", "karl lagerfeld", "versace", "hugo boss", "dior", "chanel", "arman", "lancome", "ysl", "givenchy", "burberry", "calvin klein", "davidoff", "gucci", "paco rabanne", "carolina herrera")):
         return 3
 
     if any(w in txt for w in ("apoteka", "benu", "srbotrade", "jankovic", "janković", "vitamin", "magnezijum", "cink", "probiotik", "bivits", "terranova", "solgar", "natural wealth", "eucerin", "la roche", "vichy", "bioderma", "cerave", "uriage", "avene", "aparat za pritisak", "inhalator", "toplomer", "gymbeam", "protein", "whey", "kreatin", "creatine", "bcaa", "glutamin", "omega 3", "ogistra", "pansport", "suplement")):
-        return 750
+        return 3
 
     if any(w in txt for w in ("kolica za bebe", "auto sediste", "auto sedište", "krevetac", "cucla", "flasica za bebe", "flašica za bebe", "pampers", "pelene")):
         return 4
     if any(w in txt for w in ("lego", "igracka", "igračka", "lutka", "plisani", "plišani", "drustvena igra", "društvena igra", "slagalica", "puzzle")):
-        return 7
+        return 4
 
     if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "trenerke", "duks", "dukserica", "helanke", "jakna", "prsluk", "sorc", "šorc", "nike", "adidas", "new balance", "under armour", "puma", "reebok", "asics", "salomon", "north face", "ellesse", "champion", "buzz", "sport vision", "djaksport", "bicikl", "trotinet", "tegovi", "skije")):
         return 2
@@ -53,7 +53,7 @@ def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevan
         return 5
 
     if any(w in txt for w in ("posteljina", "jorgan", "jastuk", "dusek", "dušek", "zavesa", "tepih", "stolica", "sto ", "ormar", "polica", "lampa", "luster", "tiganj", "serpa", "šerpa", "lonac", "set nozeva", "set noževa", "tanjir", "case ", "čaše ", "jysk", "ikea", "matis", "stefan tekstil")):
-        return 250
+        return 9
 
     if any(w in txt for w in ("maskara", "puder", "karmin", "ruz za usne", "ruž za usne", "krema za lice", "serum za lice", "sampon", "šampon", "alexandar cosmetics", "fabuspot", "jasmin", "lilly", "dm ", "haljina", "farmerke", "pantalone", "kosulja", "košulja", "torba", "novcanik", "novčanik", "sat ", "naocare", "naočare")):
         return 9
