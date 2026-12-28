@@ -412,12 +412,12 @@ _BREND_ZAMENE = {
 }
 
 _HRANA_ISKLJUCENJA = {
-    "mleko": ("jogurt", "pavlak", "sir", "kefir", "cokolad", "keks", "puding", "maslac", "kajmak"),
+    "mleko": ("jogurt", "pavlak", "sir", "kefir", "cokolad", "coko", "keks", "puding", "maslac", "kajmak"),
     "kafa": ("secer", "keks", "cokolad", "mleko", "bombon", "liker"),
-    "cokolada": ("mleko", "jogurt", "puding", "musli", "pahuljic", "keks", "sladoled", "napitak"),
+    "cokolada": ("mleko", "jogurt", "puding", "musli", "pahuljic", "keks", "sladoled", "napitak", "testo", "strudl", "kroasan"),
     "sir": ("testo", "pastet", "pica", "pizza", "cips", "grickalic", "keks", "namaz"),
     "jabuka": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita"),
-    "jabuke": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita"),
+    "jabuke": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita", "ovs", "kasa"),
 }
 
 def _je_veliko_pakovanje(naziv, upit=""):
@@ -428,7 +428,7 @@ def _je_veliko_pakovanje(naziv, upit=""):
         kol = float(m.group(1).replace(",", "."))
         if kol > 3.5:
             return True
-    if re.search(r"(?:\bpolutka|\b24x|\b20x|\b12x|\b10x|\bdzak|[-\s]10\s*kom\b|[-\s]12\s*kom\b)", naziv, re.I):
+    if re.search(r"(?:\bpolutka|\b24x|\b20x|\b12x|\b10x|\bdzak|[-\s](?:10|12|18|20|24|30)\s*kom\b)", naziv, re.I):
         return True
     return False
 
@@ -555,7 +555,7 @@ def izracunaj_korpu(tekst_korpe):
         if not kandidati_r:
             kandidati_r = [r for r, br in po_radnji_pokriveno.items() if br >= 2]
         if kandidati_r:
-            kandidati_r.sort(key=lambda r: (-po_radnji_pokriveno[r], po_radnji_ukupno[r]))
+            kandidati_r.sort(key=lambda r: (po_radnji_ukupno[r] / max(1, po_radnji_pokriveno[r]), -po_radnji_pokriveno[r]))
             naj_r = kandidati_r[0]
             min_zbir = po_radnji_ukupno[naj_r]
             max_zbir = max(po_radnji_ukupno[r] for r in kandidati_r)
