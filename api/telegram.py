@@ -309,11 +309,20 @@ _MARKETI_KATALOG_CACHE = None
 
 import difflib, gzip
 
-_SINONIMI_KORPA = {
-    "ilje": "ulje", "detergent": "deterdzent", "runjevina": "tunjevina",
-    "prasak": "deterdzent", "brasno": "brasno", "secer": "secer",
-    "mleko": "mleko", "jaja": "jaja", "pampers": "pampers",
-}
+_RECNIK_NAMIRNICA = [
+    "ulje", "mleko", "brasno", "secer", "jaja", "hleb", "kafa", "tunjevina",
+    "deterdzent", "omeksivac", "pampers", "pelene", "cokolada", "keks", "pivo",
+    "vino", "sok", "voda", "jogurt", "pavlaka", "sir", "maslac", "margarin",
+    "meso", "piletina", "salama", "slanina", "kobasica", "virsle", "pasteta",
+    "jabuke", "banane", "krompir", "paradajz", "krastavac", "pirinac", "testenina",
+    "sampon", "sapun", "pasta", "papir", "riba", "prasak"
+]
+
+def _ispravi_tipfeler(rec):
+    if rec in _RECNIK_NAMIRNICA or len(rec) < 4:
+        return rec
+    poklapanja = difflib.get_close_matches(rec, _RECNIK_NAMIRNICA, n=1, cutoff=0.76)
+    return poklapanja[0] if poklapanja else rec
 
 def _ucitaj_katalog_marketa():
     global _MARKETI_KATALOG_CACHE
@@ -340,7 +349,7 @@ def _pretrazi_katalog_marketa(upit):
     podaci = _ucitaj_katalog_marketa()
     if not podaci:
         return []
-    reci = [_SINONIMI_KORPA.get(w, w) for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
+    reci = [_ispravi_tipfeler(w) for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
     if not reci:
         return []
     rez = []
@@ -358,12 +367,12 @@ def _pretrazi_katalog_marketa(upit):
     return rez[:60]
 
 def izracunaj_korpu(tekst_korpe):
-    cist_tekst = re.sub(r"^/?(?:korpa|spisak)\b[:\s-]*", "", str(tekst_korpe or "").strip(), flags=re.I)
+    cist_tekst = re.sub(r"^/?\s*(?:korpa|spisak)\b[:\s-]*", "", str(tekst_korpe or "").strip(), flags=re.I)
     if any(sep in cist_tekst for sep in (",", "\n", ";")):
         stavke = [s.strip() for s in re.split(r"[,\n;]+", cist_tekst) if len(s.strip()) >= 2]
     else:
         # Ako korisnik pise bez zareza (npr. "/korpa ulje brasno jaja tunjevina hrana za pse"), pametno spajamo fraze
-        cist_tekst = re.sub(r"\b(hrana\s+za\s+pse|hrana\s+za\s+macke|toalet\s+papir|pasta\s+za\s+zube|kiselo\s+mleko)\b", lambda m: m.group(1).replace(" ", "_"), cist_tekst, flags=re.I)
+        cist_tekst = re.sub(r"\b(hrana\s+za\s+pse|hrana\s+za\s+macke|toalet\s+papir|pasta\s+za\s+zube|kiselo\s+mleko|prasak\s+za\s+ve[sš]|deterdzent\s+za\s+ve[sš]|omeksivac\s+za\s+ve[sš])\b", lambda m: m.group(1).replace(" ", "_"), cist_tekst, flags=re.I)
         stavke = [s.replace("_", " ").strip() for s in cist_tekst.split() if len(s.strip()) >= 2]
     if not stavke:
         return (
@@ -540,7 +549,7 @@ class handler(BaseHTTPRequestHandler):
                 "• <code>stop</code> (za prekid praćenja)"
             )
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": pozdrav, "parse_mode": "HTML"})
-        elif (t_low in ("/korpa", "korpa") or t_low.startswith(("/korpa ", "korpa ", "/spisak ", "spisak "))) and ctype == "private":
+        elif (re.sub(r"^/\s+", "/", t_low) in ("/korpa", "korpa") or re.sub(r"^/\s+", "/", t_low).startswith(("/korpa ", "korpa ", "/spisak ", "spisak "))) and ctype == "private":
             odg_korpa = izracunaj_korpu(txt)
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": odg_korpa, "parse_mode": "HTML", "disable_web_page_preview": True})
             self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
