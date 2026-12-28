@@ -273,7 +273,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 return None
     _lnk_low = str(link or "").lower()
     if any(g in _txt_low or g in _lnk_low for g in ("tirendo", "hankook", "dunlop", "bridgestone", "michelin", "continental", "pirelli", "goodyear", "zimske gume", "letnje gume")):
-        soba_id = 274
+        soba_id = 6
         if "stara cena:" not in _txt_low and "eponud" not in _txt_low and "medijan" not in _txt_low and "ušteda:" not in _txt_low and "usteda:" not in _txt_low:
             return None
         _tk = f"gume_{int(__import__('time').time() // 3600)}"
@@ -341,8 +341,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _zabelezi_reviziju(_bn, "✅", soba_id, tekst, "Objavljeno")
                 _sat_k = f"_sat_{soba_id}_{_sad // 3600}"
                 if int(soba_id or 0) not in (8, 274):
-                    _m_c = re.search(r'(?:Nova cena|Akcija|Cena)[^0-9]*([0-9][0-9.]*)', str(tekst))
-                    _m_s = re.search(r'(?:Stara cena|<s>)[^0-9]*([0-9][0-9.]*)', str(tekst))
+                    _m_c = re.search(r'(?:Nova cena|Akcijska cena|Akcija|Cena)[^0-9]*([0-9][0-9.]*)', str(tekst))
+                    _m_s = re.search(r'(?:Stara cena|Redovna cena|<s>)[^0-9]*([0-9][0-9.]*)', str(tekst))
                     if _m_c:
                         _ca = float(_m_c.group(1).replace('.', ''))
                         _cs = float(_m_s.group(1).replace('.', '')) if _m_s else 0.0
