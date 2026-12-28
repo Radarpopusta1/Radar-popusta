@@ -50,7 +50,9 @@ def ocisti_isteklo():
 def norm_kljuc_naslova(tekst):
     cist = re.sub(r"<[^>]+>", "", str(tekst or ""))
     prvi = cist.splitlines()[0] if cist else ""
-    return re.sub(r"[^a-z0-9čćžšđ]+", " ", prvi.lower()).strip()[:48]
+    prvi = re.sub(r"^[^a-zA-Z0-9čćžšđČĆŽŠĐ]*-?\d+\s*%\s*\|\s*", "", prvi)
+    prvi = re.sub(r"\b[A-Z]{1,3}\d{3,6}\b", "", prvi)
+    return re.sub(r"[^a-z0-9čćžšđ]+", " ", prvi.lower()).strip()[:36]
 
 def je_poslato_7d(link, tekst):
     sad = int(time.time())

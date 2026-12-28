@@ -1644,7 +1644,7 @@ try:
                 _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
                 _lista_ind = list(_ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p)
                 for _lk_b, _iv_b in _bt.items():
-                    if isinstance(_iv_b, dict) and _lk_b.startswith("http") and _iv_b.get("naziv"):
+                    if isinstance(_iv_b, dict) and _lk_b.startswith("http") and "eponuda.com" not in _lk_b.lower() and _iv_b.get("naziv"):
                         _lista_ind.append({
                             "n": _iv_b.get("naziv", ""),
                             "p": _iv_b.get("radnja", "Web Shop"),

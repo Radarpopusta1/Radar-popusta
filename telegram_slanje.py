@@ -60,7 +60,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if soba_id in PREUSMERI_6_SOBA:
             soba_id = PREUSMERI_6_SOBA[soba_id]
 
-    if link and any(x in lnk_low for x in ("mastercard.rs", "najcesca-pitanja", "uslovi-koriscenja", "/#")):
+    if link and any(x in lnk_low for x in ("eponuda.com", "mastercard.rs", "najcesca-pitanja", "uslovi-koriscenja", "/#")):
         return _odbij("agregator_ili_los_link")
 
     sad_sr = _beograd_sada()
@@ -91,6 +91,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if nova_s in GLAVNE_SOBE:
             soba_id = nova_s
 
+        if soba_id in PREUSMERI_6_SOBA:
+            soba_id = PREUSMERI_6_SOBA[soba_id]
         if soba_id not in GLAVNE_SOBE:
             return _odbij("van_6_soba")
 
