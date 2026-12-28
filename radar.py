@@ -1234,9 +1234,9 @@ def pokreni_radar():
 
   novi_podaci = {}
   if not baza_tg.get("_welcome_korpa_v2_poslato"):
-        if posalji_telegram('👋 <b>Dobrodošli u Radar Popusta Srbija!</b>\n\nOvaj kanal 24/7 prati stvarne popuste u preko <b>55 prodavnica i 12 trgovinskih lanaca</b> u Srbiji, proverene u odnosu na 30-dnevnu medijanu cena (bez lažnih akcija).\n\n🤖 <b>Naš besplatni Telegram bot (@MojRadarCenaBot) ima 2 glavne funkcije:</b>\n\n1️⃣ <b>🛒 KORPA RADAR (Pametni spisak za kupovinu):</b>\nNapiši <code>korpa</code> ispred spiska namirnica (npr. <code>korpa ulje mleko jaja kafa pampers</code>). Bot odmah poredi zvanične cenovnike svih 12 marketa (Maxi, Idea, Roda, Lidl, DIS, Univerexport, Gomex, Aman, Super Vero, Metro) i pokazuje gde je najniža cena po kilogramu/litru i gde sve možeš da kupiš na jednom mestu.\n\n2️⃣ <b>🎯 LIČNA STRAŽA NAD CENOM:</b>\nNapiši <code>prati</code> ispred proizvoda koji želiš (npr. <code>prati nike air max</code> ili <code>prati televizor 55</code>) i bot ti javlja čim cena padne u narednih 7 dana.\n\n📌 <i>General soba služi isključivo za ovaj vodič — sve dnevne akcije su raspoređene po tematskim sobama.</i>', soba_id=1):
-            baza_tg["_welcome_korpa_v2_poslato"] = True
-    skeniraj_sv_mrezu(novi_podaci)
+      if posalji_telegram('👋 <b>Dobrodošli u Radar Popusta Srbija!</b>\n\nOvaj kanal 24/7 prati stvarne popuste u preko <b>55 prodavnica i 12 trgovinskih lanaca</b> u Srbiji, proverene u odnosu na 30-dnevnu medijanu cena (bez lažnih akcija).\n\n🤖 <b>Naš besplatni Telegram bot (@MojRadarCenaBot) ima 2 glavne funkcije:</b>\n\n1️⃣ <b>🛒 KORPA RADAR (Pametni spisak za kupovinu):</b>\nNapiši <code>korpa</code> ispred spiska namirnica (npr. <code>korpa ulje mleko jaja kafa pampers</code>). Bot odmah poredi zvanične cenovnike svih 12 marketa (Maxi, Idea, Roda, Lidl, DIS, Univerexport, Gomex, Aman, Super Vero, Metro) i pokazuje gde je najniža cena po kilogramu/litru i gde sve možeš da kupiš na jednom mestu.\n\n2️⃣ <b>🎯 LIČNA STRAŽA NAD CENOM:</b>\nNapiši <code>prati</code> ispred proizvoda koji želiš (npr. <code>prati nike air max</code> ili <code>prati televizor 55</code>) i bot ti javlja čim cena padne u narednih 7 dana.\n\n📌 <i>General soba služi isključivo za ovaj vodič — sve dnevne akcije su raspoređene po tematskim sobama.</i>', soba_id=1):
+          baza_tg["_welcome_korpa_v2_poslato"] = True
+  skeniraj_sv_mrezu(novi_podaci)
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
