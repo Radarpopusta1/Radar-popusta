@@ -1262,7 +1262,30 @@ def pokreni_radar():
 
   novi_podaci = {}
   if not baza_tg.get("_welcome_korpa_v3_poslato"):
-        if posalji_telegram('👋 <b>Dobrodošli u Radar Popusta Srbija!</b>\n\nZaboravite na lažne akcije i veštački precrtane cene. Naš sistem <b>24/7</b> prati preko <b>350.000 proizvoda</b> u <b>100+ prodavnica i 12 najvećih trgovinskih lanaca</b> u Srbiji i proverava <b>stvarnu istoriju cena u poslednjih 30 dana</b> — objavljujemo isključivo proverena sniženja. Svi linkovi vode direktno u zvanične prodavnice.\n\n📂 <b>6 GLAVNIH SOBA KANALA:</b>\n• 💄 <b>Lepota, Parfemi & Apoteka</b>\n• 👗 <b>Moda, Obuća & Sport</b>\n• 🛒 <b>Marketi, Hrana & Hemija</b>\n• 👶 <b>Bebe, Deca & Igračke</b>\n• 🏠 <b>Kuća, Kuhinja & Mali aparati</b>\n• 📱 <b>Tehnika, Auto & Alati</b>\n\n🛒 <b>PAMETNA KORPA (<code>/korpa</code>)</b>\nPošaljite spisak namirnica u privatnoj poruci:\n👉 <code>/korpa ulje mleko jaja kafa pampers</code>\n• Odmah dobijate <b>najveću uštedu po prodavnici u tom trenutku</b> na osnovu zvaničnih dnevnih cenovnika\n• Računa pravu cenu po meri (<b>RSD/kg</b>, <b>RSD/l</b>, <b>RSD/kom</b>) i najpovoljniju kupovinu na jednom mestu\n\n🎯 <b>LIČNA STRAŽA NAD CENOM (<code>/prati</code>)</b>\nPošaljite naziv željenog proizvoda u privatnoj poruci:\n👉 <code>/prati nike air max</code>\n• Sistem prati cenu narednih <b>7 dana</b> i odmah javlja čim padne\n\nℹ️ <i>Pojedini linkovi u objavama su partnerski (affiliate) i pomažu dalji rad sistema, bez ikakvog uticaja na cenu za kupca. Za sva pitanja i saradnju javite se u privatnoj poruci.</i>', soba_id=None):
+        if posalji_telegram('👋 <b>Dobrodošli u Radar Popusta Srbija!</b>
+
+Zaboravite na lažne akcije i veštački precrtane cene. Naš sistem <b>24/7</b> prati preko <b>350.000 proizvoda</b> u <b>100+ prodavnica i 12 najvećih trgovinskih lanaca</b> u Srbiji i proverava <b>stvarnu istoriju cena u poslednjih 30 dana</b> — objavljujemo isključivo proverena sniženja. Svi linkovi vode direktno u zvanične prodavnice.
+
+📂 <b>6 GLAVNIH SOBA KANALA:</b>
+• 💄 <b>Lepota, Parfemi & Apoteka</b>
+• 👗 <b>Moda, Obuća & Sport</b>
+• 🛒 <b>Marketi, Hrana & Hemija</b>
+• 👶 <b>Bebe, Deca & Igračke</b>
+• 🏠 <b>Kuća, Kuhinja & Mali aparati</b>
+• 📱 <b>Tehnika, Auto & Alati</b>
+
+🛒 <b>PAMETNA KORPA (<code>/korpa</code>)</b>
+Pošaljite spisak namirnica u privatnoj poruci:
+👉 <code>/korpa ulje mleko jaja kafa pampers</code>
+• Odmah dobijate <b>najveću uštedu po prodavnici u tom trenutku</b> na osnovu zvaničnih dnevnih cenovnika
+• Računa pravu cenu po meri (<b>RSD/kg</b>, <b>RSD/l</b>, <b>RSD/kom</b>) i najpovoljniju kupovinu na jednom mestu
+
+🎯 <b>LIČNA STRAŽA NAD CENOM (<code>/prati</code>)</b>
+Pošaljite naziv željenog proizvoda u privatnoj poruci:
+👉 <code>/prati nike air max</code>
+• Sistem prati cenu narednih <b>7 dana</b> i odmah javlja čim padne
+
+ℹ️ <i>Pojedini linkovi u objavama su partnerski (affiliate) i pomažu dalji rad sistema, bez ikakvog uticaja na cenu za kupca. Za sva pitanja i saradnju javite se u privatnoj poruci.</i>', soba_id=None):
             baza_tg["_welcome_korpa_v3_poslato"] = True
   skeniraj_sv_mrezu(novi_podaci)
   skeniraj_djak_nsport(novi_podaci)
