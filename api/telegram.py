@@ -506,11 +506,25 @@ def izracunaj_korpu(tekst_korpe):
         lin.append(f"📉 <b>Ušteda u odnosu na najskuplji lanac: {ust_f} RSD</b>")
 
     if po_radnji_pokriveno:
-        top_r = max(po_radnji_pokriveno.keys(), key=lambda r: (po_radnji_pokriveno[r], -po_radnji_ukupno[r]))
-        br_pok = po_radnji_pokriveno[top_r]
-        if br_pok >= 2:
-            zbir_r_f = f"{po_radnji_ukupno[top_r]:,}".replace(",", ".")
-            lin.append(f"🏪 <b>Plan B (Sve na jednom mestu — {top_r}): {br_pok}/{pronadjeno} stavki za {zbir_r_f} RSD</b>")
+        kandidati_r = [r for r, br in po_radnji_pokriveno.items() if br >= max(2, pronadjeno - 1)]
+        if not kandidati_r:
+            kandidati_r = [r for r, br in po_radnji_pokriveno.items() if br >= 2]
+        if kandidati_r:
+            kandidati_r.sort(key=lambda r: (-po_radnji_pokriveno[r], po_radnji_ukupno[r]))
+            naj_r = kandidati_r[0]
+            min_zbir = po_radnji_ukupno[naj_r]
+            max_zbir = max(po_radnji_ukupno[r] for r in kandidati_r)
+            lin.append("\n🏪 <b>Poređenje iste korpe po lancima:</b>")
+            medalje = ["🥇", "🥈", "🥉", "4."]
+            for i_r, r_naz in enumerate(kandidati_r[:4]):
+                z_f = f"{po_radnji_pokriveno[r_naz]:,}".replace(",", ".")
+                z_f = f"{po_radnji_ukupno[r_naz]:,}".replace(",", ".")
+                razlika = po_radnji_ukupno[r_naz] - min_zbir
+                raz_txt = " <i>(najjeftinija radnja)</i>" if i_r == 0 else (f" <i>(+{razlika:,} RSD)</i>".replace(",", ".") if razlika > 0 else "")
+                lin.append(f"{medalje[i_r]} <b>{_html_esc.escape(r_naz)}</b> ({po_radnji_pokriveno[r_naz]}/{pronadjeno}): <b>{z_f} RSD</b>{raz_txt}")
+            if max_zbir > min_zbir:
+                ust_r_f = f"{(max_zbir - min_zbir):,}".replace(",", ".")
+                lin.append(f"💵 <b>Ušteda izborom najjeftinije radnje: {ust_r_f} RSD</b>")
 
     lin.append("\n📝 <i>Zvanični dnevni cenovnici trgovinskih lanaca Srbije.</i>")
     return "\n".join(lin)
