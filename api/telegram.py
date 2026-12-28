@@ -512,7 +512,8 @@ def izracunaj_korpu(tekst_korpe):
             pt = f" <b>(-{naj['d']}%)</b>" if naj["d"] > 0 else ""
             _jc = _jed_cena(naj["n"], naj["c"])
             _jc_txt = f" <i>({_jc[2]})</i>" if _jc else ""
-            lin.append(f"{idx}. ✅ <b>{_html_esc.escape(str(naj['n'][:42]))}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <b>{_html_esc.escape(str(naj['p']))}</b>")
+            _pop_oznaka = f" 🔥 <b>-{naj['d']}%</b>" if int(naj.get("d") or 0) >= 10 else ""
+            lin.append(f"{idx}. ✅ <b>{_html_esc.escape(str(naj['n'][:42]))}</b> — <b>{c_f} RSD</b>{_pop_oznaka}{_jc_txt}{pt} • <b>{_html_esc.escape(str(naj['p']))}</b>")
             if naj.get("_veliko"):
                 v_st = naj["_veliko"]
                 vc_f = f"{v_st['c']:,}".replace(",", ".")
