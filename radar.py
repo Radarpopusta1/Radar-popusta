@@ -1,3 +1,4 @@
+import telegram_slanje
 import random
 import naucni_motor
 import datetime
@@ -251,6 +252,9 @@ _SATNI_BROJAC_SOBA = {}
 _DNEVNI_GLOBALNI_BROJAC = {"datum": "", "broj": 0}
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
+    return telegram_slanje.posalji_telegram(tekst, soba_id=soba_id, link=link, slika=slika, nadji_sliku_fn=nadji_sliku, **kwargs)
+
+def _stari_posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     tekst = re.sub(r"(?:^|\s)#[A-Za-zČĆŽŠĐčćžšđ0-9_]+", "", str(tekst or "")).strip()
     tekst = re.sub(r"\n{3,}", "\n\n", tekst)
     _txt_low = tekst.lower()
@@ -1692,6 +1696,7 @@ try:
                     else:
                         _rentgen["odbijeno_limit_ili_duplikat"] += 1
         json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        telegram_slanje.ispisi_rentgen()
         print(f"=== RENTGEN IZVESTAJ KRUGA === Kandidata: {_rentgen['kandidati']} | Odbijeno filter: {_rentgen['odbijeno_filter']} | Odbijeno limit/dupl: {_rentgen['odbijeno_limit_ili_duplikat']} | Poslato po sobi: {_rentgen['poslato_po_sobi']}", flush=True)
 except Exception as _ex_kraj:
     print(f"RENTGEN GRESKA: {_ex_kraj}", flush=True)
