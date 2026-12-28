@@ -1,3 +1,4 @@
+import skeneri
 import telegram_slanje
 import random
 import naucni_motor
@@ -1696,8 +1697,9 @@ try:
                     else:
                         _rentgen["odbijeno_limit_ili_duplikat"] += 1
         json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        telegram_slanje.dopuni_prazne_sobe_iz_rezerve(nadji_sliku_fn=nadji_sliku)
-        telegram_slanje.ispisi_rentgen()
+        if __name__ == "__main__":
+            telegram_slanje.dopuni_prazne_sobe_iz_rezerve(nadji_sliku_fn=nadji_sliku)
+            telegram_slanje.ispisi_rentgen()
         print(f"=== RENTGEN IZVESTAJ KRUGA === Kandidata: {_rentgen['kandidati']} | Odbijeno filter: {_rentgen['odbijeno_filter']} | Odbijeno limit/dupl: {_rentgen['odbijeno_limit_ili_duplikat']} | Poslato po sobi: {_rentgen['poslato_po_sobi']}", flush=True)
 except Exception as _ex_kraj:
     print(f"RENTGEN GRESKA: {_ex_kraj}", flush=True)
