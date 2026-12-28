@@ -374,6 +374,18 @@ def _pretrazi_katalog_marketa(upit):
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
     return rez[:60]
 
+def _je_veliko_pakovanje(naziv, upit=""):
+    if re.search(r"\b\d+\s*(?:kg|l)\b", upit, re.I):
+        return False
+    m = re.search(r"\b(\d+(?:[.,]\d+)?)\s*(kg|l)\b", naziv, re.I)
+    if m:
+        kol = float(m.group(1).replace(",", "."))
+        if kol > 3.5:
+            return True
+    if re.search(r"\b(?:polutka|24x|20x|12x|10x|dzak)\b", naziv, re.I):
+        return True
+    return False
+
 def izracunaj_korpu(tekst_korpe):
     cist_tekst = re.sub(r"^/?\s*(?:korpa|spisak)\b[:\s-]*", "", str(tekst_korpe or "").strip(), flags=re.I)
     cist_tekst = cist_tekst.replace(",", " ").replace(";", " ").replace("\n", " ")
@@ -409,7 +421,18 @@ def izracunaj_korpu(tekst_korpe):
             continue
 
         sve.sort(key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
+        naj_sve = sve[0]
+        kucni = [x for x in sve if not _je_veliko_pakovanje(x["n"], upit)]
+        if kucni:
+            sve = kucni
         naj = sve[0]
+        veliko_savet = None
+        if naj_sve is not naj:
+            jc_k = _jed_cena(naj["n"], naj["c"])
+            jc_v = _jed_cena(naj_sve["n"], naj_sve["c"])
+            if jc_k and jc_v and jc_v[0] <= jc_k[0] * 0.75:
+                veliko_savet = naj_sve
+        naj["_veliko"] = veliko_savet
         rezultati_stavki.append((upit, naj))
 
         c_min = naj["c"]
@@ -443,6 +466,12 @@ def izracunaj_korpu(tekst_korpe):
             _jc = _jed_cena(naj["n"], naj["c"])
             _jc_txt = f" <i>({_jc[2]})</i>" if _jc else ""
             lin.append(f"{idx}. ✅ <b>{_html_esc.escape(str(naj['n'][:42]))}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <b>{_html_esc.escape(str(naj['p']))}</b>")
+            if naj.get("_veliko"):
+                v_st = naj["_veliko"]
+                vc_f = f"{v_st['c']:,}".replace(",", ".")
+                v_jc = _jed_cena(v_st["n"], v_st["c"])
+                v_jc_t = f" ({v_jc[2]})" if v_jc else ""
+                lin.append(f"   ↳ 💡 <i>Na veliko: {_html_esc.escape(str(v_st['n'][:32]))} — {vc_f} RSD{v_jc_t} • {_html_esc.escape(str(v_st['p']))}</i>")
 
     if pronadjeno == 0:
         lin.append("\n💡 <i>Probaj kraći naziv namirnice ili dodaj na praćenje sa</i> <code>/prati naziv</code><i>.</i>")
