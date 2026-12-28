@@ -1,12 +1,12 @@
 {
-  "ukupno": 306,
+  "ukupno": 307,
   "po_radnji": {
     "Www": 222,
     "Drive": 3,
     "Buzzsneakers": 5,
     "Aviasales": 13,
     "Extrasports": 5,
-    "Eponuda": 57,
+    "Eponuda": 58,
     "Ostalo": 1
   },
   "po_danu": {
@@ -19,6 +19,6 @@
     "2026-12-24": 8,
     "2026-12-25": 11,
     "2026-12-26": 5,
-    "2026-12-28": 121
+    "2026-12-28": 122
   }
 }
