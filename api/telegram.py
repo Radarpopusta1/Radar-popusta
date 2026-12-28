@@ -307,6 +307,7 @@ def _cist_naziv_marketa(radnja, naziv=""):
     return r
 
 _MARKETI_KATALOG_CACHE = None
+_MARKETI_INDEKS_RECI = None
 
 import difflib, gzip
 
@@ -354,14 +355,32 @@ def _ucitaj_katalog_marketa():
     return _MARKETI_KATALOG_CACHE
 
 def _pretrazi_katalog_marketa(upit):
+    global _MARKETI_INDEKS_RECI
     podaci = _ucitaj_katalog_marketa()
     if not podaci:
         return []
+    if _MARKETI_INDEKS_RECI is None:
+        ind = {}
+        for idx_i, it in enumerate(podaci):
+            for tok in set(norm(it.get("n", "")).split()):
+                if len(tok) >= 3:
+                    ind.setdefault(tok[:4], []).append(idx_i)
+        _MARKETI_INDEKS_RECI = ind
+
     reci = [_ispravi_tipfeler(w) for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
     if not reci:
         return []
+
+    kandidati_idx = None
+    for w in reci:
+        klj = w[:4] if len(w) >= 3 else ""
+        if klj and klj in _MARKETI_INDEKS_RECI:
+            skup = set(_MARKETI_INDEKS_RECI[klj])
+            kandidati_idx = skup if kandidati_idx is None else (kandidati_idx & skup)
+
+    izvor = [podaci[i] for i in kandidati_idx] if kandidati_idx is not None else podaci
     rez = []
-    for it in podaci:
+    for it in izvor:
         naz = it.get("n", "")
         rad = it.get("p", "")
         c = int(it.get("c", 0))
