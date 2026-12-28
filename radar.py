@@ -1,3 +1,4 @@
+import random
 import naucni_motor
 import datetime
 import os, signal
@@ -382,11 +383,11 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
                 _r_ime = _m_rad.group(1).strip().lower()
                 import datetime as _dt_r
                 _sat_klj = f"_sat_radnja_{_dt_r.datetime.now().strftime('%Y%m%d%H')}_{soba_id}_{_r_ime}"
-                _bz_r = _js_h.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
+                _bz_r = json.load(open("prodavnice_cene.json", encoding="utf-8")) if os.path.exists("prodavnice_cene.json") else {}
                 if _bz_r.get(_sat_klj, 0) >= 1:
                     return False
                 _bz_r[_sat_klj] = 1
-                _js_h.dump(_bz_r, open("stanje_sistema.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                json.dump(_bz_r, open("stanje_sistema.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     except Exception:
         pass
     try:
@@ -1429,7 +1430,7 @@ def pokreni_radar():
                         if _nov < 1000: continue
                         _vip_moda = ("tommy", "hilfiger", "calvin", "klein", "guess", "armani", "boss", "lacoste", "levis", "levi's", "ralph", "polo", "diesel", "replay", "liu jo", "pinko", "karl", "lagerfeld", "desigual", "superdry", "jack", "jones", "vero moda", "only", "geox", "timberland", "ugg", "steve madden", "tom tailor", "legend", "bonatti", "lisca", "movem", "sinsay")
                         if any(a in _rad.lower() for a in ("shoppster", "dognet")) and not any(b in _naz.lower() for b in _vip_moda): continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/9/699"
+                        _rad = _rad
                 if _rad in ["Buzz", "Sport Vision", "Planeta Sport", "Đak Sport", "Intersport", "N Sport", "Extra Sports", "Tike", "Run n More", "Decathlon", "Tref Sport"]:
                     if any(x in _naz.lower() for x in ("carap", "čarap", "sorc", "šorc", "majic", "helank", "kacket", "kačket", "ranac", "torb", "ves", "veš", "kupac", "kupać", "lopta", "rukavic", "kapa")):
                         continue
@@ -1452,27 +1453,27 @@ def pokreni_radar():
                         _soba, _iko = 4, chr(0x1f476)
                         _je_pelene = any(w in _naz.lower() for w in ("pampers", "pelene", "mustela", "abcdem", "abcdrem", "maramice", "krema za bebe"))
                         if _nov < (1200 if _je_pelene else 2500): continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/4/201"
+                        _rad = _rad
                     elif _rad in ["Pertini", "Dexy Co Igračke", "Kocka Kockica", "Lavirint", "Oddo Igračke"]: _soba, _iko = 7, "🧸"
                     elif any(w in (_rad + " " + _naz).lower() for w in ("lego", "igračk", "igrack", "lutk", "društvena igra", "drustvena igra", "plišani", "plisani", "trotinet", "barbie", "hot wheels", "paw patrol", "playmobil", "dexy", "pertini")):
                         _soba, _iko = 7, chr(0x1f9f8)
                         if _nov < 1000: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/7/208"
+                        _rad = _rad
                     elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "auto akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
                         _soba, _iko = 271, chr(0x1f697)
                         if _nov < 1500: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
+                        _rad = _rad
                     elif any(w in (_rad + " " + _naz).lower() for w in ("tirendo", "autogume", "auto gume", "zimsk", "auto akumulator", "motorno ulje", "lanci za sneg", "punjac akumulatora", "kemoimpex", "beoguma", "silux", "patosnice")):
                         _soba, _iko = 271, chr(0x1f697)
                         if _nov < 1500: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/271/277"
+                        _rad = _rad
                     elif any(w in _rad.lower() for w in ("benu", "srbotrade", "pansport", "proteini", "ogistra", "apotek")):
                         soba_id = soba_klasifikator.odredi_sobu(title, _rad, _rad, 6)
                         if _nov < 700: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/274/703"
+                        _rad = _rad
                     elif any(w in _rad for w in ("Market", "Maxi", "Idea", "Katalozi", "Univerexport")):
                         _soba, _iko = 5, "🛒"
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/5/745"
+                        _rad = _rad
                     elif "Apoteka" in _rad:
                         if not any(w in _naz.lower() for w in ("la roche", "eucerin", "bioderma", "vichy", "avene", "uriage", "cerave", "omron", "mustela", "bepanthen", "curaprox")):
                             continue
@@ -1480,11 +1481,11 @@ def pokreni_radar():
                     elif _rad in ["JYSK", "Emmezeta", "Forma Ideale", "IKEA Srbija", "Lesnina XXXL", "Woby Haus", "Okov", "Uradi Sam", "Crafter", "Ikea", "Simpo", "Jysk", "Matis", "Bosch Home"]:
                         _soba, _iko = 250, "🏠"
                         if _nov < 1200: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/250/912"
+                        _rad = _rad
                     elif any(w in _rad for w in ("Tehnika", "BC Group", "CT Shop", "Monitor", "Exceed", "Jakov Sist", "Atom", "Ekupi", "Makita", "Unitech", "Game Centar", "Calix")):
                         _soba, _iko = 6, chr(0x1f4bb)
                         if _nov < 1500: continue
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/6/913"
+                        _rad = _rad
                     _je_aff = "Avio karte" in _rad
                     if not _je_aff:
                         import datetime as _dt_g
@@ -1505,7 +1506,7 @@ def pokreni_radar():
                         _cena_eur = _nov / 117.0 if _nov > 1500 else _nov
                         if _cena_eur > _prag_put or len(_naz.strip()) < 6: continue
                         _lnk = ("https://aviasales.tpo.lu/uiAcOABJ" if "Avio karte" in _rad else _lnk); _rad = _rad + " | Avio-karte (Beograd): https://aviasales.tpo.lu/uiAcOABJ | eSIM internet: https://yesim.tpo.lu/tmdcCvxN"
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/8/983"
+                        _rad = _rad
                     if _soba != 8 and not _proveri_naucni_prag(_soba, _naz, _str, _nov): continue
                     _linija_stara = f"❌ Stara cena: <s>{_str:,.0f} {_val}</s>\n" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else ""
                     _naslov_akc = f"🔥 <b>AKCIJA ({_rad}) -{_pop:.0f}%</b>" if (_pop >= 35 or (_pop >= 20 and _str >= 12000 and (_str - _nov) >= 5000)) else f"🔥 <b>IZDVAJAMO ({_rad})</b>"
@@ -1538,7 +1539,7 @@ def pokreni_radar():
                         if baza.get("_s2_" + _kat2 + "_" + _dan2, 0) >= _lim2: continue
                         baza["_s2_" + _kat2 + "_" + _dan2] = baza.get("_s2_" + _kat2 + "_" + _dan2, 0) + 1; globals()[f"_krug_s2_{_kat2}"] = globals().get(f"_krug_s2_{_kat2}", 0) + 1
                         _naz = _kat2 + " | " + _naz
-                        _rad = _rad + " | Podeli sobu: https://t.me/radarpopusta/2/677"
+                        _rad = _rad
                     elif _soba == 2:
                         if any(x in _naz.lower() for x in ("patik", "cipel", "cizm", "čizm")): _soba2_patike += 1
                         else: _soba2_premijum += 1
@@ -1629,32 +1630,62 @@ try:
                         continue
                 _novo_rez.append(_it)
             _bt["_rezerva_ponuda_48h"] = _novo_rez[-120:]
-            try:
-                if os.path.exists("radar_indeks.json"):
-                    _ukupno_danas = sum(int(v) for v in _dn_t.values())
-                    if _ukupno_danas < 48:
-                        _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
-                        _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
-                        _lista_ind.sort(key=lambda x: _naucni_skor_artikla(x.get('n',''), x.get('p',''), x.get('c',0), x.get('s',0), 0, _bt), reverse=True); _top_pool = _lista_ind[:180]; random.shuffle(_top_pool); _lista_ind = _top_pool
-                        _dop = 0
-                        for _it in _lista_ind:
-                            if _dop >= 4: break
-                            _naz = str(_it.get("n") or "").strip()
-                            _rad = str(_it.get("p") or "Web Shop").strip()
-                            _lnk = str(_it.get("l") or "").strip()
-                            _cn, _cs = float(_it.get("c") or 0), float(_it.get("s") or 0)
-                            if not _naz or not _lnk or _cn <= 0 or _cs <= _cn: continue
-                            _pop = int(round((1 - _cn / _cs) * 100))
-                            if _pop < 25: continue
-                            _sid = soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6)
-                            if int(_sid) == 0: continue
-                            _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n💰 Akcija: <b>{int(_cn):,} RSD</b> (<s>{int(_cs):,} RSD</s>)\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
-                            if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk): _dop += 1
-            except Exception:
-                pass
-            json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-except Exception:
-    pass
+
+        # RENTGEN MOTOR: Garantovane dnevne top ponude iz radar_indeks.json (po 1 u svaku od 6 glavnih soba)
+        _rentgen = {"kandidati": 0, "odbijeno_filter": 0, "odbijeno_limit_ili_duplikat": 0, "poslato_po_sobi": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 9: 0}}
+        if os.path.exists("radar_indeks.json"):
+            _ukupno_danas = sum(int(v) for v in _dn_t.values())
+            if _ukupno_danas < 48:
+                _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
+                _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
+                _pravi = []
+                _zabranjeno_rez = ("ценовниц", "cenovnic", "jeftinije za", "kategorij", "promocij", "kesica", "vaucer", "poklon kartic")
+                for _x in _lista_ind:
+                    _n_x = str(_x.get("n") or "").strip()
+                    _p_x = str(_x.get("p") or "").strip()
+                    _l_x = str(_x.get("l") or "").strip()
+                    _c_x, _s_x = float(_x.get("c") or 0), float(_x.get("s") or 0)
+                    if len(_n_x) < 8 or not _l_x.startswith("http") or _c_x < 120 or _s_x <= _c_x:
+                        _rentgen["odbijeno_filter"] += 1
+                        continue
+                    if any(z in _n_x.lower() or z in _p_x.lower() for z in _zabranjeno_rez):
+                        _rentgen["odbijeno_filter"] += 1
+                        continue
+                    _pop_x = int(round((1 - _c_x / _s_x) * 100))
+                    if 18 <= _pop_x <= 80:
+                        _pravi.append(_x)
+                    else:
+                        _rentgen["odbijeno_filter"] += 1
+                _rentgen["kandidati"] = len(_pravi)
+                _pravi.sort(key=lambda x: _naucni_skor_artikla(x.get('n',''), x.get('p',''), x.get('c',0), x.get('s',0), 0, _bt), reverse=True)
+                _top_pool = _pravi[:180]
+                random.shuffle(_top_pool)
+                _dop = 0
+                _iskoriscene_sobe = set()
+                for _it in _top_pool:
+                    if _dop >= 6:
+                        break
+                    _naz = str(_it.get("n") or "").strip()
+                    _rad = str(_it.get("p") or "Web Shop").strip()
+                    _lnk = str(_it.get("l") or "").strip()
+                    _cn, _cs = float(_it.get("c") or 0), float(_it.get("s") or 0)
+                    _pop = int(round((1 - _cn / _cs) * 100))
+                    _sid = int(soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6))
+                    if _sid in _PREUSMERI_6_SOBA:
+                        _sid = _PREUSMERI_6_SOBA[_sid]
+                    if _sid not in (2, 3, 4, 5, 6, 9) or _sid in _iskoriscene_sobe:
+                        continue
+                    _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n✅ Akcijska cena: <b>{int(_cn):,} RSD</b>\n❌ Redovna cena: <s>{int(_cs):,} RSD</s>\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
+                    if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk):
+                        _dop += 1
+                        _iskoriscene_sobe.add(_sid)
+                        _rentgen["poslato_po_sobi"][_sid] += 1
+                    else:
+                        _rentgen["odbijeno_limit_ili_duplikat"] += 1
+        json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print(f"=== RENTGEN IZVESTAJ KRUGA === Kandidata: {_rentgen['kandidati']} | Odbijeno filter: {_rentgen['odbijeno_filter']} | Odbijeno limit/dupl: {_rentgen['odbijeno_limit_ili_duplikat']} | Poslato po sobi: {_rentgen['poslato_po_sobi']}", flush=True)
+except Exception as _ex_kraj:
+    print(f"RENTGEN GRESKA: {_ex_kraj}", flush=True)
 
 # DOGNET_XML_KRAJ_RADARA
 try:
