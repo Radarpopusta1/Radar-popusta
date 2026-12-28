@@ -521,7 +521,6 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
             if _vs > _vn:
                 _u_str = f"{(_vs - _vn):,.0f}".replace(",", ".")
                 tekst = chr(10).join((ln + chr(10) + f"💰 Ušteda: <b>{_u_str} RSD</b>") if "Nova cena:" in ln else ln for ln in str(tekst).split(chr(10)))
-    import datetime
     _sat_sr = (datetime.datetime.utcnow().hour + 1) % 24
     if _sat_sr >= 23 or _sat_sr < 7:
         print("TIHI NOCNI REZIM (23:00-07:00h): preskacem slanje u Telegram da ne budim korisnike.", flush=True)
