@@ -241,6 +241,8 @@ def _klj_n_fn(s):
 _SATNI_BROJAC_SOBA = {}
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     _txt_low = str(tekst or "").lower()
+    if soba_id in (None, 0, 1) and "dobrodošli u radar popusta" not in _txt_low:
+        return None
     _lnk_low = str(link or "").lower()
     if any(g in _txt_low or g in _lnk_low for g in ("tirendo", "hankook", "dunlop", "bridgestone", "michelin", "continental", "pirelli", "goodyear", "zimske gume", "letnje gume")):
         soba_id = 274
@@ -1231,7 +1233,10 @@ def pokreni_radar():
       txt_f = f.read().strip(); baza_tg = json.JSONDecoder().raw_decode(txt_f)[0] if txt_f else {}
 
   novi_podaci = {}
-  skeniraj_sv_mrezu(novi_podaci)
+  if not baza_tg.get("_welcome_korpa_v2_poslato"):
+        if posalji_telegram('👋 <b>Dobrodošli u Radar Popusta Srbija!</b>\n\nOvaj kanal 24/7 prati stvarne popuste u preko <b>55 prodavnica i 12 trgovinskih lanaca</b> u Srbiji, proverene u odnosu na 30-dnevnu medijanu cena (bez lažnih akcija).\n\n🤖 <b>Naš besplatni Telegram bot (@MojRadarCenaBot) ima 2 glavne funkcije:</b>\n\n1️⃣ <b>🛒 KORPA RADAR (Pametni spisak za kupovinu):</b>\nNapiši <code>korpa</code> ispred spiska namirnica (npr. <code>korpa ulje mleko jaja kafa pampers</code>). Bot odmah poredi zvanične cenovnike svih 12 marketa (Maxi, Idea, Roda, Lidl, DIS, Univerexport, Gomex, Aman, Super Vero, Metro) i pokazuje gde je najniža cena po kilogramu/litru i gde sve možeš da kupiš na jednom mestu.\n\n2️⃣ <b>🎯 LIČNA STRAŽA NAD CENOM:</b>\nNapiši <code>prati</code> ispred proizvoda koji želiš (npr. <code>prati nike air max</code> ili <code>prati televizor 55</code>) i bot ti javlja čim cena padne u narednih 7 dana.\n\n📌 <i>General soba služi isključivo za ovaj vodič — sve dnevne akcije su raspoređene po tematskim sobama.</i>', soba_id=1):
+            baza_tg["_welcome_korpa_v2_poslato"] = True
+    skeniraj_sv_mrezu(novi_podaci)
   skeniraj_djak_nsport(novi_podaci)
   skeniraj_decathlon(novi_podaci)
   skeniraj_jasmin(novi_podaci)
