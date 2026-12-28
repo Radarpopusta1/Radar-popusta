@@ -420,6 +420,32 @@ _HRANA_ISKLJUCENJA = {
     "jabuke": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita", "ovs", "kasa"),
 }
 
+_OCEKIVANA_JM = {
+    "mleko": "l", "jogurt": "l", "ulje": "l", "kefir": "l", "pivo": "l", "sok": "l", "voda": "l",
+    "jabuka": "kg", "jabuke": "kg", "krompir": "kg", "luk": "kg", "kupus": "kg", "paradajz": "kg",
+    "banana": "kg", "banane": "kg", "limun": "kg", "pomorandz": "kg",
+    "piletina": "kg", "meso": "kg", "svinjetina": "kg", "junetina": "kg", "losos": "kg", "tuna": "kg",
+    "sir": "kg", "kackavalj": "kg", "maslac": "kg", "brasno": "kg", "secer": "kg", "so": "kg",
+    "kafa": "kg", "cokolada": "kg", "keks": "kg", "pirinac": "kg", "pasulj": "kg", "spagete": "kg", "testenin": "kg",
+}
+
+def _rang_skor_stavke(artikal, upit):
+    reci = [_ispravi_tipfeler(w) for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
+    toks = re.findall(r"[a-z0-9]+", norm(artikal.get("n", "")))
+    jc = _jed_cena(artikal.get("n", ""), artikal.get("c", 0))
+    cena_merilo = jc[0] if jc else int(artikal.get("c", 0)) * 1000
+    je_glavna = any(
+        (i <= 1 and (t == w or (len(w) >= 5 and t.startswith(w[:-1]))))
+        for w in reci for i, t in enumerate(toks)
+    )
+    jm_ok = True
+    for w in reci:
+        for klj, ocek_jm in _OCEKIVANA_JM.items():
+            if w == klj or (len(w) >= 5 and w.startswith(klj[:5])):
+                if jc and jc[1] != ocek_jm:
+                    jm_ok = False
+    return (0 if jm_ok else 2, 0 if je_glavna else 1, cena_merilo)
+
 def _je_veliko_pakovanje(naziv, upit=""):
     if re.search(r"\b\d+\s*(?:kg|l)\b", upit, re.I):
         return False
@@ -466,7 +492,7 @@ def izracunaj_korpu(tekst_korpe):
             rezultati_stavki.append((upit, None))
             continue
 
-        sve.sort(key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
+        sve.sort(key=lambda x: _rang_skor_stavke(x, upit))
         naj_sve = sve[0]
         kucni = [x for x in sve if not _je_veliko_pakovanje(x["n"], upit)]
         if kucni:
