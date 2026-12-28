@@ -176,7 +176,15 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return (pop >= 20 and ust >= 1500) or (pop >= 20 and ust >= 4500)
     return pop >= 20 and ust >= 1200
 
-DNEVNI_LIMIT_SOBA = {2: 10, 3: 5, 750: 5, 4: 5, 5: 10, 6: 10, 7: 5, 8: 4, 9: 6, 10: 5, 11: 5, 12: 5, 250: 5, 271: 5, 274: 6}
+_PREUSMERI_6_SOBA = {
+    750: 3,               # Apoteka i suplementi -> Lepota, Parfemi & Apoteka (Soba 3)
+    8: 2, 11: 2,          # Sport i obuca -> Moda, Obuca & Sport (Soba 2)
+    12: 5,                # Ljubimci -> Marketi, Hrana & Hemija (Soba 5)
+    10: 4,                # Igracke -> Bebe, Deca & Igracke (Soba 4)
+    7: 9, 250: 9,         # Kuhinja, mali aparati i dom -> Kuca, Kuhinja & Mali aparati (Soba 9)
+    274: 6, 271: 6        # Auto i alati -> Tehnika, Auto & Alati (Soba 6)
+}
+DNEVNI_LIMIT_SOBA = {3: 10, 2: 9, 5: 9, 4: 7, 9: 7, 6: 6}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
     import os as _os, json as _js, time as _tm_r, datetime as _dt
@@ -245,6 +253,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     _txt_low = str(tekst or "").lower()
     if soba_id in (None, 0, 1) and "dobrodošli u radar popusta" not in _txt_low:
         return None
+    if isinstance(soba_id, int) and soba_id in _PREUSMERI_6_SOBA:
+        soba_id = _PREUSMERI_6_SOBA[soba_id]
     if soba_id not in (None, 0, 1):
         _danas_g = datetime.date.today().isoformat()
         if _DNEVNI_GLOBALNI_BROJAC["datum"] != _danas_g:
