@@ -1637,7 +1637,16 @@ try:
             _ukupno_danas = sum(int(v) for v in _dn_t.values())
             if _ukupno_danas < 48:
                 _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
-                _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
+                _lista_ind = list(_ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p)
+                for _lk_b, _iv_b in _bt.items():
+                    if isinstance(_iv_b, dict) and _lk_b.startswith("http") and _iv_b.get("naziv"):
+                        _lista_ind.append({
+                            "n": _iv_b.get("naziv", ""),
+                            "p": _iv_b.get("radnja", "Web Shop"),
+                            "l": _lk_b,
+                            "c": _iv_b.get("cena", 0),
+                            "s": _iv_b.get("stara_cena", 0),
+                        })
                 _pravi = []
                 _zabranjeno_rez = ("ценовниц", "cenovnic", "jeftinije za", "kategorij", "promocij", "kesica", "vaucer", "poklon kartic")
                 for _x in _lista_ind:
