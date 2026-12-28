@@ -314,10 +314,17 @@ _RECNIK_NAMIRNICA = [
     "ulje", "mleko", "brasno", "secer", "jaja", "hleb", "kafa", "tunjevina",
     "deterdzent", "omeksivac", "pampers", "pelene", "cokolada", "keks", "pivo",
     "vino", "sok", "voda", "jogurt", "pavlaka", "sir", "maslac", "margarin",
-    "meso", "piletina", "salama", "slanina", "kobasica", "virsle", "pasteta",
-    "jabuke", "banane", "krompir", "paradajz", "krastavac", "pirinac", "testenina",
-    "sampon", "sapun", "pasta", "papir", "riba", "prasak"
+    "meso", "piletina", "svinjetina", "junetina", "salama", "slanina", "kobasica",
+    "virsle", "pasteta", "prsuta", "kulen", "pecenica", "mortadela", "parizer",
+    "jabuke", "banane", "krompir", "paradajz", "krastavac", "luk", "paprika",
+    "pomfrit", "pirinac", "testenina", "makarone", "spagete", "pasulj", "grasak",
+    "sampon", "sapun", "pasta", "papir", "riba", "prasak", "kapsule", "fairy",
+    "finish", "ariel", "persil", "lenor", "merix", "plazma", "milka", "nutella",
+    "krem", "med", "dzem", "majonez", "kecap", "senf", "sirce", "so", "vegeta",
+    "sladoled", "cips", "smoki", "grickalice", "rakija", "viski", "votka", "dzin",
+    "kupka", "dezodorans", "cetkica", "maramice", "ubrusi", "folija", "kese"
 ]
+_STOP_RECI_KORPA = {"i", "za", "od", "na", "u", "sa", "po", "kupi", "treba", "mi", "nam", "malo", "jedan", "jedna", "jedno", "kg", "l", "g", "ml", "kom"}
 
 def _ispravi_tipfeler(rec):
     if rec in _RECNIK_NAMIRNICA or len(rec) < 4:
@@ -543,7 +550,7 @@ class handler(BaseHTTPRequestHandler):
         elif t_low.startswith("/start") and ctype == "private":
             pozdrav = (
                 "📡 <b>Dobrodošli u Moj Radar Cena!</b>\n\n"
-                "Pošaljite mi šta tražite i za <b>1 sekundu</b> izdvajam najbolje akcije iz prodavnica i marketa u Srbiji + stražarim 7 dana za svaki novi pad cene:\n\n"
+                "Napiši <b>prati</b> ispred proizvoda ili <b>korpa</b> ispred spiska za kupovinu:\n\n"
                 "• <code>/prati nike patike</code>\n"
                 "• <code>/prati televizor do 40000</code>\n"
                 "• <code>/prati kafa</code>\n"
@@ -551,11 +558,14 @@ class handler(BaseHTTPRequestHandler):
                 "• <code>stop</code> (za prekid praćenja)"
             )
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": pozdrav, "parse_mode": "HTML"})
-        elif (re.sub(r"^/\s+", "/", t_low) in ("/korpa", "korpa") or re.sub(r"^/\s+", "/", t_low).startswith(("/korpa ", "korpa ", "/spisak ", "spisak "))) and ctype == "private":
+        elif (
+                re.sub(r"^/\s+", "/", t_low) in ("/korpa", "korpa", "/spisak", "spisak", "/kupovina", "kupovina")
+                or re.sub(r"^/\s+", "/", t_low).startswith(("/korpa ", "korpa ", "/spisak ", "spisak ", "/kupovina ", "kupovina ", "korpa:", "spisak:"))
+            ) and ctype == "private":
             odg_korpa = izracunaj_korpu(txt)
             tg_poziv(token, "sendMessage", {"chat_id": uid, "text": odg_korpa, "parse_mode": "HTML", "disable_web_page_preview": True})
             self.send_response(200); self.end_headers(); self.wfile.write(b"OK"); return
-        elif t_low.startswith(("/prati ", "/trazi ")) or (t_low.startswith(("prati ", "trazi ")) and ctype == "private"):
+        elif re.sub(r"^/\s+", "/", t_low).startswith(("/prati ", "/trazi ", "prati ", "trazi ")) and ctype == "private":
             pojam, budzet = parsiraj(txt)
             if len(pojam) >= 2:
                 av_res = None  # Aviasales iskljucen po odluci vlasnika
