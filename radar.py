@@ -479,7 +479,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     )
     _nije_bela_tehnika = not any(b in _txt_al for b in ("veš mašin", "ves masin", "frižider", "frizider", "sudomašin", "sudomasin", "usisivač", "usisivac", "mikser", "blender", "pegla", "fen za kosu"))
     if soba_id in (250, 4, 5, 3) and _nije_bela_tehnika and (any(k in _txt_al for k in _rec_alat) or ("bosch" in _txt_al and soba_id in (250, 5))):
-        soba_id = 1188
+        soba_id = 6
     import re as _re_h, json as _js_h
     _ok_il = _proveri_istoriju_i_limit(tekst, soba_id, link)
     _oz_il = _ak_il = None; _nv_il = _st_il = 0
@@ -510,8 +510,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     if _m_h:
         _p_h = abs(int(_m_h.group(1)))
         _ht = "#popust50" if _p_h >= 50 else ("#popust40" if _p_h >= 40 else ("#popust30" if _p_h >= 30 else ("#popust20" if _p_h >= 20 else "")))
-        if _ht and _ht not in tekst:
-            tekst = tekst.rstrip() + "\n" + _ht
+        pass
     if "Ušteda:" not in str(tekst) and "Nova cena:" in str(tekst):
         _ms = _re_h.search(r"Stara cena:[^0-9]*([0-9.,]+)", str(tekst))
         _mn = _re_h.search(r"Nova cena:[^0-9]*([0-9.,]+)", str(tekst))
@@ -1640,10 +1639,10 @@ try:
                     if _ok_danas < (_h_rez - 6) * 3:
                         _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
                         _lista_ind = _ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p
-                        _lista_ind.sort(key=lambda x: _naucni_skor_artikla(x.get('n',''), x.get('p',''), x.get('c',0), x.get('s',0), 0, _bn), reverse=True); _top_pool = _lista_ind[:180]; random.shuffle(_top_pool); _lista_ind = _top_pool
+                        _lista_ind.sort(key=lambda x: _naucni_skor_artikla(x.get('n',''), x.get('p',''), x.get('c',0), x.get('s',0), 0, _bt), reverse=True); _top_pool = _lista_ind[:180]; random.shuffle(_top_pool); _lista_ind = _top_pool
                         _dop = 0
                         for _it in _lista_ind:
-                            if _dop >= 2: break
+                            if _dop >= 4: break
                             _naz = str(_it.get("n") or "").strip()
                             _rad = str(_it.get("p") or "Web Shop").strip()
                             _lnk = str(_it.get("l") or "").strip()
