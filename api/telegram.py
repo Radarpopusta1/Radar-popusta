@@ -327,7 +327,7 @@ def _ucitaj_katalog_marketa():
                 _MARKETI_KATALOG_CACHE = json.load(f)
                 return _MARKETI_KATALOG_CACHE
         s = chr(47)
-        url_mk = f"https:{s}{s}https://githubusercontent.com{s}Radarpopusta1{s}Radar-popusta{s}main{s}marketi_katalog.json.gz"
+        url_mk = "https://githubusercontent.com"
         req = urllib.request.Request(url_mk, headers={"User-Agent": "RadarPopustaBot/1.0"})
         with urllib.request.urlopen(req, timeout=8) as resp:
             _MARKETI_KATALOG_CACHE = json.loads(gzip.decompress(resp.read()).decode("utf-8", errors="ignore"))
@@ -358,7 +358,13 @@ def _pretrazi_katalog_marketa(upit):
     return rez[:60]
 
 def izracunaj_korpu(tekst_korpe):
-    stavke = [s.strip() for s in re.split(r"[,\n;]+", str(tekst_korpe or "")) if len(s.strip()) >= 2]
+    cist_tekst = re.sub(r"^/?(?:korpa|spisak)\b[:\s-]*", "", str(tekst_korpe or "").strip(), flags=re.I)
+    if any(sep in cist_tekst for sep in (",", "\n", ";")):
+        stavke = [s.strip() for s in re.split(r"[,\n;]+", cist_tekst) if len(s.strip()) >= 2]
+    else:
+        # Ako korisnik pise bez zareza (npr. "/korpa ulje brasno jaja tunjevina hrana za pse"), pametno spajamo fraze
+        cist_tekst = re.sub(r"\b(hrana\s+za\s+pse|hrana\s+za\s+macke|toalet\s+papir|pasta\s+za\s+zube|kiselo\s+mleko)\b", lambda m: m.group(1).replace(" ", "_"), cist_tekst, flags=re.I)
+        stavke = [s.replace("_", " ").strip() for s in cist_tekst.split() if len(s.strip()) >= 2]
     if not stavke:
         return (
             "🛒 <b>KORPA RADAR — Pametni spisak za kupovinu</b>\n\n"
