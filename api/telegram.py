@@ -307,20 +307,30 @@ def _cist_naziv_marketa(radnja, naziv=""):
 
 _MARKETI_KATALOG_CACHE = None
 
+import difflib, gzip
+
+_SINONIMI_KORPA = {
+    "ilje": "ulje", "detergent": "deterdzent", "runjevina": "tunjevina",
+    "prasak": "deterdzent", "brasno": "brasno", "secer": "secer",
+    "mleko": "mleko", "jaja": "jaja", "pampers": "pampers",
+}
+
 def _ucitaj_katalog_marketa():
     global _MARKETI_KATALOG_CACHE
     if _MARKETI_KATALOG_CACHE is not None:
         return _MARKETI_KATALOG_CACHE
     try:
-        if os.path.exists("marketi_katalog.json"):
-            with open("marketi_katalog.json", "r", encoding="utf-8") as f:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        gz_path = os.path.join(base_dir, "marketi_katalog.json.gz")
+        if os.path.exists(gz_path):
+            with gzip.open(gz_path, "rt", encoding="utf-8") as f:
                 _MARKETI_KATALOG_CACHE = json.load(f)
                 return _MARKETI_KATALOG_CACHE
         s = chr(47)
-        url_mk = f"https:{s}{s}https://githubusercontent.com{s}Radarpopusta1{s}Radar-popusta{s}main{s}marketi_katalog.json"
+        url_mk = f"https:{s}{s}https://githubusercontent.com{s}Radarpopusta1{s}Radar-popusta{s}main{s}marketi_katalog.json.gz"
         req = urllib.request.Request(url_mk, headers={"User-Agent": "RadarPopustaBot/1.0"})
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            _MARKETI_KATALOG_CACHE = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            _MARKETI_KATALOG_CACHE = json.loads(gzip.decompress(resp.read()).decode("utf-8", errors="ignore"))
             return _MARKETI_KATALOG_CACHE
     except Exception:
         _MARKETI_KATALOG_CACHE = []
@@ -330,7 +340,7 @@ def _pretrazi_katalog_marketa(upit):
     podaci = _ucitaj_katalog_marketa()
     if not podaci:
         return []
-    reci = [w for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
+    reci = [_SINONIMI_KORPA.get(w, w) for w in norm(upit).split() if len(w) >= 2 and not w.isdigit()]
     if not reci:
         return []
     rez = []

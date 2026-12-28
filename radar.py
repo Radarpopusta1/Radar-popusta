@@ -1321,7 +1321,7 @@ def pokreni_radar():
             ]:
               ikonica, soba_id, prag = "👗", 9, 30
             else:
-              ikonica, soba_id, prag = "👟", 2, 30
+              ikonica, soba_id, prag = "👟", 2, 22
 
             soba_id = soba_klasifikator.odredi_sobu(naziv, radnja, radnja, soba_id)
         if (soba_id == 8 and nova_cena > 0 and nova_cena <= 650) or (popust >= prag and _proveri_naucni_prag(soba_id, naziv, stara_cena, nova_cena)):
