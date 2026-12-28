@@ -395,6 +395,19 @@ def _pretrazi_katalog_marketa(upit):
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
     return rez[:60]
 
+_BREND_ZAMENE = {
+    "pampers": "pelene",
+    "ariel": "deterdzent",
+    "persil": "deterdzent",
+    "merix": "deterdzent",
+    "lenor": "omeksivac",
+    "milka": "cokolada",
+    "plazma": "keks",
+    "nutella": "krem",
+    "fairy": "deterdzent za sudove",
+    "finish": "tablete za sudove",
+}
+
 def _je_veliko_pakovanje(naziv, upit=""):
     if re.search(r"\b\d+\s*(?:kg|l)\b", upit, re.I):
         return False
@@ -454,6 +467,19 @@ def izracunaj_korpu(tekst_korpe):
             if jc_k and jc_v and jc_v[0] <= jc_k[0] * 0.75:
                 veliko_savet = naj_sve
         naj["_veliko"] = veliko_savet
+        naj["_zamena"] = None
+        upit_n = norm(upit)
+        for br_k, kat_v in _BREND_ZAMENE.items():
+            if br_k in upit_n:
+                alt_sve = [x for x in _pretrazi_katalog_marketa(kat_v) if not _je_veliko_pakovanje(x["n"], kat_v)]
+                if alt_sve:
+                    alt_sve.sort(key=lambda x: (_jed_cena(x["n"], x["c"])[0] if _jed_cena(x["n"], x["c"]) else x["c"] * 1000))
+                    alt_naj = alt_sve[0]
+                    jc_orig = _jed_cena(naj["n"], naj["c"])
+                    jc_alt = _jed_cena(alt_naj["n"], alt_naj["c"])
+                    if jc_orig and jc_alt and jc_alt[0] <= jc_orig[0] * 0.75 and norm(alt_naj["n"]) != norm(naj["n"]):
+                        naj["_zamena"] = alt_naj
+                break
         rezultati_stavki.append((upit, naj))
 
         c_min = naj["c"]
@@ -493,6 +519,12 @@ def izracunaj_korpu(tekst_korpe):
                 v_jc = _jed_cena(v_st["n"], v_st["c"])
                 v_jc_t = f" ({v_jc[2]})" if v_jc else ""
                 lin.append(f"   ↳ 💡 <i>Na veliko: {_html_esc.escape(str(v_st['n'][:32]))} — {vc_f} RSD{v_jc_t} • {_html_esc.escape(str(v_st['p']))}</i>")
+            if naj.get("_zamena"):
+                z_st = naj["_zamena"]
+                zc_f = f"{z_st['c']:,}".replace(",", ".")
+                z_jc = _jed_cena(z_st["n"], z_st["c"])
+                z_jc_t = f" ({z_jc[2]})" if z_jc else ""
+                lin.append(f"   ↳ 💡 <i>Jeftinija zamena: {_html_esc.escape(str(z_st['n'][:32]))} — {zc_f} RSD{z_jc_t} • {_html_esc.escape(str(z_st['p']))}</i>")
 
     if pronadjeno == 0:
         lin.append("\n💡 <i>Probaj kraći naziv namirnice ili dodaj na praćenje sa</i> <code>/prati naziv</code><i>.</i>")
