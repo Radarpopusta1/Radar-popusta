@@ -1,3 +1,4 @@
+import html as _html_esc
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
@@ -368,8 +369,9 @@ def _pretrazi_katalog_marketa(upit):
 
 def izracunaj_korpu(tekst_korpe):
     cist_tekst = re.sub(r"^/?\s*(?:korpa|spisak)\b[:\s-]*", "", str(tekst_korpe or "").strip(), flags=re.I)
-    if any(sep in cist_tekst for sep in (",", "\n", ";")):
-        stavke = [s.strip() for s in re.split(r"[,\n;]+", cist_tekst) if len(s.strip()) >= 2]
+    cist_tekst = cist_tekst.replace(",", " ").replace(";", " ").replace("\n", " ")
+    if False:
+        pass
     else:
         # Ako korisnik pise bez zareza (npr. "/korpa ulje brasno jaja tunjevina hrana za pse"), pametno spajamo fraze
         cist_tekst = re.sub(r"\b(hrana\s+za\s+pse|hrana\s+za\s+macke|toalet\s+papir|pasta\s+za\s+zube|kiselo\s+mleko|prasak\s+za\s+ve[sš]|deterdzent\s+za\s+ve[sš]|omeksivac\s+za\s+ve[sš])\b", lambda m: m.group(1).replace(" ", "_"), cist_tekst, flags=re.I)
@@ -426,14 +428,14 @@ def izracunaj_korpu(tekst_korpe):
     pronadjeno = 0
     for idx, (upit, naj) in enumerate(rezultati_stavki, 1):
         if not naj:
-            lin.append(f"{idx}. ❌ <b>{upit}</b> — <i>trenutno nema u dnevnom cenovniku</i>")
+            lin.append(f"{idx}. ❌ <b>{_html_esc.escape(str(upit))}</b> — <i>trenutno nema u dnevnom cenovniku</i>")
         else:
             pronadjeno += 1
             c_f = f"{naj['c']:,}".replace(",", ".")
             pt = f" <b>(-{naj['d']}%)</b>" if naj["d"] > 0 else ""
             _jc = _jed_cena(naj["n"], naj["c"])
             _jc_txt = f" <i>({_jc[2]})</i>" if _jc else ""
-            lin.append(f"{idx}. ✅ <b>{naj['n'][:42]}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <b>{naj['p']}</b>")
+            lin.append(f"{idx}. ✅ <b>{_html_esc.escape(str(naj['n'][:42]))}</b> — <b>{c_f} RSD</b>{_jc_txt}{pt} • <b>{_html_esc.escape(str(naj['p']))}</b>")
 
     if pronadjeno == 0:
         lin.append("\n💡 <i>Probaj kraći naziv namirnice ili dodaj na praćenje sa</i> <code>/prati naziv</code><i>.</i>")
