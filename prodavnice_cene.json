@@ -44288,5 +44288,33 @@
     "cena": 1012.0,
     "valuta": "RSD",
     "tag": "#kozmetika"
+  },
+  "https://www.sportvision.rs/#Sportvision-Nike MENS, 1 PC BOTTOM, WATER POLO BRIEF": {
+    "radnja": "Sportvision",
+    "naziv": "Nike MENS, 1 PC BOTTOM, WATER POLO BRIEF",
+    "cena": 2990.0,
+    "valuta": "RSD",
+    "tag": "#patike #sport"
+  },
+  "https://www.sportvision.rs/kupace-gace/70163227-nike-mens-1-pc-bottom-water-polo-brief": {
+    "radnja": "Sportvision",
+    "naziv": "Nike MENS, 1 PC BOTTOM, WATER POLO BRIEF",
+    "cena": 2990.0,
+    "valuta": "RSD",
+    "tag": "#patike #sport"
+  },
+  "https://www.sportvision.rs/kupace-gace/70163115-nike-mens-1-pc-bottom-water-polo-brief": {
+    "radnja": "Sportvision",
+    "naziv": "Nike MENS, 1 PC BOTTOM, WATER POLO BRIEF",
+    "cena": 2990.0,
+    "valuta": "RSD",
+    "tag": "#patike #sport"
+  },
+  "https://petspot.rs/psi/oprema-za-pse/oprema-za-transport/403330-zolux-am-sigurnosni-l.html": {
+    "radnja": "Petspot",
+    "naziv": "403330 Zolux Am Sigurnosni L",
+    "cena": 1197.0,
+    "valuta": "RSD",
+    "tag": "#akcija"
   }
 }
