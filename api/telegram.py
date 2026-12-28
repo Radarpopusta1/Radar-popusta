@@ -369,6 +369,8 @@ def _pretrazi_katalog_marketa(upit):
         if c < 35 or not _je_market_proizvod(naz, rad):
             continue
         nn = norm(naz)
+        if not any(w in norm(upit) for w in ("pas", "pse", "mack", "ljubim")) and any(w in nn for w in ("za pse", "za macke", "hrana za ps", "hrana za mac")):
+            continue
         if all(w in nn for w in reci):
             pop = int(round((1 - c / st) * 100)) if st > c else 0
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
