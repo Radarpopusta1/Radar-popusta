@@ -371,7 +371,7 @@ def _pretrazi_katalog_marketa(upit):
         nn = norm(naz)
         if not any(w in norm(upit) for w in ("pas", "pse", "mack", "ljubim")) and any(w in nn for w in ("za pse", "za macke", "hrana za ps", "hrana za mac")):
             continue
-        if all(w in nn for w in reci):
+        if all((w in nn or (len(w) >= 5 and w[:-1] in nn)) for w in reci):
             pop = int(round((1 - c / st) * 100)) if st > c else 0
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
     return rez[:60]
@@ -460,7 +460,7 @@ def izracunaj_korpu(tekst_korpe):
     pronadjeno = 0
     for idx, (upit, naj) in enumerate(rezultati_stavki, 1):
         if not naj:
-            lin.append(f"{idx}. ❌ <b>{_html_esc.escape(str(upit))}</b> — <i>trenutno nema u dnevnom cenovniku</i>")
+            lin.append(f"{idx}. 🔎 <b>{_html_esc.escape(str(upit))}</b> — <i>nema danas na akciji</i> → <code>/prati {_html_esc.escape(str(upit))}</code>")
         else:
             pronadjeno += 1
             c_f = f"{naj['c']:,}".replace(",", ".")
