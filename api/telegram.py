@@ -390,7 +390,10 @@ def _pretrazi_katalog_marketa(upit):
         nn = norm(naz)
         if not any(w in norm(upit) for w in ("pas", "pse", "mack", "ljubim")) and any(w in nn for w in ("za pse", "za macke", "hrana za ps", "hrana za mac")):
             continue
-        if all((w in nn or (len(w) >= 5 and w[:-1] in nn)) for w in reci):
+        tokovi_nn = set(re.findall(r"[a-z0-9]+", nn))
+        if any(any(isk in nn for isk in _HRANA_ISKLJUCENJA[w]) for w in reci if w in _HRANA_ISKLJUCENJA):
+            continue
+        if all((w in tokovi_nn or (len(w) >= 5 and any(t.startswith(w[:-1]) for t in tokovi_nn))) for w in reci):
             pop = int(round((1 - c / st) * 100)) if st > c else 0
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
     return rez[:60]
@@ -408,6 +411,15 @@ _BREND_ZAMENE = {
     "finish": "tablete za sudove",
 }
 
+_HRANA_ISKLJUCENJA = {
+    "mleko": ("jogurt", "pavlak", "sir", "kefir", "cokolad", "keks", "puding", "maslac", "kajmak"),
+    "kafa": ("secer", "keks", "cokolad", "mleko", "bombon", "liker"),
+    "cokolada": ("mleko", "jogurt", "puding", "musli", "pahuljic", "keks", "sladoled", "napitak"),
+    "sir": ("testo", "pastet", "pica", "pizza", "cips", "grickalic", "keks", "namaz"),
+    "jabuka": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita"),
+    "jabuke": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita"),
+}
+
 def _je_veliko_pakovanje(naziv, upit=""):
     if re.search(r"\b\d+\s*(?:kg|l)\b", upit, re.I):
         return False
@@ -416,7 +428,7 @@ def _je_veliko_pakovanje(naziv, upit=""):
         kol = float(m.group(1).replace(",", "."))
         if kol > 3.5:
             return True
-    if re.search(r"\b(?:polutka|24x|20x|12x|10x|dzak)\b", naziv, re.I):
+    if re.search(r"(?:\bpolutka|\b24x|\b20x|\b12x|\b10x|\bdzak|[-\s]10\s*kom\b|[-\s]12\s*kom\b)", naziv, re.I):
         return True
     return False
 
@@ -443,7 +455,7 @@ def izracunaj_korpu(tekst_korpe):
     po_radnji_ukupno = {}
     po_radnji_pokriveno = {}
 
-    for upit in stavke[:12]:
+    for upit in stavke[:20]:
         sve = _pretrazi_katalog_marketa(upit)
         if not sve:
             sve = [
@@ -616,7 +628,7 @@ class handler(BaseHTTPRequestHandler):
                 u_st = "https://raw." + f"githubusercontent.com/{repo}/main/klikovi_statistika.json?t={int(time.time())}"
                 st = json.loads(urllib.request.urlopen(u_st, timeout=5).read().decode("utf-8"))
                 uk = st.get("ukupno", 0)
-                radnje_s = "\n".join([f"• <b>{k}:</b> {v} klikova" for k, v in sorted(st.get("po_radnji", {}).items(), key=lambda x: -x[1])[:12]]) or "• Još nema zabeleženih klikova"
+                radnje_s = "\n".join([f"• <b>{k}:</b> {v} klikova" for k, v in sorted(st.get("po_radnji", {}).items(), key=lambda x: -x[1])[:20]]) or "• Još nema zabeleženih klikova"
                 dani_s = "\n".join([f"• {k}: <b>{v}</b>" for k, v in sorted(st.get("po_danu", {}).items(), reverse=True)[:7]]) or "• Nema podataka"
                 txt_st = f"📊 <b>STATISTIKA KLIKOVA (Radar Popusta)</b>\n\n🖱️ <b>Ukupno klikova ka radnjama:</b> {uk}\n\n🏪 <b>Po prodavnicama:</b>\n{radnje_s}\n\n📅 <b>Poslednjih 7 dana:</b>\n{dani_s}"
                 try:
