@@ -292,6 +292,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
         _m_nas = re.search(r"(?:📦|👟|💻|🏠|🚗|👗|👶|🧸|💊|✈️|🛒)\s*([^\n]+)", _txt_cist)
         _nas_t = _m_nas.group(1).strip() if _m_nas else str(tekst)[:120]
         _nova_s, _ = soba_klasifikator.koriguj_sobu("", _nas_t, int(soba_id), str(tekst)[:80])
+            if isinstance(_nova_s, int) and _nova_s in _PREUSMERI_6_SOBA:
+                _nova_s = _PREUSMERI_6_SOBA[_nova_s]
         if _nova_s != int(soba_id):
             soba_id = _nova_s
             _tag_map = {2: "#sport", 4: "#bebe", 5: "#hrana", 6: "#tehnika", 7: "#igracke", 8: "#putovanja", 9: "#moda", 250: "#dom", 271: "#auto", 274: "#apoteka"}
