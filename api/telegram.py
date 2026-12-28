@@ -393,7 +393,7 @@ def _pretrazi_katalog_marketa(upit):
         tokovi_nn = set(re.findall(r"[a-z0-9]+", nn))
         if any(any(isk in nn for isk in _HRANA_ISKLJUCENJA[w]) for w in reci if w in _HRANA_ISKLJUCENJA):
             continue
-        if all((w in tokovi_nn or (len(w) >= 5 and any(t.startswith(w[:-1]) for t in tokovi_nn))) for w in reci):
+        if all((w in tokovi_nn or (len(w) >= 6 and any(t.startswith(w[:-1]) for t in tokovi_nn))) for w in reci):
             pop = int(round((1 - c / st) * 100)) if st > c else 0
             rez.append({"n": naz, "c": c, "d": pop, "p": rad, "u": ""})
     return rez[:60]
@@ -418,6 +418,7 @@ _HRANA_ISKLJUCENJA = {
     "sir": ("testo", "pastet", "pica", "pizza", "cips", "grickalic", "keks", "namaz"),
     "jabuka": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita"),
     "jabuke": ("sok", "napitak", "nektar", "caj", "kasic", "dzem", "kompot", "pita", "ovs", "kasa"),
+    "piletina": ("100g", "100 g", "sos", "pastet", "supa"),
 }
 
 _OCEKIVANA_JM = {
@@ -435,7 +436,7 @@ def _rang_skor_stavke(artikal, upit):
     jc = _jed_cena(artikal.get("n", ""), artikal.get("c", 0))
     cena_merilo = jc[0] if jc else int(artikal.get("c", 0)) * 1000
     je_glavna = any(
-        (i <= 1 and (t == w or (len(w) >= 5 and t.startswith(w[:-1]))))
+        (i <= 1 and (t == w or (len(w) >= 6 and t.startswith(w[:-1]))))
         for w in reci for i, t in enumerate(toks)
     )
     jm_ok = True
