@@ -239,10 +239,26 @@ def _klj_n_fn(s):
     return re.sub(r"[^a-z0-9 ]", "", str(s or "").lower())[:40]
 
 _SATNI_BROJAC_SOBA = {}
+_DNEVNI_GLOBALNI_BROJAC = {"datum": "", "broj": 0}
+
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, **kwargs):
     _txt_low = str(tekst or "").lower()
     if soba_id in (None, 0, 1) and "dobrodošli u radar popusta" not in _txt_low:
         return None
+    if soba_id not in (None, 0, 1):
+        _danas_g = datetime.date.today().isoformat()
+        if _DNEVNI_GLOBALNI_BROJAC["datum"] != _danas_g:
+            _DNEVNI_GLOBALNI_BROJAC["datum"] = _danas_g
+            _DNEVNI_GLOBALNI_BROJAC["broj"] = 0
+        if _DNEVNI_GLOBALNI_BROJAC["broj"] >= 48:
+            return None
+        # Zastita od laznih spajanja cena (maskica vs telefon = -99%, ventil vs guma = -98%)
+        _m_pop = re.search(r"-(\d{2,3})\s*%", _txt_low)
+        if _m_pop:
+            _p_val = int(_m_pop.group(1))
+            _max_doz = 83 if soba_id in (2, 3) else 76
+            if _p_val > _max_doz:
+                return None
     _lnk_low = str(link or "").lower()
     if any(g in _txt_low or g in _lnk_low for g in ("tirendo", "hankook", "dunlop", "bridgestone", "michelin", "continental", "pirelli", "goodyear", "zimske gume", "letnje gume")):
         soba_id = 274

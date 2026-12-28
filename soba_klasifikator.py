@@ -19,6 +19,9 @@ def je_validan_naziv_za_objavu(naziv: str) -> bool:
     return True
 
 def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevana=0) -> int:
+    _n_low = str(naziv or "").lower()
+    if any(w in _n_low for w in ("skafand", "jakna", "jakne", "kaput", "pantalone", "dukseric", "trenerk")):
+        return 2
     if not je_validan_naziv_za_objavu(naziv):
         return 0
     txt = f" {naziv} {kategorija} {radnja} ".lower()
