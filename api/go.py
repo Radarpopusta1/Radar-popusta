@@ -1,6 +1,21 @@
 from http.server import BaseHTTPRequestHandler
 import base64, datetime, json, os, re, urllib.parse, urllib.request
 
+DOGNET_DOMENI = (
+    "shoppster.rs", "gymbeam.rs", "autogume.rs", "tirendo.rs",
+    "anrdoezrs.net", "dpbolvw.net", "jdoqocy.com", "tkqlhce.com", "kqzyfj.com"
+)
+
+def primeni_affiliate(url):
+    u = str(url or "").strip()
+    low = u.lower()
+    if not u.startswith("http"):
+        return "https://t.me"
+    if any(d in low for d in DOGNET_DOMENI) and "a_aid=" not in low and "dognet" not in low:
+        sep = "&" if "?" in u else "?"
+        return f"{u}{sep}a_aid=radarpopusta&utm_source=dognet&utm_medium=affiliate"
+    return u
+
 def ime_radnje(url):
     m = re.search(r"https?://(?:www\.)?([^/]+)", str(url or ""))
     if m:
@@ -11,7 +26,7 @@ def ime_radnje(url):
 def upisi_klik(gh_token, repo, radnja, url):
     if not (gh_token and repo):
         return
-    api_url = "https://api." + f"github.com/repos/{repo}/contents/klikovi_statistika.json"
+    api_url = f"https://github.com{repo}/contents/klikovi_statistika.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json", "User-Agent": "RadarClicks"}
     try:
         req = urllib.request.Request(api_url, headers=headers)
@@ -39,10 +54,9 @@ def upisi_klik(gh_token, repo, radnja, url):
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        target = (qs.get("u") or [""])[0].strip()
+        raw_target = (qs.get("u") or [""])[0].strip()
+        target = primeni_affiliate(raw_target)
         radnja = (qs.get("s") or [""])[0].strip() or ime_radnje(target)
-        if not target.startswith("http"):
-            target = "https://t.me"
 
         gh_token = os.environ.get("GH_TOKEN") or ""
         repo = os.environ.get("GH_REPO") or "radarpopusta1/Radar-popusta"
