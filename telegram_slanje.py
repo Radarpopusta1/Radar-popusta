@@ -96,7 +96,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if soba_id not in GLAVNE_SOBE:
             return _odbij("van_6_soba")
 
-        if not soba_klasifikator.je_validan_naziv_za_objvu(nas_t):
+        if not soba_klasifikator.je_validan_naziv_za_objavu(nas_t):
             return _odbij("los_naslov_smece")
         if soba_klasifikator.je_token_duplikat(nas_t) or baza_analitika.je_poslato_7d(link, tekst):
             return _odbij("duplikat_7d")
