@@ -1099,17 +1099,29 @@ def skeniraj_sa_chromeom(baza):
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-            page = browser.new_page(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
-            for radnja, domen, kat, tag in [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in _preostali_pw]:
-                print(f"Chrome skenira {radnja} ({kat})...")
-                try:
-                    page.goto(f"{domen}{kat}", timeout=8000, wait_until="domcontentloaded")
-                    page.wait_for_timeout(2500)
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight/2);")
-                    page.wait_for_timeout(1500)
-                    izvuci_artikle_univerzalno(page.content(), domen, radnja, tag, baza)
-                except Exception:
-                    pass
+            _ua_pw = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            _stavke_pw = [(_x[0], _x[1], _x[2], _x[3] if len(_x) > 3 else "#akcija") for _x in _preostali_pw]
+            _tabovi = [browser.new_page(user_agent=_ua_pw), browser.new_page(user_agent=_ua_pw)]
+            for _idx_pw in range(0, len(_stavke_pw), 2):
+                _par = _stavke_pw[_idx_pw:_idx_pw + 2]
+                for _ti, (radnja, domen, kat, tag) in enumerate(_par):
+                    print(f"Chrome [2-tab] skenira {radnja} ({kat})...", flush=True)
+                    try:
+                        _tabovi[_ti].goto(f"{domen}{kat}", timeout=8000, wait_until="domcontentloaded")
+                    except Exception:
+                        pass
+                _tabovi[0].wait_for_timeout(1600)
+                for _ti, (radnja, domen, kat, tag) in enumerate(_par):
+                    try:
+                        _tabovi[_ti].evaluate("window.scrollTo(0, document.body.scrollHeight/2);")
+                    except Exception:
+                        pass
+                _tabovi[0].wait_for_timeout(1100)
+                for _ti, (radnja, domen, kat, tag) in enumerate(_par):
+                    try:
+                        izvuci_artikle_univerzalno(_tabovi[_ti].content(), domen, radnja, tag, baza)
+                    except Exception:
+                        pass
             browser.close()
     except Exception as e:
         print(f"Chrome greska: {e}")
