@@ -24138,7 +24138,7 @@
   "https://www.extrasports.com/SRB_rs/patike/331844-new-balance-patike-327": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike 327",
-    "cena": 10999.0,
+    "cena": 9899.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24159,7 +24159,7 @@
   "https://www.extrasports.com/SRB_rs/patike/333964-new-balance-patike-530": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike 530",
-    "cena": 10499.0,
+    "cena": 9449.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24173,7 +24173,7 @@
   "https://www.extrasports.com/SRB_rs/patike/248858-new-balance-patike-mr530": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike MR530",
-    "cena": 9999.0,
+    "cena": 8999.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24201,7 +24201,7 @@
   "https://www.extrasports.com/SRB_rs/patike/318185-new-balance-patike-725": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Patike 725",
-    "cena": 9199.0,
+    "cena": 8279.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24243,7 +24243,7 @@
   "https://www.extrasports.com/SRB_rs/patike/754-nike-patike-air-max-command": {
     "radnja": "Extra Sports",
     "naziv": "NIKE Patike Air Max Command",
-    "cena": 13599.0,
+    "cena": 12239.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -24432,7 +24432,7 @@
   "https://www.extrasports.com/SRB_rs/dukserica/331926-new-balance-dukserica-foggy-daze-1906": {
     "radnja": "Extra Sports",
     "naziv": "NEW BALANCE Dukserica Foggy Daze 1906",
-    "cena": 6499.0,
+    "cena": 5849.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -31198,14 +31198,14 @@
   "https://www.extrasports.com/SRB_rs/patike/289596-kronos-patike-bogy": {
     "radnja": "Extra Sports",
     "naziv": "KRONOS Patike Bogy",
-    "cena": 3099.0,
+    "cena": 2789.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
   "https://www.extrasports.com/SRB_rs/patike/332945-kronos-patike-bogy-ps": {
     "radnja": "Extra Sports",
     "naziv": "KRONOS Patike Bogy PS",
-    "cena": 2799.0,
+    "cena": 2519.1,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -34203,7 +34203,7 @@
   "https://petspot.rs/akvaristika/oprema-za-akvarijume/filteri-i-filtracioni-materijali/330041-zolux-aktivni-ugalj-actikool-1-8l.html": {
     "radnja": "Petspot",
     "naziv": "330041 Zolux Aktivni Ugalj Actikool  1,8l",
-    "cena": 1386.0,
+    "cena": 1980.0,
     "valuta": "RSD",
     "tag": "#akcija"
   },
@@ -42028,15 +42028,15 @@
   },
   "https://www.gamecentar.rs/lego-creator-3in1-snow-adventure-cataclaws-30718.html": {
     "radnja": "Game Centar",
-    "naziv": "POPUST -15%",
+    "naziv": "Lego Creator 3In1 Snow Adventure Cataclaws 30718.Html",
     "cena": 1799.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
   "https://www.gamecentar.rs/lego-star-wars-grogu-s-home-75443.html": {
     "radnja": "Game Centar",
-    "naziv": "POPUST -15%",
-    "cena": 2039.0,
+    "naziv": "Lego Star Wars Grogu S Home 75443.Html",
+    "cena": 2399.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
@@ -44075,7 +44075,7 @@
   "https://www.tehnomanija.rs/bela-tehnika/frizideri/frizideri-sa-jednim-vratima/vox-frizider-sa-jednim-vratima-ks1733e-1272897": {
     "radnja": "Tehnomanija",
     "naziv": "Vox Frizider Sa Jednim Vratima Ks1733E",
-    "cena": 1412.0,
+    "cena": 4182.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
@@ -44138,7 +44138,7 @@
   "https://www.tehnomanija.rs/bela-tehnika/masine-za-sudove/samostojece-masine-za-sudove/vox-masina-za-pranje-sudova-lc7636we-1272901": {
     "radnja": "Tehnomanija",
     "naziv": "Vox Masina Za Pranje Sudova Lc7636We",
-    "cena": 6441.0,
+    "cena": 1412.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
@@ -44659,5 +44659,61 @@
     "cena": 400.0,
     "valuta": "RSD",
     "tag": "#kuca"
+  },
+  "https://matis.rs/numero-viseca-nisa.html": {
+    "radnja": "Matis",
+    "naziv": "Numero Viseca Nisa.Html",
+    "cena": 2190.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://alexandar-cosmetics.com/proizvod/nyx-professional-makeup-ajlajner-marker-epic-ink-glitz-eilg01-tapered-twinkle": {
+    "radnja": "Alexandar Cosmetics",
+    "naziv": "Nyx Professional Makeup Ajlajner Marker Epic Ink Glitz Eilg01 Tapered Twinkle",
+    "cena": 1249.0,
+    "valuta": "RSD",
+    "tag": "#kozmetika"
+  },
+  "https://www.apotekasrbotrade.rs/srpski/proizvod/avene-tolerance-control-krema-40ml-srbotrade": {
+    "radnja": "Apotekasrbotrade",
+    "naziv": "Avene Tolerance Control krema 40ml",
+    "cena": 3400.0,
+    "valuta": "RSD",
+    "tag": "#apoteke #suplementi"
+  },
+  "https://www.apotekasrbotrade.rs/srpski/proizvod/avene-tolerance-hydra-10-fluid-srbotrade": {
+    "radnja": "Apotekasrbotrade",
+    "naziv": "Avene Tolerance Hydra-10 fluid 40ml",
+    "cena": 3175.0,
+    "valuta": "RSD",
+    "tag": "#apoteke #suplementi"
+  },
+  "https://www.okov.rs/sr/proizvodi/garn-solja-za-kafu-iris-zenith-61-sa-tanjiricima-sort-tognana": {
+    "radnja": "Okov Akcije",
+    "naziv": "popust samo preuzimanje Tognana Garn. šolja za kafu Iris Zenith 6/1 sa tanjirićima sort Tognana",
+    "cena": 3199.0,
+    "valuta": "RSD",
+    "tag": "#dom"
+  },
+  "https://www.lisca.rs/grudnjak-bez-zice-destiny-010395sx.html": {
+    "radnja": "Lisca",
+    "naziv": "Grudnjak bez žice »Destiny«",
+    "cena": 4374.0,
+    "valuta": "RSD",
+    "tag": "#patike"
+  },
+  "https://www.kockarium.rs/#Kockarium-72423 Šrek, Magare i Mačak u čizmama": {
+    "radnja": "Kockarium",
+    "naziv": "72423 Šrek, Magare i Mačak u čizmama",
+    "cena": 11512.0,
+    "valuta": "RSD",
+    "tag": "#apoteka"
+  },
+  "https://www.tehnomanija.rs/bela-tehnika/zamrzivaci/horizontalni-zamrzivaci/vox-horizontalni-zamrzivac-cf201e-1272898": {
+    "radnja": "Tehnomanija",
+    "naziv": "Vox Horizontalni Zamrzivac Cf201E",
+    "cena": 5276.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
   }
 }
