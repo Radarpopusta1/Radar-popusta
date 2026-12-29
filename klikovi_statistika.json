@@ -1,5 +1,5 @@
 {
-  "ukupno": 356,
+  "ukupno": 357,
   "po_radnji": {
     "Www": 222,
     "Drive": 3,
@@ -10,7 +10,7 @@
     "Ostalo": 1,
     "Fashionandfriends": 4,
     "Alexandar-cosmetics": 7,
-    "Okov": 3,
+    "Okov": 4,
     "Sportvision": 9,
     "Menda": 2,
     "Apotekajankovic": 1,
@@ -33,6 +33,6 @@
     "2026-12-25": 11,
     "2026-12-26": 5,
     "2026-12-28": 130,
-    "2026-12-29": 41
+    "2026-12-29": 42
   }
 }
