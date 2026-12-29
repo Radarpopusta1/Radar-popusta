@@ -64,7 +64,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         return _odbij("agregator_ili_los_link")
 
     sad_sr = _beograd_sada()
-    if soba_id is not None and (sad_sr.hour >= 23 or sad_sr.hour < 7):
+    if soba_id is not None and (sad_sr.hour >= 22 or sad_sr.hour < 6):
         if soba_id in GLAVNE_SOBE and link:
             baza_analitika.sacuvaj_u_rezervu_12h(soba_id, tekst, link, slika or "")
         return _odbij("tihi_nocni_rezim_sacuvano_u_rez")
