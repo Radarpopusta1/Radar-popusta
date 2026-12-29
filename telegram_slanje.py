@@ -60,7 +60,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if soba_id in PREUSMERI_6_SOBA:
             soba_id = PREUSMERI_6_SOBA[soba_id]
 
-    if link and any(x in lnk_low for x in ("eponuda.com", "mastercard.rs", "najcesca-pitanja", "uslovi-koriscenja", "/#")):
+    if link and any(x in lnk_low for x in ("eponuda.com", "mastercard.rs", "najcesca-pitanja", "uslovi-koriscenja", "/search", "?q=", "pretrazi", "/#")):
         return _odbij("agregator_ili_los_link")
 
     sad_sr = _beograd_sada()
@@ -96,7 +96,9 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if soba_id not in GLAVNE_SOBE:
             return _odbij("van_6_soba")
 
-        if baza_analitika.je_poslato_7d(link, tekst):
+        if not soba_klasifikator.je_validan_naziv_za_objvu(nas_t):
+            return _odbij("los_naslov_smece")
+        if soba_klasifikator.je_token_duplikat(nas_t) or baza_analitika.je_poslato_7d(link, tekst):
             return _odbij("duplikat_7d")
 
         sat_klj = f"{soba_id}_{int(time.time() // 3600)}"
@@ -117,6 +119,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
             m_dom = re.search(r"https?://(?:www\.)?([^/]+)", orig_u)
             izvor = (m_dom.group(1).split(".")[0].capitalize()) if m_dom else "Grupa"
             link = "https://radar-popusta." + "vercel.app/api/go?s=" + urllib.parse.quote(izvor) + "&u=" + urllib.parse.quote(orig_u)
+            tekst = re.sub(r"href='[^']*'", f"href='{link}'", tekst)
 
         baza_analitika.zabelezi_poslato(orig_u, tekst, soba_id)
         lim_mapa[str(soba_id)] = lim_mapa.get(str(soba_id), 0) + 1
@@ -131,6 +134,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
     time.sleep(2.5)
     domen = "api.telegram.org"
     slika = slika or (nadji_sliku_fn(link) if (link and callable(nadji_sliku_fn)) else "")
+    if soba_id is not None and not slika:
+        return _odbij("nema_slike_proizvoda")
     if slika:
         try:
             req_img = urllib.request.Request(slika, headers={"User-Agent": "Mozilla/5.0", "Referer": link or slika})

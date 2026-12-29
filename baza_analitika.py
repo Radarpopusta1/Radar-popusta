@@ -5,7 +5,9 @@ import time
 import sqlite3
 import datetime
 
+import json
 DB_FAJL = "radar.db"
+POSLATI_JSON = "poslati_linkovi.json"
 GLAVNE_SOBE = (2, 3, 4, 5, 6, 9)
 
 def _conn():
@@ -57,20 +59,18 @@ def norm_kljuc_naslova(tekst):
 def je_poslato_7d(link, tekst):
     sad = int(time.time())
     cl = str(link or "").split("?")[0].rstrip("/")
-    cn = norm_kljuc_naslova(tekst)
-    c = _conn()
-    try:
-        if cl:
-            r = c.execute("SELECT 1 FROM poslati_log WHERE kljuc = ? AND ? - ts <= 604800", (f"l:{cl}", sad)).fetchone()
-            if r:
+    cn = norm_kljuc_naslova(tekst)[:34]
+    if os.path.exists(POSLATI_JSON):
+        try:
+            d = json.load(open(POSLATI_JSON, encoding="utf-8"))
+            if isinstance(d, dict):
+                if (cl and sad - int(d.get(f"l:{cl}", 0)) <= 604800) or (len(cn) >= 8 and sad - int(d.get(f"n:{cn}", 0)) <= 604800):
+                    return True
+            elif isinstance(d, list) and ((cl and cl in d) or (len(cn) >= 8 and f"n:{cn}" in d)):
                 return True
-        if len(cn) >= 10:
-            r = c.execute("SELECT 1 FROM poslati_log WHERE kljuc = ? AND ? - ts <= 604800", (f"n:{cn}", sad)).fetchone()
-            if r:
-                return True
-        return False
-    finally:
-        c.close()
+        except Exception:
+            pass
+    return False
 
 def zabelezi_poslato(link, tekst, soba_id):
     sad = int(time.time())
@@ -78,10 +78,19 @@ def zabelezi_poslato(link, tekst, soba_id):
     cn = norm_kljuc_naslova(tekst)
     c = _conn()
     try:
+        d = {}
+        if os.path.exists(POSLATI_JSON):
+            try:
+                raw = json.load(open(POSLATI_JSON, encoding="utf-8"))
+                d = raw if isinstance(raw, dict) else {str(k): sad for k in raw}
+            except Exception:
+                d = {}
         if cl:
-            c.execute("INSERT OR REPLACE INTO poslati_log(kljuc, soba_id, ts) VALUES (?, ?, ?)", (f"l:{cl}", int(soba_id or 0), sad))
-        if len(cn) >= 10:
-            c.execute("INSERT OR REPLACE INTO poslati_log(kljuc, soba_id, ts) VALUES (?, ?, ?)", (f"n:{cn}", int(soba_id or 0), sad))
+            d[f"l:{cl}"] = sad
+        if len(cn) >= 8:
+            d[f"n:{cn[:34]}"] = sad
+        d = {k: v for k, v in d.items() if sad - int(v or 0) <= 604800}
+        json.dump(d, open(POSLATI_JSON, "w", encoding="utf-8"), ensure_ascii=False)
         c.execute("DELETE FROM rezerva_objava WHERE kljuc_link = ? OR kljuc_naslov = ?", (cl, cn))
         c.commit()
     finally:

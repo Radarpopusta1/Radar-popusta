@@ -3,7 +3,7 @@ import re, statistics
 
 SMECE_NAZIVI = (
     "opsirnije", "opširnije", "detaljnije", "pogledaj", "akcija", "sok cena",
-    "šok cena", "kupi odmah", "dodaj u korpu", "nema na stanju", "rasprodato"
+    "šok cena", "kupi odmah", "dodaj u korpu", "nema na stanju", "rasprodato", "proizvodi do", "recenzija", "boja crna", "boja bela", "pretrazi po"
 )
 
 def je_validan_naziv_za_objavu(naziv: str) -> bool:
@@ -55,8 +55,10 @@ def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevan
     if any(w in txt for w in ("posteljina", "jorgan", "jastuk", "dusek", "dušek", "zavesa", "tepih", "stolica", "sto ", "ormar", "polica", "lampa", "luster", "tiganj", "serpa", "šerpa", "lonac", "set nozeva", "set noževa", "tanjir", "case ", "čaše ", "jysk", "ikea", "matis", "stefan tekstil")):
         return 9
 
-    if any(w in txt for w in ("maskara", "puder", "karmin", "ruz za usne", "ruž za usne", "krema za lice", "serum za lice", "sampon", "šampon", "alexandar cosmetics", "fabuspot", "jasmin", "lilly", "dm ", "haljina", "farmerke", "pantalone", "kosulja", "košulja", "torba", "novcanik", "novčanik", "sat ", "naocare", "naočare")):
-        return 9
+    if any(w in txt for w in ("maskara", "puder", "karmin", "ruz za usne", "ruž za usne", "krema za lice", "serum za lice", "sampon", "šampon", "alexandar cosmetics", "fabuspot", "jasmin", "lilly", "dm ")):
+        return 3
+    if any(w in txt for w in ("haljina", "farmerke", "pantalone", "kosulja", "košulja", "torba", "novcanik", "novčanik", "sat ", "naocare", "naočare")):
+        return 2
 
     if any(w in txt for w in ("televizor", "smart tv", "oled", "qled", "samsung", "lg ", "sony", "hisense", "tcl", "telefon", "iphone", "galaxy", "xiaomi", "redmi", "poco", "motorola", "honor", "realme", "ipad", "tablet", "laptop", "macbook", "lenovo", "asus", "acer", "dell", "hp ", "monitor", "tastatura", "mis ", "miš ", "slusalice", "slušalice", "zvucnik", "zvučnik", "jbl", "playstation", "ps5", "xbox", "ves masina", "veš mašina", "frizider", "frižider", "zamrzivac", "zamrzivač", "sporet", "šporet", "rerna", "masina za sudove", "mašina za sudove", "klima uredjaj", "klima uređaj", "usisivac", "usisivač", "pegla", "mikser", "blender", "air fryer", "friteza", "mikrotalasna", "bojler", "gorenje", "beko", "bosch", "candy", "whirlpool", "electrolux", "miele", "alfa plam", "vox", "tesla", "gigatron", "tehnomanija", "ekupi", "ct shop", "bc group")):
         return 6
