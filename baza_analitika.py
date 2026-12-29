@@ -8,7 +8,7 @@ import datetime
 import json
 DB_FAJL = "radar.db"
 POSLATI_JSON = "poslati_linkovi.json"
-GLAVNE_SOBE = (2, 3, 4, 5, 6, 9)
+GLAVNE_SOBE = (2, 3, 4, 5, 6, 8, 9)
 
 def _conn():
     c = sqlite3.connect(DB_FAJL, timeout=15)

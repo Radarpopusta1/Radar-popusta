@@ -55,6 +55,8 @@ def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevan
     if any(w in txt for w in ("posteljina", "jorgan", "jastuk", "dusek", "dušek", "zavesa", "tepih", "stolica", "sto ", "ormar", "polica", "lampa", "luster", "tiganj", "serpa", "šerpa", "lonac", "set nozeva", "set noževa", "tanjir", "case ", "čaše ", "jysk", "ikea", "matis", "stefan tekstil")):
         return 9
 
+    if any(w in txt for w in ("avio karta", "avio-karta", "avionska karta", "let iz", "povratni let", "letovi", "aranzman", "aranžman", "letovanje", "zimovanje", "putovanje", "hotel ", "apartman", "booking", "aviasales", "wizz air", "air serbia", "esim", "yesim")):
+        return 8
     if any(w in txt for w in ("maskara", "puder", "karmin", "ruz za usne", "ruž za usne", "krema za lice", "serum za lice", "sampon", "šampon", "alexandar cosmetics", "fabuspot", "jasmin", "lilly", "dm ")):
         return 3
     if any(w in txt for w in ("haljina", "farmerke", "pantalone", "kosulja", "košulja", "torba", "novcanik", "novčanik", "sat ", "naocare", "naočare")):

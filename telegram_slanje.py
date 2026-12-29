@@ -12,18 +12,18 @@ import baza_analitika
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
 
-GLAVNE_SOBE = (2, 3, 4, 5, 6, 9)
+GLAVNE_SOBE = (2, 3, 4, 5, 6, 8, 9)
 PREUSMERI_6_SOBA = {
-    750: 3, 8: 2, 11: 2, 12: 5, 10: 4, 7: 9, 250: 9, 274: 6, 271: 6, 1188: 6
+    750: 3, 11: 2, 12: 5, 10: 4, 7: 9, 250: 9, 274: 6, 271: 8, 1257: 8, 1188: 6
 }
-DNEVNI_LIMIT_SOBA = {3: 10, 2: 9, 5: 9, 4: 7, 9: 7, 6: 6}
+DNEVNI_LIMIT_SOBA = {3: 10, 2: 9, 5: 9, 4: 7, 9: 7, 6: 6, 8: 5}
 
 _SATNI_BROJAC = {}
 _DNEVNI_GLOBALNI = {"datum": "", "broj": 0}
 RENTGEN_STAT = {
     "primljeno": 0,
-    "poslato": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 9: 0, "general": 0},
-    "dopunjeno_iz_rezerve": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 9: 0},
+    "poslato": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, "general": 0},
+    "dopunjeno_iz_rezerve": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0},
     "odbijeno": {}
 }
 
