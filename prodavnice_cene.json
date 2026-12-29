@@ -44407,5 +44407,19 @@
     "cena": 299.0,
     "valuta": "RSD",
     "tag": "#kuca"
+  },
+  "https://gigatron.rs/proizvod/asusrogstrixg16g614pm-rv169-r9-4711636513432": {
+    "radnja": "Gigatron",
+    "naziv": "Asusrogstrixg16G614Pm Rv169 R9",
+    "cena": 230999.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "https://alexandar-cosmetics.com/proizvod/nyx-professional-makeup-sjaj-za-usne-jelly-job-jelly-frost-02": {
+    "radnja": "Alexandar Cosmetics",
+    "naziv": "Nyx Professional Makeup Sjaj Za Usne Jelly Job Jelly Frost 02",
+    "cena": 1299.0,
+    "valuta": "RSD",
+    "tag": "#kozmetika"
   }
 }
