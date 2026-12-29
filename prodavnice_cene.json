@@ -28605,7 +28605,7 @@
   "https://sinsay.com/#Sinsay-pastelno roze": {
     "radnja": "Sinsay",
     "naziv": "pastelno roze",
-    "cena": 749.0,
+    "cena": 899.0,
     "valuta": "RSD",
     "tag": "#moda"
   },
@@ -44316,5 +44316,96 @@
     "cena": 1197.0,
     "valuta": "RSD",
     "tag": "#akcija"
+  },
+  "https://sinsay.com/#Sinsay-Rebrasti top na bretele": {
+    "radnja": "Sinsay",
+    "naziv": "Rebrasti top na bretele",
+    "cena": 349.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-svetlo žuta": {
+    "radnja": "Sinsay",
+    "naziv": "svetlo žuta",
+    "cena": 599.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Donji deo bikinija brazilian sa sjajnim ": {
+    "radnja": "Sinsay",
+    "naziv": "Donji deo bikinija brazilian sa sjajnim detaljem",
+    "cena": 449.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Donji deo bikinija vezan sa strane": {
+    "radnja": "Sinsay",
+    "naziv": "Donji deo bikinija vezan sa strane",
+    "cena": 599.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Prsluk sa ukrasnim vezivanjem": {
+    "radnja": "Sinsay",
+    "naziv": "Prsluk sa ukrasnim vezivanjem",
+    "cena": 349.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Strukturisana bluza bez rukava": {
+    "radnja": "Sinsay",
+    "naziv": "Strukturisana bluza bez rukava",
+    "cena": 899.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Majica sa mješavinom viskoze": {
+    "radnja": "Sinsay",
+    "naziv": "Majica sa mješavinom viskoze",
+    "cena": 699.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Pletena midi haljina na pruge sa viskozo": {
+    "radnja": "Sinsay",
+    "naziv": "Pletena midi haljina na pruge sa viskozom",
+    "cena": 949.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-svetlo plava": {
+    "radnja": "Sinsay",
+    "naziv": "svetlo plava",
+    "cena": 699.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Ažurirana bluza sa dekorativnim dezenom": {
+    "radnja": "Sinsay",
+    "naziv": "Ažurirana bluza sa dekorativnim dezenom",
+    "cena": 699.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Čipkasta bluza sa kratkim rukavima": {
+    "radnja": "Sinsay",
+    "naziv": "Čipkasta bluza sa kratkim rukavima",
+    "cena": 899.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Pantalone wide leg sa apstraktnim dezeno": {
+    "radnja": "Sinsay",
+    "naziv": "Pantalone wide leg sa apstraktnim dezenom",
+    "cena": 999.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://sinsay.com/#Sinsay-Maska za iPhone 11\\/XR": {
+    "radnja": "Sinsay",
+    "naziv": "Maska za iPhone 11\\/XR",
+    "cena": 299.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
   }
 }
