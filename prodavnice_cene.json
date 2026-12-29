@@ -28605,9 +28605,9 @@
   "https://sinsay.com/#Sinsay-pastelno roze": {
     "radnja": "Sinsay",
     "naziv": "pastelno roze",
-    "cena": 899.0,
+    "cena": 299.0,
     "valuta": "RSD",
-    "tag": "#moda"
+    "tag": "#kuca"
   },
   "https://sinsay.com/#Sinsay-Držač za četkice za zube sa ukrasnim sre": {
     "radnja": "Sinsay",
@@ -30945,8 +30945,8 @@
   },
   "https://www.sinsay.com/rs/sr/bozicna-led-dekoracija-u-obliku-irvasa-644kv-99x": {
     "radnja": "Sinsay",
-    "naziv": "-17% jeftinije za",
-    "cena": 400.0,
+    "naziv": "-32% jeftinije za",
+    "cena": 600.0,
     "valuta": "RSD",
     "tag": "#kuca"
   },
@@ -30994,14 +30994,14 @@
   },
   "https://www.sinsay.com/rs/sr/naduvavajuci-bozicni-ukras-u-obliku-kuglice-015kn-83x": {
     "radnja": "Sinsay",
-    "naziv": "-18% jeftinije za",
-    "cena": 200.0,
+    "naziv": "-33% jeftinije za",
+    "cena": 300.0,
     "valuta": "RSD",
     "tag": "#kuca"
   },
   "https://www.sinsay.com/rs/sr/dekorativni-jastuk-u-obliku-secerne-stapice-025km-mlc": {
     "radnja": "Sinsay",
-    "naziv": "-25% jeftinije za",
+    "naziv": "-33% jeftinije za",
     "cena": 200.0,
     "valuta": "RSD",
     "tag": "#kuca"
@@ -44421,5 +44421,243 @@
     "cena": 1299.0,
     "valuta": "RSD",
     "tag": "#kozmetika"
+  },
+  "https://alexandar-cosmetics.com/proizvod/nyx-professional-makeup-ajlajner-marker-epic-ink-glitz-eigl06-graphite-glitz": {
+    "radnja": "Alexandar Cosmetics",
+    "naziv": "Nyx Professional Makeup Ajlajner Marker Epic Ink Glitz Eigl06 Graphite Glitz",
+    "cena": 1249.0,
+    "valuta": "RSD",
+    "tag": "#kozmetika"
+  },
+  "https://www.apotekasrbotrade.rs/srpski/proizvod/Avene-termalna-izvorska-voda-300-ml": {
+    "radnja": "Apotekasrbotrade",
+    "naziv": "Avene termalna voda 300ml",
+    "cena": 1720.0,
+    "valuta": "RSD",
+    "tag": "#apoteke #suplementi"
+  },
+  "https://www.apotekasrbotrade.rs/srpski/proizvod/Avene-termalna-izvorska-voda-50ml": {
+    "radnja": "Apotekasrbotrade",
+    "naziv": "Avene termalna voda 50ml",
+    "cena": 890.0,
+    "valuta": "RSD",
+    "tag": "#apoteke #suplementi"
+  },
+  "https://www.apotekasrbotrade.rs/srpski/proizvod/avene-tolerance-control-balzam-40ml-srbotrade": {
+    "radnja": "Apotekasrbotrade",
+    "naziv": "Avene Tolerance Control balzam 40ml",
+    "cena": 3200.0,
+    "valuta": "RSD",
+    "tag": "#apoteke #suplementi"
+  },
+  "https://www.sinsay.com/rs/sr/bozicna-dekorativna-biljka-u-saksiji-069jr-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-35% jeftinije za",
+    "cena": 600.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/ukrasna-biljka-bozuri-163ke-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-22% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/metalna-posuda-sa-ruckom-i-natpisom-farmer-s-market-008kn-08x": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/ukrasni-pladanj-u-obliku-lista-572kp-01x": {
+    "radnja": "Sinsay",
+    "naziv": "-22% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/pamucni-peskiri-za-ruke-sa-bozicnim-motivom-2-pack-764kr-33x": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/jastuk-sa-bozicnim-motivom-470fu-01x": {
+    "radnja": "Sinsay",
+    "naziv": "-44% jeftinije za",
+    "cena": 350.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/bozicna-snezna-kugla-s-melodijom-966gh-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 400.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/bozicni-otirac-sa-natpisom-holidays-307kl-77x": {
+    "radnja": "Sinsay",
+    "naziv": "-40% jeftinije za",
+    "cena": 120.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/dekorativna-jastuk-u-obliku-bundeve-sa-leopardovim-printom-010km-84x": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 300.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/kutija-za-odlaganje-u-obliku-srca-153lx-99x": {
+    "radnja": "Sinsay",
+    "naziv": "-22% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/dekorativna-biljka-u-saksiji-257kq-gld": {
+    "radnja": "Sinsay",
+    "naziv": "-20% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/zamena-za-mop-374kr-08x": {
+    "radnja": "Sinsay",
+    "naziv": "-25% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/pletena-zidna-polica-u-obliku-narandze-330jm-88x": {
+    "radnja": "Sinsay",
+    "naziv": "-20% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/naduvavajuci-bozicni-ukras-u-obliku-kuglice-015kn-79x": {
+    "radnja": "Sinsay",
+    "naziv": "-32% jeftinije za",
+    "cena": 300.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/dekorativni-jastuk-sa-motivom-cirkusa-248kl-01x": {
+    "radnja": "Sinsay",
+    "naziv": "-20% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/tapacirani-tabure-sa-ukrasnim-dugmadima-218kt-09x": {
+    "radnja": "Sinsay",
+    "naziv": "-20% jeftinije za",
+    "cena": 500.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/led-nocna-lampa-sa-talasastim-abazurom-587hk-02x": {
+    "radnja": "Sinsay",
+    "naziv": "-41% jeftinije za",
+    "cena": 650.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/beleznica-2-pack-363fv-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-33% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/jednobojno-cebe-sa-resama-767fu-22x": {
+    "radnja": "Sinsay",
+    "naziv": "-20% jeftinije za",
+    "cena": 300.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/dekorativni-jastuk-valjak-630go-80x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/mobilni-regal-na-tockicima-sa-policama-007hc-08x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 400.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/plisana-igracka-za-psa-sa-pistaljkom-843ia-80x": {
+    "radnja": "Sinsay",
+    "naziv": "-22% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/zidni-ukras-872gn-88x": {
+    "radnja": "Sinsay",
+    "naziv": "-25% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/cebe-sa-motivom-medvedica-008go-88x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/tapacirani-zidni-panel-143jl-05x": {
+    "radnja": "Sinsay",
+    "naziv": "-15% jeftinije za",
+    "cena": 100.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/rebrasti-drzac-za-cetkice-za-zube-772jw-08x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 50.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/cebe-peppa-pig-913ec-03x": {
+    "radnja": "Sinsay",
+    "naziv": "-22% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/stolnjak-sa-cvetnim-motivom-124jj-mlc": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 150.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/led-lamp-231le-02x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 200.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://www.sinsay.com/rs/sr/table-695gp-99x": {
+    "radnja": "Sinsay",
+    "naziv": "-17% jeftinije za",
+    "cena": 400.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
   }
 }
