@@ -1,3 +1,4 @@
+import statistics
 import skeneri
 import telegram_slanje
 import random
@@ -1636,22 +1637,39 @@ try:
                 _novo_rez.append(_it)
             _bt["_rezerva_ponuda_48h"] = _novo_rez[-120:]
 
-        # RENTGEN MOTOR: Garantovane dnevne top ponude iz radar_indeks.json (po 1 u svaku od 6 glavnih soba)
+        # RENTGEN MOTOR: Direktne prodavnice + reper pravilo (<= min_eponuda + 4% i popust vs trzisna medijana)
         _rentgen = {"kandidati": 0, "odbijeno_filter": 0, "odbijeno_limit_ili_duplikat": 0, "poslato_po_sobi": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 9: 0}}
         if os.path.exists("radar_indeks.json"):
             _ukupno_danas = sum(int(v) for v in _dn_t.values())
             if _ukupno_danas < 48:
-                _ind_p = json.load(open("radar_indeks.json", encoding="utf-8"))
-                _lista_ind = list(_ind_p.get("proizvodi") if isinstance(_ind_p, dict) else _ind_p)
+                _trziste_ref = {}
+                for _lk_r, _iv_r in _bt.items():
+                    if isinstance(_iv_r, dict) and _iv_r.get("naziv"):
+                        _k_r = re.sub(r"[^a-z0-9čćžšđ]+", " ", _iv_r["naziv"].lower()).strip()[:28]
+                        _c_r = float(_iv_r.get("cena") or 0)
+                        _s_r = float(_iv_r.get("stara_cena") or 0)
+                        if len(_k_r) >= 10 and _c_r > 0:
+                            _trziste_ref.setdefault(_k_r, []).append(_c_r)
+                            if _s_r > _c_r:
+                                _trziste_ref[_k_r].append(_s_r)
+                _lista_ind = []
+                _vidjeni_modeli = set()
                 for _lk_b, _iv_b in _bt.items():
                     if isinstance(_iv_b, dict) and _lk_b.startswith("http") and "eponuda.com" not in _lk_b.lower() and _iv_b.get("naziv"):
-                        _lista_ind.append({
-                            "n": _iv_b.get("naziv", ""),
-                            "p": _iv_b.get("radnja", "Web Shop"),
-                            "l": _lk_b,
-                            "c": _iv_b.get("cena", 0),
-                            "s": _iv_b.get("stara_cena", 0),
-                        })
+                        _c_cur = float(_iv_b.get("cena") or 0)
+                        _k_b = re.sub(r"[^a-z0-9čćžšđ]+", " ", _iv_b["naziv"].lower()).strip()[:28]
+                        if _k_b in _vidjeni_modeli:
+                            continue
+                        _c_lst = _trziste_ref.get(_k_b, [])
+                        _s_cur = float(_iv_b.get("stara_cena") or 0)
+                        if _c_cur >= 120 and len(_c_lst) >= 2:
+                            _min_ep = min(_c_lst)
+                            _med_ep = statistics.median(_c_lst)
+                            if _c_cur <= _min_ep * 1.04 and _med_ep > _c_cur * 1.15:
+                                _s_cur = max(_s_cur, _med_ep)
+                        if _c_cur > 0 and _s_cur > _c_cur:
+                            _vidjeni_modeli.add(_k_b)
+                            _lista_ind.append({"n": _iv_b.get("naziv", ""), "p": _iv_b.get("radnja", "Web Shop"), "l": _lk_b, "c": _c_cur, "s": _s_cur})
                 _pravi = []
                 _zabranjeno_rez = ("ценовниц", "cenovnic", "jeftinije za", "kategorij", "promocij", "kesica", "vaucer", "poklon kartic")
                 for _x in _lista_ind:
