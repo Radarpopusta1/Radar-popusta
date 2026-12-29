@@ -1,5 +1,5 @@
 {
-  "ukupno": 350,
+  "ukupno": 351,
   "po_radnji": {
     "Www": 222,
     "Drive": 3,
@@ -18,7 +18,7 @@
     "Coolshop": 1,
     "Ikea": 2,
     "Apotekaonline": 1,
-    "Gamecentar": 1,
+    "Gamecentar": 2,
     "Fabuspot": 1,
     "Apotekasrbotrade": 1
   },
@@ -33,6 +33,6 @@
     "2026-12-25": 11,
     "2026-12-26": 5,
     "2026-12-28": 130,
-    "2026-12-29": 35
+    "2026-12-29": 36
   }
 }
