@@ -30576,7 +30576,7 @@
   "https://www.buzzsneakers.rs/dukserica/400023-dot-dukserica-ladies": {
     "radnja": "Buzz",
     "naziv": "DOT Dukserica Ladies",
-    "cena": 5999.0,
+    "cena": 3999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -44715,5 +44715,33 @@
     "cena": 5276.0,
     "valuta": "RSD",
     "tag": "#tehnika"
+  },
+  "https://www.coolshop.rs/beko-masina-za-pranje-sudova-bdfn26530x": {
+    "radnja": "Coolshop",
+    "naziv": "Beko Mašina za pranje sudova BDFN26530X",
+    "cena": 38999.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-caven-iii-1.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Caven iii",
+    "cena": 6239.0,
+    "valuta": "RSD",
+    "tag": "#patike"
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-r78-lightwind.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma R78 lightwind",
+    "cena": 5039.0,
+    "valuta": "RSD",
+    "tag": "#patike"
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-fade-lt-2.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Fade lt",
+    "cena": 8399.0,
+    "valuta": "RSD",
+    "tag": "#patike"
   }
 }
