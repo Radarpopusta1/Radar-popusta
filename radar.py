@@ -1058,29 +1058,38 @@ def skeniraj_sa_chromeom(baza):
                         _svi_pw_i_json.append((_p_it["radnja"], _p_it["domen"], _p_it["putanja"], _p_it.get("tag", "#akcija")))
         except Exception:
             pass
-        for _item in _svi_pw_i_json:
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        _baza_lock = threading.Lock()
+        def _skeniraj_jednu_prodavnicu(_item):
             radnja, domen, kat, tag = (_item[0], _item[1], _item[2], _item[3] if len(_item) > 3 else "#akcija")
             try:
+                _ses = _c_chr.Session()
                 for _pg in range(1, 5):
                     _sep_q = "&" if "?" in kat else "?"
                     _url_pg = f"{domen}{kat}" if _pg == 1 else f"{domen}{kat}{_sep_q}page={_pg}"
-                    _res_c = _c_chr.get(_url_pg, impersonate="chrome", timeout=10)
+                    _res_c = _ses.get(_url_pg, impersonate="chrome", timeout=10)
                     if _res_c.status_code == 200 and len(_res_c.text) > 15000 and ("RSD" in _res_c.text or "din" in _res_c.text.lower() or "price" in _res_c.text.lower()):
-                        _pre_str = len(baza)
-                        izvuci_artikle_univerzalno(_res_c.text, domen, radnja, tag, baza)
-                        _novih_na_str = len(baza) - _pre_str
+                        with _baza_lock:
+                            _pre_str = len(baza)
+                            izvuci_artikle_univerzalno(_res_c.text, domen, radnja, tag, baza)
+                            _novih_na_str = len(baza) - _pre_str
                         if _pg == 1:
-                            print(f"curl_cffi skenira {radnja} ({kat}) -> str.1: +{_novih_na_str} art.", flush=True)
+                            print(f"curl_cffi [8x] {radnja} ({kat}) -> str.1: +{_novih_na_str} art.", flush=True)
                         elif _novih_na_str == 0:
                             break
                         else:
-                            print(f"  + {radnja} str.{_pg}: +{_novih_na_str} art.", flush=True)
+                            print(f" + {radnja} str.{_pg}: +{_novih_na_str} art.", flush=True)
                     else:
                         if _pg == 1:
-                            _preostali_pw.append(_item)
+                            with _baza_lock:
+                                _preostali_pw.append(_item)
                         break
             except Exception:
-                _preostali_pw.append(_item)
+                with _baza_lock:
+                    _preostali_pw.append(_item)
+        with ThreadPoolExecutor(max_workers=8) as _pool_cffi:
+            list(_pool_cffi.map(_skeniraj_jednu_prodavnicu, _svi_pw_i_json))
     except Exception:
         _preostali_pw = list(PLAYWRIGHT_SAJTOVI)
     if not _preostali_pw:
