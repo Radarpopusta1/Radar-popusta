@@ -1,5 +1,5 @@
 {
-  "ukupno": 361,
+  "ukupno": 362,
   "po_radnji": {
     "Www": 222,
     "Drive": 3,
@@ -14,7 +14,7 @@
     "Sportvision": 10,
     "Menda": 2,
     "Apotekajankovic": 1,
-    "Ogistra-nutrition-shop": 2,
+    "Ogistra-nutrition-shop": 3,
     "Coolshop": 1,
     "Ikea": 3,
     "Apotekaonline": 1,
@@ -34,6 +34,6 @@
     "2026-12-25": 11,
     "2026-12-26": 5,
     "2026-12-28": 130,
-    "2026-12-29": 46
+    "2026-12-29": 47
   }
 }
