@@ -134,7 +134,7 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
     time.sleep(2.5)
     domen = "api.telegram.org"
     slika = slika or (nadji_sliku_fn(link) if (link and callable(nadji_sliku_fn)) else "")
-    if soba_id is not None and not slika:
+    if soba_id is not None and soba_id != 8 and not slika:
         return _odbij("nema_slike_proizvoda")
     if slika:
         try:
