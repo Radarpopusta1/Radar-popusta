@@ -12,18 +12,18 @@ import baza_analitika
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
 
-GLAVNE_SOBE = (2, 3, 4, 5, 6, 8, 9)
+GLAVNE_SOBE = (2, 3, 4, 5, 6, 7, 8, 9, 250, 271, 274, 1188)
 PREUSMERI_6_SOBA = {
-    750: 3, 11: 2, 12: 5, 10: 4, 7: 9, 250: 9, 274: 6, 271: 8, 1257: 8, 1188: 6
+    750: 274, 11: 2, 10: 7, 12: 5, 1257: 8
 }
-DNEVNI_LIMIT_SOBA = {3: 10, 2: 9, 5: 9, 4: 7, 9: 7, 6: 6, 8: 5}
+DNEVNI_LIMIT_SOBA = {2: 6, 3: 6, 4: 5, 5: 6, 6: 6, 7: 5, 8: 5, 9: 6, 250: 6, 271: 5, 274: 5, 1188: 5}
 
 _SATNI_BROJAC = {}
 _DNEVNI_GLOBALNI = {"datum": "", "broj": 0}
 RENTGEN_STAT = {
     "primljeno": 0,
-    "poslato": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, "general": 0},
-    "dopunjeno_iz_rezerve": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0},
+    "poslato": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 250: 0, 271: 0, 274: 0, 1188: 0, "general": 0},
+    "dopunjeno_iz_rezerve": {2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 250: 0, 271: 0, 274: 0, 1188: 0},
     "odbijeno": {}
 }
 
@@ -96,7 +96,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         if soba_id not in GLAVNE_SOBE:
             return _odbij("van_6_soba")
 
-        if not soba_klasifikator.je_validan_naziv_za_objavu(nas_t):
+        cist_naslov = re.sub(r"^[^a-zA-Z0-9čćžšđČĆŽŠĐ]*-?\d+\s*%\s*\|\s*", "", nas_t).strip()
+        if not soba_klasifikator.je_validan_naziv_za_objavu(cist_naslov):
             return _odbij("los_naslov_smece")
         if soba_klasifikator.je_token_duplikat(nas_t) or baza_analitika.je_poslato_7d(link, tekst):
             return _odbij("duplikat_7d")

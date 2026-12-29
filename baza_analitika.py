@@ -6,7 +6,7 @@ import time
 
 POSLATI_JSON = "poslati_linkovi.json"
 REZERVA_JSON = "rezerva_12h.json"
-GLAVNE_SOBE = (2, 3, 4, 5, 6, 8, 9)
+GLAVNE_SOBE = (2, 3, 4, 5, 6, 7, 8, 9, 250, 271, 274, 1188)
 
 def _ucitaj_json(putanja, podrazumevano):
     if os.path.exists(putanja):

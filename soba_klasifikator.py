@@ -3,7 +3,7 @@ import re, statistics
 
 SMECE_NAZIVI = (
     "opsirnije", "opširnije", "detaljnije", "pogledaj", "akcija", "sok cena",
-    "šok cena", "kupi odmah", "dodaj u korpu", "nema na stanju", "rasprodato", "proizvodi do", "recenzija", "boja crna", "boja bela", "pretrazi po"
+    "šok cena", "kupi odmah", "dodaj u korpu", "nema na stanju", "rasprodato", "proizvodi do", "recenzija", "boja crna", "boja bela", "pretrazi po", "preporuka popust"
 )
 
 def je_validan_naziv_za_objavu(naziv: str) -> bool:
@@ -17,6 +17,33 @@ def je_validan_naziv_za_objavu(naziv: str) -> bool:
     if ">>>" in str(naziv) or "<<<" in str(naziv):
         return False
     return True
+
+def _mapiraj_12_soba(txt, trenutna):
+    if any(w in txt for w in ("solun", "grcka", "grčka", "letovanje", "zimovanje", "aranzman", "aranžman", "noci", "noći", "hotel", "kontiki", "argus", "travelland", "filip travel")):
+        return 8
+    if any(w in txt for w in ("guma", "gume", "bridgestone", "kleber", "barum", "michelin", "tirendo", "autogume", "akumulator", "motorno ulje", "brisaci", "brisači")):
+        return 271
+    if any(w in txt for w in ("brusilica", "busilica", "bušilica", "testera", "kosilica", "trimmer", "trimer", "alat", "woby", "okov", "basta", "bašta", "saksija")):
+        return 1188
+    if any(w in txt for w in ("apoteka", "vitamin", "magnezijum", "probiotik", "lek ", "kapsule za", "jankovic", "benu", "srbotrade", "lilly apoteka")):
+        return 274
+    if any(w in txt for w in ("parfem", "toaletna voda", "krema", "serum", "maskara", "puder", "karmin", "paleta senki", "cetkica za zube", "četkica za zube", "oral-b", "jasmin", "alexandar cosmetics", "fabuspot", "dm ")):
+        return 3
+    if any(w in txt for w in ("igracka", "igračka", "plisana", "plišana", "lego", "lutka", "tricikl", "gejming", "gaming", "ps5", "nintendo", "switch", "fc27", "game centar", "games rs", "dexy")):
+        return 7
+    if any(w in txt for w in ("pelene", "kolica", "bebi", "bebe", "menda", "aksa")):
+        return 4
+    if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "sport vision", "extra sports", "buzz", "intersport", "run n more", "n sport")):
+        return 2
+    if any(w in txt for w in ("haljina", "farmerke", "kosulja", "košulja", "majica", "dukserica", "jakna", "carape", "čarape", "sorts", "šorts", "sinsay", "fashion & friends")):
+        return 9
+    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "tiganj", "serpa", "šerpa", "tanjir", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "friteza", "aparat za kafu")):
+        return 250
+    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
+        return 5
+    if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalice", "slušalice", "tastatura", "monitor", "gigatron", "tehnomanija", "computerland", "atom")):
+        return 6
+    return trenutna
 
 def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevana=0) -> int:
     _n_low = str(naziv or "").lower()

@@ -180,14 +180,7 @@ def _proveri_naucni_prag(soba, naslov, stara, nova):
         return (pop >= 20 and ust >= 1500) or (pop >= 20 and ust >= 4500)
     return pop >= 20 and ust >= 1200
 
-_PREUSMERI_6_SOBA = {
-    750: 3,               # Apoteka i suplementi -> Lepota, Parfemi & Apoteka (Soba 3)
-    8: 2, 11: 2,          # Sport i obuca -> Moda, Obuca & Sport (Soba 2)
-    12: 5,                # Ljubimci -> Marketi, Hrana & Hemija (Soba 5)
-    10: 4,                # Igracke -> Bebe, Deca & Igracke (Soba 4)
-    7: 9, 250: 9,         # Kuhinja, mali aparati i dom -> Kuca, Kuhinja & Mali aparati (Soba 9)
-    274: 6, 271: 6        # Auto i alati -> Tehnika, Auto & Alati (Soba 6)
-}
+_PREUSMERI_6_SOBA = {750: 274, 11: 2, 10: 7, 12: 5, 1257: 8}
 DNEVNI_LIMIT_SOBA = {3: 10, 2: 9, 5: 9, 4: 7, 9: 7, 6: 6}
 
 def _proveri_istoriju_i_limit(tekst, soba_id, link):
@@ -1726,7 +1719,7 @@ try:
                     _sid = int(soba_klasifikator.odredi_sobu(_naz, _rad, _rad, 6))
                     if _sid in _PREUSMERI_6_SOBA:
                         _sid = _PREUSMERI_6_SOBA[_sid]
-                    if _sid not in (2, 3, 4, 5, 6, 9) or _sid in _iskoriscene_sobe:
+                    if _sid not in (2, 3, 4, 5, 6, 7, 8, 9, 250, 271, 274, 1188) or _sid in _iskoriscene_sobe:
                         continue
                     _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n✅ Akcijska cena: <b>{int(_cn):,} RSD</b>\n❌ Redovna cena: <s>{int(_cs):,} RSD</s>\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
                     if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk):
