@@ -77313,5 +77313,37 @@
         4679.0
       ]
     ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-fade-nitro-tr--1.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Fade nitro tr+",
+    "cena": 13599.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        13599.0
+      ]
+    ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-club-pro.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Club pro",
+    "cena": 5099.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        5099.0
+      ]
+    ]
+  },
+  "_dnevno_soba_2026-12-30": {
+    "2": 1,
+    "9": 1,
+    "3": 1,
+    "274": 1
   }
 }
