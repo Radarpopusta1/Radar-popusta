@@ -92,7 +92,7 @@ def pokreni():
 
                 if nova <= 0:
                     continue
-                soba, tag = odredi_sobu(naslov, kat, def_soba)
+                soba = odredi_sobu(naslov, kat, "", def_soba); tag = "#akcija"
                 kljuc = f"{radnja}:{naslov[:45]}:{int(nova)}"
                 if kljuc in poslato:
                     continue

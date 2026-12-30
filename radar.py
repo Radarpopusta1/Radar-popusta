@@ -1752,6 +1752,5 @@ except Exception as _ex_kraj:
 try:
     import importlib, marketi_i_apoteke as _mia_kraj
     importlib.reload(_mia_kraj)
-    _mia_kraj.pokreni()
 except Exception as _ex_mia_kraj:
     print(f"Dognet XML napomena: {_ex_mia_kraj}", flush=True)

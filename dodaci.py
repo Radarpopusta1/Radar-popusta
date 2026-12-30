@@ -268,7 +268,7 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                         f"✅ Cena: <b>{int(round(nova)):,} RSD</b>\n"
                         f"👉 <a href=\"{link}\">Pogledaj ponudu</a>"
                     ).replace(",", ".")
-                if pod.get("uid"):
+                if isinstance(pod, dict) and pod.get("uid"):
                     _posalji_dm(pod["uid"], txt)
                 pod.setdefault("poslato", []).append(link)
             pod["krug"] = pod.get("krug", 0) + 1
