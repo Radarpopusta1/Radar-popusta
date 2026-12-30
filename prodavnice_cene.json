@@ -63886,13 +63886,13 @@
   "https://www.obucametro.rs/muska-komplet-trenerka/93330-komplet-trenerka-crna": {
     "radnja": "Metro Obuca",
     "naziv": "Komplet trenerka, crna",
-    "cena": 2290.0,
+    "cena": 1990.0,
     "valuta": "RSD",
     "tag": "#patike",
     "ist": [
       [
         "2026-12-30",
-        2290.0
+        1990.0
       ]
     ]
   },
@@ -77246,6 +77246,71 @@
       [
         "2026-12-30",
         2156.0
+      ]
+    ]
+  },
+  "https://petspot.rs/psi/oprema-za-pse/oprema-za-transport/amiplay-basic-torba-l-grafit-42x26x30cm.html": {
+    "radnja": "Petspot",
+    "naziv": "Amiplay Basic Torba L Grafit 42x26x30cm",
+    "cena": 2415.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        2415.0
+      ]
+    ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-st-runner-v4-l-2.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma St runner v4 l",
+    "cena": 5459.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        5459.0
+      ]
+    ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-shuffle-perf.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Shuffle perf",
+    "cena": 3600.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        3600.0
+      ]
+    ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-club-pro-og-1.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Club pro og",
+    "cena": 4679.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        4679.0
+      ]
+    ]
+  },
+  "https://www.n-sport.net/lifestyle-patike/muske-patike-puma-club-pro-og.html": {
+    "radnja": "N Sport",
+    "naziv": "Muške patike Puma Club pro og",
+    "cena": 4679.0,
+    "valuta": "RSD",
+    "tag": "#patike",
+    "ist": [
+      [
+        "2026-12-30",
+        4679.0
       ]
     ]
   }
