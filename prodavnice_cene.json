@@ -77358,5 +77358,70 @@
         10149.0
       ]
     ]
+  },
+  "https://petspot.rs/macke/oprema-za-macke/grebalice-i-penjalice/504124gri-zolux-city-cat-2-grebalica-siva-45x59x97cm.html": {
+    "radnja": "Petspot",
+    "naziv": "504124GRI Zolux City Cat 2 Grebalica 45x59x97cm Sivi",
+    "cena": 11560.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        11560.0
+      ]
+    ]
+  },
+  "https://petspot.rs/macke/oprema-za-macke/grebalice-i-penjalice/504124bei-zolux-city-cat-2-grebalica-bez-45x59x97cm.html": {
+    "radnja": "Petspot",
+    "naziv": "504124BEI Zolux City Cat 2 Grebalica 45x59x97cm Bež",
+    "cena": 11560.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        11560.0
+      ]
+    ]
+  },
+  "https://petspot.rs/akvaristika/oprema-za-akvarijume/akvarijumi-i-postolja/307211-zolux-akvarijum-idro-max-72-sivi-63x35x47cm.html": {
+    "radnja": "Petspot",
+    "naziv": "307211 Zolux Akvarijum Idro Max 72 Sivi 63x35x47cm",
+    "cena": 20930.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        20930.0
+      ]
+    ]
+  },
+  "https://petspot.rs/akvaristika/oprema-za-akvarijume/akvarijumi-i-postolja/307211-zolux-akvarijum-idro-max-72-beli-63x35x47cm.html": {
+    "radnja": "Petspot",
+    "naziv": "307211 Zolux Akvarijum Idro Max 72 Beli 63x35x47cm",
+    "cena": 20930.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        20930.0
+      ]
+    ]
+  },
+  "https://petspot.rs/teraristika/oprema-za-terarijume/terarijumi-i-postolja/309520-zolux-terarijum-karapas-terra-60pro-60x30x25cm.html": {
+    "radnja": "Petspot",
+    "naziv": "309520 Zolux Terarijum Karapas Terra 60pro 60x30x25cm",
+    "cena": 4820.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        4820.0
+      ]
+    ]
   }
 }
