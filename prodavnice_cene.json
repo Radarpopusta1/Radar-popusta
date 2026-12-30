@@ -32485,7 +32485,7 @@
   "https://www.buzzsneakers.rs/dukserica/352118-nike-dukserica-woven-shox": {
     "radnja": "Buzz",
     "naziv": "NIKE Dukserica Woven Shox",
-    "cena": 6999.0,
+    "cena": 12999.0,
     "valuta": "RSD",
     "tag": "#sport"
   },
@@ -40139,7 +40139,7 @@
   "https://www.apotekajankovic.rs/philips-sonicna-elektricna-cetkica-za-zube-hx3651-11": {
     "radnja": "Jankovic Apoteka",
     "naziv": "PHILIPS SONIČNA ELEKTRIČNA ČETKICA ZA ZUBE HX3651/11",
-    "cena": 4943.25,
+    "cena": 4399.0,
     "valuta": "RSD",
     "tag": "#apoteka"
   },
@@ -44075,7 +44075,7 @@
   "https://www.tehnomanija.rs/bela-tehnika/frizideri/frizideri-sa-jednim-vratima/vox-frizider-sa-jednim-vratima-ks1733e-1272897": {
     "radnja": "Tehnomanija",
     "naziv": "Vox Frizider Sa Jednim Vratima Ks1733E",
-    "cena": 4182.0,
+    "cena": 1412.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
@@ -44138,7 +44138,7 @@
   "https://www.tehnomanija.rs/bela-tehnika/masine-za-sudove/samostojece-masine-za-sudove/vox-masina-za-pranje-sudova-lc7636we-1272901": {
     "radnja": "Tehnomanija",
     "naziv": "Vox Masina Za Pranje Sudova Lc7636We",
-    "cena": 1412.0,
+    "cena": 6441.0,
     "valuta": "RSD",
     "tag": "#tehnika"
   },
@@ -44743,5 +44743,33 @@
     "cena": 8399.0,
     "valuta": "RSD",
     "tag": "#patike"
+  },
+  "https://sinsay.com/#Sinsay-zlatno braon": {
+    "radnja": "Sinsay",
+    "naziv": "zlatno braon",
+    "cena": 399.0,
+    "valuta": "RSD",
+    "tag": "#kuca"
+  },
+  "https://gigatron.rs/proizvod/asus-tuf-gaming-a15-4711636175531": {
+    "radnja": "Gigatron",
+    "naziv": "Asus Tuf Gaming A15",
+    "cena": 109999.0,
+    "valuta": "RSD",
+    "tag": "#tehnika"
+  },
+  "https://sinsay.com/#Sinsay-Pamučna majica sa zodijačkim printom": {
+    "radnja": "Sinsay",
+    "naziv": "Pamučna majica sa zodijačkim printom",
+    "cena": 699.0,
+    "valuta": "RSD",
+    "tag": "#moda"
+  },
+  "https://alexandar-cosmetics.com/proizvod/nyx-professional-makeup-tecni-mat-ruz-za-usne-lip-lingerie-lxxl-pushd-up-15": {
+    "radnja": "Alexandar Cosmetics",
+    "naziv": "Nyx Professional Makeup Tecni Mat Ruz Za Usne Lip Lingerie Lxxl Pushd Up 15",
+    "cena": 1012.0,
+    "valuta": "RSD",
+    "tag": "#kozmetika"
   }
 }
