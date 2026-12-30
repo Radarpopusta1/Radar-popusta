@@ -181,6 +181,8 @@ def pokreni_dodatke(TOKEN, posalji_telegram, skini_stranicu, novi_podaci):
                 continue
             nl = (naz + " " + rad).lower()
             for klj_z, pod, tr, reci in aktivni:
+                if not isinstance(pod, dict):
+                    continue
                 if link not in pod.get("poslato", []) and all(w in nl for w in reci):
                     is_aff = any(a in (link + " " + rad).lower() for a in aff_imena)
                     pop = int(round(((stara - nova) / stara) * 100)) if stara > nova else int(info.get("popust", 0) or 0)
