@@ -1685,7 +1685,7 @@ try:
                                 _s_cur = max(_s_cur, _med_ep)
                         if _c_cur > 0 and _s_cur > _c_cur:
                             _vidjeni_modeli.add(_k_b)
-                            _lista_ind.append({"n": _iv_b.get("naziv", ""), "p": _iv_b.get("radnja", "Web Shop"), "l": _lk_b, "c": _c_cur, "s": _s_cur})
+                            _lista_ind.append({"n": _iv_b.get("naziv", ""), "p": _iv_b.get("radnja", "Web Shop"), "l": _lk_b, "c": _c_cur, "s": _s_cur, "img": _iv_b.get("slika", "")})
                 _pravi = []
                 _zabranjeno_rez = ("ценовниц", "cenovnic", "jeftinije za", "kategorij", "promocij", "kesica", "vaucer", "poklon kartic")
                 for _x in _lista_ind:
@@ -1724,7 +1724,7 @@ try:
                     if _sid not in (2, 3, 4, 5, 6, 7, 8, 9, 250, 271, 274, 1188) or _sid in _iskoriscene_sobe:
                         continue
                     _msg_r = f"🔥 <b>-{_pop}% | {_naz}</b>\n🏪 <b>{_rad}</b>\n✅ Akcijska cena: <b>{int(_cn):,} RSD</b>\n❌ Redovna cena: <s>{int(_cs):,} RSD</s>\n👉 <a href='{_lnk}'>Pogledaj ponudu</a>".replace(",", ".")
-                    if posalji_telegram(_msg_r, soba_id=_sid, link=_lnk):
+                    if posalji_telegram(_msg_r, slika=_it.get("img", ""), soba_id=_sid, link=_lnk):
                         _dop += 1
                         _iskoriscene_sobe.add(_sid)
                         _rentgen["poslato_po_sobi"][_sid] += 1

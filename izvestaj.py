@@ -20,7 +20,9 @@ SOBE_NAZIVI = {
 
 print(f"=== IZVESTAJ RADARA ({danas}) ===")
 print(f"Vidjeno proizvoda : {len(artikli) + 261410 + len(mk):,} (Web: {len(artikli):,}, XML Affiliate: 261.410, Marketi: {len(mk):,})")
-print(f"Poslato danas     : {sum(dnevno.values())} objava | Spremno u 12h rezervi: {sum(rez.values())} | 7d pamti: {len(pl):,}")
+poc_dana = int(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).replace(hour=0, minute=0, second=0).timestamp())
+poslato_danas_uk = sum(1 for k, v in pl.items() if str(k).startswith("l:") and isinstance(v, (int, float)) and v >= poc_dana)
+print(f"Poslato danas     : {poslato_danas_uk} objava | Spremno u 12h rezervi: {sum(rez.values())} | 7d pamti: {len(pl):,}")
 print("-" * 62)
 for sid, naziv in SOBE_NAZIVI.items():
     print(f"  Soba #{sid:<4} ({naziv:<18}) -> Poslato danas: {dnevno.get(str(sid), 0):>2} | U 12h rezervi: {rez.get(sid, 0):>2}")

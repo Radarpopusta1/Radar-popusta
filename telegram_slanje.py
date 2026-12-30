@@ -44,6 +44,7 @@ def ispisi_rentgen():
     )
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=None, **kwargs):
+    tekst = re.sub(r"\bpopust samo preuzimanje\s*", "", str(tekst or ""), flags=re.IGNORECASE)
     RENTGEN_STAT["primljeno"] += 1
     baza_analitika.ocisti_isteklo()
     tekst = re.sub(r"(?:^|\s)#[A-Za-zČĆŽŠĐčćžšđ0-9_]+", "", str(tekst or "")).strip()

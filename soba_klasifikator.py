@@ -7,6 +7,8 @@ SMECE_NAZIVI = (
 )
 
 def je_validan_naziv_za_objavu(naziv: str) -> bool:
+    if re.match(r"^\d{0,4}\s*boja\b", str(naziv or "").strip(), flags=re.IGNORECASE):
+        return False
     if not naziv:
         return False
     cist = re.sub(r"[^a-zA-Z0-9čćžšđČĆŽŠĐ]+", " ", str(naziv)).strip().lower()
@@ -37,7 +39,7 @@ def _mapiraj_12_soba(txt, trenutna):
         return 9
     if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "cipele", "cizme", "čizme", "sport vision", "extra sports", "buzz", "intersport", "run n more", "n sport", "djaksport")):
         return 2
-    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlaka", "jastucic", "jastučić", "tiganj", "serpa", "šerpa", "tanjir", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "friteza", "aparat za kafu", "matis", "jysk", "stefantekstil")):
+    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlaka", "jastucic", "jastučić", "solja", "šolja", "soljica", "šoljica", "garnitura", "tanjir", "servis za", "tiganj", "serpa", "šerpa", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "friteza", "aparat za kafu", "matis", "jysk", "stefantekstil")):
         return 250
     if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "hrana za pse", "hrana za macke", "petspot", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
         return 5
