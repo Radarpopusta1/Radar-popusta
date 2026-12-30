@@ -1711,7 +1711,7 @@ try:
                 _dop = 0
                 _iskoriscene_sobe = set()
                 for _it in _top_pool:
-                    if _dop >= 6:
+                    if _dop >= 10:
                         break
                     _naz = str(_it.get("n") or "").strip()
                     _rad = str(_it.get("p") or "Web Shop").strip()

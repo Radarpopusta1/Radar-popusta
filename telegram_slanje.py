@@ -104,7 +104,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
             return _odbij("duplikat_7d")
 
         sat_klj = f"{soba_id}_{int(time.time() // 3600)}"
-        if _SATNI_BROJAC.get(sat_klj, 0) >= 2:
+        je_aff = any(d in str(link or "").lower() for d in ("shoppster", "gymbeam", "tirendo", "a_aid="))
+        if _SATNI_BROJAC.get(sat_klj, 0) >= (3 if je_aff else 1):
             baza_analitika.sacuvaj_u_rezervu_12h(soba_id, tekst, link, slika or "", skor=p_val)
             return _odbij("satni_limit_sacuvano_u_rez12h")
 

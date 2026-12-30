@@ -228,3 +228,10 @@ try:
     posalji_vrhunske_markete_soba5()
 except Exception as _em:
     print('Marketi soba 5 info:', _em, flush=True)
+
+try:
+    import telegram_slanje as _ts_kraj
+    if hasattr(_ts_kraj, "dopuni_iz_rezerve_12h"):
+        _ts_kraj.dopuni_iz_rezerve_12h()
+except Exception as _erz:
+    print("Rezerva 12h kraj info:", _erz, flush=True)
