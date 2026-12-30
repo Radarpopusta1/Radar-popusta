@@ -6,7 +6,7 @@ import time
 import datetime
 import urllib.parse
 import urllib.request
-import soba_klasifikator
+import soba_klasifikator, naucni_motor
 import baza_analitika
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
@@ -45,6 +45,16 @@ def ispisi_rentgen():
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=None, **kwargs):
     tekst = re.sub(r"\bpopust samo preuzimanje\s*", "", str(tekst or ""), flags=re.IGNORECASE)
+    m_c = re.search(r"Akcijska cena:\s*<b>([0-9\.]+)\s*RSD", tekst)
+    if m_c:
+        try:
+            _c_num = float(m_c.group(1).replace(".", ""))
+            _prvi_red = tekst.splitlines()[0]
+            _jc = naucni_motor.izvuci_jedinicnu_cenu(re.sub(r"<[^>]+>", "", _prvi_red), _c_num)
+            if _jc:
+                tekst = tekst.replace(f"{m_c.group(1)} RSD</b>", f"{m_c.group(1)} RSD</b> ({_jc[2]})", 1)
+        except Exception:
+            pass
     RENTGEN_STAT["primljeno"] += 1
     baza_analitika.ocisti_isteklo()
     tekst = re.sub(r"(?:^|\s)#[A-Za-zČĆŽŠĐčćžšđ0-9_]+", "", str(tekst or "")).strip()
