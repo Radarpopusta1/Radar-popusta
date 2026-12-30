@@ -25,23 +25,23 @@ def _mapiraj_12_soba(txt, trenutna):
         return 271
     if any(w in txt for w in ("brusilica", "busilica", "bušilica", "testera", "kosilica", "trimmer", "trimer", "alat", "woby", "okov", "basta", "bašta", "saksija")):
         return 1188
-    if any(w in txt for w in ("apoteka", "vitamin", "magnezijum", "probiotik", "lek ", "kapsule za", "jankovic", "benu", "srbotrade", "lilly apoteka")):
+    if any(w in txt for w in ("apoteka", "vitamin", "magnezijum", "probiotik", "lek ", "kapsule za", "jankovic", "benu", "srbotrade", "lilly apoteka", "suplement", "ogistra")):
         return 274
-    if any(w in txt for w in ("parfem", "toaletna voda", "krema", "serum", "maskara", "puder", "karmin", "paleta senki", "cetkica za zube", "četkica za zube", "oral-b", "jasmin", "alexandar cosmetics", "fabuspot", "dm ")):
+    if any(w in txt for w in ("parfem", "toaletna voda", "krema", "serum", "maskara", "puder", "karmin", "paleta", "hailait", "hajlajter", "cetkica za zube", "četkica za zube", "oral-b", "jasmin", "alexandar cosmetics", "fabuspot", "dm ")):
         return 3
-    if any(w in txt for w in ("igracka", "igračka", "plisana", "plišana", "lego", "lutka", "tricikl", "gejming", "gaming", "ps5", "nintendo", "switch", "fc27", "game centar", "games rs", "dexy")):
+    if any(w in txt for w in ("igracka", "igračka", "plisana", "plišana", "lego", "lutka", "tricikl", "gejming", "gaming", "ps5", "nintendo", "switch", "fc27", "game centar", "games rs", "dexy", "vulkan")):
         return 7
     if any(w in txt for w in ("pelene", "kolica", "bebi", "bebe", "menda", "aksa")):
         return 4
-    if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "sport vision", "extra sports", "buzz", "intersport", "run n more", "n sport")):
-        return 2
-    if any(w in txt for w in ("haljina", "farmerke", "kosulja", "košulja", "majica", "dukserica", "jakna", "carape", "čarape", "sorts", "šorts", "sinsay", "fashion & friends")):
+    if any(w in txt for w in ("haljina", "farmerke", "kosulja", "košulja", "majica", "dukserica", "jakna", "carape", "čarape", "sorts", "šorts", "pantalon", "sinsay", "fashion & friends", "tom tailor")):
         return 9
-    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "tiganj", "serpa", "šerpa", "tanjir", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "friteza", "aparat za kafu")):
+    if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "cipele", "cizme", "čizme", "sport vision", "extra sports", "buzz", "intersport", "run n more", "n sport", "djaksport")):
+        return 2
+    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlaka", "jastucic", "jastučić", "tiganj", "serpa", "šerpa", "tanjir", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "friteza", "aparat za kafu", "matis", "jysk", "stefantekstil")):
         return 250
-    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
+    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "hrana za pse", "hrana za macke", "petspot", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
         return 5
-    if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalice", "slušalice", "tastatura", "monitor", "gigatron", "tehnomanija", "computerland", "atom")):
+    if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalice", "slušalice", "tastatura", "monitor", "gigatron", "tehnomanija", "computerland", "atom", "ekupi")):
         return 6
     return trenutna
 
