@@ -1675,7 +1675,9 @@ try:
                         if _k_b in _vidjeni_modeli:
                             continue
                         _c_lst = _trziste_ref.get(_k_b, [])
-                        _s_cur = float(_iv_b.get("stara_cena") or 0)
+                        _ist_v = [float(x[1]) for x in (_iv_b.get("ist") or []) if isinstance(x, list) and len(x) == 2 and float(x[1] or 0) > 0]
+                        _med_30d = statistics.median(_ist_v) if len(_ist_v) >= 2 else 0
+                        _s_cur = max(float(_iv_b.get("stara_cena") or 0), _med_30d)
                         if _c_cur >= 120 and len(_c_lst) >= 2:
                             _min_ep = min(_c_lst)
                             _med_ep = statistics.median(_c_lst)
@@ -1728,6 +1730,16 @@ try:
                         _rentgen["poslato_po_sobi"][_sid] += 1
                     else:
                         _rentgen["odbijeno_limit_ili_duplikat"] += 1
+        _dan_h = __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=1))).strftime("%Y-%m-%d")
+        for _lk_h, _iv_h in _bt.items():
+            if isinstance(_iv_h, dict) and _lk_h.startswith("http") and float(_iv_h.get("cena") or 0) > 0:
+                _ch = float(_iv_h["cena"])
+                _ist = [x for x in (_iv_h.get("ist") or []) if isinstance(x, list) and len(x) == 2]
+                if not _ist or _ist[-1][0] != _dan_h:
+                    _ist.append([_dan_h, _ch])
+                else:
+                    _ist[-1][1] = min(_ist[-1][1], _ch)
+                _iv_h["ist"] = _ist[-30:]
         json.dump(_bt, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         if __name__ == "__main__":
             telegram_slanje.dopuni_prazne_sobe_iz_rezerve(nadji_sliku_fn=nadji_sliku)
@@ -1740,5 +1752,6 @@ except Exception as _ex_kraj:
 try:
     import importlib, marketi_i_apoteke as _mia_kraj
     importlib.reload(_mia_kraj)
+    _mia_kraj.pokreni()
 except Exception as _ex_mia_kraj:
     print(f"Dognet XML napomena: {_ex_mia_kraj}", flush=True)

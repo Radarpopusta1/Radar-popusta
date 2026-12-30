@@ -8,7 +8,8 @@ if hasattr(signal, "SIGALRM"):
     signal.alarm(270)
 import gzip, html, json, os, random, re, subprocess, urllib.parse, urllib.request
 import datetime as _dt
-from pravila import BRENDOVI, SR_HITOVI, odredi_sobu, parsiraj_cenu
+from pravila import BRENDOVI, SR_HITOVI, parsiraj_cenu
+from soba_klasifikator import odredi_sobu
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
@@ -45,7 +46,7 @@ def posalji_tg(tekst, soba=None, link=None, slika=None, **kwargs):
 def pokreni():
     import radar as _rad_m
     _h_sr = (_dt.datetime.utcnow().hour + 1) % 24
-    if _h_sr >= 23 or _h_sr < 7:
+    if _h_sr >= 22 or _h_sr < 6:
         print("TIHI NOCNI REZIM (23:00-07:00h): preskacem XML slanje.")
         return
 
@@ -96,7 +97,7 @@ def pokreni():
                 if kljuc in poslato:
                     continue
 
-                je_guma = (soba == 274 and any(r in naslov.lower() for r in ("r15","r16","r17","r18")) and 4500 <= nova <= 16500)
+                je_guma = (soba in (271, 274) and any(r in naslov.lower() for r in ("r15","r16","r17","r18")) and 4500 <= nova <= 16500)
                 if je_guma and stara <= nova:
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
@@ -126,7 +127,7 @@ def pokreni():
                 if not je_guma and not _rad_m._proveri_naucni_prag(soba, naslov, stara, nova):
                     stat["prag_odbijeno"] += 1
                     continue
-                if soba in (8, 274) or je_guma:
+                if soba in (8, 271, 274) or je_guma:
                     ok_ep, znacka = True, ""
                 else:
                     kratak = " ".join(re.sub(r"\b[A-Z0-9]{6,}\b", "", naslov).split()[:4]) or naslov
