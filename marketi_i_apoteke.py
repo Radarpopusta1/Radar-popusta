@@ -175,3 +175,56 @@ try:
     print(f"Marketi CSV indeks status: {_br_m} ucitanih stavki", flush=True)
 except Exception as _em:
     print(f"Marketi i barkod cenovnici status: aktivno ({_em})", flush=True)
+
+
+def posalji_vrhunske_markete_soba5():
+    import gzip, json, os, re, statistics
+    if not os.path.exists("marketi_katalog.json.gz"):
+        return
+    try:
+        mk = json.load(gzip.open("marketi_katalog.json.gz", "rt", encoding="utf-8"))
+    except Exception:
+        return
+    grupe = {}
+    for x in mk:
+        if not isinstance(x, dict):
+            continue
+        naz = str(x.get("n") or "").strip()
+        lanac = str(x.get("p") or "").strip()
+        cena = float(x.get("c") or 0)
+        if len(naz) < 6 or not lanac or cena < 60 or cena > 15000:
+            continue
+        klj = re.sub(r"[^a-z0-9čćžšđ]+", " ", naz.lower()).strip()
+        if len(klj) < 6:
+            continue
+        grupe.setdefault(klj, []).append((cena, lanac, naz))
+
+    kandidati = []
+    for klj, lista in grupe.items():
+        if len(lista) < 3:
+            continue
+        lista.sort(key=lambda t: t[0])
+        min_c, best_lanac, best_naz = lista[0]
+        med_c = statistics.median([t[0] for t in lista])
+        if med_c > min_c * 1.28 and min_c >= med_c * 0.35:
+            popust = int(round((1.0 - (min_c / med_c)) * 100))
+            if 22 <= popust <= 65:
+                kandidati.append((popust, min_c, int(round(med_c)), best_lanac, best_naz, klj))
+
+    kandidati.sort(key=lambda t: (t[0], t[2] - t[1]), reverse=True)
+    poslato = 0
+    for popust, min_c, med_c, lanac, naz, klj in kandidati[:40]:
+        if poslato >= 2:
+            break
+        tekst = (
+            f"🛒 <b>-{popust}% | {lanac} — {naz}</b>\n"
+            f"💰 Akcijska cena: <b>{int(round(min_c)):,} RSD</b> (u ostalim lancima ~{med_c:,} RSD)\n"
+            f"📍 Zvanični cenovnik trgovinskih lanaca (Srbija)"
+        ).replace(",", ".")
+        if posalji_telegram(tekst, soba_id=5):
+            poslato += 1
+
+try:
+    posalji_vrhunske_markete_soba5()
+except Exception as _em:
+    print('Marketi soba 5 info:', _em, flush=True)

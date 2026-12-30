@@ -72,7 +72,7 @@ def zabelezi_poslato(link, tekst, soba_id):
 
 def sacuvaj_u_rezervu_12h(soba_id, tekst, link, slika="", skor=0.0):
     sid = int(soba_id or 0)
-    if sid not in GLAVNE_SOBE or not link or (sid not in (8, 271) and not slika) or je_poslato_7d(link, tekst):
+    if sid not in GLAVNE_SOBE or not link or (sid not in (5, 8, 271) and not slika) or je_poslato_7d(link, tekst):
         return False
     cl = str(link).split("?")[0].rstrip("/")
     cn = norm_kljuc_naslova(tekst)[:34]
@@ -102,7 +102,7 @@ def uzmi_iz_rezerve_12h(soba_id):
         stavka = lista.pop(0)
         rez[str(sid)] = lista
         _sacuvaj_json(REZERVA_JSON, rez)
-        if (sid in (8, 271) or stavka.get("slika")) and not je_poslato_7d(stavka.get("link"), stavka.get("tekst")):
+        if (sid in (5, 8, 271) or stavka.get("slika")) and not je_poslato_7d(stavka.get("link"), stavka.get("tekst")):
             return stavka
     return None
 
