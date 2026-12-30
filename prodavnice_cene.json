@@ -77235,5 +77235,18 @@
         999.0
       ]
     ]
+  },
+  "https://petspot.rs/psi/oprema-za-pse/oprema-za-transport/amiplay-basic-torba-s-grafit-35x21x24cm.html": {
+    "radnja": "Petspot",
+    "naziv": "Amiplay Basic Torba S Grafit 35x21x24cm",
+    "cena": 2156.0,
+    "valuta": "RSD",
+    "tag": "#akcija",
+    "ist": [
+      [
+        "2026-12-30",
+        2156.0
+      ]
+    ]
   }
 }
