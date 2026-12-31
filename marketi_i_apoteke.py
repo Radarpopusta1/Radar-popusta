@@ -206,9 +206,9 @@ def posalji_vrhunske_markete_soba5():
         lista.sort(key=lambda t: t[0])
         min_c, best_lanac, best_naz = lista[0]
         med_c = statistics.median([t[0] for t in lista])
-        if med_c > min_c * 1.28 and min_c >= med_c * 0.35:
+        if med_c > min_c * 1.20 and min_c >= med_c * 0.35:
             popust = int(round((1.0 - (min_c / med_c)) * 100))
-            if 22 <= popust <= 65:
+            if 18 <= popust <= 65:
                 kandidati.append((popust, min_c, int(round(med_c)), best_lanac, best_naz, klj))
 
     kandidati.sort(key=lambda t: (t[0], t[2] - t[1]), reverse=True)

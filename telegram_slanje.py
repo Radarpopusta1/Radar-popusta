@@ -53,6 +53,21 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
             _jc = naucni_motor.izvuci_jedinicnu_cenu(re.sub(r"<[^>]+>", "", _prvi_red), _c_num)
             if _jc:
                 tekst = tekst.replace(f"{m_c.group(1)} RSD</b>", f"{m_c.group(1)} RSD</b> ({_jc[2]})", 1)
+            m_s = re.search(r"(?:Redovna|Stara) cena:\s*<s>([0-9\.]+)\s*RSD</s>", tekst)
+            if m_s and "Ušteda:" not in tekst:
+                _s_num = float(m_s.group(1).replace(".", ""))
+                _ust = int(round(_s_num - _c_num))
+                if _ust > 0:
+                    _ust_f = f"{_ust:,}".replace(",", ".")
+                    tekst = tekst.replace(f"{m_s.group(1)} RSD</s>", f"{m_s.group(1)} RSD</s>\n💰 Ušteda: <b>{_ust_f} RSD</b>", 1)
+        except Exception:
+            pass
+    if slika and str(slika).startswith("http"):
+        _sl_klj = f"img:{str(slika).strip().lower()}"
+        try:
+            _pl_s = json.load(open("poslati_linkovi.json", encoding="utf-8")) if os.path.exists("poslati_linkovi.json") else {}
+            if isinstance(_pl_s, dict) and (time.time() - float(_pl_s.get(_sl_klj, 0) or 0)) < 7 * 86400:
+                return _odbij("dupla_slika_7d")
         except Exception:
             pass
     RENTGEN_STAT["primljeno"] += 1

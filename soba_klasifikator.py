@@ -41,7 +41,7 @@ def _mapiraj_12_soba(txt, trenutna):
         return 2
     if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlaka", "jastucic", "jastučić", "solja", "šolja", "soljica", "šoljica", "garnitura", "tanjir", "servis za", "tiganj", "serpa", "šerpa", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "friteza", "aparat za kafu", "matis", "jysk", "stefantekstil")):
         return 250
-    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "hrana za pse", "hrana za macke", "petspot", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
+    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
         return 5
     if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalice", "slušalice", "tastatura", "monitor", "gigatron", "tehnomanija", "computerland", "atom", "ekupi")):
         return 6
