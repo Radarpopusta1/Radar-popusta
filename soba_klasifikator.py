@@ -21,29 +21,29 @@ def je_validan_naziv_za_objavu(naziv: str) -> bool:
     return True
 
 def _mapiraj_12_soba(txt, trenutna):
-    if any(w in txt for w in ("solun", "grcka", "grčka", "letovanje", "zimovanje", "aranzman", "aranžman", "noci", "noći", "hotel", "kontiki", "argus", "travelland", "filip travel")):
+    if any(w in txt for w in ("solun", "grck", "grčk", "letovanj", "zimovanj", "aranzman", "aranžman", "noci", "noći", "hotel", "kontiki", "argus", "travelland", "filip travel")):
         return 8
-    if any(w in txt for w in ("guma", "gume", "bridgestone", "kleber", "barum", "michelin", "tirendo", "autogume", "akumulator", "motorno ulje", "brisaci", "brisači")):
+    if any(w in txt for w in ("gum", "bridgestone", "kleber", "barum", "michelin", "continental", "goodyear", "pirelli", "hankook", "tirendo", "autogum", "akumulat", "motorno ulj", "brisac", "brisač")):
         return 271
-    if any(w in txt for w in ("brusilica", "busilica", "bušilica", "testera", "kosilica", "trimmer", "trimer", "alat", "woby", "okov", "basta", "bašta", "saksija")):
+    if any(w in txt for w in ("brusil", "busil", "bušil", "burgij", "srafil", "šrafil", "tester", "kosilic", "trimer", "alat", "odvijac", "odvijač", "cekic", "čekić", "klesta", "klešta", "merdevin", "saksij", "bast", "bašt", "woby", "okov")):
         return 1188
-    if any(w in txt for w in ("apoteka", "vitamin", "magnezijum", "probiotik", "lek ", "kapsule za", "jankovic", "benu", "srbotrade", "lilly apoteka", "suplement", "ogistra")):
+    if any(w in txt for w in ("apotek", "vitamin", "magnezij", "probiot", "kapsul", "tablet", "sirup", "suplement", "protein", "kreatin", "aminokiselin", "kolagen", "omega", "jankovic", "benu", "srbotrade", "ogistra")):
         return 274
-    if any(w in txt for w in ("parfem", "toaletna voda", "krema", "serum", "maskara", "puder", "karmin", "paleta", "hailait", "hajlajter", "cetkica za zube", "četkica za zube", "oral-b", "jasmin", "alexandar cosmetics", "fabuspot", "dm ")):
+    if any(w in txt for w in ("parfem", "toaletna vod", "krem", "serum", "maskar", "puder", "karmin", "palet", "hajlajt", "cetkic", "četkic", "sampon", "šampon", "balzam", "dezodorans", "jasmin", "alexandar cosmetics", "fabuspot")):
         return 3
-    if any(w in txt for w in ("igracka", "igračka", "plisana", "plišana", "lego", "lutka", "tricikl", "gejming", "gaming", "ps5", "nintendo", "switch", "fc27", "game centar", "games rs", "dexy", "vulkan")):
+    if any(w in txt for w in ("igrack", "igračk", "plisan", "plišan", "lego", "lutk", "tricikl", "slagalic", "puzzl", "gejming", "gaming", "ps5", "ps4", "xbox", "nintendo", "switch", "dzojstik", "džojstik", "dexy", "vulkan")):
         return 7
-    if any(w in txt for w in ("pelene", "kolica", "bebi", "bebe", "menda", "aksa")):
+    if any(w in txt for w in ("pelen", "kolic", "bebi", "bebe", "decj", "dečj", "decij", "dečij", "cucl", "flasic", "flašic", "krevetac", "menda", "aksa")):
         return 4
-    if any(w in txt for w in ("haljina", "farmerke", "kosulja", "košulja", "majica", "dukserica", "jakna", "carape", "čarape", "sorts", "šorts", "pantalon", "sinsay", "fashion & friends", "tom tailor")):
+    if any(w in txt for w in ("duks", "majic", "jakn", "haljin", "farmerk", "kosulj", "košulj", "carap", "čarap", "pantalon", "sorts", "šorts", "dzemper", "džemper", "kaput", "prsluk", "pidzam", "pidžam", "helank", "bluz", "suknj", "donji ves", "donji veš", "sinsay", "fashion & friends", "tom tailor")):
         return 9
-    if any(w in txt for w in ("patike", "kopacke", "kopačke", "trenerka", "cipele", "cizme", "čizme", "sport vision", "extra sports", "buzz", "intersport", "run n more", "n sport", "djaksport")):
+    if any(w in txt for w in ("patik", "kopack", "kopačk", "trenerk", "cipel", "cizm", "čizm", "sandal", "papuc", "papuč", "ranac", "tegovi", "bucic", "bučic", "prostirk", "sport vision", "extra sports", "buzz", "intersport", "run n more", "djaksport")):
         return 2
-    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlaka", "jastucic", "jastučić", "solja", "šolja", "soljica", "šoljica", "garnitura", "tanjir", "servis za", "tiganj", "serpa", "šerpa", "posteljina", "stolica", "fotelja", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "friteza", "aparat za kafu", "matis", "jysk", "stefantekstil")):
+    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlak", "jastuk", "jastučić", "solj", "šolj", "garnitur", "tanjir", "tiganj", "serp", "šerp", "posteljin", "stolic", "fotelj", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "fritez", "aparat za kaf", "pegl", "blender", "mikser", "matis", "jysk", "stefantekstil")):
         return 250
-    if any(w in txt for w in ("kafa", "secer", "šećer", "ulje", "mleko", "cokolada", "čokolada", "deterdzent", "deterdžent", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
+    if any(w in txt for w in ("kaf", "secer", "šećer", "ulj", "mlek", "cokolad", "čokolad", "deterdzent", "deterdžent", "brasn", "brašn", "testen", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
         return 5
-    if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalice", "slušalice", "tastatura", "monitor", "gigatron", "tehnomanija", "computerland", "atom", "ekupi")):
+    if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalic", "slušalic", "tastatur", "monitor", "zvucnik", "zvučnik", "punjac", "punjač", "smartwatch", "gigatron", "tehnomanija", "computerland", "atom", "ekupi")):
         return 6
     return trenutna
 
