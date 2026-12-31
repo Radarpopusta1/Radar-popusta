@@ -1,3 +1,4 @@
+import pametni_ucitelj
 # -*- coding: utf-8 -*-
 import re, statistics
 
@@ -20,7 +21,7 @@ def je_validan_naziv_za_objavu(naziv: str) -> bool:
         return False
     return True
 
-def _mapiraj_12_soba(txt, trenutna):
+def _pravila_12_soba(txt):
     if any(w in txt for w in ("solun", "grck", "grčk", "letovanj", "zimovanj", "aranzman", "aranžman", "noci", "noći", "hotel", "kontiki", "argus", "travelland", "filip travel")):
         return 8
     if any(w in txt for w in ("gum", "bridgestone", "kleber", "barum", "michelin", "continental", "goodyear", "pirelli", "hankook", "tirendo", "autogum", "akumulat", "motorno ulj", "brisac", "brisač")):
@@ -45,7 +46,20 @@ def _mapiraj_12_soba(txt, trenutna):
         return 5
     if any(w in txt for w in ("televizor", "telefon", "laptop", "slusalic", "slušalic", "tastatur", "monitor", "zvucnik", "zvučnik", "punjac", "punjač", "smartwatch", "gigatron", "tehnomanija", "computerland", "atom", "ekupi")):
         return 6
-    return trenutna
+    return None
+
+def _mapiraj_12_soba(txt, trenutna):
+    _rez = _pravila_12_soba(txt)
+    if _rez is not None:
+        try:
+            pametni_ucitelj.zapamti_siguran_pogodak(txt, _rez)
+        except Exception:
+            pass
+        return _rez
+    try:
+        return pametni_ucitelj.predlozi_sobu(txt, trenutna)
+    except Exception:
+        return trenutna
 
 def odredi_sobu(naziv: str, kategorija: str = "", radnja: str = "", podrazumevana=0) -> int:
     if not je_validan_naziv_za_objavu(naziv):
