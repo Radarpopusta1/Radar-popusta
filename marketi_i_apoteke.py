@@ -9,7 +9,7 @@ if hasattr(signal, "SIGALRM"):
 import gzip, html, json, os, random, re, subprocess, urllib.parse, urllib.request
 import datetime as _dt
 from pravila import BRENDOVI, SR_HITOVI, parsiraj_cenu
-from soba_klasifikator import odredi_sobu
+from soba_klasifikator import odredi_sobu, je_validan_naziv_za_objavu as _sk_validan
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = "-1005933881365"
@@ -102,7 +102,7 @@ def pokreni():
                     pop, stara = 25, 0.0
                 elif stara > nova and stara <= nova * 3.5:
                     pop = round((1 - nova / stara) * 100)
-                    if not barkod_prevodilac.je_validan_naziv_za_objavu(naslov):
+                    if not barkod_prevodilac.je_validan_naziv_za_objavu(naslov) or not _sk_validan(naslov):
                         continue
                     if pop < (10 if soba == 5 else 15) or pop > 82:
                         continue
@@ -166,8 +166,7 @@ def pokreni():
     json.dump(_pc, open("prodavnice_cene.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(f"DOGNET XML POSLATO: {ukupno} | Statistika: {stat}", flush=True)
 
-if __name__ == "__main__":
-    pokreni()
+pokreni()
 
 try:
     import json as _j, os as _o
