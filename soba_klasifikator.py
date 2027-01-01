@@ -40,7 +40,7 @@ def _pravila_12_soba(txt):
         return 9
     if any(w in txt for w in ("patik", "kopack", "kopačk", "trenerk", "cipel", "cizm", "čizm", "sandal", "papuc", "papuč", "ranac", "tegovi", "bucic", "bučic", "prostirk", "sport vision", "extra sports", "buzz", "intersport", "run n more", "djaksport")):
         return 2
-    if any(w in txt for w in ("ikea", "kallax", "vinterfint", "sanela", "navlak", "jastuk", "jastučić", "solj", "šolj", "garnitur", "tanjir", "tiganj", "serp", "šerp", "posteljin", "stolic", "fotelj", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "fritez", "aparat za kaf", "pegl", "blender", "mikser", "matis", "jysk", "stefantekstil")):
+    if any(w in txt for w in ("petspot", "calibra", "royal canin", "brit care", "granul", "hrana za pse", "hrana za mack", "hrana za mačk", "ikea", "kallax", "vinterfint", "sanela", "navlak", "jastuk", "jastučić", "solj", "šolj", "garnitur", "tanjir", "tiganj", "serp", "šerp", "posteljin", "stolic", "fotelj", "orman", "usisivac", "usisivač", "odvlazivac", "odvlaživač", "ovlazivac", "ovlaživač", "fritez", "aparat za kaf", "pegl", "blender", "mikser", "matis", "jysk", "stefantekstil")):
         return 250
     if any(w in txt for w in ("kaf", "secer", "šećer", "ulj", "mlek", "cokolad", "čokolad", "deterdzent", "deterdžent", "brasn", "brašn", "testen", "maxi", "lidl", "idea", "univerexport", "persu", "gomex")):
         return 5
