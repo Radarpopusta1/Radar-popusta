@@ -10,7 +10,8 @@ artikli = [v for k, v in bt.items() if isinstance(v, dict) and k.startswith("htt
 mk = json.load(gzip.open("marketi_katalog.json.gz", "rt", encoding="utf-8")) if os.path.exists("marketi_katalog.json.gz") else []
 pl = json.load(open("poslati_linkovi.json", encoding="utf-8")) if os.path.exists("poslati_linkovi.json") else {}
 dnevno = bt.get(f"_dnevno_soba_{danas}", {})
-rez = baza_analitika.stanje_rezerve_po_sobi()
+rz_raw = json.load(open('rezerva_12h.json', encoding='utf-8')) if os.path.exists('rezerva_12h.json') else {}
+rez = {int(k): len(v) for k, v in rz_raw.items() if isinstance(v, list)}
 
 SOBE_NAZIVI = {
     2: "Patike/sport", 3: "Parfemi/drogerija", 4: "Bebe/deca", 5: "Hrana/marketi",

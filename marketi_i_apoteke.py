@@ -230,7 +230,7 @@ except Exception as _em:
 
 try:
     import telegram_slanje as _ts_kraj
-    if hasattr(_ts_kraj, "dopuni_iz_rezerve_12h"):
-        _ts_kraj.dopuni_iz_rezerve_12h()
+    if hasattr(_ts_kraj, "dopuni_prazne_sobe_iz_rezerve"):
+        _ts_kraj.dopuni_prazne_sobe_iz_rezerve()
 except Exception as _erz:
     print("Rezerva 12h kraj info:", _erz, flush=True)
