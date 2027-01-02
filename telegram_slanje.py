@@ -45,6 +45,7 @@ def ispisi_rentgen():
 
 def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=None, **kwargs):
     tekst = re.sub(r"\bpopust samo preuzimanje\s*", "", str(tekst or ""), flags=re.IGNORECASE)
+    tekst = re.sub(r"\.(?:html|htm|php)\b", "", tekst, flags=re.IGNORECASE)
     m_c = re.search(r"Akcijska cena:\s*<b>([0-9\.]+)\s*RSD", tekst)
     if m_c:
         try:
@@ -63,6 +64,8 @@ def posalji_telegram(tekst, soba_id=None, link=None, slika=None, nadji_sliku_fn=
         except Exception:
             pass
     if slika and str(slika).startswith("http"):
+        if any(b in str(slika).lower() for b in ("logo", "placeholder", "no-image", "no_image", "noimage", "default-product")):
+            return _odbij("genericka_logo_slika")
         _sl_klj = f"img:{str(slika).strip().lower()}"
         try:
             _pl_s = json.load(open("poslati_linkovi.json", encoding="utf-8")) if os.path.exists("poslati_linkovi.json") else {}
